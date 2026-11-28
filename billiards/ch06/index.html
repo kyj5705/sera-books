@@ -399,6 +399,7 @@ function paint(){
   for (let pt = 0; pt <= 4; pt++){
     const first = plusX(s) + 10 * pt;
     const third = s + first;
+    if (third > 90.001) continue;
     const tr = document.createElement('tr');
     const cap = pt === 0 ? '코너(0)' : pt + '포인트';
     tr.innerHTML = '<td>' + cap + '</td><td class="c n">' + (Math.round(first * 10) / 10) +

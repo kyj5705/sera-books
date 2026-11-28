@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>4장 파이브 앤 하프 계산기 | 3쿠션 시스템</title>
+<meta name="description" content="수구 수와 1쿠션 수를 바꾸면 3쿠션 도착점과 궤적이 다시 그려지는 파이브 앤 하프 계산기 — 『그림과 QR로 끝내는 3쿠션 시스템』 4장.">
+<meta name="theme-color" content="#0e4a33">
+<meta property="og:title" content="4장 파이브 앤 하프 계산기 | 3쿠션 시스템">
+<meta property="og:description" content="수구 수와 1쿠션 수를 바꾸면 3쿠션 도착점과 궤적이 다시 그려지는 파이브 앤 하프 계산기 — 『그림과 QR로 끝내는 3쿠션 시스템』 4장.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e4a33'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f8f4ec'/%3E%3C/svg%3E">
+<style>
+:root{
+  --green:#0e4a33; --green2:#12664b; --felt:#16664b;
+  --gold:#b9801a; --goldl:#f8d98a; --orange:#e8590c;
+  --cream:#f8f4ec; --cream2:#efe8db; --ink:#14201a;
+  --ink2:#3b4741; --grey:#67716c; --line:#ded6c7; --white:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",
+    "Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:17px; line-height:1.66; -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+a{color:var(--green2)}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px 44px}
+header.top{
+  background:var(--green); color:#fff; padding:14px 16px 16px;
+  border-bottom:4px solid var(--gold);
+}
+header.top .row{max-width:660px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header.top a.back{
+  color:#cfe6da; text-decoration:none; font-size:14px; font-weight:700;
+  border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:5px 11px;
+  flex:0 0 auto;
+}
+header.top .brand{font-size:12.5px;color:#a9cbbd;letter-spacing:.02em;line-height:1.35}
+header.top h1{margin:10px auto 0;max-width:660px;font-size:23px;line-height:1.34;
+  letter-spacing:-.01em}
+header.top h1 small{display:block;font-size:13px;font-weight:500;color:#b8d6c8;margin-top:6px;
+  letter-spacing:0}
+main{padding-top:18px}
+p{margin:.7em 0}
+h2{font-size:20px;line-height:1.4;margin:30px 0 8px;color:var(--green);
+  padding-bottom:7px;border-bottom:2px solid var(--green)}
+h2:first-child{margin-top:6px}
+h3{font-size:17px;margin:22px 0 6px;color:var(--green)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--gold);
+  text-transform:uppercase;margin:0 0 2px}
+.lead{color:var(--ink2);font-size:16.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+  margin:12px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card h3{margin-top:0}
+.card.cream{background:var(--cream2);border-color:#e3d9c6}
+.card.felt{background:var(--green);color:#fff;border:0}
+.card.felt h3,.card.felt h2{color:#fff;border:0;margin-top:0}
+.card.felt .lead{color:#cfe6da}
+.note{background:#fff;border-left:5px solid var(--green2);border-radius:0 12px 12px 0;
+  padding:12px 14px;margin:14px 0;font-size:15.5px;color:var(--ink2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+.note.gold{border-left-color:var(--gold)}
+.note b{color:var(--ink)}
+.note .t{display:block;font-weight:800;color:var(--green);font-size:14.5px;margin-bottom:3px}
+ul,ol{margin:.6em 0;padding-left:1.15em}
+li{margin:.34em 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;
+  background:#fff;border-radius:10px;overflow:hidden}
+th,td{padding:8px 9px;border-bottom:1px solid #ece5d7;text-align:left;vertical-align:top}
+th{background:var(--green);color:#fff;font-size:13.5px;font-weight:800;border:0}
+tr:nth-child(even) td{background:#fbf8f2}
+td.c,th.c{text-align:center}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-size:30px;font-weight:800;color:var(--green);line-height:1.15;
+  font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{background:var(--cream2);border:1px solid #e2d8c5;border-radius:999px;
+  padding:4px 11px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.chip b{color:var(--green);font-weight:800}
+.chip.hot{background:#fdeee6;border-color:#f6cdb8;color:#9c3b09}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.stat .k{font-size:12.5px;color:var(--grey);font-weight:700}
+.stat .v{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.stat .s{font-size:12.5px;color:var(--grey)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,.btna{
+  font:inherit;font-weight:700;font-size:15.5px;min-height:44px;padding:9px 15px;
+  border-radius:11px;border:1.5px solid #cfc4ae;background:#fff;color:var(--ink);
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+  justify-content:center;
+}
+button:active{transform:translateY(1px)}
+button.on{background:var(--green);border-color:var(--green);color:#fff}
+button.go{background:var(--green);border-color:var(--green);color:#fff}
+label.f{display:block;font-size:13.5px;font-weight:800;color:var(--grey);margin:10px 0 2px}
+input[type=range]{width:100%;height:34px;accent-color:var(--green)}
+input[type=number],input[type=text]{
+  font:inherit;font-size:17px;padding:9px 11px;border:1.5px solid #cfc4ae;
+  border-radius:10px;width:100%;background:#fff;color:var(--ink)
+}
+.box{display:inline-block;width:17px;height:17px;border:1.5px solid currentColor;
+  border-radius:4px;margin-left:8px;font-size:12px;line-height:15px;text-align:center;
+  flex:0 0 auto}
+button.on .box{border-color:#fff}
+#filters button{font-size:14.5px;padding:8px 12px}
+button[data-check]{flex:1 1 100%;justify-content:space-between;text-align:left}
+canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:manipulation}
+.formula{background:var(--green);color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0}
+.formula .f{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.formula .ex{font-size:14.5px;color:var(--goldl);margin-top:6px;font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  margin:10px 0}
+details summary{font-weight:800;color:var(--green);cursor:pointer;font-size:16px}
+details[open] summary{margin-bottom:8px}
+.q{font-weight:700;margin:0}
+.ans{color:var(--orange);font-weight:800}
+.fr{font-size:14px;color:var(--grey)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--grey);line-height:1.7}
+footer b{color:var(--ink2)}
+.toc{display:grid;gap:10px}
+.toc a{display:block;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+  border-left:6px solid var(--green2)}
+.toc a:active{background:#fbf8f2}
+.toc .n{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.08em}
+.toc .t{font-size:17.5px;font-weight:800;color:var(--green);margin:1px 0 3px}
+.toc .d{font-size:14.5px;color:var(--ink2)}
+.toc .u{font-size:12px;color:var(--grey);margin-top:6px;word-break:break-all}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:var(--cream2);color:var(--green);border:1px solid #e2d8c5}
+.take{background:#fdf6e6;border:1px solid #efdcaa;border-radius:12px;padding:10px 13px;
+  margin:10px 0;font-size:15.5px}
+.take b{color:#8a5b00}
+.hr{height:1px;background:var(--line);margin:26px 0}
+@media (min-width:520px){ body{font-size:17.5px} header.top h1{font-size:25px} }
+@media print{ header.top,footer,.btns{display:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row"><a class="back" href="../">‹ 목록</a><div class="brand">그림과 QR로 끝내는 3쿠션 시스템</div></div>
+  <h1>파이브 앤 하프 계산기<small>4장 · 세 개의 수, 한 번의 뺄셈</small></h1>
+</header>
+<main class="wrap">
+
+<p class="lead">수구 수와 1쿠션 수를 손가락으로 바꾸면 3쿠션 도착점과 궤적이 다시 그려집니다.
+계산은 뺄셈 하나 — <b>제3쿠션 수 = 수구 수 − 제1쿠션 수</b>.</p>
+
+<div class="formula">
+  <div class="f">제3쿠션 수 = 수구 수 − 제1쿠션 수</div>
+  <div class="ex" id="k-eq">50 − 30 = 20</div>
+</div>
+
+<div class="grid3">
+  <div class="stat"><div class="k">계산값</div><div class="v" id="k-calc">20</div><div class="s">50 − 30</div></div>
+  <div class="stat"><div class="k">보정</div><div class="v" id="k-corr">0</div><div class="s">수구 50 기준</div></div>
+  <div class="stat"><div class="k">겨냥 1쿠션</div><div class="v" id="k-aim">30</div><div class="s">도착 <b id="k-arrive">20</b></div></div>
+</div>
+
+<div class="card">
+  <canvas id="tbl" aria-label="파이브 앤 하프 궤적"></canvas>
+  <p class="fr" style="margin:6px 0 0">코너 50(왼쪽 아래) 기준 · 위 눈금 1쿠션 수 · 아래 눈금 3쿠션 수 ·
+  수구는 왼쪽 단축의 60·70·80·90.</p>
+</div>
+
+<label class="f" for="r-cue">수구 수 — <b id="v-cue">50</b></label>
+<input type="range" id="r-cue" min="50" max="90" step="5" value="50" list="ticks">
+<div class="btns"><button id="b-cue-m">− 5</button><button id="b-cue-p">+ 5</button></div>
+
+<label class="f" for="r-first">1쿠션 수 — <b id="v-first">30</b></label>
+<input type="range" id="r-first" min="0" max="90" step="5" value="30">
+<div class="btns"><button id="b-first-m">− 5</button><button id="b-first-p">+ 5</button></div>
+
+<div class="btns">
+  <button data-preset="50,30">배치 A · 50 − 30 = 20</button>
+  <button data-preset="70,40">배치 B · 70 − 40 = 30</button>
+</div>
+
+<div class="note">
+  <span class="t">읽는 위치가 다릅니다 — 가장 많이 틀리는 지점</span>
+  수구 수와 1쿠션 수는 <b>포인트 선(프레임)</b>에서, 3쿠션 수는 <b>쿠션 날(레일포인트)</b>에서
+  읽습니다. 두 자리는 반 칸쯤 떨어져 있어 그대로 5~10점 오차가 됩니다.
+</div>
+
+<h2>수구 50 이상 — 보정은 비율로</h2>
+<p>수구 수 50을 0으로 두고, 10 커질 때마다 <b>+2.5~3점</b>씩 겨냥을 옮깁니다. 위 계산기가
+보정까지 넣어 겨냥과 도착을 보여 줍니다.</p>
+<table>
+<tr><th>수구 수</th><th class="c">더할 값</th><th>기억법</th></tr>
+<tr><td class="n">60</td><td class="c">+2.5 ~ +3</td><td>10당 2.5~3점</td></tr>
+<tr><td class="n">70</td><td class="c">+5 ~ +6</td><td>반 칸(½)은 반 칸대로</td></tr>
+<tr><td class="n">80</td><td class="c">+7.5 ~ +9</td><td>반발이 강한 대는 +10</td></tr>
+<tr><td class="n">90</td><td class="c">+10 ~ +12</td><td>무거운 대는 +10 기준</td></tr>
+</table>
+<p class="fr">보정값은 ‘3쿠션 도착값’이 아니라 겨냥(1쿠션 수)에 더하는 값입니다. 도착값에 더하면
+반대쪽으로 갑니다.</p>
+
+<div class="card cream">
+  <h3>치기 전 3초 요약</h3>
+  <div class="chips">
+    <span class="chip">두께 <b>1적구 1/2</b></span>
+    <span class="chip">당점 <b>2팁 상단 · 약 2시</b></span>
+    <span class="chip">속도 <b>2.5~3레일</b></span>
+    <span class="chip hot">키스 <b>앞 적구 있으면 5점 눕힘</b></span>
+  </div>
+</div>
+
+<h2>계산 연습 — 입으로 푸는 다섯 문제</h2>
+<p>답을 가리고 계산한 뒤 펼쳐서 확인하십시오. 구장에서는 3초 안에 나와야 합니다.</p>
+<details><summary>1. 수구 50 · 1쿠션 30 → 3쿠션은?</summary>
+  <p class="ans">50 − 30 = 20 · 코너가 아니라 20 자리</p></details>
+<details><summary>2. 수구 60 · 1쿠션 20 → 3쿠션은? (보정 포함)</summary>
+  <p class="ans">60 − 20 = 40, 보정 +2.5 → 37.5 · 겨냥은 1쿠션 20에서 2.5점 오른쪽</p></details>
+<details><summary>3. 수구 70 · 1쿠션 40 → 3쿠션은? (보정 포함)</summary>
+  <p class="ans">70 − 40 = 30, 보정 +5 → 25 · 겨냥은 1쿠션 40에서 5점 오른쪽</p></details>
+<details><summary>4. 수구 80 · 1쿠션 30 → 3쿠션은? (보정 포함)</summary>
+  <p class="ans">80 − 30 = 50, 보정 +8 → 42 · 도착 50은 코너를 넘으므로 42로 잡는다</p></details>
+<details><summary>5. 3쿠션 15에 보내려면 — 1쿠션을 어디로?</summary>
+  <p class="ans">80 − 15 = 65 → 1쿠션 15 · 수구 80이면 1쿠션 15가 3쿠션 15</p></details>
+<p class="fr">5번은 거꾸로 푸는 문제입니다. 수구 수에서 3쿠션 수를 빼면 1쿠션 수가 나옵니다.</p>
+
+<h2>초보자가 가장 많이 틀리는 다섯 가지</h2>
+<details><summary>① 포인트와 레일포인트를 섞는다</summary>
+  <p>1쿠션은 프레임(흰 점)에서, 3쿠션은 쿠션 날에서 읽어야 합니다. 두 자리는 반 칸쯤 떨어져
+  있어 그대로 5~10점 오차가 됩니다.</p></details>
+<details><summary>② 눈금 방향을 뒤집는다</summary>
+  <p>1쿠션·3쿠션 수는 오른쪽 코너가 0이고 왼쪽으로 커집니다. 수구 수는 왼쪽 아래 코너가
+  50입니다. 같은 대에서 두 방향이 다릅니다.</p></details>
+<details><summary>③ 보정을 3쿠션에 더한다</summary>
+  <p>50 이상 보정값은 ‘수구 수’에 더해 겨냥을 옮기는 값입니다. 3쿠션 도착값에 더하면
+  반대쪽으로 갑니다.</p></details>
+<details><summary>④ 반 칸(2.5점)을 반올림해 버린다</summary>
+  <p>60에서 +2.5를 +2로, 70에서 +5.5를 +6으로 계속 반올림하면 네 샷이면 3점이 벌어집니다.
+  반 칸은 반 칸대로 기억하십시오.</p></details>
+<details><summary>⑤ 짧은 각에서 보정을 빼먹는다</summary>
+  <p>3쿠션 20 이하는 코너로 빨려 들어갑니다. 1포인트 안쪽으로 잡는 것을 잊으면, 맞게 친 공이
+  코너를 스치고 나갑니다.</p></details>
+
+<h2>천이 다를 때 — 새 천은 짧게, 낡은 천은 길게</h2>
+<table>
+<tr><th>천의 상태</th><th>계산과 실제</th><th>현장 보정</th></tr>
+<tr><td>새 천 (매끈)</td><td>길게 — 3~5점 초과</td><td>겨냥을 3~5점 짧게, 힘 반 단계 낮춤</td></tr>
+<tr><td>보풀이 선 새 천</td><td>짧게 — 2~3점 모자람</td><td>겨냥 그대로, 힘 반 단계 올림</td></tr>
+<tr><td>낡은 천</td><td>짧고 둔하게 — 3~5점</td><td>겨냥을 3~5점 길게, 팁은 줄임</td></tr>
+<tr><td>먼지·습기 많은 날</td><td>더 짧고 무겁게</td><td>힘 한 단계 올리고 두께 반 칸 두껍게</td></tr>
+</table>
+<div class="note gold">
+  <span class="t">새 천은 하루도 안 가서 변한다</span>
+  새 천은 첫 시간이 가장 미끄럽습니다. 사람이 많이 친 뒤에는 보풀이 서서 조금씩 짧아집니다.
+  같은 날 오전과 오후의 값이 다른 이유입니다.
+</div>
+
+<p class="btns"><a class="btna" href="../ch05/">다음 — 5장 볼 시스템 ›</a></p>
+
+<footer>
+  <b>『그림과 QR로 끝내는 3쿠션 시스템』</b> · 김용조 지음 · 퍼플(PubPle)<br>
+  스마트폰 뷰어 · 책과 화면의 눈금과 숫자는 같습니다.<br>
+  © 2026 김용조. 이 페이지의 문장과 그림의 저작권은 저자에게 있습니다.
+</footer>
+</main>
+<script>
+const TBL = {
+  render(cv, draw, opt){
+    opt = opt || {};
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    let W = cv.clientWidth || cv.parentNode.clientWidth || 320;
+    if (W < 200) W = 320;
+    const padL = 30, padR = 30, padT = 20, padB = opt.padB || 34;
+    const fw = W - padL - padR;
+    const fh = fw / 2;
+    const H = Math.round(padT + padB + fh + 16);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.height = H + 'px';
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const ox = padL, oy = padT + 8;
+    const s = fw / 8;
+    const X = u => ox + u * s, Y = v => oy + v * s;
+
+    // 나무 테두리 · 펠트
+    g.fillStyle = '#7c5330';
+    this._rr(g, ox - 9, oy - 9, fw + 18, fh + 18, 5); g.fill();
+    g.fillStyle = '#16664b';
+    g.fillRect(ox, oy, fw, fh);
+    g.strokeStyle = 'rgba(255,255,255,.20)'; g.lineWidth = 1;
+    g.strokeRect(ox + .5, oy + .5, fw - 1, fh - 1);
+    // 다이아몬드
+    g.fillStyle = '#efe0b4';
+    const d = (x, y) => { g.beginPath(); g.arc(x, y, 1.9, 0, 7); g.fill(); };
+    for (let i = 1; i < 8; i++) { d(X(i), oy - 4.5); d(X(i), oy + fh + 4.5); }
+    for (let j = 1; j < 4; j++) { d(ox - 4.5, Y(j)); d(ox + fw + 4.5, Y(j)); }
+    const t = {g, X, Y, s, ox, oy, fw, fh, W, H};
+    draw(t);
+    return t;
+  },
+  _rr(g, x, y, w, h, r){
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r); g.closePath();
+  },
+  poly(t, pts, o){
+    o = o || {};
+    const g = t.g; g.save();
+    g.strokeStyle = o.color || '#f8d98a';
+    g.lineWidth = o.w || 2.6; g.lineJoin = 'round'; g.lineCap = 'round';
+    if (o.dash) g.setLineDash(o.dash);
+    if (o.glow) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 3; }
+    g.beginPath();
+    pts.forEach((p, i) => i ? g.lineTo(t.X(p[0]), t.Y(p[1]))
+                            : g.moveTo(t.X(p[0]), t.Y(p[1])));
+    g.stroke(); g.restore();
+  },
+  dot(t, p, color, r){
+    const g = t.g; g.save(); g.fillStyle = color || '#fff';
+    g.beginPath(); g.arc(t.X(p[0]), t.Y(p[1]), r || 3.1, 0, 7); g.fill(); g.restore();
+  },
+  ring(t, p, color, r){
+    const g = t.g; g.save(); g.strokeStyle = color || '#ffd36b'; g.lineWidth = 2.4;
+    g.beginPath(); g.arc(t.X(p[0]), t.Y(p[1]), r || 8, 0, 7); g.stroke(); g.restore();
+  },
+  ball(t, p, kind, label){
+    const g = t.g, R = 0.274 * t.s;
+    const x = t.X(p[0]), y = t.Y(p[1]);
+    g.save();
+    if (kind === 'ghost') {
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.6;
+      g.setLineDash([3, 2.4]); g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke();
+    } else if (kind === 'cue') {
+      g.fillStyle = '#fdfdf6'; g.strokeStyle = '#8a8a7a'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+    } else if (kind === 'obj2') {
+      g.fillStyle = '#f3d24f'; g.strokeStyle = '#7d6413'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+      g.strokeStyle = '#ffef9e'; g.lineWidth = 2;
+      g.beginPath(); g.arc(x, y, R + 2.6, 0, 7); g.stroke();
+    } else {
+      g.fillStyle = '#dd4a2b'; g.strokeStyle = '#7d2a17'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+    }
+    if (label) {
+      g.fillStyle = (kind === 'cue') ? '#3b3b30' : '#7a1a09';
+      g.font = 'bold ' + Math.max(9, R * 0.95) + 'px system-ui,sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, x, y + .5);
+    }
+    g.restore();
+  },
+  label(t, p, txt, o){
+    o = o || {};
+    const g = t.g; g.save();
+    g.font = (o.bold === false ? '' : 'bold ') + (o.size || 11) + 'px system-ui,sans-serif';
+    g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
+    let x = t.X(p[0]) + (o.dx || 0), y = t.Y(p[1]) + (o.dy || 0);
+    const w = g.measureText(txt).width;
+    if (o.box) {
+      g.fillStyle = o.box; const pw = w + 9, ph = (o.size || 11) + 8;
+      const bx = g.textAlign === 'center' ? x - pw / 2 : (g.textAlign === 'right' ? x - pw : x);
+      this._rr(g, bx, y - ph / 2, pw, ph, 4); g.fill();
+    }
+    g.fillStyle = o.color || '#fff';
+    g.fillText(txt, x, y);
+    g.restore();
+  },
+  // 오른쪽 좌표(u,v)에 이름표 — 가장 가까운 쿠션 안쪽으로 밀어 붙인다
+  tag(t, p, txt, color){
+    const g = t.g;
+    let x = t.X(p[0]), y = t.Y(p[1]);
+    const d = 0.274 * t.s + 12;
+    if (p[1] < 0.55) y += d; else if (p[1] > 3.45) y -= d;
+    else if (p[1] >= 2) y += d; else y -= d;
+    x = Math.min(Math.max(x, t.ox + 10), t.ox + t.fw - 10);
+    y = Math.min(Math.max(y, t.oy + 10), t.oy + t.fh - 8);
+    g.save();
+    g.font = 'bold 10.5px system-ui,sans-serif'; g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineWidth = 3; g.strokeStyle = 'rgba(10,50,35,.85)';
+    g.strokeText(txt, x, y);
+    g.fillStyle = color || '#fff8dc'; g.fillText(txt, x, y);
+    g.restore();
+  }
+};
+
+const S = {cue:50, first:30};
+const THIRD = [[0,0],[10,1],[20,2],[30,2.8],[40,3.7],[50,4.4],[60,5],[70,5.5],[80,6],[90,6.5]];
+const FIRST = [[0,0],[10,1],[20,2],[30,3],[40,4],[50,5],[60,5.5],[70,6],[80,6.5],[90,7]];
+function lerp(tb, n){
+  if (n <= tb[0][0]) return tb[0][1];
+  for (let i = 0; i < tb.length - 1; i++){
+    const a = tb[i], b = tb[i+1];
+    if (a[0] <= n && n <= b[0]) return a[1] + (n - a[0]) / (b[0] - a[0]) * (b[1] - a[1]);
+  }
+  const a = tb[tb.length-2], b = tb[tb.length-1];
+  return b[1] + (n - b[0]) / (b[0] - a[0]) * (b[1] - a[1]);
+}
+function thirdD(n){ if (n <= 0) return 0; if (n >= 90) return 6.5 + (n - 90) * 0.05; return lerp(THIRD, n); }
+function firstD(n){ if (n <= 0) return 0; return lerp(FIRST, n); }
+function cueUp(n){ return n <= 70 ? (n - 50) / 10 : 2 + (n - 70) / 20; }
+function cuePos(n){ return n >= 50 ? [0.30, Math.min(3.62, 4 - cueUp(n))] : [(50 - n) / 5 + 0.30, 3.62]; }
+function fiveRoute(cue, first){
+  const p0 = cuePos(cue), p1 = [8 - firstD(first), 0], n3 = cue - first,
+        p3 = [8 - thirdD(n3), 4];
+  const a = (8 - p1[0]) * p0[1] / (p1[0] - p0[0]);
+  const b = p3[1] * (8 - p1[0]) / (16 - p3[0] - p1[0]);
+  const p2 = [8, Math.max(0.18, Math.min(3.82, (a + b) / 2))];
+  return {p0: p0, p1: p1, p2: p2, p3: p3, n3: n3};
+}
+function corr(cue){
+  if (cue < 50) return [0, 0];
+  return [Math.round((cue - 50) * 0.25 * 2) / 2, Math.round((cue - 50) * 0.30 * 2) / 2];
+}
+function fmt(v){ return (Math.round(v * 10) / 10).toString(); }
+
+function draw(){
+  const c = corr(S.cue);
+  const aim = S.first + c[0];                 // 실제로 겨냥하는 1쿠션 수
+  const r = fiveRoute(S.cue, aim);
+  const cv = document.getElementById('tbl');
+  TBL.render(cv, function(t){
+    // 눈금 — 위 1쿠션 수 0~70, 아래 3쿠션 수 0~90
+    [0,10,20,30,40,50,60,70].forEach(function(n){
+      const on = Math.abs(n - aim) < 0.01;
+      TBL.label(t, [8 - firstD(n), 0], String(n),
+        {dy: -(t.oy - 8), size: 9.5, bold: on, color: on ? '#b9801a' : '#67716c'});
+    });
+    for (let n = 0; n <= 90; n += 10){
+      const on = Math.abs(n - r.n3) < 0.01;
+      TBL.label(t, [8 - thirdD(n), 4], String(n),
+        {dy: 15, size: 9.5, bold: on, color: on ? '#b9801a' : '#67716c'});
+    }
+    // 겨냥 점선 — 수구 → 1쿠션 너머
+    const d = [r.p1[0] - r.p0[0], r.p1[1] - r.p0[1]];
+    const k = (r.p0[1] + 0.5) / r.p0[1];
+    TBL.poly(t, [r.p0, [r.p0[0] + d[0] * k, -0.5]],
+             {color: 'rgba(255,255,255,.75)', w: 1.4, dash: [4,3]});
+    // 궤적
+    TBL.poly(t, [r.p0, r.p1, r.p2, r.p3], {color: '#f8d98a', w: 2.8, glow: true});
+    TBL.dot(t, r.p1, '#ffd36b', 3.6);
+    TBL.dot(t, r.p2, '#ffd36b', 3.6);
+    TBL.ring(t, r.p3, '#ffd36b', 9);
+    TBL.ball(t, r.p0, 'cue', String(S.cue));
+    TBL.label(t, r.p1, '1쿠션 ' + fmt(aim), {dy: 13, size: 10.5, color: '#ffe9a8', box: 'rgba(10,50,35,.9)'});
+    TBL.label(t, r.p2, '2쿠', {dx: -14, dy: -10, size: 10, color: '#ffe9a8'});
+    TBL.label(t, r.p3, fmt(r.n3),
+      {dy: -16, size: 12, color: '#3a2400', box: '#ffd36b'});
+  });
+
+  // 숫자 카드
+  const calc = S.cue - S.first;
+  const arrive = S.cue - aim;
+  document.getElementById('k-calc').textContent = fmt(calc);
+  document.getElementById('k-corr').textContent = c[0] === c[1]
+      ? (c[0] ? '+' + fmt(c[0]) : '0') : '+' + fmt(c[0]) + '~' + fmt(c[1]);
+  document.getElementById('k-aim').textContent = fmt(aim);
+  document.getElementById('k-arrive').textContent = fmt(arrive);
+  document.getElementById('k-eq').textContent =
+      S.cue + ' − ' + fmt(S.first) + ' = ' + fmt(calc) +
+      (c[0] ? '  →  겨냥 ' + S.cue + ' − ' + fmt(aim) + ' = ' + fmt(arrive) : '');
+  document.getElementById('v-cue').textContent = fmt(S.cue);
+  document.getElementById('v-first').textContent = fmt(S.first);
+}
+
+function set(k, v){
+  S[k] = Math.max(k === 'cue' ? 50 : 0, Math.min(k === 'cue' ? 90 : 90, v));
+  document.getElementById(k === 'cue' ? 'r-cue' : 'r-first').value = S[k];
+  draw();
+}
+document.getElementById('r-cue').addEventListener('input', function(e){
+  S.cue = +e.target.value; draw();
+});
+document.getElementById('r-first').addEventListener('input', function(e){
+  S.first = +e.target.value; draw();
+});
+[['b-cue-m',-5],['b-cue-p',5],['b-first-m',-5],['b-first-p',5]].forEach(function(a){
+  document.getElementById(a[0]).addEventListener('click', function(){
+    if (a[0].indexOf('cue') > 0) set('cue', S.cue + a[1]); else set('first', S.first + a[1]);
+  });
+});
+document.querySelectorAll('[data-preset]').forEach(function(b){
+  b.addEventListener('click', function(){
+    const p = b.getAttribute('data-preset').split(',');
+    S.cue = +p[0]; S.first = +p[1];
+    document.getElementById('r-cue').value = S.cue;
+    document.getElementById('r-first').value = S.first;
+    draw();
+  });
+});
+window.addEventListener('resize', draw);
+window.addEventListener('orientationchange', function(){ setTimeout(draw, 200); });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>5장 볼 시스템 조합 계산기 | 3쿠션 시스템</title>
+<meta name="description" content="1적구수 · 3쿠션수 · 기울기를 넣으면 두께+팁 조합을 모두 만들어 주는 볼 시스템 계산기 — 『그림과 QR로 끝내는 3쿠션 시스템』 5장.">
+<meta name="theme-color" content="#0e4a33">
+<meta property="og:title" content="5장 볼 시스템 조합 계산기 | 3쿠션 시스템">
+<meta property="og:description" content="1적구수 · 3쿠션수 · 기울기를 넣으면 두께+팁 조합을 모두 만들어 주는 볼 시스템 계산기 — 『그림과 QR로 끝내는 3쿠션 시스템』 5장.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e4a33'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f8f4ec'/%3E%3C/svg%3E">
+<style>
+:root{
+  --green:#0e4a33; --green2:#12664b; --felt:#16664b;
+  --gold:#b9801a; --goldl:#f8d98a; --orange:#e8590c;
+  --cream:#f8f4ec; --cream2:#efe8db; --ink:#14201a;
+  --ink2:#3b4741; --grey:#67716c; --line:#ded6c7; --white:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",
+    "Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:17px; line-height:1.66; -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+a{color:var(--green2)}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px 44px}
+header.top{
+  background:var(--green); color:#fff; padding:14px 16px 16px;
+  border-bottom:4px solid var(--gold);
+}
+header.top .row{max-width:660px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header.top a.back{
+  color:#cfe6da; text-decoration:none; font-size:14px; font-weight:700;
+  border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:5px 11px;
+  flex:0 0 auto;
+}
+header.top .brand{font-size:12.5px;color:#a9cbbd;letter-spacing:.02em;line-height:1.35}
+header.top h1{margin:10px auto 0;max-width:660px;font-size:23px;line-height:1.34;
+  letter-spacing:-.01em}
+header.top h1 small{display:block;font-size:13px;font-weight:500;color:#b8d6c8;margin-top:6px;
+  letter-spacing:0}
+main{padding-top:18px}
+p{margin:.7em 0}
+h2{font-size:20px;line-height:1.4;margin:30px 0 8px;color:var(--green);
+  padding-bottom:7px;border-bottom:2px solid var(--green)}
+h2:first-child{margin-top:6px}
+h3{font-size:17px;margin:22px 0 6px;color:var(--green)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--gold);
+  text-transform:uppercase;margin:0 0 2px}
+.lead{color:var(--ink2);font-size:16.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+  margin:12px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card h3{margin-top:0}
+.card.cream{background:var(--cream2);border-color:#e3d9c6}
+.card.felt{background:var(--green);color:#fff;border:0}
+.card.felt h3,.card.felt h2{color:#fff;border:0;margin-top:0}
+.card.felt .lead{color:#cfe6da}
+.note{background:#fff;border-left:5px solid var(--green2);border-radius:0 12px 12px 0;
+  padding:12px 14px;margin:14px 0;font-size:15.5px;color:var(--ink2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+.note.gold{border-left-color:var(--gold)}
+.note b{color:var(--ink)}
+.note .t{display:block;font-weight:800;color:var(--green);font-size:14.5px;margin-bottom:3px}
+ul,ol{margin:.6em 0;padding-left:1.15em}
+li{margin:.34em 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;
+  background:#fff;border-radius:10px;overflow:hidden}
+th,td{padding:8px 9px;border-bottom:1px solid #ece5d7;text-align:left;vertical-align:top}
+th{background:var(--green);color:#fff;font-size:13.5px;font-weight:800;border:0}
+tr:nth-child(even) td{background:#fbf8f2}
+td.c,th.c{text-align:center}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-size:30px;font-weight:800;color:var(--green);line-height:1.15;
+  font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{background:var(--cream2);border:1px solid #e2d8c5;border-radius:999px;
+  padding:4px 11px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.chip b{color:var(--green);font-weight:800}
+.chip.hot{background:#fdeee6;border-color:#f6cdb8;color:#9c3b09}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.stat .k{font-size:12.5px;color:var(--grey);font-weight:700}
+.stat .v{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.stat .s{font-size:12.5px;color:var(--grey)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,.btna{
+  font:inherit;font-weight:700;font-size:15.5px;min-height:44px;padding:9px 15px;
+  border-radius:11px;border:1.5px solid #cfc4ae;background:#fff;color:var(--ink);
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+  justify-content:center;
+}
+button:active{transform:translateY(1px)}
+button.on{background:var(--green);border-color:var(--green);color:#fff}
+button.go{background:var(--green);border-color:var(--green);color:#fff}
+label.f{display:block;font-size:13.5px;font-weight:800;color:var(--grey);margin:10px 0 2px}
+input[type=range]{width:100%;height:34px;accent-color:var(--green)}
+input[type=number],input[type=text]{
+  font:inherit;font-size:17px;padding:9px 11px;border:1.5px solid #cfc4ae;
+  border-radius:10px;width:100%;background:#fff;color:var(--ink)
+}
+.box{display:inline-block;width:17px;height:17px;border:1.5px solid currentColor;
+  border-radius:4px;margin-left:8px;font-size:12px;line-height:15px;text-align:center;
+  flex:0 0 auto}
+button.on .box{border-color:#fff}
+#filters button{font-size:14.5px;padding:8px 12px}
+button[data-check]{flex:1 1 100%;justify-content:space-between;text-align:left}
+canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:manipulation}
+.formula{background:var(--green);color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0}
+.formula .f{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.formula .ex{font-size:14.5px;color:var(--goldl);margin-top:6px;font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  margin:10px 0}
+details summary{font-weight:800;color:var(--green);cursor:pointer;font-size:16px}
+details[open] summary{margin-bottom:8px}
+.q{font-weight:700;margin:0}
+.ans{color:var(--orange);font-weight:800}
+.fr{font-size:14px;color:var(--grey)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--grey);line-height:1.7}
+footer b{color:var(--ink2)}
+.toc{display:grid;gap:10px}
+.toc a{display:block;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+  border-left:6px solid var(--green2)}
+.toc a:active{background:#fbf8f2}
+.toc .n{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.08em}
+.toc .t{font-size:17.5px;font-weight:800;color:var(--green);margin:1px 0 3px}
+.toc .d{font-size:14.5px;color:var(--ink2)}
+.toc .u{font-size:12px;color:var(--grey);margin-top:6px;word-break:break-all}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:var(--cream2);color:var(--green);border:1px solid #e2d8c5}
+.take{background:#fdf6e6;border:1px solid #efdcaa;border-radius:12px;padding:10px 13px;
+  margin:10px 0;font-size:15.5px}
+.take b{color:#8a5b00}
+.hr{height:1px;background:var(--line);margin:26px 0}
+@media (min-width:520px){ body{font-size:17.5px} header.top h1{font-size:25px} }
+@media print{ header.top,footer,.btns{display:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row"><a class="back" href="../">‹ 목록</a><div class="brand">그림과 QR로 끝내는 3쿠션 시스템</div></div>
+  <h1>볼 시스템 조합 계산기<small>5장 · 두께와 팁을 서로 바꿔 쓰는 기술</small></h1>
+</header>
+<main class="wrap">
+
+<p class="lead">볼 시스템에서 두께와 회전은 따로 정하지 않습니다. 둘을 합친 값 하나가 정해지면,
+그 안에서 가장 치기 좋은 조합을 고릅니다. 공식은 덧셈입니다.</p>
+
+<div class="formula">
+  <div class="f">두께 + 팁수 = 1적구수 + 3쿠션수 ± 기울기</div>
+  <div class="ex" id="b-eq">3 + 2 + 0 = 5</div>
+</div>
+
+<div class="card">
+  <h3>조합 계산기</h3>
+  <p class="fr" style="margin-top:0">1적구수 · 3쿠션수 · 기울기를 넣으면 합을 만드는
+  두께+팁 조합을 모두 만들어 줍니다.</p>
+
+  <label class="f">1적구수 — <b id="b-obj">3</b></label>
+  <div class="btns" id="obj-btns">
+    <button data-obj="1">1</button><button data-obj="2">2</button>
+    <button data-obj="3" class="on">3</button><button data-obj="4">4</button>
+    <button data-obj="5">5</button><button data-obj="6">6</button>
+    <button data-obj="7">7</button><button data-obj="8">8</button>
+  </div>
+
+  <label class="f">3쿠션수 — <b id="b-third">2</b></label>
+  <div class="btns" id="third-btns">
+    <button data-third="0">0</button><button data-third="1">1</button>
+    <button data-third="2" class="on">2</button><button data-third="3">3</button>
+    <button data-third="4">4</button><button data-third="5">5</button>
+    <button data-third="6">6</button><button data-third="7">7</button>
+    <button data-third="8">8</button>
+  </div>
+
+  <label class="f">기울기 — <b id="b-slant">0</b> (엇각 +, 빗각 −)</label>
+  <div class="btns" id="slant-btns">
+    <button data-slant="-2">− 2</button><button data-slant="-1">− 1</button>
+    <button data-slant="-0.5">− 0.5</button><button data-slant="0" class="on">0</button>
+    <button data-slant="0.5">+ 0.5</button><button data-slant="1">+ 1</button>
+    <button data-slant="2">+ 2</button>
+  </div>
+
+  <div class="stat" style="margin-top:6px">
+    <div class="k">목표 합 (두께 + 팁수)</div>
+    <div class="v" id="b-need">5</div>
+  </div>
+
+  <table>
+    <tr><th>두께</th><th class="c">팁수</th><th>고르는 이유</th></tr>
+    <tbody id="b-rows"></tbody>
+  </table>
+</div>
+
+<div class="btns">
+  <button data-ex="3,2,0">예1 · 1적구 3 · 3쿠션 2</button>
+  <button data-ex="4,3,0">예2 · 1적구 4 · 3쿠션 3</button>
+  <button data-ex="5,1,0">예3 · 1적구 5 · 3쿠션 1</button>
+  <button data-ex="2,4,0">예4 · 1적구 2 · 3쿠션 4</button>
+  <button data-ex="4,4,-1">예5 · 기울기 −1</button>
+</div>
+
+<h2>두 개의 다이얼</h2>
+<div class="card cream">
+  <h3>두께 — 1적구를 8칸으로 나눠 셉니다</h3>
+  <p>1/8은 수구선이 1적구를 61° 갈라지게 하는 아주 얇은 두께, 2/8은 49°, 4/8은 30°, 8/8은
+  정면입니다. 두께가 두꺼울수록 1적구는 수구 진행 방향으로 나가고, 수구는 덜 꺾입니다.</p>
+  <h3>팁수 — 무회전이 0, 옆회전의 한계가 3팁</h3>
+  <p>0팁은 무회전, 1~3팁은 오른쪽 옆회전(3팁이 한계), 4팁은 살짝 아래로 내려 잡는 최대치입니다.
+  <b>4팁과 4/8 두께는 전혀 다릅니다</b> — 팁은 공의 옆면, 두께는 1적구를 덮는 정도입니다.</p>
+</div>
+
+<div class="note">
+  <span class="t">조합을 고르는 요령</span>
+  합이 5라면 4/8에 1팁, 3/8에 2팁, 2/8에 3팁, 1/8에 4팁 — 모두 맞는 방법입니다. 앞 공과
+  키스가 걱정되면 두께를 얇게, 2적구의 자리를 위해선 두께를 골라 씁니다.
+</div>
+
+<h2>눈금 읽기</h2>
+<p>1적구선은 위 장쿠션의 한 포인트와 아래 장쿠션의 두 포인트를 이은 선입니다. 이 선에 수구의
+이미지볼이 걸리는 자리가 <b>1적구수</b>입니다.</p>
+<p><b>3쿠션 수</b>는 도착할 쿠션 날을 세는 값입니다. 가로로 치는 옆돌리기에서는 짧은 쿠션의
+반 포인트에 1씩 — 반대쪽 코너가 8입니다. 세로로 세우는 배치에서는 긴 쿠션의 한 포인트에 1씩
+커집니다. 둘 다 0에서 8까지입니다.</p>
+<div class="take"><b>예제 — 1적구수 3, 3쿠션수 2.</b> 두께 + 팁수 = 3 + 2 = 5 →
+4/8 두께 · 1팁 (또는 3/8·2팁, 2/8·3팁 …).</div>
+
+<h2>수구가 선 위에 없을 때 — 기울기</h2>
+<p>두 공이 수직으로 나란히 있으면 보정은 0입니다. 수구가 앞뒤로 어긋나 있으면 같은 두께·같은
+팁으로도 다른 곳에 갑니다.</p>
+<ul>
+  <li><b>엇각</b> — 수구가 안쪽에 치우침 → 기울기 <b>+</b> (반 포인트당 +1)</li>
+  <li><b>빗각</b> — 수구가 바깥쪽에 치우침 → 기울기 <b>−</b> (반 포인트당 −1)</li>
+</ul>
+<p>판단법 — 수구의 중심과 1적구의 끝부분을 이어 양쪽 쿠션 포인트까지 연장해 봅니다. 기준
+수직선보다 안쪽으로 기울었으면 더하고, 바깥쪽이면 뺍니다.</p>
+<table>
+<tr><th>배치</th><th class="c">계산</th><th class="c">한 조합</th></tr>
+<tr><td>1적구 3 · 3쿠션 2 · 기울기 0</td><td class="c n">3 + 2 = 5</td><td class="c">4/8 · 1팁</td></tr>
+<tr><td>1적구 4 · 3쿠션 4 · 기울기 −1</td><td class="c n">4 + 4 − 1 = 7</td><td class="c">4/8 · 3팁</td></tr>
+</table>
+<p class="fr">1적구수 5~7처럼 코너에 가까울수록 기울기 보정이 커집니다. 이 구간에서는 보정값을
+반드시 확인하십시오.</p>
+
+<h2>같은 합, 다른 답 — 조합 고르기</h2>
+<table>
+<tr><th>배치</th><th class="c">합</th><th class="c">조합</th><th>고른 이유</th></tr>
+<tr><td>1적구 3 · 3쿠션 2</td><td class="c n">5</td><td class="c">4/8 · 1팁</td><td>키스 없음 — 가장 안전</td></tr>
+<tr><td>1적구 4 · 3쿠션 3</td><td class="c n">7</td><td class="c">3/8 · 4팁</td><td>두께를 얇게 해 길목을 비킨다</td></tr>
+<tr><td>1적구 5 · 3쿠션 1</td><td class="c n">6</td><td class="c">6/8 · 무회전</td><td>회전을 빼면 스쿼트가 없어 정확</td></tr>
+<tr><td>1적구 2 · 3쿠션 4</td><td class="c n">6</td><td class="c">2/8 · 4팁</td><td>얇게 스치고 회전으로 길게</td></tr>
+</table>
+<ul>
+  <li>두께를 바꾸면 1적구의 진행 방향이 함께 바뀝니다. 2적구의 자리를 먼저 보고 두께를
+  고르십시오.</li>
+  <li>회전을 바꾸면 수구의 도착점이 바뀝니다. 2적구의 자리가 아니라 수구의 길목을 보고 팁을
+  고르십시오.</li>
+  <li>둘 다 바꿀 수 있으면, 키스가 나는 쪽을 먼저 피하십시오. 득점보다 안전이 먼저입니다.</li>
+</ul>
+<div class="note gold"><span class="t">세 개만 외우면 된다</span>
+조합을 고르는 데 3초가 걸리면 늦습니다. ‘합 5면 4/8·1팁’처럼 자주 쓰는 조합 세 개를 정해
+두고, 그 밖으로 나갈 때만 생각하십시오.</div>
+
+<h2>천 상태와 실수</h2>
+<table>
+<tr><th>천</th><th>증상</th><th>보정</th></tr>
+<tr><td>새 천</td><td>회전이 오래 살아 3쿠션이 길다</td><td>팁을 한 단계 줄이고, 합은 그대로</td></tr>
+<tr><td>낡은 천</td><td>회전이 일찍 죽어 3쿠션이 짧다</td><td>팁을 한 단계 올리거나 두께 반 칸 두껍게</td></tr>
+<tr><td>보풀·습기</td><td>얇은 두께가 잘 안 먹는다</td><td>두께를 반 칸 두껍게, 힘을 조금 더</td></tr>
+</table>
+<details><summary>가장 많이 틀리는 세 가지</summary>
+  <ol>
+    <li><b>팁수를 두께로 착각한다</b> — 4팁과 4/8 두께는 전혀 다릅니다.</li>
+    <li><b>합을 1적구수에만 맞춘다</b> — 합은 1적구수 + 3쿠션수입니다. 3쿠션수를 빼고 계산하면
+    한 칸씩 어긋납니다.</li>
+    <li><b>기울기 부호를 반대로 쓴다</b> — 안쪽이면 +, 바깥쪽이면 −. 반대가 되면 두 배로
+    틀립니다.</li>
+  </ol>
+</details>
+
+<p class="btns"><a class="btna" href="../ch06/">다음 — 6장 플러스·무회전 ›</a></p>
+
+<footer>
+  <b>『그림과 QR로 끝내는 3쿠션 시스템』</b> · 김용조 지음 · 퍼플(PubPle)<br>
+  스마트폰 뷰어 · 책과 화면의 눈금과 숫자는 같습니다.<br>
+  © 2026 김용조. 이 페이지의 문장과 그림의 저작권은 저자에게 있습니다.
+</footer>
+</main>
+<script>
+const TBL = {
+  render(cv, draw, opt){
+    opt = opt || {};
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    let W = cv.clientWidth || cv.parentNode.clientWidth || 320;
+    if (W < 200) W = 320;
+    const padL = 30, padR = 30, padT = 20, padB = opt.padB || 34;
+    const fw = W - padL - padR;
+    const fh = fw / 2;
+    const H = Math.round(padT + padB + fh + 16);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.height = H + 'px';
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const ox = padL, oy = padT + 8;
+    const s = fw / 8;
+    const X = u => ox + u * s, Y = v => oy + v * s;
+
+    // 나무 테두리 · 펠트
+    g.fillStyle = '#7c5330';
+    this._rr(g, ox - 9, oy - 9, fw + 18, fh + 18, 5); g.fill();
+    g.fillStyle = '#16664b';
+    g.fillRect(ox, oy, fw, fh);
+    g.strokeStyle = 'rgba(255,255,255,.20)'; g.lineWidth = 1;
+    g.strokeRect(ox + .5, oy + .5, fw - 1, fh - 1);
+    // 다이아몬드
+    g.fillStyle = '#efe0b4';
+    const d = (x, y) => { g.beginPath(); g.arc(x, y, 1.9, 0, 7); g.fill(); };
+    for (let i = 1; i < 8; i++) { d(X(i), oy - 4.5); d(X(i), oy + fh + 4.5); }
+    for (let j = 1; j < 4; j++) { d(ox - 4.5, Y(j)); d(ox + fw + 4.5, Y(j)); }
+    const t = {g, X, Y, s, ox, oy, fw, fh, W, H};
+    draw(t);
+    return t;
+  },
+  _rr(g, x, y, w, h, r){
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r); g.closePath();
+  },
+  poly(t, pts, o){
+    o = o || {};
+    const g = t.g; g.save();
+    g.strokeStyle = o.color || '#f8d98a';
+    g.lineWidth = o.w || 2.6; g.lineJoin = 'round'; g.lineCap = 'round';
+    if (o.dash) g.setLineDash(o.dash);
+    if (o.glow) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 3; }
+    g.beginPath();
+    pts.forEach((p, i) => i ? g.lineTo(t.X(p[0]), t.Y(p[1]))
+                            : g.moveTo(t.X(p[0]), t.Y(p[1])));
+    g.stroke(); g.restore();
+  },
+  dot(t, p, color, r){
+    const g = t.g; g.save(); g.fillStyle = color || '#fff';
+    g.beginPath(); g.arc(t.X(p[0]), t.Y(p[1]), r || 3.1, 0, 7); g.fill(); g.restore();
+  },
+  ring(t, p, color, r){
+    const g = t.g; g.save(); g.strokeStyle = color || '#ffd36b'; g.lineWidth = 2.4;
+    g.beginPath(); g.arc(t.X(p[0]), t.Y(p[1]), r || 8, 0, 7); g.stroke(); g.restore();
+  },
+  ball(t, p, kind, label){
+    const g = t.g, R = 0.274 * t.s;
+    const x = t.X(p[0]), y = t.Y(p[1]);
+    g.save();
+    if (kind === 'ghost') {
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.6;
+      g.setLineDash([3, 2.4]); g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke();
+    } else if (kind === 'cue') {
+      g.fillStyle = '#fdfdf6'; g.strokeStyle = '#8a8a7a'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+    } else if (kind === 'obj2') {
+      g.fillStyle = '#f3d24f'; g.strokeStyle = '#7d6413'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+      g.strokeStyle = '#ffef9e'; g.lineWidth = 2;
+      g.beginPath(); g.arc(x, y, R + 2.6, 0, 7); g.stroke();
+    } else {
+      g.fillStyle = '#dd4a2b'; g.strokeStyle = '#7d2a17'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+    }
+    if (label) {
+      g.fillStyle = (kind === 'cue') ? '#3b3b30' : '#7a1a09';
+      g.font = 'bold ' + Math.max(9, R * 0.95) + 'px system-ui,sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, x, y + .5);
+    }
+    g.restore();
+  },
+  label(t, p, txt, o){
+    o = o || {};
+    const g = t.g; g.save();
+    g.font = (o.bold === false ? '' : 'bold ') + (o.size || 11) + 'px system-ui,sans-serif';
+    g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
+    let x = t.X(p[0]) + (o.dx || 0), y = t.Y(p[1]) + (o.dy || 0);
+    const w = g.measureText(txt).width;
+    if (o.box) {
+      g.fillStyle = o.box; const pw = w + 9, ph = (o.size || 11) + 8;
+      const bx = g.textAlign === 'center' ? x - pw / 2 : (g.textAlign === 'right' ? x - pw : x);
+      this._rr(g, bx, y - ph / 2, pw, ph, 4); g.fill();
+    }
+    g.fillStyle = o.color || '#fff';
+    g.fillText(txt, x, y);
+    g.restore();
+  },
+  // 오른쪽 좌표(u,v)에 이름표 — 가장 가까운 쿠션 안쪽으로 밀어 붙인다
+  tag(t, p, txt, color){
+    const g = t.g;
+    let x = t.X(p[0]), y = t.Y(p[1]);
+    const d = 0.274 * t.s + 12;
+    if (p[1] < 0.55) y += d; else if (p[1] > 3.45) y -= d;
+    else if (p[1] >= 2) y += d; else y -= d;
+    x = Math.min(Math.max(x, t.ox + 10), t.ox + t.fw - 10);
+    y = Math.min(Math.max(y, t.oy + 10), t.oy + t.fh - 8);
+    g.save();
+    g.font = 'bold 10.5px system-ui,sans-serif'; g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineWidth = 3; g.strokeStyle = 'rgba(10,50,35,.85)';
+    g.strokeText(txt, x, y);
+    g.fillStyle = color || '#fff8dc'; g.fillText(txt, x, y);
+    g.restore();
+  }
+};
+
+const B = {obj:3, third:2, slant:0};
+function combos(need){
+  const out = [];
+  for (let thick = 1; thick <= 8; thick++){
+    const tip = need - thick;
+    if (tip >= -1e-9 && tip <= 4 + 1e-9) out.push([thick, Math.round(tip * 10) / 10]);
+  }
+  return out;
+}
+function noteOf(thick, tip){
+  if (thick <= 2) return '얇게 스치고 회전으로 길게 — 키스 회피에 유리';
+  if (thick >= 6) return '두껍게 밀어 1적구 진행을 살린다 — 키스 주의';
+  if (tip === 0) return '무회전 — 가장 예측이 쉽다';
+  return '가장 무난한 기본 조합';
+}
+function draw(){
+  const need = B.obj + B.third + B.slant;
+  const list = combos(need);
+  document.getElementById('b-need').textContent = (Math.round(need * 10) / 10).toString();
+  document.getElementById('b-obj').textContent = B.obj;
+  document.getElementById('b-third').textContent = B.third;
+  document.getElementById('b-slant').textContent =
+      (B.slant > 0 ? '+' : '') + (Math.round(B.slant * 10) / 10);
+  document.getElementById('b-eq').textContent =
+      B.obj + ' + ' + B.third + (B.slant ? (B.slant > 0 ? ' + ' : ' − ') + Math.abs(B.slant) : '') +
+      ' = ' + (Math.round(need * 10) / 10);
+  const tb = document.getElementById('b-rows');
+  tb.innerHTML = '';
+  if (!list.length){
+    tb.innerHTML = '<tr><td colspan="3">이 합을 만드는 조합이 없습니다 — 두께를 1~8, ' +
+                   '팁을 0~4 안에서 다시 잡으십시오.</td></tr>';
+    return;
+  }
+  list.forEach(function(c){
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="n"><b>' + c[0] + '/8</b> 두께</td>' +
+                   '<td class="c n">' + c[1] + ' 팁</td>' +
+                   '<td>' + noteOf(c[0], c[1]) + '</td>';
+    tb.appendChild(tr);
+  });
+}
+document.querySelectorAll('[data-obj]').forEach(function(b){
+  b.addEventListener('click', function(){
+    B.obj = +b.getAttribute('data-obj');
+    document.querySelectorAll('[data-obj]').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); draw();
+  });
+});
+document.querySelectorAll('[data-third]').forEach(function(b){
+  b.addEventListener('click', function(){
+    B.third = +b.getAttribute('data-third');
+    document.querySelectorAll('[data-third]').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); draw();
+  });
+});
+document.querySelectorAll('[data-slant]').forEach(function(b){
+  b.addEventListener('click', function(){
+    B.slant = +b.getAttribute('data-slant');
+    document.querySelectorAll('[data-slant]').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); draw();
+  });
+});
+document.querySelectorAll('[data-ex]').forEach(function(b){
+  b.addEventListener('click', function(){
+    const p = b.getAttribute('data-ex').split(',');
+    B.obj = +p[0]; B.third = +p[1]; B.slant = +p[2];
+    document.querySelectorAll('[data-obj]').forEach(function(x){
+      x.classList.toggle('on', +x.getAttribute('data-obj') === B.obj); });
+    document.querySelectorAll('[data-third]').forEach(function(x){
+      x.classList.toggle('on', +x.getAttribute('data-third') === B.third); });
+    document.querySelectorAll('[data-slant]').forEach(function(x){
+      x.classList.toggle('on', +x.getAttribute('data-slant') === B.slant); });
+    draw();
+  });
+});
+draw();
+</script>
+</body>
+</html>

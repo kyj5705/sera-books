@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>7장 실전 암산 치트시트 | 3쿠션 시스템</title>
+<meta name="description" content="기준선 · 보정값 · 3초 순서 — 당구대 옆에서 두 번 눌러 보는 3쿠션 실전 암산 치트시트. 『그림과 QR로 끝내는 3쿠션 시스템』 7장.">
+<meta name="theme-color" content="#0e4a33">
+<meta property="og:title" content="7장 실전 암산 치트시트 | 3쿠션 시스템">
+<meta property="og:description" content="기준선 · 보정값 · 3초 순서 — 당구대 옆에서 두 번 눌러 보는 3쿠션 실전 암산 치트시트. 『그림과 QR로 끝내는 3쿠션 시스템』 7장.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e4a33'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f8f4ec'/%3E%3C/svg%3E">
+<style>
+:root{
+  --green:#0e4a33; --green2:#12664b; --felt:#16664b;
+  --gold:#b9801a; --goldl:#f8d98a; --orange:#e8590c;
+  --cream:#f8f4ec; --cream2:#efe8db; --ink:#14201a;
+  --ink2:#3b4741; --grey:#67716c; --line:#ded6c7; --white:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",
+    "Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:17px; line-height:1.66; -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+a{color:var(--green2)}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px 44px}
+header.top{
+  background:var(--green); color:#fff; padding:14px 16px 16px;
+  border-bottom:4px solid var(--gold);
+}
+header.top .row{max-width:660px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header.top a.back{
+  color:#cfe6da; text-decoration:none; font-size:14px; font-weight:700;
+  border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:5px 11px;
+  flex:0 0 auto;
+}
+header.top .brand{font-size:12.5px;color:#a9cbbd;letter-spacing:.02em;line-height:1.35}
+header.top h1{margin:10px auto 0;max-width:660px;font-size:23px;line-height:1.34;
+  letter-spacing:-.01em}
+header.top h1 small{display:block;font-size:13px;font-weight:500;color:#b8d6c8;margin-top:6px;
+  letter-spacing:0}
+main{padding-top:18px}
+p{margin:.7em 0}
+h2{font-size:20px;line-height:1.4;margin:30px 0 8px;color:var(--green);
+  padding-bottom:7px;border-bottom:2px solid var(--green)}
+h2:first-child{margin-top:6px}
+h3{font-size:17px;margin:22px 0 6px;color:var(--green)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--gold);
+  text-transform:uppercase;margin:0 0 2px}
+.lead{color:var(--ink2);font-size:16.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+  margin:12px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card h3{margin-top:0}
+.card.cream{background:var(--cream2);border-color:#e3d9c6}
+.card.felt{background:var(--green);color:#fff;border:0}
+.card.felt h3,.card.felt h2{color:#fff;border:0;margin-top:0}
+.card.felt .lead{color:#cfe6da}
+.note{background:#fff;border-left:5px solid var(--green2);border-radius:0 12px 12px 0;
+  padding:12px 14px;margin:14px 0;font-size:15.5px;color:var(--ink2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+.note.gold{border-left-color:var(--gold)}
+.note b{color:var(--ink)}
+.note .t{display:block;font-weight:800;color:var(--green);font-size:14.5px;margin-bottom:3px}
+ul,ol{margin:.6em 0;padding-left:1.15em}
+li{margin:.34em 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;
+  background:#fff;border-radius:10px;overflow:hidden}
+th,td{padding:8px 9px;border-bottom:1px solid #ece5d7;text-align:left;vertical-align:top}
+th{background:var(--green);color:#fff;font-size:13.5px;font-weight:800;border:0}
+tr:nth-child(even) td{background:#fbf8f2}
+td.c,th.c{text-align:center}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-size:30px;font-weight:800;color:var(--green);line-height:1.15;
+  font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{background:var(--cream2);border:1px solid #e2d8c5;border-radius:999px;
+  padding:4px 11px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.chip b{color:var(--green);font-weight:800}
+.chip.hot{background:#fdeee6;border-color:#f6cdb8;color:#9c3b09}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.stat .k{font-size:12.5px;color:var(--grey);font-weight:700}
+.stat .v{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.stat .s{font-size:12.5px;color:var(--grey)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,.btna{
+  font:inherit;font-weight:700;font-size:15.5px;min-height:44px;padding:9px 15px;
+  border-radius:11px;border:1.5px solid #cfc4ae;background:#fff;color:var(--ink);
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+  justify-content:center;
+}
+button:active{transform:translateY(1px)}
+button.on{background:var(--green);border-color:var(--green);color:#fff}
+button.go{background:var(--green);border-color:var(--green);color:#fff}
+label.f{display:block;font-size:13.5px;font-weight:800;color:var(--grey);margin:10px 0 2px}
+input[type=range]{width:100%;height:34px;accent-color:var(--green)}
+input[type=number],input[type=text]{
+  font:inherit;font-size:17px;padding:9px 11px;border:1.5px solid #cfc4ae;
+  border-radius:10px;width:100%;background:#fff;color:var(--ink)
+}
+.box{display:inline-block;width:17px;height:17px;border:1.5px solid currentColor;
+  border-radius:4px;margin-left:8px;font-size:12px;line-height:15px;text-align:center;
+  flex:0 0 auto}
+button.on .box{border-color:#fff}
+#filters button{font-size:14.5px;padding:8px 12px}
+button[data-check]{flex:1 1 100%;justify-content:space-between;text-align:left}
+canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:manipulation}
+.formula{background:var(--green);color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0}
+.formula .f{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.formula .ex{font-size:14.5px;color:var(--goldl);margin-top:6px;font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  margin:10px 0}
+details summary{font-weight:800;color:var(--green);cursor:pointer;font-size:16px}
+details[open] summary{margin-bottom:8px}
+.q{font-weight:700;margin:0}
+.ans{color:var(--orange);font-weight:800}
+.fr{font-size:14px;color:var(--grey)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--grey);line-height:1.7}
+footer b{color:var(--ink2)}
+.toc{display:grid;gap:10px}
+.toc a{display:block;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+  border-left:6px solid var(--green2)}
+.toc a:active{background:#fbf8f2}
+.toc .n{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.08em}
+.toc .t{font-size:17.5px;font-weight:800;color:var(--green);margin:1px 0 3px}
+.toc .d{font-size:14.5px;color:var(--ink2)}
+.toc .u{font-size:12px;color:var(--grey);margin-top:6px;word-break:break-all}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:var(--cream2);color:var(--green);border:1px solid #e2d8c5}
+.take{background:#fdf6e6;border:1px solid #efdcaa;border-radius:12px;padding:10px 13px;
+  margin:10px 0;font-size:15.5px}
+.take b{color:#8a5b00}
+.hr{height:1px;background:var(--line);margin:26px 0}
+@media (min-width:520px){ body{font-size:17.5px} header.top h1{font-size:25px} }
+@media print{ header.top,footer,.btns{display:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row"><a class="back" href="../">‹ 목록</a><div class="brand">그림과 QR로 끝내는 3쿠션 시스템</div></div>
+  <h1>실전 암산 치트시트<small>7장 · 당구대 앞에서는 숫자가 두 개를 넘으면 안 된다</small></h1>
+</header>
+<main class="wrap">
+
+<p class="lead">시스템을 아는 것과 당구대 앞에서 쓰는 것은 다릅니다. 이 페이지는 배려도 넉넉한
+요약 — 치기 전에 실제로 떠올릴 것만 남겼습니다.</p>
+
+<div class="card felt">
+  <h3>첫 판에 하는 검사 — 기준선</h3>
+  <p class="lead" style="margin-bottom:0">50 − 30 = 20. 이 한 줄이 그날 그 대의 상태를 알려
+  줍니다. 코너로 돌아오면 표준, 짧으면 겨냥을 오른쪽으로, 길면 왼쪽으로.</p>
+</div>
+
+<h2>보정은 비율로 — 반 포인트 법칙</h2>
+<div class="card">
+  <label class="f" for="r-k">수구 수 — <b id="c-cue">70</b></label>
+  <input type="range" id="r-k" min="50" max="90" step="5" value="70">
+  <div class="grid2">
+    <div class="stat"><div class="k">더할 값</div><div class="v" id="c-val" style="font-size:20px">+5 ~ +6</div></div>
+    <div class="stat"><div class="k">겨냥</div><div class="v" id="c-aim" style="font-size:17px">+5점 옮겨 잡기</div></div>
+  </div>
+</div>
+<table>
+<tr><th>수구 수</th><th class="c">더할 값</th><th>기억법</th></tr>
+<tr><td class="n">60</td><td class="c">+2.5 ~ +3</td><td>10당 2.5~3점</td></tr>
+<tr><td class="n">70</td><td class="c">+5 ~ +6</td><td>절반은 절반대로</td></tr>
+<tr><td class="n">80</td><td class="c">+7.5 ~ +9</td><td>반발 강한 대는 +10</td></tr>
+<tr><td class="n">90</td><td class="c">+10 ~ +12</td><td>무거운 대는 +10</td></tr>
+</table>
+<p class="fr">‘50을 0으로 두고 10 커질 때마다 2.5~3점’ — 계단식 숫자 대신 이 한 줄로
+기억하십시오.</p>
+
+<h3>반 포인트로 읽는 습관</h3>
+<ul>
+  <li>눈금의 절반을 말로 먼저 — “70이면 오십 점, 5점 길게”.</li>
+  <li>두께도 절반부터(4/8 기준), 회전은 방향이 맞은 뒤에 1팁씩.</li>
+</ul>
+<p>치기 전에 숫자가 세 개를 넘으면 그 샷은 아직 정리되지 않은 것입니다. 두 개로 줄일 수 없으면
+수비를 고르십시오.</p>
+
+<h2>상황별 시스템 선택</h2>
+<table>
+<tr><th>상황</th><th>시스템</th><th>한 줄 공식</th></tr>
+<tr><td>긴 각 빈쿠션</td><td>파이브 앤 하프</td><td>수구 − 1쿠션 = 3쿠션</td></tr>
+<tr><td>제각 · 키스 회피</td><td>볼 시스템</td><td>두께 + 팁 = 1적구 + 3쿠션</td></tr>
+<tr><td>짧은 앞돌리기</td><td>플러스</td><td>출발 + 1쿠션 = 3쿠션</td></tr>
+<tr><td>코너 공 (출발 20 이하)</td><td>플러스 투</td><td>출발 + 2포인트</td></tr>
+<tr><td>회전이 해로울 때</td><td>무회전</td><td>절반 겨냥 · 입사각 = 반사각</td></tr>
+</table>
+
+<div class="card cream">
+  <h3>공통 타법 — 시스템이 바뀌어도 이것은 같다</h3>
+  <p><b>파이브 앤 하프 · 볼 시스템</b> — 상단 2팁(약 2시) · 1/2 두께 · 2.5~3레일<br>
+  <b>플러스 계열</b> — 1시 30분(중상단 3팁) · 2~2.5레일<br>
+  <b>무회전</b> — 12시 당점 · 부드럽게, 그러나 세 쿠션은 여유 있게</p>
+</div>
+
+<div class="card">
+  <h3>틀렸을 때 되돌아오는 순서</h3>
+  <ol>
+    <li>두께를 1/8 다시 센다</li>
+    <li>당점을 시계로 다시 잡는다</li>
+    <li>힘을 2.5레일로 낮춘다</li>
+    <li>그래도 틀리면 그 대의 보정값을 의심한다</li>
+  </ol>
+</div>
+
+<h2>3초 안에 끝내는 순서</h2>
+<div class="card">
+  <p><b>0초 — 키스를 먼저 본다.</b> 수구가 1적구를 맞고 나갈 길목에 공이 있는지만 봅니다.</p>
+  <p><b>1초 — 시스템을 고른다.</b> 쿠션에 붙었으면 뺄셈, 대각선이면 볼 시스템, 짧으면 플러스.</p>
+  <p><b>2초 — 숫자 두 개를 읽는다.</b> 세 번째 숫자를 읽기 시작하면 그 샷은 버리십시오.</p>
+  <p><b>3초 — 두께와 당점을 정한다.</b> 4/8과 2팁을 기본으로 두고 필요한 만큼만 옮깁니다.</p>
+</div>
+<div class="note"><span class="t">왜 3초인가</span>
+3초를 넘기면 판단이 아니라 망설임이 됩니다. 망설이면 스트로크가 짧아지고, 짧은 스트로크는 힘을
+키웁니다. 힘이 커지면 각이 무너집니다.</div>
+<p class="fr">연습할 때는 샷마다 소리 내어 세어 보십시오. “키스 없음, 뺄셈, 오십 빼기 삼십,
+사 팔 이 팁.” 네 마디면 끝납니다.</p>
+
+<h2>오늘의 점검 — 눌러서 지우기</h2>
+<div class="btns">
+  <button data-check>1. 기준선 검사(50−30)를 했는가 <span class="box"></span></button>
+  <button data-check>2. 오늘의 보정값을 숫자로 아는가 <span class="box"></span></button>
+  <button data-check>3. 1팁이 몇 점 옮기는지 아는가 <span class="box"></span></button>
+  <button data-check>4. 키스를 치기 전에 봤는가 <span class="box"></span></button>
+  <button data-check>5. 틀린 원인을 한 단어로 말할 수 있는가 <span class="box"></span></button>
+</div>
+
+<p class="btns"><a class="btna" href="../ch08/">다음 — 샷 20선 도감 ›</a></p>
+
+<footer>
+  <b>『그림과 QR로 끝내는 3쿠션 시스템』</b> · 김용조 지음 · 퍼플(PubPle)<br>
+  스마트폰 뷰어 · 책과 화면의 눈금과 숫자는 같습니다.<br>
+  © 2026 김용조. 이 페이지의 문장과 그림의 저작권은 저자에게 있습니다.
+</footer>
+</main>
+<script>
+const TBL = {
+  render(cv, draw, opt){
+    opt = opt || {};
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    let W = cv.clientWidth || cv.parentNode.clientWidth || 320;
+    if (W < 200) W = 320;
+    const padL = 30, padR = 30, padT = 20, padB = opt.padB || 34;
+    const fw = W - padL - padR;
+    const fh = fw / 2;
+    const H = Math.round(padT + padB + fh + 16);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.height = H + 'px';
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const ox = padL, oy = padT + 8;
+    const s = fw / 8;
+    const X = u => ox + u * s, Y = v => oy + v * s;
+
+    // 나무 테두리 · 펠트
+    g.fillStyle = '#7c5330';
+    this._rr(g, ox - 9, oy - 9, fw + 18, fh + 18, 5); g.fill();
+    g.fillStyle = '#16664b';
+    g.fillRect(ox, oy, fw, fh);
+    g.strokeStyle = 'rgba(255,255,255,.20)'; g.lineWidth = 1;
+    g.strokeRect(ox + .5, oy + .5, fw - 1, fh - 1);
+    // 다이아몬드
+    g.fillStyle = '#efe0b4';
+    const d = (x, y) => { g.beginPath(); g.arc(x, y, 1.9, 0, 7); g.fill(); };
+    for (let i = 1; i < 8; i++) { d(X(i), oy - 4.5); d(X(i), oy + fh + 4.5); }
+    for (let j = 1; j < 4; j++) { d(ox - 4.5, Y(j)); d(ox + fw + 4.5, Y(j)); }
+    const t = {g, X, Y, s, ox, oy, fw, fh, W, H};
+    draw(t);
+    return t;
+  },
+  _rr(g, x, y, w, h, r){
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r); g.closePath();
+  },
+  poly(t, pts, o){
+    o = o || {};
+    const g = t.g; g.save();
+    g.strokeStyle = o.color || '#f8d98a';
+    g.lineWidth = o.w || 2.6; g.lineJoin = 'round'; g.lineCap = 'round';
+    if (o.dash) g.setLineDash(o.dash);
+    if (o.glow) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 3; }
+    g.beginPath();
+    pts.forEach((p, i) => i ? g.lineTo(t.X(p[0]), t.Y(p[1]))
+                            : g.moveTo(t.X(p[0]), t.Y(p[1])));
+    g.stroke(); g.restore();
+  },
+  dot(t, p, color, r){
+    const g = t.g; g.save(); g.fillStyle = color || '#fff';
+    g.beginPath(); g.arc(t.X(p[0]), t.Y(p[1]), r || 3.1, 0, 7); g.fill(); g.restore();
+  },
+  ring(t, p, color, r){
+    const g = t.g; g.save(); g.strokeStyle = color || '#ffd36b'; g.lineWidth = 2.4;
+    g.beginPath(); g.arc(t.X(p[0]), t.Y(p[1]), r || 8, 0, 7); g.stroke(); g.restore();
+  },
+  ball(t, p, kind, label){
+    const g = t.g, R = 0.274 * t.s;
+    const x = t.X(p[0]), y = t.Y(p[1]);
+    g.save();
+    if (kind === 'ghost') {
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.6;
+      g.setLineDash([3, 2.4]); g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke();
+    } else if (kind === 'cue') {
+      g.fillStyle = '#fdfdf6'; g.strokeStyle = '#8a8a7a'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+    } else if (kind === 'obj2') {
+      g.fillStyle = '#f3d24f'; g.strokeStyle = '#7d6413'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+      g.strokeStyle = '#ffef9e'; g.lineWidth = 2;
+      g.beginPath(); g.arc(x, y, R + 2.6, 0, 7); g.stroke();
+    } else {
+      g.fillStyle = '#dd4a2b'; g.strokeStyle = '#7d2a17'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+    }
+    if (label) {
+      g.fillStyle = (kind === 'cue') ? '#3b3b30' : '#7a1a09';
+      g.font = 'bold ' + Math.max(9, R * 0.95) + 'px system-ui,sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, x, y + .5);
+    }
+    g.restore();
+  },
+  label(t, p, txt, o){
+    o = o || {};
+    const g = t.g; g.save();
+    g.font = (o.bold === false ? '' : 'bold ') + (o.size || 11) + 'px system-ui,sans-serif';
+    g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
+    let x = t.X(p[0]) + (o.dx || 0), y = t.Y(p[1]) + (o.dy || 0);
+    const w = g.measureText(txt).width;
+    if (o.box) {
+      g.fillStyle = o.box; const pw = w + 9, ph = (o.size || 11) + 8;
+      const bx = g.textAlign === 'center' ? x - pw / 2 : (g.textAlign === 'right' ? x - pw : x);
+      this._rr(g, bx, y - ph / 2, pw, ph, 4); g.fill();
+    }
+    g.fillStyle = o.color || '#fff';
+    g.fillText(txt, x, y);
+    g.restore();
+  },
+  // 오른쪽 좌표(u,v)에 이름표 — 가장 가까운 쿠션 안쪽으로 밀어 붙인다
+  tag(t, p, txt, color){
+    const g = t.g;
+    let x = t.X(p[0]), y = t.Y(p[1]);
+    const d = 0.274 * t.s + 12;
+    if (p[1] < 0.55) y += d; else if (p[1] > 3.45) y -= d;
+    else if (p[1] >= 2) y += d; else y -= d;
+    x = Math.min(Math.max(x, t.ox + 10), t.ox + t.fw - 10);
+    y = Math.min(Math.max(y, t.oy + 10), t.oy + t.fh - 8);
+    g.save();
+    g.font = 'bold 10.5px system-ui,sans-serif'; g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineWidth = 3; g.strokeStyle = 'rgba(10,50,35,.85)';
+    g.strokeText(txt, x, y);
+    g.fillStyle = color || '#fff8dc'; g.fillText(txt, x, y);
+    g.restore();
+  }
+};
+
+const K = {cue:70};
+function corrText(n){
+  if (n < 50) return '보정 없음 (50 미만)';
+  const lo = Math.round((n - 50) * 0.25 * 2) / 2, hi = Math.round((n - 50) * 0.30 * 2) / 2;
+  return '+' + lo + (hi !== lo ? ' ~ +' + hi : '');
+}
+function paint(){
+  document.getElementById('c-val').textContent = corrText(K.cue);
+  document.getElementById('c-cue').textContent = K.cue;
+  document.getElementById('c-aim').textContent =
+      K.cue <= 50 ? '그대로' : ('+' + (Math.round((K.cue - 50) * 0.25 * 2) / 2) + '점 옮겨 잡기');
+}
+document.getElementById('r-k').addEventListener('input', function(e){
+  K.cue = +e.target.value; paint();
+});
+document.querySelectorAll('[data-check]').forEach(function(b){
+  b.addEventListener('click', function(){
+    b.classList.toggle('on');
+    const box = b.querySelector('.box');
+    if (box) box.textContent = b.classList.contains('on') ? '✓' : '';
+  });
+});
+paint();
+</script>
+</body>
+</html>

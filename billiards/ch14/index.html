@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>14장 실전 핸드북 | 3쿠션 시스템</title>
+<meta name="description" content="시스템 선택표 · 키스 회피 3원칙 · 30일 루틴 · 15분 워밍업 — 구장에서 바로 꺼내 보는 3쿠션 실전 핸드북. 『그림과 QR로 끝내는 3쿠션 시스템』 14장.">
+<meta name="theme-color" content="#0e4a33">
+<meta property="og:title" content="14장 실전 핸드북 | 3쿠션 시스템">
+<meta property="og:description" content="시스템 선택표 · 키스 회피 3원칙 · 30일 루틴 · 15분 워밍업 — 구장에서 바로 꺼내 보는 3쿠션 실전 핸드북. 『그림과 QR로 끝내는 3쿠션 시스템』 14장.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e4a33'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f8f4ec'/%3E%3C/svg%3E">
+<style>
+:root{
+  --green:#0e4a33; --green2:#12664b; --felt:#16664b;
+  --gold:#b9801a; --goldl:#f8d98a; --orange:#e8590c;
+  --cream:#f8f4ec; --cream2:#efe8db; --ink:#14201a;
+  --ink2:#3b4741; --grey:#67716c; --line:#ded6c7; --white:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",
+    "Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:17px; line-height:1.66; -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+a{color:var(--green2)}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px 44px}
+header.top{
+  background:var(--green); color:#fff; padding:14px 16px 16px;
+  border-bottom:4px solid var(--gold);
+}
+header.top .row{max-width:660px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header.top a.back{
+  color:#cfe6da; text-decoration:none; font-size:14px; font-weight:700;
+  border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:5px 11px;
+  flex:0 0 auto;
+}
+header.top .brand{font-size:12.5px;color:#a9cbbd;letter-spacing:.02em;line-height:1.35}
+header.top h1{margin:10px auto 0;max-width:660px;font-size:23px;line-height:1.34;
+  letter-spacing:-.01em}
+header.top h1 small{display:block;font-size:13px;font-weight:500;color:#b8d6c8;margin-top:6px;
+  letter-spacing:0}
+main{padding-top:18px}
+p{margin:.7em 0}
+h2{font-size:20px;line-height:1.4;margin:30px 0 8px;color:var(--green);
+  padding-bottom:7px;border-bottom:2px solid var(--green)}
+h2:first-child{margin-top:6px}
+h3{font-size:17px;margin:22px 0 6px;color:var(--green)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--gold);
+  text-transform:uppercase;margin:0 0 2px}
+.lead{color:var(--ink2);font-size:16.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+  margin:12px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card h3{margin-top:0}
+.card.cream{background:var(--cream2);border-color:#e3d9c6}
+.card.felt{background:var(--green);color:#fff;border:0}
+.card.felt h3,.card.felt h2{color:#fff;border:0;margin-top:0}
+.card.felt .lead{color:#cfe6da}
+.note{background:#fff;border-left:5px solid var(--green2);border-radius:0 12px 12px 0;
+  padding:12px 14px;margin:14px 0;font-size:15.5px;color:var(--ink2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+.note.gold{border-left-color:var(--gold)}
+.note b{color:var(--ink)}
+.note .t{display:block;font-weight:800;color:var(--green);font-size:14.5px;margin-bottom:3px}
+ul,ol{margin:.6em 0;padding-left:1.15em}
+li{margin:.34em 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;
+  background:#fff;border-radius:10px;overflow:hidden}
+th,td{padding:8px 9px;border-bottom:1px solid #ece5d7;text-align:left;vertical-align:top}
+th{background:var(--green);color:#fff;font-size:13.5px;font-weight:800;border:0}
+tr:nth-child(even) td{background:#fbf8f2}
+td.c,th.c{text-align:center}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-size:30px;font-weight:800;color:var(--green);line-height:1.15;
+  font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{background:var(--cream2);border:1px solid #e2d8c5;border-radius:999px;
+  padding:4px 11px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.chip b{color:var(--green);font-weight:800}
+.chip.hot{background:#fdeee6;border-color:#f6cdb8;color:#9c3b09}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.stat .k{font-size:12.5px;color:var(--grey);font-weight:700}
+.stat .v{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.stat .s{font-size:12.5px;color:var(--grey)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,.btna{
+  font:inherit;font-weight:700;font-size:15.5px;min-height:44px;padding:9px 15px;
+  border-radius:11px;border:1.5px solid #cfc4ae;background:#fff;color:var(--ink);
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+  justify-content:center;
+}
+button:active{transform:translateY(1px)}
+button.on{background:var(--green);border-color:var(--green);color:#fff}
+button.go{background:var(--green);border-color:var(--green);color:#fff}
+label.f{display:block;font-size:13.5px;font-weight:800;color:var(--grey);margin:10px 0 2px}
+input[type=range]{width:100%;height:34px;accent-color:var(--green)}
+input[type=number],input[type=text]{
+  font:inherit;font-size:17px;padding:9px 11px;border:1.5px solid #cfc4ae;
+  border-radius:10px;width:100%;background:#fff;color:var(--ink)
+}
+.box{display:inline-block;width:17px;height:17px;border:1.5px solid currentColor;
+  border-radius:4px;margin-left:8px;font-size:12px;line-height:15px;text-align:center;
+  flex:0 0 auto}
+button.on .box{border-color:#fff}
+#filters button{font-size:14.5px;padding:8px 12px}
+button[data-check]{flex:1 1 100%;justify-content:space-between;text-align:left}
+canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:manipulation}
+.formula{background:var(--green);color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0}
+.formula .f{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.formula .ex{font-size:14.5px;color:var(--goldl);margin-top:6px;font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  margin:10px 0}
+details summary{font-weight:800;color:var(--green);cursor:pointer;font-size:16px}
+details[open] summary{margin-bottom:8px}
+.q{font-weight:700;margin:0}
+.ans{color:var(--orange);font-weight:800}
+.fr{font-size:14px;color:var(--grey)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--grey);line-height:1.7}
+footer b{color:var(--ink2)}
+.toc{display:grid;gap:10px}
+.toc a{display:block;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+  border-left:6px solid var(--green2)}
+.toc a:active{background:#fbf8f2}
+.toc .n{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.08em}
+.toc .t{font-size:17.5px;font-weight:800;color:var(--green);margin:1px 0 3px}
+.toc .d{font-size:14.5px;color:var(--ink2)}
+.toc .u{font-size:12px;color:var(--grey);margin-top:6px;word-break:break-all}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:var(--cream2);color:var(--green);border:1px solid #e2d8c5}
+.take{background:#fdf6e6;border:1px solid #efdcaa;border-radius:12px;padding:10px 13px;
+  margin:10px 0;font-size:15.5px}
+.take b{color:#8a5b00}
+.hr{height:1px;background:var(--line);margin:26px 0}
+@media (min-width:520px){ body{font-size:17.5px} header.top h1{font-size:25px} }
+@media print{ header.top,footer,.btns{display:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row"><a class="back" href="../">‹ 목록</a><div class="brand">그림과 QR로 끝내는 3쿠션 시스템</div></div>
+  <h1>실전 핸드북<small>14장 · 시스템 선택표 · 키스 회피 · 30일 · 15분 워밍업</small></h1>
+</header>
+<main class="wrap">
+
+<p class="lead">지금까지의 내용을 구장에서 두 번 눌러 끝내는 형태로 정리한 실전 핸드북입니다.
+배치가 나오면 표에서 시스템을 고르고, 오늘 연습할 것은 루틴에서 꺼냅니다.</p>
+
+<h2>상황별 시스템 선택표</h2>
+<p>배치를 보고 세로로 훑어, 처음 맞는 행이 곧 답입니다. 계산 전에 키스(12장)와 수구의 길목을
+먼저 확인하는 것을 잊지 마십시오.</p>
+<table>
+<tr><th>배치의 모습</th><th>시스템</th><th>한 줄 공식 · 세팅</th><th class="c">본문</th></tr>
+<tr><td>긴 각의 빈쿠션</td><td>파이브 앤 하프</td><td>수구 − 1쿠션 = 3쿠션</td><td class="c">4장</td></tr>
+<tr><td>50 이상 출발</td><td>파이브 앤 하프 + 보정</td><td>10 커질 때마다 +2.5~3</td><td class="c">4장</td></tr>
+<tr><td>제각 · 키스 회피가 필요</td><td>볼 시스템</td><td>두께 + 팁 = 1적구 + 3쿠션</td><td class="c">5장</td></tr>
+<tr><td>짧은 앞돌리기</td><td>플러스</td><td>출발 + 1쿠션 = 3쿠션</td><td class="c">6장</td></tr>
+<tr><td>코너 공 (출발 20 이하)</td><td>플러스 투</td><td>출발 + 2포인트</td><td class="c">6장</td></tr>
+<tr><td>회전이 해로운 배치</td><td>무회전</td><td>절반 겨냥 · 입사각 = 반사각</td><td class="c">6장</td></tr>
+<tr><td>1적구 앞/뒤로 도는 기본형</td><td>앞·뒤돌리기</td><td>얇게 2/8 · 오른 2팁</td><td class="c">8장</td></tr>
+<tr><td>대각선 마주 봄</td><td>제각돌리기</td><td>볼 시스템 적용</td><td class="c">9장</td></tr>
+<tr><td>세로 왕복이 필요</td><td>세워치기</td><td>6/8 두께 · 무회전~1팁</td><td class="c">9장</td></tr>
+<tr><td>코너 갇힌 난구</td><td>걸어치기 · 티키샷</td><td>쿠션 먼저 · 속도 죽이기</td><td class="c">11장</td></tr>
+<tr><td>풀기 어려운 배치</td><td>수비</td><td>적구를 코너에 붙인다</td><td class="c">13장</td></tr>
+</table>
+<p class="fr">※ 계산이 맞는데 공이 안 맞으면 — 두께 1/8 재기 → 당점 재잡기 → 힘 2.5레일 →
+그 대의 보정값 의심(7장).</p>
+<div class="note"><span class="t">표를 쓰는 법</span>
+이 표는 ‘읽는 표’가 아니라 ‘고르는 표’입니다. 세 줄을 넘게 보면 그 샷은 이미 늦었습니다.</div>
+
+<h2>키스 회피 3원칙</h2>
+<div class="card felt">
+  <h3>두께 · 회전 · 속도 — 이 순서로</h3>
+  <p class="lead">① <b>두께를 반 칸 얇게</b> — 궤적이 통째로 옮겨 가며 길목을 피해 갑니다.
+  가장 확실합니다.<br>
+  ② <b>회전을 빼거나 더해</b> 궤적을 짧게 — 막는 공 앞에서 방향이 꺾입니다. 2적구가 멀면
+  못 씁니다.<br>
+  ③ <b>속도를 낮춰(2레일) 수비로</b> — 막는 공 앞에서 수구가 멎어 다음 샷으로 넘깁니다.</p>
+</div>
+<p>두께를 마지막에 고치는 사람들이 가장 많이 키스를 당합니다. 순서를 지키는 것만으로 절반은
+피해집니다.</p>
+
+<h2>30일 연습 루틴</h2>
+<p>한 번에 오래 치는 것보다 매일 짧게 치는 것이 남습니다. 매일의 시작은 기준선 검사
+(50 − 30 = 20) 한 줄이고, 끝은 오늘의 기록 한 줄입니다.</p>
+<table>
+<tr><th class="c">주차</th><th>주제</th><th>매일 할 것</th><th class="c">본문</th></tr>
+<tr><td class="c">1주</td><td>두께의 눈</td><td>2/8 · 4/8 · 6/8 감각 — 두께만 맞추기</td><td class="c">1장</td></tr>
+<tr><td class="c">2주</td><td>기준선 · 5앤하프</td><td>기준선 검사 · 20각/30각 · 보정값</td><td class="c">4장</td></tr>
+<tr><td class="c">3주</td><td>볼 · 플러스 · 무회전</td><td>조합 고르기 · 무회전 절반 겨냥</td><td class="c">5~6장</td></tr>
+<tr><td class="c">4주</td><td>응용과 실전</td><td>샷 20선 · 키스 회피 · 수비 섞기</td><td class="c">8~13장</td></tr>
+</table>
+<div class="card cream">
+  <h3>매일의 3분 마무리 — 기록 한 줄</h3>
+  <p>① 오늘 재본 대의 상태(기준선 결과) ② 맞았던 샷 한 개의 세팅(두께·당점·속도) ③ 틀렸던
+  원인 한 단어. 이 세 줄만 쌓여도 한 달 뒤 자기 숫자가 됩니다.</p>
+  <h3>절대 금지 — 이건 루틴이 아니다</h3>
+  <p>계산 없이 감으로 쏘기 · 시스템 네 개를 하루에 다 쌓기 · 힘으로 짧은 궤적을 살리려 하기.
+  숫자는 하나씩, 몸은 천천히.</p>
+</div>
+<p class="fr">한 주를 건너뛰었으면 그 주부터 다시 시작하지 말고, 그냥 다음 주로 넘어가십시오.
+루틴은 시험이 아니라 습관입니다.</p>
+
+<h2>본 연습 전 15분 — 워밍업</h2>
+<table>
+<tr><th class="c">시간</th><th>무엇</th><th>어떻게</th></tr>
+<tr><td class="c">0~3분</td><td>스트로크 깨우기</td><td>빈 테이블에 수구 하나. 같은 거리 20회, 힘만 3단계로</td></tr>
+<tr><td class="c">3~6분</td><td>두께 8칸</td><td>1/8 → 8/8까지 한 번씩. 1적구가 나가는 각만 본다</td></tr>
+<tr><td class="c">6~9분</td><td>기준선 검사</td><td>50 − 30 = 20. 세 번 쳐서 오늘의 보정값을 정한다</td></tr>
+<tr><td class="c">9~12분</td><td>시스템 한 줄</td><td>오늘 쓸 시스템 하나만 — 20각 또는 무회전 절반</td></tr>
+<tr><td class="c">12~15분</td><td>샷 한 개</td><td>오늘의 샷 하나를 10번. 도착점을 적는다</td></tr>
+</table>
+<ul>
+  <li>힘은 3분 동안 한 단계도 바꾸지 않습니다. 힘이 바뀌면 각도 바뀌어 보입니다.</li>
+  <li>두께 8칸은 전부 하지 않아도 됩니다. 1/8·2/8·4/8·6/8 네 개만 해도 충분합니다.</li>
+  <li>기준선은 세 번 중 두 번이 같은 자리에 오면 성공입니다. 한 번에 맞히려 하지 마십시오.</li>
+</ul>
+<div class="note"><span class="t">워밍업의 목적</span>
+몸을 푸는 것보다, 오늘 이 대가 얼마나 다른지를 아는 것이 먼저입니다.</div>
+
+<h2>오늘의 세 숫자 — 이 폰에 적어 두기</h2>
+<div class="card">
+  <label class="f" for="m-base">기준선 결과 (O 표준 · △ 짧다 · ▽ 길다)</label>
+  <input type="text" id="m-base" placeholder="예: △ 3점 짧다">
+  <label class="f" for="m-fix">오늘의 보정 (0 · +1 · +2 · +3)</label>
+  <input type="text" id="m-fix" placeholder="예: +2">
+  <label class="f" for="m-tip">1팁의 값 (반 포인트 · 1포인트)</label>
+  <input type="text" id="m-tip" placeholder="예: 반 포인트">
+  <label class="f" for="m-shot">오늘의 샷 — 두께 · 당점 · 속도</label>
+  <input type="text" id="m-shot" placeholder="예: S07 · 4/8 · 2팁 · 2.5레일">
+  <p class="fr" id="saved" style="margin:9px 0 0">적어 두고, 판이 끝나면 사진으로
+  남기십시오.</p>
+</div>
+
+<div class="card cream">
+  <h3>치기 전 4초 — 소리 내어 확인</h3>
+  <ol>
+    <li>두께 — 몇 칸인가? (1/8 · 2/8 · 4/8 · 6/8)</li>
+    <li>당점 — 시계 몇 시인가? (12 · 1 · 2 · 3)</li>
+    <li>속도 — 몇 레일인가? (2 · 2.5 · 3)</li>
+    <li>키스 — 수구가 지나갈 길목에 공이 있는가?</li>
+  </ol>
+  <p class="fr">네 줄을 다 말하지 못하면 아직 칠 준비가 안 된 것입니다.</p>
+</div>
+
+<h2>점수별 체크리스트</h2>
+<table>
+<tr><th class="c">한 판 점수</th><th class="c">에버리지</th><th>이것부터 점검</th></tr>
+<tr><td class="c">10점 미만</td><td class="c">0.2~0.3</td><td>기준선 검사 매 판 · 두께 4/8 · 20각 반복</td></tr>
+<tr><td class="c">10 ~ 20점</td><td class="c">0.3~0.5</td><td>50 이상 보정값 · 볼 시스템 조합 · 키스 확인 습관</td></tr>
+<tr><td class="c">20 ~ 30점</td><td class="c">0.5~0.7</td><td>샷 20선 적용 · 포지션 · 수비 섞기</td></tr>
+<tr><td class="c">30점 이상</td><td class="c">0.7~</td><td>보정값을 자기 숫자로 · 난구 카드 · 기록 복기</td></tr>
+</table>
+<h3>월말 자기 진단 — 다섯 문항</h3>
+<ul>
+  <li>이번 달 기준선 검사를 한 번이라도 했는가? (했다면 그 결과를 말할 수 있는가)</li>
+  <li>내 구장의 보정값을 숫자로 말할 수 있는가?</li>
+  <li>1팁이 몇 점을 옮기는지 아는가?</li>
+  <li>이번 달에 수비를 일부러 고른 적이 있는가?</li>
+  <li>가장 자주 틀리는 원인을 한 단어로 말할 수 있는가?</li>
+</ul>
+<div class="take"><b>다섯 중 셋이 ‘아니오’라면</b>, 새로운 시스템을 배우기 전에 이 다섯부터
+채우십시오. 시스템은 그 위에 얹히는 것이지, 그 자리를 대신하지 않습니다.</div>
+
+<p class="btns">
+  <a class="btna" href="../ch04/">4장 계산기</a>
+  <a class="btna" href="../ch08/">샷 20선 도감</a>
+  <a class="btna" href="../">목록</a>
+</p>
+
+<footer>
+  <b>『그림과 QR로 끝내는 3쿠션 시스템』</b> · 김용조 지음 · 퍼플(PubPle)<br>
+  스마트폰 뷰어 · 책과 화면의 눈금과 숫자는 같습니다.<br>
+  © 2026 김용조. 이 페이지의 문장과 그림의 저작권은 저자에게 있습니다.
+</footer>
+</main>
+<script>
+const TBL = {
+  render(cv, draw, opt){
+    opt = opt || {};
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    let W = cv.clientWidth || cv.parentNode.clientWidth || 320;
+    if (W < 200) W = 320;
+    const padL = 30, padR = 30, padT = 20, padB = opt.padB || 34;
+    const fw = W - padL - padR;
+    const fh = fw / 2;
+    const H = Math.round(padT + padB + fh + 16);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.height = H + 'px';
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const ox = padL, oy = padT + 8;
+    const s = fw / 8;
+    const X = u => ox + u * s, Y = v => oy + v * s;
+
+    // 나무 테두리 · 펠트
+    g.fillStyle = '#7c5330';
+    this._rr(g, ox - 9, oy - 9, fw + 18, fh + 18, 5); g.fill();
+    g.fillStyle = '#16664b';
+    g.fillRect(ox, oy, fw, fh);
+    g.strokeStyle = 'rgba(255,255,255,.20)'; g.lineWidth = 1;
+    g.strokeRect(ox + .5, oy + .5, fw - 1, fh - 1);
+    // 다이아몬드
+    g.fillStyle = '#efe0b4';
+    const d = (x, y) => { g.beginPath(); g.arc(x, y, 1.9, 0, 7); g.fill(); };
+    for (let i = 1; i < 8; i++) { d(X(i), oy - 4.5); d(X(i), oy + fh + 4.5); }
+    for (let j = 1; j < 4; j++) { d(ox - 4.5, Y(j)); d(ox + fw + 4.5, Y(j)); }
+    const t = {g, X, Y, s, ox, oy, fw, fh, W, H};
+    draw(t);
+    return t;
+  },
+  _rr(g, x, y, w, h, r){
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r); g.closePath();
+  },
+  poly(t, pts, o){
+    o = o || {};
+    const g = t.g; g.save();
+    g.strokeStyle = o.color || '#f8d98a';
+    g.lineWidth = o.w || 2.6; g.lineJoin = 'round'; g.lineCap = 'round';
+    if (o.dash) g.setLineDash(o.dash);
+    if (o.glow) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 3; }
+    g.beginPath();
+    pts.forEach((p, i) => i ? g.lineTo(t.X(p[0]), t.Y(p[1]))
+                            : g.moveTo(t.X(p[0]), t.Y(p[1])));
+    g.stroke(); g.restore();
+  },
+  dot(t, p, color, r){
+    const g = t.g; g.save(); g.fillStyle = color || '#fff';
+    g.beginPath(); g.arc(t.X(p[0]), t.Y(p[1]), r || 3.1, 0, 7); g.fill(); g.restore();
+  },
+  ring(t, p, color, r){
+    const g = t.g; g.save(); g.strokeStyle = color || '#ffd36b'; g.lineWidth = 2.4;
+    g.beginPath(); g.arc(t.X(p[0]), t.Y(p[1]), r || 8, 0, 7); g.stroke(); g.restore();
+  },
+  ball(t, p, kind, label){
+    const g = t.g, R = 0.274 * t.s;
+    const x = t.X(p[0]), y = t.Y(p[1]);
+    g.save();
+    if (kind === 'ghost') {
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.6;
+      g.setLineDash([3, 2.4]); g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke();
+    } else if (kind === 'cue') {
+      g.fillStyle = '#fdfdf6'; g.strokeStyle = '#8a8a7a'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+    } else if (kind === 'obj2') {
+      g.fillStyle = '#f3d24f'; g.strokeStyle = '#7d6413'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+      g.strokeStyle = '#ffef9e'; g.lineWidth = 2;
+      g.beginPath(); g.arc(x, y, R + 2.6, 0, 7); g.stroke();
+    } else {
+      g.fillStyle = '#dd4a2b'; g.strokeStyle = '#7d2a17'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+    }
+    if (label) {
+      g.fillStyle = (kind === 'cue') ? '#3b3b30' : '#7a1a09';
+      g.font = 'bold ' + Math.max(9, R * 0.95) + 'px system-ui,sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, x, y + .5);
+    }
+    g.restore();
+  },
+  label(t, p, txt, o){
+    o = o || {};
+    const g = t.g; g.save();
+    g.font = (o.bold === false ? '' : 'bold ') + (o.size || 11) + 'px system-ui,sans-serif';
+    g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
+    let x = t.X(p[0]) + (o.dx || 0), y = t.Y(p[1]) + (o.dy || 0);
+    const w = g.measureText(txt).width;
+    if (o.box) {
+      g.fillStyle = o.box; const pw = w + 9, ph = (o.size || 11) + 8;
+      const bx = g.textAlign === 'center' ? x - pw / 2 : (g.textAlign === 'right' ? x - pw : x);
+      this._rr(g, bx, y - ph / 2, pw, ph, 4); g.fill();
+    }
+    g.fillStyle = o.color || '#fff';
+    g.fillText(txt, x, y);
+    g.restore();
+  },
+  // 오른쪽 좌표(u,v)에 이름표 — 가장 가까운 쿠션 안쪽으로 밀어 붙인다
+  tag(t, p, txt, color){
+    const g = t.g;
+    let x = t.X(p[0]), y = t.Y(p[1]);
+    const d = 0.274 * t.s + 12;
+    if (p[1] < 0.55) y += d; else if (p[1] > 3.45) y -= d;
+    else if (p[1] >= 2) y += d; else y -= d;
+    x = Math.min(Math.max(x, t.ox + 10), t.ox + t.fw - 10);
+    y = Math.min(Math.max(y, t.oy + 10), t.oy + t.fh - 8);
+    g.save();
+    g.font = 'bold 10.5px system-ui,sans-serif'; g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineWidth = 3; g.strokeStyle = 'rgba(10,50,35,.85)';
+    g.strokeText(txt, x, y);
+    g.fillStyle = color || '#fff8dc'; g.fillText(txt, x, y);
+    g.restore();
+  }
+};
+
+const KEY = 'billiards_ch14_memo';
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY) || '{}');
+    Object.keys(d).forEach(function(k){
+      const el = document.getElementById(k);
+      if (el) el.value = d[k];
+    });
+  }catch(e){}
+}
+function save(){
+  const d = {};
+  ['m-base','m-fix','m-tip','m-shot'].forEach(function(k){
+    const el = document.getElementById(k);
+    if (el) d[k] = el.value;
+  });
+  try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){}
+  const st = document.getElementById('saved');
+  st.textContent = '저장했습니다 — 이 폰에만 남습니다.';
+  setTimeout(function(){ st.textContent = '적어 두고, 판이 끝나면 사진으로 남기십시오.'; }, 2600);
+}
+['m-base','m-fix','m-tip','m-shot'].forEach(function(k){
+  const el = document.getElementById(k);
+  if (el) el.addEventListener('input', save);
+});
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>실전 샷 20선 모바일 도감 | 3쿠션 시스템</title>
+<meta name="description" content="8~11장 샷 20선을 터치로 넘겨 보는 모바일 도감 — 두께 · 당점 · 속도와 궤적, 연습 순서, 실패했을 때. 『그림과 QR로 끝내는 3쿠션 시스템』.">
+<meta name="theme-color" content="#0e4a33">
+<meta property="og:title" content="실전 샷 20선 모바일 도감 | 3쿠션 시스템">
+<meta property="og:description" content="8~11장 샷 20선을 터치로 넘겨 보는 모바일 도감 — 두께 · 당점 · 속도와 궤적, 연습 순서, 실패했을 때. 『그림과 QR로 끝내는 3쿠션 시스템』.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e4a33'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f8f4ec'/%3E%3C/svg%3E">
+<style>
+:root{
+  --green:#0e4a33; --green2:#12664b; --felt:#16664b;
+  --gold:#b9801a; --goldl:#f8d98a; --orange:#e8590c;
+  --cream:#f8f4ec; --cream2:#efe8db; --ink:#14201a;
+  --ink2:#3b4741; --grey:#67716c; --line:#ded6c7; --white:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",
+    "Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:17px; line-height:1.66; -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+a{color:var(--green2)}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px 44px}
+header.top{
+  background:var(--green); color:#fff; padding:14px 16px 16px;
+  border-bottom:4px solid var(--gold);
+}
+header.top .row{max-width:660px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header.top a.back{
+  color:#cfe6da; text-decoration:none; font-size:14px; font-weight:700;
+  border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:5px 11px;
+  flex:0 0 auto;
+}
+header.top .brand{font-size:12.5px;color:#a9cbbd;letter-spacing:.02em;line-height:1.35}
+header.top h1{margin:10px auto 0;max-width:660px;font-size:23px;line-height:1.34;
+  letter-spacing:-.01em}
+header.top h1 small{display:block;font-size:13px;font-weight:500;color:#b8d6c8;margin-top:6px;
+  letter-spacing:0}
+main{padding-top:18px}
+p{margin:.7em 0}
+h2{font-size:20px;line-height:1.4;margin:30px 0 8px;color:var(--green);
+  padding-bottom:7px;border-bottom:2px solid var(--green)}
+h2:first-child{margin-top:6px}
+h3{font-size:17px;margin:22px 0 6px;color:var(--green)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--gold);
+  text-transform:uppercase;margin:0 0 2px}
+.lead{color:var(--ink2);font-size:16.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+  margin:12px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card h3{margin-top:0}
+.card.cream{background:var(--cream2);border-color:#e3d9c6}
+.card.felt{background:var(--green);color:#fff;border:0}
+.card.felt h3,.card.felt h2{color:#fff;border:0;margin-top:0}
+.card.felt .lead{color:#cfe6da}
+.note{background:#fff;border-left:5px solid var(--green2);border-radius:0 12px 12px 0;
+  padding:12px 14px;margin:14px 0;font-size:15.5px;color:var(--ink2);
+  border-top:1px solid var(--line);border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+.note.gold{border-left-color:var(--gold)}
+.note b{color:var(--ink)}
+.note .t{display:block;font-weight:800;color:var(--green);font-size:14.5px;margin-bottom:3px}
+ul,ol{margin:.6em 0;padding-left:1.15em}
+li{margin:.34em 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;
+  background:#fff;border-radius:10px;overflow:hidden}
+th,td{padding:8px 9px;border-bottom:1px solid #ece5d7;text-align:left;vertical-align:top}
+th{background:var(--green);color:#fff;font-size:13.5px;font-weight:800;border:0}
+tr:nth-child(even) td{background:#fbf8f2}
+td.c,th.c{text-align:center}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font-size:30px;font-weight:800;color:var(--green);line-height:1.15;
+  font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{background:var(--cream2);border:1px solid #e2d8c5;border-radius:999px;
+  padding:4px 11px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.chip b{color:var(--green);font-weight:800}
+.chip.hot{background:#fdeee6;border-color:#f6cdb8;color:#9c3b09}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.stat .k{font-size:12.5px;color:var(--grey);font-weight:700}
+.stat .v{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.stat .s{font-size:12.5px;color:var(--grey)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,.btna{
+  font:inherit;font-weight:700;font-size:15.5px;min-height:44px;padding:9px 15px;
+  border-radius:11px;border:1.5px solid #cfc4ae;background:#fff;color:var(--ink);
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+  justify-content:center;
+}
+button:active{transform:translateY(1px)}
+button.on{background:var(--green);border-color:var(--green);color:#fff}
+button.go{background:var(--green);border-color:var(--green);color:#fff}
+label.f{display:block;font-size:13.5px;font-weight:800;color:var(--grey);margin:10px 0 2px}
+input[type=range]{width:100%;height:34px;accent-color:var(--green)}
+input[type=number],input[type=text]{
+  font:inherit;font-size:17px;padding:9px 11px;border:1.5px solid #cfc4ae;
+  border-radius:10px;width:100%;background:#fff;color:var(--ink)
+}
+.box{display:inline-block;width:17px;height:17px;border:1.5px solid currentColor;
+  border-radius:4px;margin-left:8px;font-size:12px;line-height:15px;text-align:center;
+  flex:0 0 auto}
+button.on .box{border-color:#fff}
+#filters button{font-size:14.5px;padding:8px 12px}
+button[data-check]{flex:1 1 100%;justify-content:space-between;text-align:left}
+canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:manipulation}
+.formula{background:var(--green);color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0}
+.formula .f{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.formula .ex{font-size:14.5px;color:var(--goldl);margin-top:6px;font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  margin:10px 0}
+details summary{font-weight:800;color:var(--green);cursor:pointer;font-size:16px}
+details[open] summary{margin-bottom:8px}
+.q{font-weight:700;margin:0}
+.ans{color:var(--orange);font-weight:800}
+.fr{font-size:14px;color:var(--grey)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--grey);line-height:1.7}
+footer b{color:var(--ink2)}
+.toc{display:grid;gap:10px}
+.toc a{display:block;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:13px 15px;
+  border-left:6px solid var(--green2)}
+.toc a:active{background:#fbf8f2}
+.toc .n{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.08em}
+.toc .t{font-size:17.5px;font-weight:800;color:var(--green);margin:1px 0 3px}
+.toc .d{font-size:14.5px;color:var(--ink2)}
+.toc .u{font-size:12px;color:var(--grey);margin-top:6px;word-break:break-all}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:var(--cream2);color:var(--green);border:1px solid #e2d8c5}
+.take{background:#fdf6e6;border:1px solid #efdcaa;border-radius:12px;padding:10px 13px;
+  margin:10px 0;font-size:15.5px}
+.take b{color:#8a5b00}
+.hr{height:1px;background:var(--line);margin:26px 0}
+@media (min-width:520px){ body{font-size:17.5px} header.top h1{font-size:25px} }
+@media print{ header.top,footer,.btns{display:none} }
+
+.shot{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;
+  margin:14px 0}
+.sh-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.sid{background:#fdeee6;color:#b8410a;border:1px solid #f6cdb8;border-radius:10px;
+  font-weight:800;font-size:14px;padding:4px 9px;flex:0 0 auto}
+.nm{font-size:18px;font-weight:800;color:var(--green);line-height:1.35}
+.sub{font-size:12.5px;color:var(--grey);font-weight:700}
+.cap{font-size:13.5px;color:var(--grey);margin:6px 0 2px}
+.desc{font-size:15.5px;color:var(--ink2);margin:8px 0 4px}
+.shot details{padding:10px 12px;margin:8px 0 0}
+.shot details summary{font-size:15px}
+.shot ul,.shot ol{padding-left:1.1em}
+.shot li{font-size:15px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row"><a class="back" href="../">‹ 목록</a><div class="brand">그림과 QR로 끝내는 3쿠션 시스템</div></div>
+  <h1>실전 샷 20선 모바일 도감<small>8~11장 · 앞·뒤·옆돌리기부터 티키샷까지</small></h1>
+</header>
+<main class="wrap">
+
+<p class="lead">8~11장의 샷 20선을 터치로 넘겨 보는 도감입니다. 책의 도해와 같은 좌표·같은
+두께로 그렸습니다. 샷을 누르면 두께 · 당점 · 속도와 궤적이 화면에 그려집니다.</p>
+
+<div class="btns" id="filters">
+  <button data-filter="all" class="on">전체 20선</button>
+  <button data-filter="8">8장 6선</button>
+  <button data-filter="9">9장 5선</button>
+  <button data-filter="10">10장 5선</button>
+  <button data-filter="11">11장 4선</button>
+</div>
+<p class="fr" style="margin-top:-2px"><b id="cnt">20선</b> · 노란 실선이 수구, 노란 짧은 선이
+1적구 진행선, 회색 점선이 비교 경로(회전·두께를 바꾼 것), 주황 원이 쿠션 순서입니다.</p>
+
+
+<article class="shot" data-ch="8" id="S01">
+  <div class="sh-head">
+    <div class="sid">S01</div>
+    <div><div class="nm">앞돌리기 기본형</div><div class="sub">8장 · 앞돌리기 · INSIDE ANGLE · 기본</div></div>
+  </div>
+  <canvas class="cv" data-shot="S01" aria-label="앞돌리기 기본형 궤적 도해"></canvas>
+  <p class="cap">수구가 1적구의 앞쪽을 스쳐 상단 → 우단 → 하단. 3쿠션 뒤 2적구로 이어진다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>2/8 · 얇게</b></span>
+    <span class="chip">당점 <b>오른 2팁(약 2시)</b></span>
+    <span class="chip">속도 <b>2.5~3레일</b></span>
+    <span class="chip hot">키스 <b>1적구 뒤쪽 공 — 얇게 맞아 수구가 뒤로 젖혀지며 키스 나기 쉽다</b></span>
+    <span class="chip">접점 분리각 <b>수구 20° · 1적구 69°</b></span>
+  </div>
+  <p class="desc">1적구를 맞은 수구가 그 공의 앞쪽(진행 방향)으로 돌아 쿠션 세 개를 거쳐 2적구로 갑니다. 두께는 얇게(2/8), 회전은 오른쪽 2팁이 기본입니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>2/8은 1적구를 수구선에서 49° 갈라지게 합니다. 수구는 오른 2팁의 팔로우를 타고 접점에서 20° 더 꺾여 상단 1쿠션 4.8에 닿습니다. 두껍게 잡으면 1적구에 밀려 올라가지 못합니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>무회전으로 두께만 확인한다</b> — 당점 12시로 세 번. 1적구가 49°로 나가는지, 수구가 얼마나 꺾이는지 봅니다.</li><li><b>2팁을 얹어 1쿠션 4.8을 맞힌다</b> — 같은 두께에서 당점만 2시로. 1쿠션 착점이 4.8 근처면 회전량이 맞은 것입니다.</li><li><b>3쿠션 6.4에서 2적구로</b> — 3쿠션 6.4를 지나 2적구(5.75, 3.46)로 이어지는지 확인합니다. 여기서 짧으면 다음 샷에서 팁을 반 개 더 얹습니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 1쿠션 착점이 4.8보다 오른쪽이면 회전이 모자란 것입니다. 두께는 그대로 두고 팁을 반 개 더 얹으십시오.</li><li><b>길 때</b> — 왼쪽으로 지나가면 팁을 반 개 줄입니다. 힘을 낮추면 쿠션에서 각이 오히려 길어집니다.</li><li><b>키스 날 때</b> — 1적구 뒤쪽에 공이 있으면 이 샷은 버리십시오. 2/8에서 더 얇게 가면 두께가 무너지고, 두껍게 가면 키스가 확실해집니다.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="8" id="S02">
+  <div class="sh-head">
+    <div class="sid">S02</div>
+    <div><div class="nm">앞돌리기 · 회전으로 길게</div><div class="sub">8장 · 앞돌리기 · INSIDE ANGLE · 응용</div></div>
+  </div>
+  <canvas class="cv" data-shot="S02" aria-label="앞돌리기 · 회전으로 길게 궤적 도해"></canvas>
+  <p class="cap">회전이 얹혀 1쿠션 겨냥이 왼쪽으로 밀리고, 도착도 왼쪽으로 멀어진다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>2/8 · 얇게</b></span>
+    <span class="chip">당점 <b>오른 3팁</b></span>
+    <span class="chip">속도 <b>3레일</b></span>
+    <span class="chip hot">키스 <b>길어질수록 코너 사이 — 2적구 코너 빨림 주의</b></span>
+    <span class="chip">접점 분리각 <b>수구 16° · 1적구 65°</b></span>
+  </div>
+  <p class="desc">같은 배치에서 회전을 더 얹으면 쿠션을 도는 각이 커져 도착점이 길어집니다. 짧게 들어올 때는 회전을 한 팁씩 더하는 것이 두께를 바꾸는 것보다 안전합니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>S01과 같은 배치에서 회전만 3팁으로 올린 샷입니다. 팔로우가 세지면 접점에서 수구가 접선보다 더 앞으로 나가므로, 1쿠션 착점이 4.9로 밀리고 3쿠션도 왼쪽으로 길어집니다. 회전은 ‘각을 늘리는 장치’라는 것을 눈으로 확인하는 샷입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>2팁으로 한 번, 3팁으로 한 번</b> — 두께 2/8과 힘 3레일을 고정하고 당점만 바꿉니다. 1쿠션 착점 차이를 적습니다.</li><li><b>차이를 숫자로 남긴다</b> — 2팁과 3팁의 1쿠션 착점 차이가 곧 ‘1팁의 값’입니다. 내 대의 값으로 적어 둡니다.</li><li><b>3쿠션 도착을 비교한다</b> — 3쿠션이 왼쪽으로 얼마나 밀리는지 봅니다. 2적구의 자리에 맞춰 팁을 고릅니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 3팁인데도 1쿠션이 4.9보다 오른쪽이면 힘이 약한 것입니다. 힘을 3.5레일로 올리되, 스트로크는 그대로 짧게.</li><li><b>길 때</b> — 코너 쪽으로 흐르면 2적구를 그대로 지나칩니다. 2팁으로 되돌리고 두께를 반 칸 두껍게 잡으십시오.</li><li><b>키스 날 때</b> — 길어질수록 코너와 2적구 사이를 지납니다. 2적구 코너에 빨려 들어가는지 먼저 확인하십시오.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="8" id="S03">
+  <div class="sh-head">
+    <div class="sid">S03</div>
+    <div><div class="nm">뒤돌리기 기본형</div><div class="sub">8장 · 뒤돌리기 · OUTSIDE ANGLE · 기본</div></div>
+  </div>
+  <canvas class="cv" data-shot="S03" aria-label="뒤돌리기 기본형 궤적 도해"></canvas>
+  <p class="cap">수구가 1적구 뒤쪽으로 돌아 상단 → 좌단 → 하단으로 되돌아 나간다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>3/8</b></span>
+    <span class="chip">당점 <b>오른 2팁(약 2시)</b></span>
+    <span class="chip">속도 <b>2.5~3레일</b></span>
+    <span class="chip hot">키스 <b>되돌아오는 길목에 공이 있으면 키스 — 미리 확인</b></span>
+    <span class="chip">접점 분리각 <b>수구 37° · 1적구 76°</b></span>
+  </div>
+  <p class="desc">수구가 1적구를 맞고 그 공의 뒤쪽으로 돌아 나가 쿠션 세 개를 거쳐 득점하는 형태입니다. 앞돌리기와 짝을 이루는 3쿠션의 기본기입니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>3/8은 1적구를 41°로 갈라지게 하고, 수구는 오른 2팁으로 접점에서 14°만 꺾여 1적구의 뒤쪽으로 돌아 나갑니다. 상단 1.2 → 좌단 1.95 → 하단 1.29로 되돌아오는 형태입니다. 앞돌리기와 짝을 이루는 기본형입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>두께 3/8을 굳힌다</b> — 수구를 같은 자리에 두고 3/8로 다섯 번. 1적구가 41°로 나가는 것을 확인합니다.</li><li><b>1쿠션 1.2를 맞힌다</b> — 2팁을 얹어 상단 왼쪽 1.2 지점을 겨냥합니다. 여기가 이 샷의 기준점입니다.</li><li><b>3쿠션 1.29에서 2적구로</b> — 하단 1.29를 지나 2적구(1.70, 3.30)로 이어지는지 봅니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 1쿠션이 1.2보다 오른쪽이면 회전이 모자랍니다. 2팁을 유지하고 두께를 반 칸 얇게.</li><li><b>길 때</b> — 왼쪽으로 넘어가면 팁을 줄입니다. 되돌아오는 길목에 공이 있으면 회전을 줄여 길이를 줄이는 것이 안전합니다.</li><li><b>키스 날 때</b> — 되돌아오는 길목의 공을 먼저 봅니다. 있으면 두께를 2/8로 얇게 바꿔 궤적 전체를 오른쪽으로 밀어냅니다.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="8" id="S04">
+  <div class="sh-head">
+    <div class="sid">S04</div>
+    <div><div class="nm">뒤돌리기 · 회전의 경계</div><div class="sub">8장 · 뒤돌리기 · OUTSIDE ANGLE · 경계</div></div>
+  </div>
+  <canvas class="cv" data-shot="S04" aria-label="뒤돌리기 · 회전의 경계 궤적 도해"></canvas>
+  <p class="cap">회전을 뺀 것(점선)은 우단까지 길게 돌고, 회전(실선)은 2쿠션부터 짧아진다 — 진입각이 좁으면 회전이 반대로 듣는다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>3/8 고정</b></span>
+    <span class="chip">당점 <b>무회전 ↔ 오른 2팁</b></span>
+    <span class="chip">속도 <b>2.5레일</b></span>
+    <span class="chip hot">키스 <b>두께를 굳히고 회전만 바꿔 비교해 볼 것</b></span>
+    <span class="chip">접점 분리각 <b>수구 31° · 1적구 70°</b></span>
+  </div>
+  <p class="desc">회전을 주면 길어지는 각과 짧아지는 각이 있는데, 두 경계가 바뀌는 지점이 있습니다. 진입각이 좁아질수록 회전이 오히려 짧아지고, 그 경계 부근에서는 회전을 준 것과 뺀 것이 같은 곳에 옵니다. 헷갈릴 때는 무회전이 가장 안전합니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>같은 3/8에서 회전만 뺀 것(점선)과 2팁(실선)을 겹친 샷입니다. 진입각이 좁으면 회전이 오히려 각을 짧게 만듭니다. 무회전은 우단까지 길게 돌고 2팁은 2쿠션부터 말립니다 — ‘회전은 늘 길어진다’가 틀리는 자리입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>무회전으로 한 번</b> — 3/8, 2.5레일, 12시. 우단까지 길게 도는 것을 봅니다.</li><li><b>2팁으로 한 번</b> — 같은 두께·같은 힘으로 당점만 2시. 2쿠션부터 짧아지는 것을 확인합니다.</li><li><b>경계를 찾는다</b> — 진입각을 조금씩 바꿔 가며 두 궤적이 같아지는 지점을 찾습니다. 그 근처에서는 무회전을 쓰십시오.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 무회전인데 짧으면 힘이 부족합니다. 2.5레일을 지키고 겨냥을 조금 넓게.</li><li><b>길 때</b> — 2팁인데 길면 진입각이 넓은 배치입니다. 팁을 한 개 더 얹어도 됩니다.</li><li><b>키스 날 때</b> — 두 궤적이 갈라지는 자리에 공이 있으면, 두께를 굳힌 채 회전만 바꿔 그 공을 피할 수 있습니다.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="8" id="S05">
+  <div class="sh-head">
+    <div class="sid">S05</div>
+    <div><div class="nm">옆돌리기 기본형</div><div class="sub">8장 · 옆돌리기 · SIDE ANGLE · 기본</div></div>
+  </div>
+  <canvas class="cv" data-shot="S05" aria-label="옆돌리기 기본형 궤적 도해"></canvas>
+  <p class="cap">수구가 하단 → 상단 → 우단으로 옆길로 크게 타고 나간다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>1/8 · 스치듯</b></span>
+    <span class="chip">당점 <b>오른 2팁</b></span>
+    <span class="chip">속도 <b>3레일</b></span>
+    <span class="chip hot">키스 <b>얇게 칠수록 1적구가 거의 서 있어 키스 아님 — 옆 공 주의</b></span>
+    <span class="chip">접점 분리각 <b>수구 18° · 1적구 79°</b></span>
+  </div>
+  <p class="desc">1적구의 옆면을 스치듯 맞혀 수구가 쿠션을 옆으로 크게 타고 도는 형태입니다. 두께는 아주 얇게(1/8), 회전은 오른쪽으로 얹어 쿠션을 타고 나가는 거리를 벌립니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>1/8은 1적구를 61°로 크게 갈라지게 하는 아주 얇은 두께입니다. 수구는 1적구의 옆면을 스치고 하단 3.3 → 상단 6.1 → 우단 2.7로 옆길을 크게 탑니다. 두께가 얇을수록 수구의 원래 방향이 살아남기 때문입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>1/8을 눈으로 겨냥한다</b> — 고스트볼이 1적구의 가장자리를 스치는지 봅니다. 조금이라도 덮으면 두께가 커집니다.</li><li><b>하단 3.3을 맞힌다</b> — 2팁, 3레일. 하단 3.3이 이 샷의 기준 착점입니다.</li><li><b>우단 2.7에서 2적구로</b> — 2적구(7.50, 3.40)로 이어지는지 확인합니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 두께가 두꺼워졌을 가능성이 큽니다. 1적구를 덮은 양을 다시 보고, 정말 1/8인지 확인하십시오.</li><li><b>길 때</b> — 회전이 과합니다. 2팁을 1팁으로 줄이고 힘은 3레일 그대로.</li><li><b>키스 날 때</b> — 1/8에서는 1적구가 거의 제자리에 서므로 키스는 드뭅니다. 대신 옆에 있는 공을 확인하십시오.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="8" id="S06">
+  <div class="sh-head">
+    <div class="sid">S06</div>
+    <div><div class="nm">옆돌리기 · 두께로 각 잡기</div><div class="sub">8장 · 옆돌리기 · SIDE ANGLE · 두께</div></div>
+  </div>
+  <canvas class="cv" data-shot="S06" aria-label="옆돌리기 · 두께로 각 잡기 궤적 도해"></canvas>
+  <p class="cap">두께가 반 칸 굵어지면(점선) 3쿠션 착점이 코너 쪽으로 당겨진다 — 두께 반 칸의 차이.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>1/8 ↔ 2/8</b></span>
+    <span class="chip">당점 <b>오른 2팁 고정</b></span>
+    <span class="chip">속도 <b>3레일</b></span>
+    <span class="chip hot">키스 <b>두께를 굳히지 못하면 궤적 전체가 흔들린다</b></span>
+    <span class="chip">접점 분리각 <b>수구 18° · 1적구 79°</b></span>
+  </div>
+  <p class="desc">옆돌리기는 두께가 전부입니다. 1/8에서 2/8로 반 칸만 두껍게 맞혀도 수구가 받는 분리각이 달라져 도착점이 크게 옮겨집니다. 두께를 반 칸씩 바꿔 가며 도착점이 얼마나 움직이는지 몸으로 새기는 샷입니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>1/8(실선)과 2/8(점선)을 같은 자리에서 비교하는 샷입니다. 두께가 반 칸 굵어지면 분리각이 61°에서 49°로 줄고, 그만큼 수구가 1적구에 밀려 3쿠션 착점이 코너 쪽으로 당겨집니다. 옆돌리기에서 두께가 전부라는 것을 보여 줍니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>1/8로 세 번</b> — 우단 2.7을 기준으로 잡습니다. 세 번의 착점이 모이는지 봅니다.</li><li><b>2/8로 세 번</b> — 같은 힘·같은 당점. 3쿠션 착점이 얼마나 당겨지는지 적습니다.</li><li><b>반 칸의 값을 남긴다</b> — ‘반 칸 = 몇 점’을 적어 두면, 실전에서 두께로 각을 조절할 수 있습니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 두께가 반 칸 더 두꺼워졌는지 먼저 의심합니다. 힘을 올리기 전에 두께를 확인하십시오.</li><li><b>길 때</b> — 얇게 스쳤는지 봅니다. 1/8보다 얇으면 수구가 거의 직진합니다.</li><li><b>키스 날 때</b> — 두께를 굳히지 못하면 궤적 전체가 흔들립니다. 겨냥을 고치지 말고 두께부터 다시 세십시오.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="9" id="S07">
+  <div class="sh-head">
+    <div class="sid">S07</div>
+    <div><div class="nm">제각돌리기 기본형</div><div class="sub">9장 · 제각돌리기 · DIAGONAL · 기본</div></div>
+  </div>
+  <canvas class="cv" data-shot="S07" aria-label="제각돌리기 기본형 궤적 도해"></canvas>
+  <p class="cap">반 두께로 갈라져 상단 → 우단 → 하단. 계산이 단순한 기준형이다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>4/8 · 반 두께</b></span>
+    <span class="chip">당점 <b>오른 2팁(약 2시)</b></span>
+    <span class="chip">속도 <b>2.5~3레일</b></span>
+    <span class="chip hot">키스 <b>대각선 연장선 위 공 — 키스 확인 후 진행</b></span>
+    <span class="chip">접점 분리각 <b>수구 26° · 1적구 56°</b></span>
+  </div>
+  <p class="desc">수구와 1적구가 대각선으로 마주 보고 있을 때, 수구를 대각선 위로 보내 쿠션 세 개를 거쳐 득점하는 형태입니다. 볼 시스템(5장)의 대표 적용 대상입니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>4/8은 두 공이 30°로 갈라지는 기준 두께입니다. 대각선으로 마주 본 배치에서 반 두께로 밀면 수구는 상단 5.9 → 우단 1.7 → 하단 5.2로 돌아 2적구에 닿습니다. 계산이 가장 단순한 기준형이라, 제각돌리기는 이 샷에서 출발합니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>4/8로 1쿠션 5.9</b> — 두께를 정확히 반으로. 1쿠션 착점을 확인합니다.</li><li><b>우단 1.7을 지난다</b> — 2적구(4.55, 3.50)와 부딪히지 않는지 봅니다.</li><li><b>하단 5.2에서 마무리</b> — 3쿠션 뒤 2적구로 이어지는지 확인합니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 4/8이 5/8로 두꺼워졌을 가능성. 고스트볼이 1적구를 절반 덮는지 다시 봅니다.</li><li><b>길 때</b> — 얇게 맞았습니다. 두께를 반 칸 두껍게 잡으면 30°가 22°로 줄어 궤적이 짧아집니다.</li><li><b>키스 날 때</b> — 대각선 연장선 위에 공이 있는지 먼저 봅니다. 있으면 볼 시스템(S08)으로 바꿉니다.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="9" id="S08">
+  <div class="sh-head">
+    <div class="sid">S08</div>
+    <div><div class="nm">제각돌리기 · 볼 시스템</div><div class="sub">9장 · 제각돌리기 · DIAGONAL · 계산</div></div>
+  </div>
+  <canvas class="cv" data-shot="S08" aria-label="제각돌리기 · 볼 시스템 궤적 도해"></canvas>
+  <p class="cap">1적구수 3 · 3쿠션수 4 → 합 7 → 3/8 두께에 4팁(또는 4/8에 3팁).</p>
+  <div class="chips">
+    <span class="chip">두께 <b>3/8 · 얇게</b></span>
+    <span class="chip">당점 <b>오른 3팁</b></span>
+    <span class="chip">속도 <b>2.5~3레일</b></span>
+    <span class="chip hot">키스 <b>합이 같은 조합 중 얇은 쪽이 키스 회피에 유리</b></span>
+    <span class="chip">접점 분리각 <b>수구 25° · 1적구 64°</b></span>
+  </div>
+  <p class="desc">같은 형태를 볼 시스템으로 푸는 예입니다. 1적구수와 3쿠션수를 읽어 두께+팁 합을 정하고, 키스가 걱정되면 합을 지키며 두께를 얇게 바꿉니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>같은 형태를 볼 시스템으로 푸는 예입니다. 1적구수 3 · 3쿠션수 4 → 합 7. 3/8에 4팁(또는 4/8에 3팁)이 답이 됩니다. 두께를 얇게 가져가면 수구가 1적구 뒤로 덜 돌아 키스를 피할 여지가 생깁니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>합을 읽는다</b> — 1적구선에서 3, 3쿠션 눈금에서 4. 합은 7입니다.</li><li><b>조합을 고른다</b> — 3/8 · 4팁. 두께를 얇게 가져가는 쪽이 길목을 비킵니다.</li><li><b>도착을 확인한다</b> — 우단 1.9를 지나 하단 4.7로. 2적구(3.95, 3.55) 앞에서 끊기는지 봅니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 팁이 모자랍니다. 3/8·4팁에서 4/8·3팁으로 바꾸면 같은 합이면서 조금 길어집니다.</li><li><b>길 때</b> — 합이 맞는데 길면 기울기 보정을 확인합니다. 안쪽으로 기울었으면 +1, 바깥이면 −1.</li><li><b>키스 날 때</b> — 합을 유지한 채 두께만 얇게. 2/8·5팁까지 가면 키스는 피하지만 정확도가 떨어집니다.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="9" id="S09">
+  <div class="sh-head">
+    <div class="sid">S09</div>
+    <div><div class="nm">세워치기(길게치기) 기본형</div><div class="sub">9장 · 세워치기 · LONG ANGLE · 기본</div></div>
+  </div>
+  <canvas class="cv" data-shot="S09" aria-label="세워치기(길게치기) 기본형 궤적 도해"></canvas>
+  <p class="cap">세로 왕복 — 상단 → 하단 → 상단. 두께가 두꺼워 수구가 1적구를 따라 앞으로만 간다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>6/8 · 두껍게</b></span>
+    <span class="chip">당점 <b>무회전~오른 1팁</b></span>
+    <span class="chip">속도 <b>2.5레일</b></span>
+    <span class="chip hot">키스 <b>정면에 가까운 두께 — 1적구 뒤 공 절대 주의</b></span>
+    <span class="chip">접점 분리각 <b>수구 11° · 1적구 25°</b></span>
+  </div>
+  <p class="desc">회전을 거의 주지 않고 각도만으로 세로로 길게 보내는 샷입니다. 두껍게(6/8) 맞혀 수구가 거의 곧게 나가 위아래로 길게 다니며 쿠션을 셉니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>6/8은 1적구를 15°로만 갈라지게 하는 두꺼운 두께입니다. 수구가 1적구를 거의 밀고 가므로 세로 왕복이 만들어집니다. 상단 4.7 → 하단 5.4 → 상단 6.1. 회전을 거의 주지 않고 각도만으로 길게 보내는 샷입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>무회전으로 세로 왕복</b> — 6/8, 2.5레일. 상단 4.7과 하단 5.4가 나오는지 봅니다.</li><li><b>두께를 굳힌다</b> — 6/8은 조금만 얇아져도 각이 크게 바뀝니다. 고스트볼이 1적구를 3/4 덮는지 확인합니다.</li><li><b>2적구로 마무리</b> — 3쿠션 6.1 뒤 2적구(6.22, 0.86)로 이어지는지 봅니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 두께가 얇아졌습니다. 6/8을 유지하고 힘을 조금 올립니다.</li><li><b>길 때</b> — 1적구 뒤 공에 부딪혔는지 확인. 정면에 가까운 두께는 키스에 가장 취약합니다.</li><li><b>키스 날 때</b> — 이 샷의 최대 위험입니다. 1적구 뒤에 공이 있으면 두께를 5/8로 줄이거나 샷을 바꾸십시오.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="9" id="S10">
+  <div class="sh-head">
+    <div class="sid">S10</div>
+    <div><div class="nm">세워치기 · 회전 응용</div><div class="sub">9장 · 세워치기 · LONG ANGLE · 응용</div></div>
+  </div>
+  <canvas class="cv" data-shot="S10" aria-label="세워치기 · 회전 응용 궤적 도해"></canvas>
+  <p class="cap">회전으로 1쿠션 착점이 오른쪽으로 밀리고, 도착도 우단으로 옮겨 간다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>6/8 고정</b></span>
+    <span class="chip">당점 <b>오른 1~2팁</b></span>
+    <span class="chip">속도 <b>2.5레일</b></span>
+    <span class="chip hot">키스 <b>회전이 얹히면 스쿼트로 두께가 살짝 얇아진다 — 반 칸 보정</b></span>
+    <span class="chip">접점 분리각 <b>수구 8° · 1적구 22°</b></span>
+  </div>
+  <p class="desc">세워치기에 오른쪽 회전을 한 팁 얹으면 도착점이 오른쪽으로 옮겨 갑니다. 2적구가 오른쪽에 있을 때 두께를 그대로 두고 회전만으로 방향을 고칩니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>6/8 고정에서 회전만 1~2팁 얹은 샷입니다. 회전이 얹히면 스쿼트 때문에 두께가 살짝 얇아진 것처럼 되어, 1쿠션 착점이 4.7에서 5.4로 오른쪽으로 밀리고 도착도 우단으로 옮겨 갑니다. 2적구가 오른쪽에 있을 때 두께를 건드리지 않고 방향만 고치는 방법입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>무회전으로 기준</b> — 6/8, 2.5레일. 1쿠션 4.7을 확인합니다.</li><li><b>1팁을 얹는다</b> — 같은 두께로 1시. 착점이 얼마나 오른쪽으로 밀리는지 봅니다.</li><li><b>2팁으로 2적구</b> — 우단 2.15를 지나 2적구(7.65, 1.40)로 이어지는지 확인합니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 회전이 모자라 스쿼트가 덜 생겼습니다. 팁을 반 개 더.</li><li><b>길 때</b> — 두께가 실제로 얇아졌을 수 있습니다. 회전을 주면 두께를 반 칸 두껍게 보정하십시오.</li><li><b>키스 날 때</b> — 회전으로 궤적이 오른쪽으로 밀리면 지나가던 공이 길목에 들어올 수 있습니다. 밀리기 전후를 모두 그려 봅니다.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="9" id="S11">
+  <div class="sh-head">
+    <div class="sid">S11</div>
+    <div><div class="nm">대회전</div><div class="sub">9장 · 대회전 · GRAND ROTATION</div></div>
+  </div>
+  <canvas class="cv" data-shot="S11" aria-label="대회전 궤적 도해"></canvas>
+  <p class="cap">상단 → 우단 → 하단 → 좌단 → 상단 — 쿠션 다섯 번, 대를 한 바퀴.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>3/8</b></span>
+    <span class="chip">당점 <b>오른 3팁(최대)</b></span>
+    <span class="chip">속도 <b>3.5~4레일 · 넉넉히</b></span>
+    <span class="chip hot">키스 <b>중앙 공 — 도는 길목에 공 하나만 있어도 키스</b></span>
+    <span class="chip">접점 분리각 <b>수구 29° · 1적구 68°</b></span>
+  </div>
+  <p class="desc">수구가 쿠션을 넷 이상 거치며 대를 크게 한 바퀴 도는 형태입니다. 힘으로 돌리는 것이 아니라 진입각을 넓게 만들어 두고 회전이 쿠션마다 얹혀 돌게 하는 샷입니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>3/8에 오른 3팁, 3.5~4레일. 쿠션을 다섯 번 거치며 대를 한 바퀴 도는 형태입니다. 힘으로 돌리는 것이 아니라, 진입각을 넓게 만들어 두고 회전이 쿠션마다 얹혀 돌게 합니다. 상단 6.7 → 우단 0.8 → 하단 3.0 → 좌단 2.1 → 상단 3.4.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>3팁으로 크게 진입</b> — 쿠션에 닿을 때 각이 넓어야 오래 돕니다. 힘은 3.5~4레일.</li><li><b>쿠션마다 각을 센다</b> — 1·2·3쿠션 착점을 눈으로 확인하며 돌립니다. 네 번째부터는 회전이 줄어 각이 짧아집니다.</li><li><b>2적구 앞에서 끊는다</b> — 마지막 쿠션 뒤 2적구(4.10, 0.55)로 이어지는지 봅니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 힘이 부족하거나 진입각이 좁습니다. 힘을 올리기 전에 겨냥을 넓게 잡으십시오.</li><li><b>길 때</b> — 회전이 과해 대를 넘어갑니다. 2팁으로 줄이고 힘을 유지합니다.</li><li><b>키스 날 때</b> — 도는 길목에 공 하나만 있어도 궤적이 무너집니다. 키스 확인이 이 샷의 첫 단계입니다.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="10" id="S12">
+  <div class="sh-head">
+    <div class="sid">S12</div>
+    <div><div class="nm">비껴치기 · 장축</div><div class="sub">10장 · 비껴치기 · BIAS ANGLE · 장쿠션</div></div>
+  </div>
+  <canvas class="cv" data-shot="S12" aria-label="비껴치기 · 장축 궤적 도해"></canvas>
+  <p class="cap">1적구를 맞고 왼쪽 아래로 꺾여 하단 → 좌단 → 상단으로 되받아친다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>2/8 · 얇게</b></span>
+    <span class="chip">당점 <b>오른 2팁</b></span>
+    <span class="chip">속도 <b>2.5~3레일</b></span>
+    <span class="chip hot">키스 <b>꺾여 나가는 길목 확인 — 되받아치는 각이 무심하다</b></span>
+    <span class="chip">접점 분리각 <b>수구 22° · 1적구 71°</b></span>
+  </div>
+  <p class="desc">수구가 1적구를 맞고 온 방향의 반대쪽으로 크게 꺾여 되받아치는 샷입니다. 장축을 따라 꺾어 나가는 형태부터 익힙니다. 얇게 맞혀야 꺾임이 살아납니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>2/8로 얇게 맞혀 수구가 온 방향의 반대쪽으로 크게 꺾이는 샷입니다. 1적구는 오른쪽 위로 살짝 나가고, 수구는 왼쪽 아래로 꺾여 하단 1.3 → 좌단 3.2 → 상단 5.3으로 되받아칩니다. 꺾임은 두께에서 나옵니다 — 두꺼우면 꺾이지 않습니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>2/8로 꺾임을 확인</b> — 1적구를 얇게 스치고 수구가 되받아치는지 봅니다.</li><li><b>하단 1.3을 겨눈다</b> — 2팁, 2.5~3레일. 첫 착점이 이 샷의 성패입니다.</li><li><b>상단 5.3에서 2적구</b> — 2적구(6.10, 0.60)로 이어지는지 확인합니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 두께가 두꺼워 꺾임이 죽었습니다. 더 얇게, 또는 회전을 줄여 되받아치는 각을 살립니다.</li><li><b>길 때</b> — 꺾인 뒤 힘이 남아 코너로 흐릅니다. 힘을 2.5레일로 낮추십시오.</li><li><b>키스 날 때</b> — 되받아치는 길목을 먼저 그려 봅니다. 꺾이는 각이 무심해서 예측이 어렵습니다.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="10" id="S13">
+  <div class="sh-head">
+    <div class="sid">S13</div>
+    <div><div class="nm">비껴치기 · 단축</div><div class="sub">10장 · 비껴치기 · BIAS ANGLE · 단쿠션</div></div>
+  </div>
+  <canvas class="cv" data-shot="S13" aria-label="비껴치기 · 단축 궤적 도해"></canvas>
+  <p class="cap">맞고 오른쪽으로 길게 꺾여 우단 → 하단 → 좌단, 그 길로 2적구.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>2/8 · 얇게</b></span>
+    <span class="chip">당점 <b>오른 1팁</b></span>
+    <span class="chip">속도 <b>2.5레일</b></span>
+    <span class="chip hot">키스 <b>짧은 거리라 힘이 세면 코너 빨림 — 낮춰 칠 것</b></span>
+    <span class="chip">접점 분리각 <b>수구 32° · 1적구 81°</b></span>
+  </div>
+  <p class="desc">단쿠션 쪽으로 꺾어 나가는 비껴치기입니다. 장축형보다 꺾임이 커 도착점 예측이 어렵습니다. 힘을 2.5레일로 낮추면 꺾임이 안정됩니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>단쿠션 쪽으로 꺾어 나가는 비껴치기입니다. 장축형보다 꺾임이 커서 도착점 예측이 어렵습니다. 우단 3.9 → 하단 7.1 → 좌단 3.0 → 4.8. 힘을 2.5레일로 낮추면 꺾임이 안정됩니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>1팁으로 시작</b> — 2/8, 오른 1팁. 장축형보다 회전을 줄여야 꺾임이 살아납니다.</li><li><b>우단 3.9를 맞힌다</b> — 첫 착점. 여기가 틀리면 뒤는 전부 틀립니다.</li><li><b>좌단 3.0에서 마무리</b> — 2적구(5.05, 2.30)로 이어지는지 봅니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 힘이 세면 코너로 빨려 들어갑니다. 2.5레일을 지키고 겨냥을 반 포인트 안쪽으로.</li><li><b>길 때</b> — 두께가 얇아 각이 커졌습니다. 3/8로 반 칸 두껍게.</li><li><b>키스 날 때</b> — 짧은 거리라 키스보다 코너 빨림이 문제입니다. 첫 겨냥을 안쪽으로 잡으십시오.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="10" id="S14">
+  <div class="sh-head">
+    <div class="sid">S14</div>
+    <div><div class="nm">더블쿠션 기본형</div><div class="sub">10장 · 더블쿠션 · DOUBLE CUSHION · 기본</div></div>
+  </div>
+  <canvas class="cv" data-shot="S14" aria-label="더블쿠션 기본형 궤적 도해"></canvas>
+  <p class="cap">상단 → 좌단을 연달아 맞고 하단으로 — 두 쿠션이 한 호흡에 이어진다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>5/8</b></span>
+    <span class="chip">당점 <b>무회전</b></span>
+    <span class="chip">속도 <b>2.5레일</b></span>
+    <span class="chip hot">키스 <b>두 쿠션 사이가 좁아 공 하나로도 경로가 막힌다</b></span>
+    <span class="chip">접점 분리각 <b>수구 62° · 1적구 84°</b></span>
+  </div>
+  <p class="desc">수구가 두 쿠션을 짧은 간격으로 연달아 맞혀 방향을 바꾸는 샷입니다. 첫 두 쿠션이 빠를수록 회전이 덜 상해 계산이 잘 맞습니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>5/8에 무회전. 두 쿠션을 짧은 간격으로 연달아 맞혀 방향을 바꿉니다. 상단 1.8 → 좌단 3.3 → 하단 0.4. 첫 두 쿠션이 빠를수록 회전이 덜 상해 계산이 잘 맞습니다. 회전을 빼는 것이 이 샷의 정확도입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>무회전으로 두 쿠션</b> — 5/8, 12시, 2.5레일. 상단 1.8과 좌단 3.3을 봅니다.</li><li><b>두 쿠션 간격을 좁힌다</b> — 첫 쿠션에 가깝게 붙일수록 회전 손실이 적습니다.</li><li><b>하단 0.4에서 2적구</b> — 2적구(0.90, 3.30)로 이어지는지 확인합니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 두 쿠션 사이에서 회전이 먹었습니다. 힘을 조금 올리고 두께를 반 칸 두껍게.</li><li><b>길 때</b> — 회전이 섞였습니다. 당점을 12시로 정확히 잡으십시오.</li><li><b>키스 날 때</b> — 두 쿠션 사이가 좁아 공 하나로도 막힙니다. 첫 쿠션 겨냥을 바꿔 우회하십시오.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="10" id="S15">
+  <div class="sh-head">
+    <div class="sid">S15</div>
+    <div><div class="nm">더블쿠션 · 코너 빠져나오기</div><div class="sub">10장 · 더블쿠션 · DOUBLE CUSHION · 응용</div></div>
+  </div>
+  <canvas class="cv" data-shot="S15" aria-label="더블쿠션 · 코너 빠져나오기 궤적 도해"></canvas>
+  <p class="cap">상단 → 좌단 두 쿠션으로 방향을 바꿔 코너를 빠져 나온다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>4/8</b></span>
+    <span class="chip">당점 <b>무회전</b></span>
+    <span class="chip">속도 <b>2.5레일</b></span>
+    <span class="chip hot">키스 <b>코너 빨림 — 첫 겨냥을 반 포인트 안쪽으로</b></span>
+    <span class="chip">접점 분리각 <b>수구 54° · 1적구 84°</b></span>
+  </div>
+  <p class="desc">수구가 코너에 갇혔을 때 두 쿠션을 연달아 맞아 코너를 빠져 나오는 응용입니다. 빠져 나온 뒤 2적구를 맞히는 것까지가 한 세트입니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>코너에 갇혔을 때 두 쿠션으로 빠져나오는 응용입니다. 4/8, 무회전. 상단 0.3 → 좌단 0.8 → 하단 1.1로 짧게 돌아 코너를 벗어납니다. 빠져나온 뒤 2적구를 맞히는 것까지가 한 세트입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>4/8로 코너를 벗어난다</b> — 수구가 쿠션에 붙어 있으므로 큐를 얕게 들고 짧게 칩니다.</li><li><b>첫 겨냥을 반 포인트 안쪽</b> — 코너는 공을 삼킵니다. 안쪽으로 잡아야 빠져나옵니다.</li><li><b>2적구로 마무리</b> — 1.1 하단 뒤 2적구(1.45, 3.25)로.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 코너에 빨려 들어갔습니다. 첫 겨냥을 더 안쪽으로.</li><li><b>길 때</b> — 힘이 세서 쿠션을 크게 떠났습니다. 힘을 2레일로 낮춥니다.</li><li><b>키스 날 때</b> — 코너에서 빠져나오는 길에 다른 공이 있으면 이 샷은 불가능합니다. 수비로 바꾸십시오.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="10" id="S16">
+  <div class="sh-head">
+    <div class="sid">S16</div>
+    <div><div class="nm">더블레일(장단장)</div><div class="sub">10장 · 더블레일 · DOUBLE RAIL · 장단장</div></div>
+  </div>
+  <canvas class="cv" data-shot="S16" aria-label="더블레일(장단장) 궤적 도해"></canvas>
+  <p class="cap">장 → 단 → 장 — 오른쪽 코너를 돌며 되돌아온다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>3/8</b></span>
+    <span class="chip">당점 <b>무회전</b></span>
+    <span class="chip">속도 <b>2레일 · 부드럽게</b></span>
+    <span class="chip hot">키스 <b>되돌아오는 자리에 1적구가 있으면 키스 — 순서 미리 보기</b></span>
+    <span class="chip">접점 분리각 <b>수구 51° · 1적구 90°</b></span>
+  </div>
+  <p class="desc">수구가 장쿠션 → 단쿠션 → 장쿠션 순으로 맞으며 되돌아오는 형태입니다. 되돌아오는 거리가 짧아 힘 조절이 관건이고, 무회전이 가장 예측이 쉽습니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>장쿠션 → 단쿠션 → 장쿠션으로 되돌아오는 더블레일입니다. 3/8, 무회전, 2레일. 상단 7.4 → 우단 2.2 → 하단 7.5. 되돌아오는 거리가 짧아 힘 조절이 전부이고, 무회전이 가장 예측이 쉽습니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>2레일로 부드럽게</b> — 힘이 세면 되돌아오는 자리를 지나칩니다. 가볍게.</li><li><b>장단장 순서를 확인</b> — 수구가 어느 쿠션을 먼저 맞는지부터 봅니다.</li><li><b>하단 7.5에서 2적구</b> — 2적구(7.20, 3.20)로 이어지는지 확인합니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 힘이 부족합니다. 2레일을 2.5로.</li><li><b>길 때</b> — 되돌아오는 거리가 길어졌습니다. 힘을 낮추고 두께를 반 칸 얇게.</li><li><b>키스 날 때</b> — 되돌아오는 자리에 1적구가 있으면 키스입니다. 순서를 미리 그려 보십시오.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="11" id="S17">
+  <div class="sh-head">
+    <div class="sid">S17</div>
+    <div><div class="nm">리버스(되돌아오기)</div><div class="sub">11장 · 리버스 · REVERSE END · 장단</div></div>
+  </div>
+  <canvas class="cv" data-shot="S17" aria-label="리버스(되돌아오기) 궤적 도해"></canvas>
+  <p class="cap">상단 → 우단 → 하단 → 좌단 — 대각선으로 끝까지 되돌아온다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>2/8 · 얇게</b></span>
+    <span class="chip">당점 <b>오른 2팁</b></span>
+    <span class="chip">속도 <b>3레일</b></span>
+    <span class="chip hot">키스 <b>되돌아오는 대각선 길목 — 중간 공 확인</b></span>
+    <span class="chip">접점 분리각 <b>수구 14° · 1적구 63°</b></span>
+  </div>
+  <p class="desc">장쿠션과 단쿠션을 맞고 반대편 끝까지 되돌아 오는 형태입니다. 되돌아오는 거리가 긴 더블레일의 확장형으로, 힘이 빠지면 도착점이 크게 짧아집니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>2/8, 오른 2팁, 3레일. 장쿠션과 단쿠션을 맞고 대각선 끝까지 되돌아오는 리버스입니다. 상단 7.7 → 우단 0.3 → 하단 3.3 → 좌단 1.4. 되돌아오는 거리가 길어 힘이 빠지면 도착점이 크게 짧아집니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>3레일로 길게</b> — 힘이 이 샷의 절반입니다. 3레일을 지키십시오.</li><li><b>상단 7.7을 맞힌다</b> — 첫 착점이 코너에 가깝습니다. 반 포인트 안쪽으로 잡습니다.</li><li><b>좌단 1.4에서 2적구</b> — 2적구(0.85, 0.60)로 이어지는지 봅니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 힘이 빠졌습니다. 3레일을 유지하고 회전을 반 개 더.</li><li><b>길 때</b> — 코너를 넘어갑니다. 겨냥을 안쪽으로, 힘은 그대로.</li><li><b>키스 날 때</b> — 되돌아오는 대각선 길목의 공을 확인합니다. 중간에 하나만 있어도 끊깁니다.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="11" id="S18">
+  <div class="sh-head">
+    <div class="sid">S18</div>
+    <div><div class="nm">횡단샷(지그재그)</div><div class="sub">11장 · 횡단샷 · CROSS TABLE · 와리기리</div></div>
+  </div>
+  <canvas class="cv" data-shot="S18" aria-label="횡단샷(지그재그) 궤적 도해"></canvas>
+  <p class="cap">좌단 → 우단 → 하단 — 대를 가로지르는 지그재그.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>3/8</b></span>
+    <span class="chip">당점 <b>오른 1팁</b></span>
+    <span class="chip">속도 <b>2.5~3레일</b></span>
+    <span class="chip hot">키스 <b>단쿠션 근처 공 — 지그재그 길목을 먼저 그려 볼 것</b></span>
+    <span class="chip">접점 분리각 <b>수구 38° · 1적구 77°</b></span>
+  </div>
+  <p class="desc">수구가 대를 가로지르며 좌우 단쿠션을 번갈아 맞는 형태입니다. 쿠션을 맞힐 때마다 각이 누적되므로, 첫 겨냥을 평행선에 가깝게 잡는 것이 요령입니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>3/8, 오른 1팁. 대를 가로지르며 좌우 단쿠션을 번갈아 맞는 횡단샷입니다. 좌단 0 → 우단 8.0 → 하단 5.6. 쿠션을 맞힐 때마다 각이 누적되므로, 첫 겨냥을 평행선에 가깝게 잡는 것이 요령입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>평행선에 가깝게</b> — 첫 겨냥이 기울면 뒤에서 각이 누적되어 무너집니다.</li><li><b>좌단 0에서 우단으로</b> — 단쿠션을 정확히 맞히는지 봅니다.</li><li><b>하단 5.6에서 2적구</b> — 2적구(4.90, 3.60)로 이어지는지 확인합니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 각이 일찍 누적되었습니다. 첫 겨냥을 더 평행하게.</li><li><b>길 때</b> — 회전이 과합니다. 1팁을 유지하고 힘을 낮춥니다.</li><li><b>키스 날 때</b> — 단쿠션 근처의 공이 지그재그 길목을 막습니다. 먼저 그려 보십시오.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="11" id="S19">
+  <div class="sh-head">
+    <div class="sid">S19</div>
+    <div><div class="nm">걸어치기(1뱅크 바깥)</div><div class="sub">11장 · 걸어치기 · ONE BANK · OUTSIDE</div></div>
+  </div>
+  <canvas class="cv" data-shot="S19" aria-label="걸어치기(1뱅크 바깥) 궤적 도해"></canvas>
+  <p class="cap">쿠션을 먼저 맞아 붙은 1적구의 바깥면으로 걸어 들어간 뒤 하단 → 우단 → 상단.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>4/8</b></span>
+    <span class="chip">당점 <b>무회전~오른 1팁</b></span>
+    <span class="chip">속도 <b>2.5레일 · 부드럽게</b></span>
+    <span class="chip hot">키스 <b>쿠션에 붙은 공 — 미스(삑사리)와 쿠션 맞기 전 키스 주의</b></span>
+    <span class="chip">접점 분리각 <b>수구 47° · 1적구 78°</b></span>
+  </div>
+  <p class="desc">쿠션에 붙은 1적구를 정면으로 겨누지 않고, 쿠션을 먼저 맞춰 공의 바깥쪽으로 걸어 들어가듯 맞히는 샷입니다. 쿠션을 먼저 맞히므로 첫 겨냥이 전부입니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>쿠션을 먼저 맞히고 반사된 선이 1적구의 바깥면을 스치는 걸어치기입니다. 4/8, 무회전~1팁, 2.5레일. 상단 5.2 → 하단 7.1 → 우단 1.0 → 상단 7.7. 쿠션을 먼저 맞히므로 첫 겨냥이 전부입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>첫 겨냥을 정확히</b> — 쿠션에 닿는 점이 반 포인트만 틀려도 1적구를 지나칩니다.</li><li><b>부드럽게 — 미스 방지</b> — 쿠션에 붙은 공을 다루므로 큐를 얕게 들고 짧게 칩니다.</li><li><b>2적구로 마무리</b> — 우단 1.0 뒤 상단으로 올라 2적구(7.45, 0.81)로.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 첫 쿠션에서 각이 죽었습니다. 힘을 조금 올리고 겨냥을 살짝 넓게.</li><li><b>길 때</b> — 1적구를 지나쳤습니다. 두께를 반 칸 두껍게 잡습니다.</li><li><b>키스 날 때</b> — 쿠션에 붙은 공이라 키스와 미스가 함께 옵니다. 실전에서는 같은 모양의 안전한 대안을 먼저 찾으십시오.</li></ul></details>
+</article>
+
+<article class="shot" data-ch="11" id="S20">
+  <div class="sh-head">
+    <div class="sid">S20</div>
+    <div><div class="nm">티키샷(코너 틈새)</div><div class="sub">11장 · 티키샷 · TICKY · CORNER</div></div>
+  </div>
+  <canvas class="cv" data-shot="S20" aria-label="티키샷(코너 틈새) 궤적 도해"></canvas>
+  <p class="cap">1적구를 스치듯 맞고 하단 모서리 → 우단 → 상단으로 짧게 돌려 득점한다.</p>
+  <div class="chips">
+    <span class="chip">두께 <b>2/8 · 얇게</b></span>
+    <span class="chip">당점 <b>무회전</b></span>
+    <span class="chip">속도 <b>2레일 · 아주 부드럽게</b></span>
+    <span class="chip hot">키스 <b>코너 모서리는 공을 삼킨다 — 두께 반 칸이 전부</b></span>
+    <span class="chip">접점 분리각 <b>수구 36° · 1적구 85°</b></span>
+  </div>
+  <p class="desc">코너 쪽 쿠션 틈으로 공을 짧게 보내 틱 하고 맞춰 방향을 바꾸는 섬세한 원쿠션 계열 샷입니다. 힘이 아니라 겨냥의 정밀함으로 푸는 샷이라 속도를 낮추는 것이 원칙입니다.</p>
+  <details><summary>왜 이 두께·회전인가</summary><p>2/8, 무회전, 2레일. 코너 쪽 쿠션 틈으로 공을 짧게 보내 틱 하고 방향을 바꾸는 섬세한 샷입니다. 하단 6.9 → 우단 3.3 → 상단 3.0. 힘이 아니라 겨냥의 정밀함으로 푸는 샷이라 속도를 낮추는 것이 원칙입니다.</p></details>
+  <details><summary>연습 순서 — 이렇게 세 단계로</summary><ol><li><b>두께 반 칸이 전부</b> — 2/8에서 조금만 두꺼워져도 코너 모서리에 걸립니다.</li><li><b>2레일로 아주 부드럽게</b> — 힘이 세면 코너가 공을 삼킵니다.</li><li><b>상단 3.0에서 2적구</b> — 2적구(2.30, 0.55)로 이어지는지 확인합니다.</li></ol></details>
+  <details><summary>실패했을 때 — 어디를 먼저 고치는가</summary><ul><li><b>짧을 때</b> — 코너에 걸렸습니다. 겨냥을 반 포인트 바깥으로.</li><li><b>길 때</b> — 모서리를 넘겨 나갔습니다. 두께를 반 칸 얇게, 힘은 그대로.</li><li><b>키스 날 때</b> — 코너 모서리는 공을 삼킵니다. 틈이 좁으면 이 샷을 포기하고 수비로 가십시오.</li></ul></details>
+</article>
+
+<div class="note">
+  <span class="t">도감을 쓰는 법</span>
+  같은 샷을 같은 조건으로 반복하는 것이 실력이 되는 가장 짧은 길입니다. 샷마다
+  <b>두께 · 당점 · 속도</b>를 소리 내어 말하고 치십시오 — 말하지 못하면 아직 세팅이
+  정해지지 않은 것입니다.
+</div>
+
+<p class="btns"><a class="btna" href="../ch14/">다음 — 14장 실전 핸드북 ›</a></p>
+
+<footer>
+  <b>『그림과 QR로 끝내는 3쿠션 시스템』</b> · 김용조 지음 · 퍼플(PubPle)<br>
+  스마트폰 뷰어 · 책과 화면의 눈금과 숫자는 같습니다.<br>
+  © 2026 김용조. 이 페이지의 문장과 그림의 저작권은 저자에게 있습니다.
+</footer>
+</main>
+<script>
+const TBL = {
+  render(cv, draw, opt){
+    opt = opt || {};
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    let W = cv.clientWidth || cv.parentNode.clientWidth || 320;
+    if (W < 200) W = 320;
+    const padL = 30, padR = 30, padT = 20, padB = opt.padB || 34;
+    const fw = W - padL - padR;
+    const fh = fw / 2;
+    const H = Math.round(padT + padB + fh + 16);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.height = H + 'px';
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const ox = padL, oy = padT + 8;
+    const s = fw / 8;
+    const X = u => ox + u * s, Y = v => oy + v * s;
+
+    // 나무 테두리 · 펠트
+    g.fillStyle = '#7c5330';
+    this._rr(g, ox - 9, oy - 9, fw + 18, fh + 18, 5); g.fill();
+    g.fillStyle = '#16664b';
+    g.fillRect(ox, oy, fw, fh);
+    g.strokeStyle = 'rgba(255,255,255,.20)'; g.lineWidth = 1;
+    g.strokeRect(ox + .5, oy + .5, fw - 1, fh - 1);
+    // 다이아몬드
+    g.fillStyle = '#efe0b4';
+    const d = (x, y) => { g.beginPath(); g.arc(x, y, 1.9, 0, 7); g.fill(); };
+    for (let i = 1; i < 8; i++) { d(X(i), oy - 4.5); d(X(i), oy + fh + 4.5); }
+    for (let j = 1; j < 4; j++) { d(ox - 4.5, Y(j)); d(ox + fw + 4.5, Y(j)); }
+    const t = {g, X, Y, s, ox, oy, fw, fh, W, H};
+    draw(t);
+    return t;
+  },
+  _rr(g, x, y, w, h, r){
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r); g.closePath();
+  },
+  poly(t, pts, o){
+    o = o || {};
+    const g = t.g; g.save();
+    g.strokeStyle = o.color || '#f8d98a';
+    g.lineWidth = o.w || 2.6; g.lineJoin = 'round'; g.lineCap = 'round';
+    if (o.dash) g.setLineDash(o.dash);
+    if (o.glow) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 3; }
+    g.beginPath();
+    pts.forEach((p, i) => i ? g.lineTo(t.X(p[0]), t.Y(p[1]))
+                            : g.moveTo(t.X(p[0]), t.Y(p[1])));
+    g.stroke(); g.restore();
+  },
+  dot(t, p, color, r){
+    const g = t.g; g.save(); g.fillStyle = color || '#fff';
+    g.beginPath(); g.arc(t.X(p[0]), t.Y(p[1]), r || 3.1, 0, 7); g.fill(); g.restore();
+  },
+  ring(t, p, color, r){
+    const g = t.g; g.save(); g.strokeStyle = color || '#ffd36b'; g.lineWidth = 2.4;
+    g.beginPath(); g.arc(t.X(p[0]), t.Y(p[1]), r || 8, 0, 7); g.stroke(); g.restore();
+  },
+  ball(t, p, kind, label){
+    const g = t.g, R = 0.274 * t.s;
+    const x = t.X(p[0]), y = t.Y(p[1]);
+    g.save();
+    if (kind === 'ghost') {
+      g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.6;
+      g.setLineDash([3, 2.4]); g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke();
+    } else if (kind === 'cue') {
+      g.fillStyle = '#fdfdf6'; g.strokeStyle = '#8a8a7a'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+    } else if (kind === 'obj2') {
+      g.fillStyle = '#f3d24f'; g.strokeStyle = '#7d6413'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+      g.strokeStyle = '#ffef9e'; g.lineWidth = 2;
+      g.beginPath(); g.arc(x, y, R + 2.6, 0, 7); g.stroke();
+    } else {
+      g.fillStyle = '#dd4a2b'; g.strokeStyle = '#7d2a17'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke();
+    }
+    if (label) {
+      g.fillStyle = (kind === 'cue') ? '#3b3b30' : '#7a1a09';
+      g.font = 'bold ' + Math.max(9, R * 0.95) + 'px system-ui,sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, x, y + .5);
+    }
+    g.restore();
+  },
+  label(t, p, txt, o){
+    o = o || {};
+    const g = t.g; g.save();
+    g.font = (o.bold === false ? '' : 'bold ') + (o.size || 11) + 'px system-ui,sans-serif';
+    g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
+    let x = t.X(p[0]) + (o.dx || 0), y = t.Y(p[1]) + (o.dy || 0);
+    const w = g.measureText(txt).width;
+    if (o.box) {
+      g.fillStyle = o.box; const pw = w + 9, ph = (o.size || 11) + 8;
+      const bx = g.textAlign === 'center' ? x - pw / 2 : (g.textAlign === 'right' ? x - pw : x);
+      this._rr(g, bx, y - ph / 2, pw, ph, 4); g.fill();
+    }
+    g.fillStyle = o.color || '#fff';
+    g.fillText(txt, x, y);
+    g.restore();
+  },
+  // 오른쪽 좌표(u,v)에 이름표 — 가장 가까운 쿠션 안쪽으로 밀어 붙인다
+  tag(t, p, txt, color){
+    const g = t.g;
+    let x = t.X(p[0]), y = t.Y(p[1]);
+    const d = 0.274 * t.s + 12;
+    if (p[1] < 0.55) y += d; else if (p[1] > 3.45) y -= d;
+    else if (p[1] >= 2) y += d; else y -= d;
+    x = Math.min(Math.max(x, t.ox + 10), t.ox + t.fw - 10);
+    y = Math.min(Math.max(y, t.oy + 10), t.oy + t.fh - 8);
+    g.save();
+    g.font = 'bold 10.5px system-ui,sans-serif'; g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineWidth = 3; g.strokeStyle = 'rgba(10,50,35,.85)';
+    g.strokeText(txt, x, y);
+    g.fillStyle = color || '#fff8dc'; g.fillText(txt, x, y);
+    g.restore();
+  }
+};
+
+const SHOTS = [{"sid":"S01","ch":8,"group":"앞돌리기","name":"앞돌리기 기본형","sub":"INSIDE ANGLE · 기본","desc":"1적구를 맞은 수구가 그 공의 앞쪽(진행 방향)으로 돌아 쿠션 세 개를 거쳐 2적구로 갑니다. 두께는 얇게(2/8), 회전은 오른쪽 2팁이 기본입니다.","thick":"2/8 · 얇게","tip":"오른 2팁(약 2시)","speed":"2.5~3레일","kiss":"1적구 뒤쪽 공 — 얇게 맞아 수구가 뒤로 젖혀지며 키스 나기 쉽다","caption":"수구가 1적구의 앞쪽을 스쳐 상단 → 우단 → 하단. 3쿠션 뒤 2적구로 이어진다.","cue":[0.6,2.7],"obj1":[2.65,2.42],"obj2":[5.75,3.46],"ghost":[2.172,2.151],"oline":[[2.65,2.42],[3.87,3.106]],"paths":[[[0.6,2.7],[2.172,2.151],[4.769,0.0],[8.0,2.677],[6.404,4.0]]],"cut":20,"sep":69,"why":"2/8은 1적구를 수구선에서 49° 갈라지게 합니다. 수구는 오른 2팁의 팔로우를 타고 접점에서 20° 더 꺾여 상단 1쿠션 4.8에 닿습니다. 두껍게 잡으면 1적구에 밀려 올라가지 못합니다.","steps":[["무회전으로 두께만 확인한다","당점 12시로 세 번. 1적구가 49°로 나가는지, 수구가 얼마나 꺾이는지 봅니다."],["2팁을 얹어 1쿠션 4.8을 맞힌다","같은 두께에서 당점만 2시로. 1쿠션 착점이 4.8 근처면 회전량이 맞은 것입니다."],["3쿠션 6.4에서 2적구로","3쿠션 6.4를 지나 2적구(5.75, 3.46)로 이어지는지 확인합니다. 여기서 짧으면 다음 샷에서 팁을 반 개 더 얹습니다."]],"fixes":[["짧을 때","1쿠션 착점이 4.8보다 오른쪽이면 회전이 모자란 것입니다. 두께는 그대로 두고 팁을 반 개 더 얹으십시오."],["길 때","왼쪽으로 지나가면 팁을 반 개 줄입니다. 힘을 낮추면 쿠션에서 각이 오히려 길어집니다."],["키스 날 때","1적구 뒤쪽에 공이 있으면 이 샷은 버리십시오. 2/8에서 더 얇게 가면 두께가 무너지고, 두껍게 가면 키스가 확실해집니다."]]},{"sid":"S02","ch":8,"group":"앞돌리기","name":"앞돌리기 · 회전으로 길게","sub":"INSIDE ANGLE · 응용","desc":"같은 배치에서 회전을 더 얹으면 쿠션을 도는 각이 커져 도착점이 길어집니다. 짧게 들어올 때는 회전을 한 팁씩 더하는 것이 두께를 바꾸는 것보다 안전합니다.","thick":"2/8 · 얇게","tip":"오른 3팁","speed":"3레일","kiss":"길어질수록 코너 사이 — 2적구 코너 빨림 주의","caption":"회전이 얹혀 1쿠션 겨냥이 왼쪽으로 밀리고, 도착도 왼쪽으로 멀어진다.","cue":[0.6,2.5],"obj1":[2.45,2.32],"obj2":[4.61,3.52],"ghost":[1.977,2.044],"oline":[[2.45,2.32],[3.659,3.025]],"paths":[[[0.6,2.5],[1.977,2.044],[4.924,0.0],[8.0,2.133],[5.308,4.0]]],"cut":16,"sep":65,"why":"S01과 같은 배치에서 회전만 3팁으로 올린 샷입니다. 팔로우가 세지면 접점에서 수구가 접선보다 더 앞으로 나가므로, 1쿠션 착점이 4.9로 밀리고 3쿠션도 왼쪽으로 길어집니다. 회전은 ‘각을 늘리는 장치’라는 것을 눈으로 확인하는 샷입니다.","steps":[["2팁으로 한 번, 3팁으로 한 번","두께 2/8과 힘 3레일을 고정하고 당점만 바꿉니다. 1쿠션 착점 차이를 적습니다."],["차이를 숫자로 남긴다","2팁과 3팁의 1쿠션 착점 차이가 곧 ‘1팁의 값’입니다. 내 대의 값으로 적어 둡니다."],["3쿠션 도착을 비교한다","3쿠션이 왼쪽으로 얼마나 밀리는지 봅니다. 2적구의 자리에 맞춰 팁을 고릅니다."]],"fixes":[["짧을 때","3팁인데도 1쿠션이 4.9보다 오른쪽이면 힘이 약한 것입니다. 힘을 3.5레일로 올리되, 스트로크는 그대로 짧게."],["길 때","코너 쪽으로 흐르면 2적구를 그대로 지나칩니다. 2팁으로 되돌리고 두께를 반 칸 두껍게 잡으십시오."],["키스 날 때","길어질수록 코너와 2적구 사이를 지납니다. 2적구 코너에 빨려 들어가는지 먼저 확인하십시오."]]},{"sid":"S03","ch":8,"group":"뒤돌리기","name":"뒤돌리기 기본형","sub":"OUTSIDE ANGLE · 기본","desc":"수구가 1적구를 맞고 그 공의 뒤쪽으로 돌아 나가 쿠션 세 개를 거쳐 득점하는 형태입니다. 앞돌리기와 짝을 이루는 3쿠션의 기본기입니다.","thick":"3/8","tip":"오른 2팁(약 2시)","speed":"2.5~3레일","kiss":"되돌아오는 길목에 공이 있으면 키스 — 미리 확인","caption":"수구가 1적구 뒤쪽으로 돌아 상단 → 좌단 → 하단으로 되돌아 나간다.","cue":[2.8,3.4],"obj1":[3.25,2.22],"obj2":[1.7,3.3],"ghost":[2.871,2.615],"oline":[[3.25,2.22],[4.219,1.21]],"paths":[[[2.8,3.4],[2.871,2.615],[1.225,0.0],[0.0,1.947],[1.292,4.0]]],"cut":37,"sep":76,"why":"3/8은 1적구를 41°로 갈라지게 하고, 수구는 오른 2팁으로 접점에서 14°만 꺾여 1적구의 뒤쪽으로 돌아 나갑니다. 상단 1.2 → 좌단 1.95 → 하단 1.29로 되돌아오는 형태입니다. 앞돌리기와 짝을 이루는 기본형입니다.","steps":[["두께 3/8을 굳힌다","수구를 같은 자리에 두고 3/8로 다섯 번. 1적구가 41°로 나가는 것을 확인합니다."],["1쿠션 1.2를 맞힌다","2팁을 얹어 상단 왼쪽 1.2 지점을 겨냥합니다. 여기가 이 샷의 기준점입니다."],["3쿠션 1.29에서 2적구로","하단 1.29를 지나 2적구(1.70, 3.30)로 이어지는지 봅니다."]],"fixes":[["짧을 때","1쿠션이 1.2보다 오른쪽이면 회전이 모자랍니다. 2팁을 유지하고 두께를 반 칸 얇게."],["길 때","왼쪽으로 넘어가면 팁을 줄입니다. 되돌아오는 길목에 공이 있으면 회전을 줄여 길이를 줄이는 것이 안전합니다."],["키스 날 때","되돌아오는 길목의 공을 먼저 봅니다. 있으면 두께를 2/8로 얇게 바꿔 궤적 전체를 오른쪽으로 밀어냅니다."]]},{"sid":"S04","ch":8,"group":"뒤돌리기","name":"뒤돌리기 · 회전의 경계","sub":"OUTSIDE ANGLE · 경계","desc":"회전을 주면 길어지는 각과 짧아지는 각이 있는데, 두 경계가 바뀌는 지점이 있습니다. 진입각이 좁아질수록 회전이 오히려 짧아지고, 그 경계 부근에서는 회전을 준 것과 뺀 것이 같은 곳에 옵니다. 헷갈릴 때는 무회전이 가장 안전합니다.","thick":"3/8 고정","tip":"무회전 ↔ 오른 2팁","speed":"2.5레일","kiss":"두께를 굳히고 회전만 바꿔 비교해 볼 것","caption":"회전을 뺀 것(점선)은 우단까지 길게 돌고, 회전(실선)은 2쿠션부터 짧아진다 — 진입각이 좁으면 회전이 반대로 듣는다.","cue":[4.0,3.2],"obj1":[4.14,1.14],"obj2":[5.55,3.05],"ghost":[3.841,1.599],"oline":[[4.14,1.14],[4.881,0.0]],"paths":[[[4.0,3.2],[3.841,1.599],[2.637,-0.0],[0.0,3.502],[0.375,4.0]],[[4.0,3.2],[3.841,1.599],[1.38,0.0],[0.0,0.897],[4.774,4.0]]],"cut":31,"sep":70,"why":"같은 3/8에서 회전만 뺀 것(점선)과 2팁(실선)을 겹친 샷입니다. 진입각이 좁으면 회전이 오히려 각을 짧게 만듭니다. 무회전은 우단까지 길게 돌고 2팁은 2쿠션부터 말립니다 — ‘회전은 늘 길어진다’가 틀리는 자리입니다.","steps":[["무회전으로 한 번","3/8, 2.5레일, 12시. 우단까지 길게 도는 것을 봅니다."],["2팁으로 한 번","같은 두께·같은 힘으로 당점만 2시. 2쿠션부터 짧아지는 것을 확인합니다."],["경계를 찾는다","진입각을 조금씩 바꿔 가며 두 궤적이 같아지는 지점을 찾습니다. 그 근처에서는 무회전을 쓰십시오."]],"fixes":[["짧을 때","무회전인데 짧으면 힘이 부족합니다. 2.5레일을 지키고 겨냥을 조금 넓게."],["길 때","2팁인데 길면 진입각이 넓은 배치입니다. 팁을 한 개 더 얹어도 됩니다."],["키스 날 때","두 궤적이 갈라지는 자리에 공이 있으면, 두께를 굳힌 채 회전만 바꿔 그 공을 피할 수 있습니다."]]},{"sid":"S05","ch":8,"group":"옆돌리기","name":"옆돌리기 기본형","sub":"SIDE ANGLE · 기본","desc":"1적구의 옆면을 스치듯 맞혀 수구가 쿠션을 옆으로 크게 타고 도는 형태입니다. 두께는 아주 얇게(1/8), 회전은 오른쪽으로 얹어 쿠션을 타고 나가는 거리를 벌립니다.","thick":"1/8 · 스치듯","tip":"오른 2팁","speed":"3레일","kiss":"얇게 칠수록 1적구가 거의 서 있어 키스 아님 — 옆 공 주의","caption":"수구가 하단 → 상단 → 우단으로 옆길로 크게 타고 나간다.","cue":[1.1,1.4],"obj1":[2.45,1.82],"obj2":[7.5,3.4],"ghost":[1.949,2.042],"oline":[[2.45,1.82],[3.73,1.252]],"paths":[[[1.1,1.4],[1.949,2.042],[3.317,4.0],[6.111,0.0],[8.0,2.704]]],"cut":18,"sep":79,"why":"1/8은 1적구를 61°로 크게 갈라지게 하는 아주 얇은 두께입니다. 수구는 1적구의 옆면을 스치고 하단 3.3 → 상단 6.1 → 우단 2.7로 옆길을 크게 탑니다. 두께가 얇을수록 수구의 원래 방향이 살아남기 때문입니다.","steps":[["1/8을 눈으로 겨냥한다","고스트볼이 1적구의 가장자리를 스치는지 봅니다. 조금이라도 덮으면 두께가 커집니다."],["하단 3.3을 맞힌다","2팁, 3레일. 하단 3.3이 이 샷의 기준 착점입니다."],["우단 2.7에서 2적구로","2적구(7.50, 3.40)로 이어지는지 확인합니다."]],"fixes":[["짧을 때","두께가 두꺼워졌을 가능성이 큽니다. 1적구를 덮은 양을 다시 보고, 정말 1/8인지 확인하십시오."],["길 때","회전이 과합니다. 2팁을 1팁으로 줄이고 힘은 3레일 그대로."],["키스 날 때","1/8에서는 1적구가 거의 제자리에 서므로 키스는 드뭅니다. 대신 옆에 있는 공을 확인하십시오."]]},{"sid":"S06","ch":8,"group":"옆돌리기","name":"옆돌리기 · 두께로 각 잡기","sub":"SIDE ANGLE · 두께","desc":"옆돌리기는 두께가 전부입니다. 1/8에서 2/8로 반 칸만 두껍게 맞혀도 수구가 받는 분리각이 달라져 도착점이 크게 옮겨집니다. 두께를 반 칸씩 바꿔 가며 도착점이 얼마나 움직이는지 몸으로 새기는 샷입니다.","thick":"1/8 ↔ 2/8","tip":"오른 2팁 고정","speed":"3레일","kiss":"두께를 굳히지 못하면 궤적 전체가 흔들린다","caption":"두께가 반 칸 굵어지면(점선) 3쿠션 착점이 코너 쪽으로 당겨진다 — 두께 반 칸의 차이.","cue":[1.0,1.4],"obj1":[2.25,1.72],"obj2":[7.5,3.28],"ghost":[1.753,1.95],"oline":[[2.25,1.72],[3.52,1.131]],"paths":[[[1.0,1.4],[1.753,1.95],[3.235,4.0],[6.127,0.0],[8.0,2.59]],[[1.0,1.4],[1.722,1.868],[3.142,4.0],[5.805,0.0],[8.0,3.296]]],"cut":18,"sep":79,"why":"1/8(실선)과 2/8(점선)을 같은 자리에서 비교하는 샷입니다. 두께가 반 칸 굵어지면 분리각이 61°에서 49°로 줄고, 그만큼 수구가 1적구에 밀려 3쿠션 착점이 코너 쪽으로 당겨집니다. 옆돌리기에서 두께가 전부라는 것을 보여 줍니다.","steps":[["1/8로 세 번","우단 2.7을 기준으로 잡습니다. 세 번의 착점이 모이는지 봅니다."],["2/8로 세 번","같은 힘·같은 당점. 3쿠션 착점이 얼마나 당겨지는지 적습니다."],["반 칸의 값을 남긴다","‘반 칸 = 몇 점’을 적어 두면, 실전에서 두께로 각을 조절할 수 있습니다."]],"fixes":[["짧을 때","두께가 반 칸 더 두꺼워졌는지 먼저 의심합니다. 힘을 올리기 전에 두께를 확인하십시오."],["길 때","얇게 스쳤는지 봅니다. 1/8보다 얇으면 수구가 거의 직진합니다."],["키스 날 때","두께를 굳히지 못하면 궤적 전체가 흔들립니다. 겨냥을 고치지 말고 두께부터 다시 세십시오."]]},{"sid":"S07","ch":9,"group":"제각돌리기","name":"제각돌리기 기본형","sub":"DIAGONAL · 기본","desc":"수구와 1적구가 대각선으로 마주 보고 있을 때, 수구를 대각선 위로 보내 쿠션 세 개를 거쳐 득점하는 형태입니다. 볼 시스템(5장)의 대표 적용 대상입니다.","thick":"4/8 · 반 두께","tip":"오른 2팁(약 2시)","speed":"2.5~3레일","kiss":"대각선 연장선 위 공 — 키스 확인 후 진행","caption":"반 두께로 갈라져 상단 → 우단 → 하단. 계산이 단순한 기준형이다.","cue":[0.9,2.9],"obj1":[3.35,2.62],"obj2":[4.55,3.5],"ghost":[2.826,2.459],"oline":[[3.35,2.62],[4.688,3.032]],"paths":[[[0.9,2.9],[2.826,2.459],[5.874,0.0],[8.0,1.716],[5.169,4.0]]],"cut":26,"sep":56,"why":"4/8은 두 공이 30°로 갈라지는 기준 두께입니다. 대각선으로 마주 본 배치에서 반 두께로 밀면 수구는 상단 5.9 → 우단 1.7 → 하단 5.2로 돌아 2적구에 닿습니다. 계산이 가장 단순한 기준형이라, 제각돌리기는 이 샷에서 출발합니다.","steps":[["4/8로 1쿠션 5.9","두께를 정확히 반으로. 1쿠션 착점을 확인합니다."],["우단 1.7을 지난다","2적구(4.55, 3.50)와 부딪히지 않는지 봅니다."],["하단 5.2에서 마무리","3쿠션 뒤 2적구로 이어지는지 확인합니다."]],"fixes":[["짧을 때","4/8이 5/8로 두꺼워졌을 가능성. 고스트볼이 1적구를 절반 덮는지 다시 봅니다."],["길 때","얇게 맞았습니다. 두께를 반 칸 두껍게 잡으면 30°가 22°로 줄어 궤적이 짧아집니다."],["키스 날 때","대각선 연장선 위에 공이 있는지 먼저 봅니다. 있으면 볼 시스템(S08)으로 바꿉니다."]]},{"sid":"S08","ch":9,"group":"제각돌리기","name":"제각돌리기 · 볼 시스템","sub":"DIAGONAL · 계산","desc":"같은 형태를 볼 시스템으로 푸는 예입니다. 1적구수와 3쿠션수를 읽어 두께+팁 합을 정하고, 키스가 걱정되면 합을 지키며 두께를 얇게 바꿉니다.","thick":"3/8 · 얇게","tip":"오른 3팁","speed":"2.5~3레일","kiss":"합이 같은 조합 중 얇은 쪽이 키스 회피에 유리","caption":"1적구수 3 · 3쿠션수 4 → 합 7 → 3/8 두께에 4팁(또는 4/8에 3팁).","cue":[1.2,3.4],"obj1":[2.25,1.12],"obj2":[3.95,3.55],"ghost":[2.308,1.665],"oline":[[2.25,1.12],[2.13,-0.0]],"paths":[[[1.2,3.4],[2.308,1.665],[4.961,0.0],[8.0,1.907],[4.665,4.0]]],"cut":25,"sep":64,"why":"같은 형태를 볼 시스템으로 푸는 예입니다. 1적구수 3 · 3쿠션수 4 → 합 7. 3/8에 4팁(또는 4/8에 3팁)이 답이 됩니다. 두께를 얇게 가져가면 수구가 1적구 뒤로 덜 돌아 키스를 피할 여지가 생깁니다.","steps":[["합을 읽는다","1적구선에서 3, 3쿠션 눈금에서 4. 합은 7입니다."],["조합을 고른다","3/8 · 4팁. 두께를 얇게 가져가는 쪽이 길목을 비킵니다."],["도착을 확인한다","우단 1.9를 지나 하단 4.7로. 2적구(3.95, 3.55) 앞에서 끊기는지 봅니다."]],"fixes":[["짧을 때","팁이 모자랍니다. 3/8·4팁에서 4/8·3팁으로 바꾸면 같은 합이면서 조금 길어집니다."],["길 때","합이 맞는데 길면 기울기 보정을 확인합니다. 안쪽으로 기울었으면 +1, 바깥이면 −1."],["키스 날 때","합을 유지한 채 두께만 얇게. 2/8·5팁까지 가면 키스는 피하지만 정확도가 떨어집니다."]]},{"sid":"S09","ch":9,"group":"세워치기","name":"세워치기(길게치기) 기본형","sub":"LONG ANGLE · 기본","desc":"회전을 거의 주지 않고 각도만으로 세로로 길게 보내는 샷입니다. 두껍게(6/8) 맞혀 수구가 거의 곧게 나가 위아래로 길게 다니며 쿠션을 셉니다.","thick":"6/8 · 두껍게","tip":"무회전~오른 1팁","speed":"2.5레일","kiss":"정면에 가까운 두께 — 1적구 뒤 공 절대 주의","caption":"세로 왕복 — 상단 → 하단 → 상단. 두께가 두꺼워 수구가 1적구를 따라 앞으로만 간다.","cue":[4.2,3.5],"obj1":[4.05,2.22],"obj2":[6.22,0.86],"ghost":[4.192,2.749],"oline":[[4.05,2.22],[3.686,0.868]],"paths":[[[4.2,3.5],[4.192,2.749],[4.674,0.0],[5.375,4.0],[6.076,0.0]]],"cut":11,"sep":25,"why":"6/8은 1적구를 15°로만 갈라지게 하는 두꺼운 두께입니다. 수구가 1적구를 거의 밀고 가므로 세로 왕복이 만들어집니다. 상단 4.7 → 하단 5.4 → 상단 6.1. 회전을 거의 주지 않고 각도만으로 길게 보내는 샷입니다.","steps":[["무회전으로 세로 왕복","6/8, 2.5레일. 상단 4.7과 하단 5.4가 나오는지 봅니다."],["두께를 굳힌다","6/8은 조금만 얇아져도 각이 크게 바뀝니다. 고스트볼이 1적구를 3/4 덮는지 확인합니다."],["2적구로 마무리","3쿠션 6.1 뒤 2적구(6.22, 0.86)로 이어지는지 봅니다."]],"fixes":[["짧을 때","두께가 얇아졌습니다. 6/8을 유지하고 힘을 조금 올립니다."],["길 때","1적구 뒤 공에 부딪혔는지 확인. 정면에 가까운 두께는 키스에 가장 취약합니다."],["키스 날 때","이 샷의 최대 위험입니다. 1적구 뒤에 공이 있으면 두께를 5/8로 줄이거나 샷을 바꾸십시오."]]},{"sid":"S10","ch":9,"group":"세워치기","name":"세워치기 · 회전 응용","sub":"LONG ANGLE · 응용","desc":"세워치기에 오른쪽 회전을 한 팁 얹으면 도착점이 오른쪽으로 옮겨 갑니다. 2적구가 오른쪽에 있을 때 두께를 그대로 두고 회전만으로 방향을 고칩니다.","thick":"6/8 고정","tip":"오른 1~2팁","speed":"2.5레일","kiss":"회전이 얹히면 스쿼트로 두께가 살짝 얇아진다 — 반 칸 보정","caption":"회전으로 1쿠션 착점이 오른쪽으로 밀리고, 도착도 우단으로 옮겨 간다.","cue":[3.9,3.5],"obj1":[4.1,2.35],"obj2":[7.65,1.4],"ghost":[4.08,2.898],"oline":[[4.1,2.35],[4.152,0.951]],"paths":[[[3.9,3.5],[4.08,2.898],[5.378,0.0],[7.169,4.0],[8.0,2.145]]],"cut":8,"sep":22,"why":"6/8 고정에서 회전만 1~2팁 얹은 샷입니다. 회전이 얹히면 스쿼트 때문에 두께가 살짝 얇아진 것처럼 되어, 1쿠션 착점이 4.7에서 5.4로 오른쪽으로 밀리고 도착도 우단으로 옮겨 갑니다. 2적구가 오른쪽에 있을 때 두께를 건드리지 않고 방향만 고치는 방법입니다.","steps":[["무회전으로 기준","6/8, 2.5레일. 1쿠션 4.7을 확인합니다."],["1팁을 얹는다","같은 두께로 1시. 착점이 얼마나 오른쪽으로 밀리는지 봅니다."],["2팁으로 2적구","우단 2.15를 지나 2적구(7.65, 1.40)로 이어지는지 확인합니다."]],"fixes":[["짧을 때","회전이 모자라 스쿼트가 덜 생겼습니다. 팁을 반 개 더."],["길 때","두께가 실제로 얇아졌을 수 있습니다. 회전을 주면 두께를 반 칸 두껍게 보정하십시오."],["키스 날 때","회전으로 궤적이 오른쪽으로 밀리면 지나가던 공이 길목에 들어올 수 있습니다. 밀리기 전후를 모두 그려 봅니다."]]},{"sid":"S11","ch":9,"group":"대회전","name":"대회전","sub":"GRAND ROTATION","desc":"수구가 쿠션을 넷 이상 거치며 대를 크게 한 바퀴 도는 형태입니다. 힘으로 돌리는 것이 아니라 진입각을 넓게 만들어 두고 회전이 쿠션마다 얹혀 돌게 하는 샷입니다.","thick":"3/8","tip":"오른 3팁(최대)","speed":"3.5~4레일 · 넉넉히","kiss":"중앙 공 — 도는 길목에 공 하나만 있어도 키스","caption":"상단 → 우단 → 하단 → 좌단 → 상단 — 쿠션 다섯 번, 대를 한 바퀴.","cue":[1.8,3.5],"obj1":[2.05,2.32],"obj2":[4.1,0.55],"ghost":[2.147,2.859],"oline":[[2.05,2.32],[1.802,0.942]],"paths":[[[1.8,3.5],[2.147,2.859],[6.684,0.0],[8.0,0.83],[2.97,4.0],[0.0,2.128],[3.376,0.0]]],"cut":29,"sep":68,"why":"3/8에 오른 3팁, 3.5~4레일. 쿠션을 다섯 번 거치며 대를 한 바퀴 도는 형태입니다. 힘으로 돌리는 것이 아니라, 진입각을 넓게 만들어 두고 회전이 쿠션마다 얹혀 돌게 합니다. 상단 6.7 → 우단 0.8 → 하단 3.0 → 좌단 2.1 → 상단 3.4.","steps":[["3팁으로 크게 진입","쿠션에 닿을 때 각이 넓어야 오래 돕니다. 힘은 3.5~4레일."],["쿠션마다 각을 센다","1·2·3쿠션 착점을 눈으로 확인하며 돌립니다. 네 번째부터는 회전이 줄어 각이 짧아집니다."],["2적구 앞에서 끊는다","마지막 쿠션 뒤 2적구(4.10, 0.55)로 이어지는지 봅니다."]],"fixes":[["짧을 때","힘이 부족하거나 진입각이 좁습니다. 힘을 올리기 전에 겨냥을 넓게 잡으십시오."],["길 때","회전이 과해 대를 넘어갑니다. 2팁으로 줄이고 힘을 유지합니다."],["키스 날 때","도는 길목에 공 하나만 있어도 궤적이 무너집니다. 키스 확인이 이 샷의 첫 단계입니다."]]},{"sid":"S12","ch":10,"group":"비껴치기","name":"비껴치기 · 장축","sub":"BIAS ANGLE · 장쿠션","desc":"수구가 1적구를 맞고 온 방향의 반대쪽으로 크게 꺾여 되받아치는 샷입니다. 장축을 따라 꺾어 나가는 형태부터 익힙니다. 얇게 맞혀야 꺾임이 살아납니다.","thick":"2/8 · 얇게","tip":"오른 2팁","speed":"2.5~3레일","kiss":"꺾여 나가는 길목 확인 — 되받아치는 각이 무심하다","caption":"1적구를 맞고 왼쪽 아래로 꺾여 하단 → 좌단 → 상단으로 되받아친다.","cue":[6.8,1.2],"obj1":[5.25,1.02],"obj2":[6.1,0.6],"ghost":[5.67,1.372],"oline":[[5.25,1.02],[4.177,0.121]],"paths":[[[6.8,1.2],[5.67,1.372],[1.306,4.0],[0.0,3.214],[5.336,0.0]]],"cut":22,"sep":71,"why":"2/8로 얇게 맞혀 수구가 온 방향의 반대쪽으로 크게 꺾이는 샷입니다. 1적구는 오른쪽 위로 살짝 나가고, 수구는 왼쪽 아래로 꺾여 하단 1.3 → 좌단 3.2 → 상단 5.3으로 되받아칩니다. 꺾임은 두께에서 나옵니다 — 두꺼우면 꺾이지 않습니다.","steps":[["2/8로 꺾임을 확인","1적구를 얇게 스치고 수구가 되받아치는지 봅니다."],["하단 1.3을 겨눈다","2팁, 2.5~3레일. 첫 착점이 이 샷의 성패입니다."],["상단 5.3에서 2적구","2적구(6.10, 0.60)로 이어지는지 확인합니다."]],"fixes":[["짧을 때","두께가 두꺼워 꺾임이 죽었습니다. 더 얇게, 또는 회전을 줄여 되받아치는 각을 살립니다."],["길 때","꺾인 뒤 힘이 남아 코너로 흐릅니다. 힘을 2.5레일로 낮추십시오."],["키스 날 때","되받아치는 길목을 먼저 그려 봅니다. 꺾이는 각이 무심해서 예측이 어렵습니다."]]},{"sid":"S13","ch":10,"group":"비껴치기","name":"비껴치기 · 단축","sub":"BIAS ANGLE · 단쿠션","desc":"단쿠션 쪽으로 꺾어 나가는 비껴치기입니다. 장축형보다 꺾임이 커 도착점 예측이 어렵습니다. 힘을 2.5레일로 낮추면 꺾임이 안정됩니다.","thick":"2/8 · 얇게","tip":"오른 1팁","speed":"2.5레일","kiss":"짧은 거리라 힘이 세면 코너 빨림 — 낮춰 칠 것","caption":"맞고 오른쪽으로 길게 꺾여 우단 → 하단 → 좌단, 그 길로 2적구.","cue":[0.7,3.3],"obj1":[1.65,2.42],"obj2":[5.05,2.3],"ghost":[1.489,2.944],"oline":[[1.65,2.42],[2.062,1.082]],"paths":[[[0.7,3.3],[1.489,2.944],[8.0,3.871],[7.094,4.0],[0.0,2.99],[4.776,2.309]]],"cut":32,"sep":81,"why":"단쿠션 쪽으로 꺾어 나가는 비껴치기입니다. 장축형보다 꺾임이 커서 도착점 예측이 어렵습니다. 우단 3.9 → 하단 7.1 → 좌단 3.0 → 4.8. 힘을 2.5레일로 낮추면 꺾임이 안정됩니다.","steps":[["1팁으로 시작","2/8, 오른 1팁. 장축형보다 회전을 줄여야 꺾임이 살아납니다."],["우단 3.9를 맞힌다","첫 착점. 여기가 틀리면 뒤는 전부 틀립니다."],["좌단 3.0에서 마무리","2적구(5.05, 2.30)로 이어지는지 봅니다."]],"fixes":[["짧을 때","힘이 세면 코너로 빨려 들어갑니다. 2.5레일을 지키고 겨냥을 반 포인트 안쪽으로."],["길 때","두께가 얇아 각이 커졌습니다. 3/8로 반 칸 두껍게."],["키스 날 때","짧은 거리라 키스보다 코너 빨림이 문제입니다. 첫 겨냥을 안쪽으로 잡으십시오."]]},{"sid":"S14","ch":10,"group":"더블쿠션","name":"더블쿠션 기본형","sub":"DOUBLE CUSHION · 기본","desc":"수구가 두 쿠션을 짧은 간격으로 연달아 맞혀 방향을 바꾸는 샷입니다. 첫 두 쿠션이 빠를수록 회전이 덜 상해 계산이 잘 맞습니다.","thick":"5/8","tip":"무회전","speed":"2.5레일","kiss":"두 쿠션 사이가 좁아 공 하나로도 경로가 막힌다","caption":"상단 → 좌단을 연달아 맞고 하단으로 — 두 쿠션이 한 호흡에 이어진다.","cue":[3.6,1.9],"obj1":[2.35,2.12],"obj2":[0.9,3.3],"ghost":[2.856,1.909],"oline":[[2.35,2.12],[1.058,2.66]],"paths":[[[3.6,1.9],[2.856,1.909],[1.811,0.0],[0.0,3.31],[0.378,4.0]]],"cut":62,"sep":84,"why":"5/8에 무회전. 두 쿠션을 짧은 간격으로 연달아 맞혀 방향을 바꿉니다. 상단 1.8 → 좌단 3.3 → 하단 0.4. 첫 두 쿠션이 빠를수록 회전이 덜 상해 계산이 잘 맞습니다. 회전을 빼는 것이 이 샷의 정확도입니다.","steps":[["무회전으로 두 쿠션","5/8, 12시, 2.5레일. 상단 1.8과 좌단 3.3을 봅니다."],["두 쿠션 간격을 좁힌다","첫 쿠션에 가깝게 붙일수록 회전 손실이 적습니다."],["하단 0.4에서 2적구","2적구(0.90, 3.30)로 이어지는지 확인합니다."]],"fixes":[["짧을 때","두 쿠션 사이에서 회전이 먹었습니다. 힘을 조금 올리고 두께를 반 칸 두껍게."],["길 때","회전이 섞였습니다. 당점을 12시로 정확히 잡으십시오."],["키스 날 때","두 쿠션 사이가 좁아 공 하나로도 막힙니다. 첫 쿠션 겨냥을 바꿔 우회하십시오."]]},{"sid":"S15","ch":10,"group":"더블쿠션","name":"더블쿠션 · 코너 빠져나오기","sub":"DOUBLE CUSHION · 응용","desc":"수구가 코너에 갇혔을 때 두 쿠션을 연달아 맞아 코너를 빠져 나오는 응용입니다. 빠져 나온 뒤 2적구를 맞히는 것까지가 한 세트입니다.","thick":"4/8","tip":"무회전","speed":"2.5레일","kiss":"코너 빨림 — 첫 겨냥을 반 포인트 안쪽으로","caption":"상단 → 좌단 두 쿠션으로 방향을 바꿔 코너를 빠져 나온다.","cue":[0.6,2.9],"obj1":[1.55,2.02],"obj2":[1.45,3.25],"ghost":[1.053,2.252],"oline":[[1.55,2.02],[2.819,1.428]],"paths":[[[0.6,2.9],[1.053,2.252],[0.277,0.0],[0.0,0.803],[1.102,4.0]]],"cut":54,"sep":84,"why":"코너에 갇혔을 때 두 쿠션으로 빠져나오는 응용입니다. 4/8, 무회전. 상단 0.3 → 좌단 0.8 → 하단 1.1로 짧게 돌아 코너를 벗어납니다. 빠져나온 뒤 2적구를 맞히는 것까지가 한 세트입니다.","steps":[["4/8로 코너를 벗어난다","수구가 쿠션에 붙어 있으므로 큐를 얕게 들고 짧게 칩니다."],["첫 겨냥을 반 포인트 안쪽","코너는 공을 삼킵니다. 안쪽으로 잡아야 빠져나옵니다."],["2적구로 마무리","1.1 하단 뒤 2적구(1.45, 3.25)로."]],"fixes":[["짧을 때","코너에 빨려 들어갔습니다. 첫 겨냥을 더 안쪽으로."],["길 때","힘이 세서 쿠션을 크게 떠났습니다. 힘을 2레일로 낮춥니다."],["키스 날 때","코너에서 빠져나오는 길에 다른 공이 있으면 이 샷은 불가능합니다. 수비로 바꾸십시오."]]},{"sid":"S16","ch":10,"group":"더블레일","name":"더블레일(장단장)","sub":"DOUBLE RAIL · 장단장","desc":"수구가 장쿠션 → 단쿠션 → 장쿠션 순으로 맞으며 되돌아오는 형태입니다. 되돌아오는 거리가 짧아 힘 조절이 관건이고, 무회전이 가장 예측이 쉽습니다.","thick":"3/8","tip":"무회전","speed":"2레일 · 부드럽게","kiss":"되돌아오는 자리에 1적구가 있으면 키스 — 순서 미리 보기","caption":"장 → 단 → 장 — 오른쪽 코너를 돌며 되돌아온다.","cue":[6.0,2.1],"obj1":[7.35,1.92],"obj2":[7.2,3.2],"ghost":[6.825,1.764],"oline":[[7.35,1.92],[8.0,2.113]],"paths":[[[6.0,2.1],[6.825,1.764],[7.348,0.0],[8.0,2.198],[7.465,4.0]]],"cut":51,"sep":90,"why":"장쿠션 → 단쿠션 → 장쿠션으로 되돌아오는 더블레일입니다. 3/8, 무회전, 2레일. 상단 7.4 → 우단 2.2 → 하단 7.5. 되돌아오는 거리가 짧아 힘 조절이 전부이고, 무회전이 가장 예측이 쉽습니다.","steps":[["2레일로 부드럽게","힘이 세면 되돌아오는 자리를 지나칩니다. 가볍게."],["장단장 순서를 확인","수구가 어느 쿠션을 먼저 맞는지부터 봅니다."],["하단 7.5에서 2적구","2적구(7.20, 3.20)로 이어지는지 확인합니다."]],"fixes":[["짧을 때","힘이 부족합니다. 2레일을 2.5로."],["길 때","되돌아오는 거리가 길어졌습니다. 힘을 낮추고 두께를 반 칸 얇게."],["키스 날 때","되돌아오는 자리에 1적구가 있으면 키스입니다. 순서를 미리 그려 보십시오."]]},{"sid":"S17","ch":11,"group":"리버스","name":"리버스(되돌아오기)","sub":"REVERSE END · 장단","desc":"장쿠션과 단쿠션을 맞고 반대편 끝까지 되돌아 오는 형태입니다. 되돌아오는 거리가 긴 더블레일의 확장형으로, 힘이 빠지면 도착점이 크게 짧아집니다.","thick":"2/8 · 얇게","tip":"오른 2팁","speed":"3레일","kiss":"되돌아오는 대각선 길목 — 중간 공 확인","caption":"상단 → 우단 → 하단 → 좌단 — 대각선으로 끝까지 되돌아온다.","cue":[3.8,3.4],"obj1":[4.25,2.12],"obj2":[0.85,0.6],"ghost":[4.36,2.657],"oline":[[4.25,2.12],[3.969,0.749]],"paths":[[[3.8,3.4],[4.36,2.657],[7.69,0.0],[8.0,0.248],[3.297,4.0],[-0.0,1.369]]],"cut":14,"sep":63,"why":"2/8, 오른 2팁, 3레일. 장쿠션과 단쿠션을 맞고 대각선 끝까지 되돌아오는 리버스입니다. 상단 7.7 → 우단 0.3 → 하단 3.3 → 좌단 1.4. 되돌아오는 거리가 길어 힘이 빠지면 도착점이 크게 짧아집니다.","steps":[["3레일로 길게","힘이 이 샷의 절반입니다. 3레일을 지키십시오."],["상단 7.7을 맞힌다","첫 착점이 코너에 가깝습니다. 반 포인트 안쪽으로 잡습니다."],["좌단 1.4에서 2적구","2적구(0.85, 0.60)로 이어지는지 봅니다."]],"fixes":[["짧을 때","힘이 빠졌습니다. 3레일을 유지하고 회전을 반 개 더."],["길 때","코너를 넘어갑니다. 겨냥을 안쪽으로, 힘은 그대로."],["키스 날 때","되돌아오는 대각선 길목의 공을 확인합니다. 중간에 하나만 있어도 끊깁니다."]]},{"sid":"S18","ch":11,"group":"횡단샷","name":"횡단샷(지그재그)","sub":"CROSS TABLE · 와리기리","desc":"수구가 대를 가로지르며 좌우 단쿠션을 번갈아 맞는 형태입니다. 쿠션을 맞힐 때마다 각이 누적되므로, 첫 겨냥을 평행선에 가깝게 잡는 것이 요령입니다.","thick":"3/8","tip":"오른 1팁","speed":"2.5~3레일","kiss":"단쿠션 근처 공 — 지그재그 길목을 먼저 그려 볼 것","caption":"좌단 → 우단 → 하단 — 대를 가로지르는 지그재그.","cue":[4.0,2.3],"obj1":[2.95,1.32],"obj2":[4.9,3.6],"ghost":[3.156,1.828],"oline":[[2.95,1.32],[2.424,0.023]],"paths":[[[4.0,2.3],[3.156,1.828],[0.0,2.333],[8.0,3.612],[5.577,4.0]]],"cut":38,"sep":77,"why":"3/8, 오른 1팁. 대를 가로지르며 좌우 단쿠션을 번갈아 맞는 횡단샷입니다. 좌단 0 → 우단 8.0 → 하단 5.6. 쿠션을 맞힐 때마다 각이 누적되므로, 첫 겨냥을 평행선에 가깝게 잡는 것이 요령입니다.","steps":[["평행선에 가깝게","첫 겨냥이 기울면 뒤에서 각이 누적되어 무너집니다."],["좌단 0에서 우단으로","단쿠션을 정확히 맞히는지 봅니다."],["하단 5.6에서 2적구","2적구(4.90, 3.60)로 이어지는지 확인합니다."]],"fixes":[["짧을 때","각이 일찍 누적되었습니다. 첫 겨냥을 더 평행하게."],["길 때","회전이 과합니다. 1팁을 유지하고 힘을 낮춥니다."],["키스 날 때","단쿠션 근처의 공이 지그재그 길목을 막습니다. 먼저 그려 보십시오."]]},{"sid":"S19","ch":11,"group":"걸어치기","name":"걸어치기(1뱅크 바깥)","sub":"ONE BANK · OUTSIDE","desc":"쿠션에 붙은 1적구를 정면으로 겨누지 않고, 쿠션을 먼저 맞춰 공의 바깥쪽으로 걸어 들어가듯 맞히는 샷입니다. 쿠션을 먼저 맞히므로 첫 겨냥이 전부입니다.","thick":"4/8","tip":"무회전~오른 1팁","speed":"2.5레일 · 부드럽게","kiss":"쿠션에 붙은 공 — 미스(삑사리)와 쿠션 맞기 전 키스 주의","caption":"쿠션을 먼저 맞아 붙은 1적구의 바깥면으로 걸어 들어간 뒤 하단 → 우단 → 상단.","cue":[1.0,2.0],"obj1":[6.5,0.33],"obj2":[7.45,0.81],"ghost":[5.954,0.379],"oline":[[6.5,0.33],[7.695,0.223]],"paths":[[[1.0,2.0],[5.165,0.0],[5.954,0.379],[7.07,4.0],[8.0,0.982],[7.697,-0.0]]],"cut":47,"sep":78,"why":"쿠션을 먼저 맞히고 반사된 선이 1적구의 바깥면을 스치는 걸어치기입니다. 4/8, 무회전~1팁, 2.5레일. 상단 5.2 → 하단 7.1 → 우단 1.0 → 상단 7.7. 쿠션을 먼저 맞히므로 첫 겨냥이 전부입니다.","steps":[["첫 겨냥을 정확히","쿠션에 닿는 점이 반 포인트만 틀려도 1적구를 지나칩니다."],["부드럽게 — 미스 방지","쿠션에 붙은 공을 다루므로 큐를 얕게 들고 짧게 칩니다."],["2적구로 마무리","우단 1.0 뒤 상단으로 올라 2적구(7.45, 0.81)로."]],"fixes":[["짧을 때","첫 쿠션에서 각이 죽었습니다. 힘을 조금 올리고 겨냥을 살짝 넓게."],["길 때","1적구를 지나쳤습니다. 두께를 반 칸 두껍게 잡습니다."],["키스 날 때","쿠션에 붙은 공이라 키스와 미스가 함께 옵니다. 실전에서는 같은 모양의 안전한 대안을 먼저 찾으십시오."]]},{"sid":"S20","ch":11,"group":"티키샷","name":"티키샷(코너 틈새)","sub":"TICKY · CORNER","desc":"코너 쪽 쿠션 틈으로 공을 짧게 보내 틱 하고 맞춰 방향을 바꾸는 섬세한 원쿠션 계열 샷입니다. 힘이 아니라 겨냥의 정밀함으로 푸는 샷이라 속도를 낮추는 것이 원칙입니다.","thick":"2/8 · 얇게","tip":"무회전","speed":"2레일 · 아주 부드럽게","kiss":"코너 모서리는 공을 삼킨다 — 두께 반 칸이 전부","caption":"1적구를 스치듯 맞고 하단 모서리 → 우단 → 상단으로 짧게 돌려 득점한다.","cue":[5.2,3.5],"obj1":[6.35,3.02],"obj2":[2.3,0.55],"ghost":[6.013,3.452],"oline":[[6.35,3.02],[7.212,1.917]],"paths":[[[5.2,3.5],[6.013,3.452],[6.856,4.0],[8.0,3.257],[2.987,0.0]]],"cut":36,"sep":85,"why":"2/8, 무회전, 2레일. 코너 쪽 쿠션 틈으로 공을 짧게 보내 틱 하고 방향을 바꾸는 섬세한 샷입니다. 하단 6.9 → 우단 3.3 → 상단 3.0. 힘이 아니라 겨냥의 정밀함으로 푸는 샷이라 속도를 낮추는 것이 원칙입니다.","steps":[["두께 반 칸이 전부","2/8에서 조금만 두꺼워져도 코너 모서리에 걸립니다."],["2레일로 아주 부드럽게","힘이 세면 코너가 공을 삼킵니다."],["상단 3.0에서 2적구","2적구(2.30, 0.55)로 이어지는지 확인합니다."]],"fixes":[["짧을 때","코너에 걸렸습니다. 겨냥을 반 포인트 바깥으로."],["길 때","모서리를 넘겨 나갔습니다. 두께를 반 칸 얇게, 힘은 그대로."],["키스 날 때","코너 모서리는 공을 삼킵니다. 틈이 좁으면 이 샷을 포기하고 수비로 가십시오."]]}];
+
+function drawShot(cv, s){
+  TBL.render(cv, function(t){
+    // 비교 경로(회전·두께를 바꾼 것) — 점선
+    for (let k = 1; k < s.paths.length; k++){
+      TBL.poly(t, s.paths[k], {color: 'rgba(240,240,225,.55)', w: 1.6, dash: [4, 3]});
+    }
+    // 1적구 진행선
+    TBL.poly(t, s.oline, {color: '#f6e7a8', w: 1.7});
+    // 수구 궤적
+    TBL.poly(t, s.paths[0], {color: '#f8d98a', w: 3, glow: true});
+    // 쿠션 순서
+    let n = 0;
+    const placed = [];
+    s.paths[0].forEach(function(p, i){
+      if (i === 0 || i === 1) return;
+      n++; if (n > 3) return;
+      const onH = Math.abs(p[1]) < 1e-6 || Math.abs(p[1] - 4) < 1e-6;
+      let bx = t.X(p[0]), by = t.Y(p[1]);
+      [s.cue, s.obj1, s.obj2].forEach(function(b){
+        const d = Math.hypot(t.X(b[0]) - bx, t.Y(b[1]) - by);
+        if (d < 15){ if (onH) bx += (t.X(b[0]) > bx ? -18 : 18); else by += (t.Y(b[1]) > by ? -18 : 18); }
+      });
+      placed.forEach(function(q){
+        if (Math.hypot(q[0] - bx, q[1] - by) < 13){ if (onH) bx += 16; else by += 16; }
+      });
+      placed.push([bx, by]);
+      t.g.save();
+      t.g.fillStyle = '#e8590c';
+      t.g.beginPath(); t.g.arc(bx, by, 8, 0, 7); t.g.fill();
+      t.g.fillStyle = '#fff'; t.g.font = 'bold 10.5px system-ui,sans-serif';
+      t.g.textAlign = 'center'; t.g.textBaseline = 'middle';
+      t.g.fillText(String(n), bx, by + .5); t.g.restore();
+    });
+    TBL.ball(t, s.ghost, 'ghost');
+    TBL.ball(t, s.obj2, 'obj2');
+    TBL.ball(t, s.obj1, 'obj');
+    TBL.ball(t, s.cue, 'cue');
+    TBL.tag(t, s.cue, '수구');
+    TBL.tag(t, s.obj1, '1적구');
+    TBL.tag(t, s.obj2, '2적구', '#fff2b8');
+  });
+}
+
+// 화면에 들어올 때 한 번만 그린다
+const drawn = {};
+const io = ('IntersectionObserver' in window)
+  ? new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        const cv = e.target, sid = cv.getAttribute('data-shot');
+        if (drawn[sid]) return;
+        drawn[sid] = 1;
+        const s = SHOTS.filter(function(x){ return x.sid === sid; })[0];
+        if (s) drawShot(cv, s);
+        io.unobserve(cv);
+      });
+    }, {rootMargin: '200px'})
+  : null;
+
+function arm(){
+  document.querySelectorAll('canvas.cv').forEach(function(cv){
+    if (io) io.observe(cv);
+    else {
+      const sid = cv.getAttribute('data-shot');
+      if (!drawn[sid]){ drawn[sid] = 1;
+        drawShot(cv, SHOTS.filter(function(x){ return x.sid === sid; })[0]); }
+    }
+  });
+}
+document.querySelectorAll('[data-filter]').forEach(function(b){
+  b.addEventListener('click', function(){
+    const f = b.getAttribute('data-filter');
+    document.querySelectorAll('[data-filter]').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    document.querySelectorAll('.shot').forEach(function(el){
+      el.style.display = (f === 'all' || el.getAttribute('data-ch') === f) ? '' : 'none';
+    });
+    document.getElementById('cnt').textContent =
+      document.querySelectorAll('.shot:not([style*="none"])').length + '선';
+    arm();
+  });
+});
+arm();
+window.addEventListener('resize', function(){
+  Object.keys(drawn).forEach(function(k){ delete drawn[k]; });
+  document.querySelectorAll('canvas.cv').forEach(function(cv){ cv.width = 0; });
+  arm();
+});
+</script>
+</body>
+</html>

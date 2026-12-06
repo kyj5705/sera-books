@@ -9,7 +9,7 @@ service cloud.firestore {
 
     // 1회용 코드를 '같은 트랜잭션에서 소진'한 경우에만 권한이 부여됩니다.
     // 코드가 주는 권한(vol1/vol2/both · popsong1/popsong2/popsong_both)과
-    // 이번에 바뀌는 권한 필드가 정확히 맞아야 합니다. 서로 다른 책의 코드로 다른 책을 열 수 없습니다.
+    // 이번에 바뀌는 권한 필드가 정확히 맞아야 합니다. 다른 책의 코드로 다른 책을 열 수 없습니다.
     function codeAfter() {
       return getAfter(/databases/$(database)/documents/codes/$(string(request.resource.data.lastCode)));
     }

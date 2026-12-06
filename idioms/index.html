@@ -720,8 +720,18 @@
     if (!authSheetOpen) return;
     var body = $('#sheetBody');
     if (!body) return;
+    // 동기화 때문에 다시 그릴 때 입력 중이던 값이 지워지지 않도록 보존합니다.
+    var keep = { focus: document.activeElement ? document.activeElement.id : '' };
+    ['#codeInput', '#reqOrder', '#reqMemo'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) keep[sel] = el.value;
+    });
     body.innerHTML = authSheetHTML();
     bindAuthSheet();
+    ["#codeInput", "#reqOrder", "#reqMemo"].forEach(function (sel) {
+      if (keep[sel] && $(sel)) $(sel).value = keep[sel];
+    });
+    if (keep.focus && $('#' + keep.focus)) { try { $('#' + keep.focus).focus(); } catch (e) {} }
     if ($('#myReq') && authUser() && !isUnlocked()) loadMyRequests();
   }
   function bindAuthSheet() {

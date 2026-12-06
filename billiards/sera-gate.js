@@ -3,7 +3,7 @@
    공통 모듈은 빌드할 때 같은 버전(?v=…)을 달아 부른다(버전이 섞이지 않도록).
    ───────────────────────────────────────────────────────────────────── */
 import { state, onChange, isOpen, cachedOpenFor, login, logout, refresh,
-         submitRequest, loadMyRequests, redeemCode } from '../sera-auth.js?v=20261206d';
+         submitRequest, loadMyRequests, redeemCode } from '../sera-auth.js?v=20261206e';
 
 const UPAPER = 'https://kyj5705.upaper.kr/content/1230502';
 const root = document.getElementById('seraGate');

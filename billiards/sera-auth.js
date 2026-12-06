@@ -15,7 +15,7 @@ const firebaseConfig = {
 };
 
 const LS = 'billiards.v1.';
-const state = { ready: false, user: null, auth: false, admin: false, error: '', busy: false, lastSync: 0 };
+export const state = { ready: false, user: null, auth: false, admin: false, error: '', busy: false, lastSync: 0 };
 const subs = [];
 let A = null;            // firebase auth
 let db = null;           // firestore

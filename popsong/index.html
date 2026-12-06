@@ -651,8 +651,15 @@
     }
   };
   var settings = store.get('settings', { scale: 1, mode: 'light' });
-  var memory = store.get('memory', {});          // 곡번호 -> 'k'(♥ 담은 곡)
-  var quizBest = store.get('quizBest', { score: 0, total: 10 });
+  // memory는 서버 users/{uid}.memory 한 칸을 고사성어 앱과 함께 씁니다.
+  // 그래서 곡은 'p'+번호, 퀴즈 최고 기록은 'pqz'로 이름을 붙여 서로 섞이지 않게 합니다.
+  var memory = store.get('memory', {});
+  function favKey(n) { return 'p' + n; }
+  function getBest() {
+    var a = String(memory['pqz'] || '0/10').split('/');
+    return { score: Number(a[0]) || 0, total: Number(a[1]) || 10 };
+  }
+  var quizBest = getBest();
 
   function saveMemory() { store.set('memory', memory); cloudPush(); }
   function cloudPush() {
@@ -1069,27 +1076,28 @@
 
   window.__pop = {
     // ♥ 담은 곡·퀴즈 기록만 서버로 보냅니다. 권한(authPopsong1·2)은 관리자 승인·1회용 코드로만 바뀝니다.
-    snapshot: function () { return { memory: memory, quizBest: quizBest }; },
+    snapshot: function () { return { memory: memory }; },
     takeDirty: function () { return { ids: Object.keys(dirtyIds), clearAll: memoryCleared, memory: memory }; },
     clearDirty: function (ids, clearAll) {
       if (clearAll) memoryCleared = false;
       (ids || []).forEach(function (id) { delete dirtyIds[id]; });
     },
     merge: function (local, remote) {
-      var out = { memory: {}, quizBest: local.quizBest };
-      if (remote && typeof remote === 'object') {
-        if (remote.memory && typeof remote.memory === 'object') out.memory = Object.assign({}, remote.memory);
-        if (remote.quizBest && typeof remote.quizBest.score === 'number' &&
-            remote.quizBest.score > ((local.quizBest && local.quizBest.score) || 0)) out.quizBest = remote.quizBest;
+      // 서버 memory 중 이 앱의 것('p'로 시작하는 키)만 가져오고, 이 기기의 기록을 우선합니다.
+      var out = { memory: {} };
+      if (remote && remote.memory && typeof remote.memory === 'object') {
+        Object.keys(remote.memory).forEach(function (k) {
+          if (k.charAt(0) === 'p') out.memory[k] = remote.memory[k];
+        });
       }
-      if (local.memory) Object.assign(out.memory, local.memory);
+      if (local && local.memory) Object.assign(out.memory, local.memory);
       return out;
     },
     apply: function (d) {
       if (!d) return;
       applyingRemote = true;
       if (d.memory && typeof d.memory === 'object') { memory = d.memory; store.set('memory', memory); }
-      if (d.quizBest && typeof d.quizBest.score === 'number') { quizBest = d.quizBest; store.set('quizBest', quizBest); }
+      quizBest = getBest();
       dirtyIds = {}; memoryCleared = false;
       applyingRemote = false;
       refreshAccess();
@@ -1236,7 +1244,7 @@
         }).join('') + '</div>';
     }
     h += yt;
-    var fav = memory[x.n] === 'k';
+    var fav = memory[favKey(x.n)] === 'k';
     h += '<div class="detail-nav">' +
       '<button class="btn btn-ghost btn-sm" type="button" data-n="' + (x.n - 1) + '">← ' + pad3(Math.max(1, x.n - 1)) + '</button>' +
       '<button class="btn btn-sm ' + (fav ? 'btn-gold' : 'btn-ghost') + '" type="button" id="btnFav" data-fav="' + x.n + '">' + (fav ? '♥ 담았음' : '♡ 담기') + '</button>' +
@@ -1250,11 +1258,11 @@
     openModal('🎵 Track ' + pad3(x.n), detailHTML(x));
     var fav = $('#btnFav');
     if (fav) fav.addEventListener('click', function () {
-      if (memory[x.n] === 'k') { delete memory[x.n]; }
-      else { memory[x.n] = 'k'; }
-      dirtyIds[x.n] = 1; saveMemory();
+      if (memory[favKey(x.n)] === 'k') { delete memory[favKey(x.n)]; }
+      else { memory[favKey(x.n)] = 'k'; }
+      dirtyIds[favKey(x.n)] = 1; saveMemory();
       renderBrowse(); renderEra();
-      if (memory[x.n] === 'k') { fav.className = 'btn btn-sm btn-gold'; fav.textContent = '♥ 담았음'; }
+      if (memory[favKey(x.n)] === 'k') { fav.className = 'btn btn-sm btn-gold'; fav.textContent = '♥ 담았음'; }
       else { fav.className = 'btn btn-sm btn-ghost'; fav.textContent = '♡ 담기'; }
     });
     $$('#sheetBody [data-n]').forEach(function (b) {
@@ -1278,7 +1286,7 @@
   function rowHTML(x, opts) {
     opts = opts || {};
     var locked = !isAvailable(x.n);
-    var fav = memory[x.n] === 'k';
+    var fav = memory[favKey(x.n)] === 'k';
     var th;
     if (locked) {
       th = '🔒 ' + (x.v === 1 ? '상권' : '하권') + ' 인증하면 열립니다 · ' + x.y + '년';
@@ -1294,7 +1302,7 @@
     var toks = browse.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return SONGS.filter(function (x) {
       if (browse.vol && x.v !== browse.vol) return false;
-      if (browse.favOnly && memory[x.n] !== 'k') return false;
+      if (browse.favOnly && memory[favKey(x.n)] !== 'k') return false;
       for (var k = 0; k < toks.length; k++) { if (x._hay.indexOf(toks[k]) < 0) return false; }
       return true;
     });
@@ -1498,7 +1506,12 @@
       : quiz.score >= 8 ? '아주 훌륭합니다! 조금만 더 다듬으면 완벽해요.'
       : quiz.score >= 5 ? '좋은 출발입니다. 틀린 곡만 다시 보면 금방 늘어요.'
       : '괜찮습니다. 곡 탐색에서 배경 이야기를 한 번 더 보고 오세요.';
-    if (quiz.score > quizBest.score) { quizBest = { score: quiz.score, total: total }; store.set('quizBest', quizBest); cloudPush(); }
+    if (quiz.score > quizBest.score) {
+      quizBest = { score: quiz.score, total: total };
+      memory['pqz'] = quiz.score + '/' + total;
+      dirtyIds['pqz'] = 1;
+      saveMemory();
+    }
     $('#quizScore').innerHTML = '정답 <b>' + quiz.score + '</b> / ' + total + '문제';
     var wrongs = quiz.wrong.map(function (x) {
       return '<div class="wrong-item"><b>' + esc(x.t) + '</b> <span class="muted">' + esc(x.a) + ' · ' + esc(x.y) + '</span><br />' + esc(x.lead || x.sum) + '</div>';
@@ -1589,12 +1602,14 @@ try {
       const local = window.__pop.snapshot();
       const merged = window.__pop.merge(local, data);
       window.__pop.apply(merged);
+      // quizBest는 고사성어 앱의 기록이라 건드리지 않고, 이 앱 기록은 memory 안에만 씁니다.
       const patch = {
         email: user.email || '',
         name: user.displayName || '',
-        quizBest: merged.quizBest,
         updatedAt: fsMod.serverTimestamp()
       };
+      // memory는 merge 쓰기라 맵이 통째로 지워지지 않고 키 단위로 합쳐집니다.
+      // 이 앱은 'p…' 키만 담아 보내므로 고사성어 앱의 기록은 그대로 남습니다.
       if (merged.memory && Object.keys(merged.memory).length) patch.memory = merged.memory;
       await fsMod.setDoc(userDoc(user.uid), patch, { merge: true });
       st.lastSync = Date.now();
@@ -1614,7 +1629,6 @@ try {
       const dirty = window.__pop.takeDirty();
       // 권한 필드는 절대 쓰지 않습니다(규칙이 막고, 인증은 승인·코드로만).
       const common = {
-        quizBest: snap.quizBest,
         email: u.email || '',
         name: u.displayName || '',
         updatedAt: fsMod.serverTimestamp()
@@ -1622,11 +1636,12 @@ try {
       st.busy = true; notify();
       try {
         if (dirty.clearAll) {
-          await fsMod.setDoc(userDoc(u.uid), Object.assign({}, common, { memory: fsMod.deleteField() }), { merge: true });
+          await fsMod.setDoc(userDoc(u.uid), common, { merge: true });
         } else if (dirty.ids.length) {
           const upd = Object.assign({}, common);
           dirty.ids.forEach(function (id) {
             if (dirty.memory && dirty.memory[id]) upd['memory.' + id] = dirty.memory[id];
+            else upd['memory.' + id] = fsMod.deleteField();   // 담기를 풀면 서버에서도 지웁니다
           });
           await fsMod.updateDoc(userDoc(u.uid), upd);
         } else {

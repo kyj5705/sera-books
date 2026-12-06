@@ -732,6 +732,7 @@
 
   /* ---------- 클라우드 동기화 연결부 (Firebase 모듈과의 경계) ---------- */
   var applyingRemote = false;
+  var dirtyIds = {}, memoryCleared = false;
   var SYNC_ERR = {
     'auth/popup-closed-by-user': '로그인 창을 닫으셨습니다. 다시 시도해 주세요.',
     'auth/cancelled-popup-request': '로그인 창이 취소되었습니다. 다시 시도해 주세요.',
@@ -786,6 +787,11 @@
 
   window.__idioms = {
     snapshot: function () { return { memory: memory, quizBest: quizBest, auth: auth }; },
+    takeDirty: function () { return { ids: Object.keys(dirtyIds), clearAll: memoryCleared, memory: memory }; },
+    clearDirty: function (ids, clearAll) {
+      if (clearAll) memoryCleared = false;
+      (ids || []).forEach(function (id) { delete dirtyIds[id]; });
+    },
     merge: function (local, remote) {
       var out = { memory: {}, quizBest: local.quizBest, auth: local.auth || null };
       if (remote && typeof remote === 'object') {
@@ -804,6 +810,7 @@
       if (d.memory && typeof d.memory === 'object') { memory = d.memory; store.set('memory', memory); }
       if (d.quizBest && typeof d.quizBest.score === 'number') { quizBest = d.quizBest; store.set('quizBest', quizBest); }
       if (d.auth && d.auth.ok) { auth = { ok: true, tier: 'reader', at: d.auth.at || Date.now() }; store.set('auth', auth); }
+      dirtyIds = {}; memoryCleared = false;
       applyingRemote = false;
       refreshAccess(true);
     },
@@ -1010,7 +1017,7 @@
   }
   function mark(v) {
     var id = fc.ids[fc.pos];
-    memory[id] = v; saveMemory();
+    memory[id] = v; dirtyIds[id] = 1; saveMemory();
     store.set('lastPos', { theme: fc.theme, id: fc.ids[Math.min(fc.pos + 1, fc.ids.length - 1)] });
     fc.pos += 1; fc.flipped = false;
     renderCard();
@@ -1042,7 +1049,7 @@
       '<div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn flex1" type="button" data-close="1">그만두기</button>' +
       '<button class="btn btn-primary flex1" type="button" id="doReset">기록 지우기</button></div>');
     $('#doReset').addEventListener('click', function () {
-      memory = {}; saveMemory(); fc.pos = 0; fc.flipped = false; renderCard(); closeModal();
+      memory = {}; dirtyIds = {}; memoryCleared = true; saveMemory(); fc.pos = 0; fc.flipped = false; renderCard(); closeModal();
       $('#btnReset').textContent = '기록 지웠음';
       setTimeout(function () { $('#btnReset').textContent = '기록 초기화'; }, 1600);
     });
@@ -1336,9 +1343,23 @@ try {
     pushTimer = setTimeout(async function () {
       const u = auth.currentUser;
       if (!u) return;
+      const snap = window.__idioms.snapshot();
+      const dirty = window.__idioms.takeDirty();
+      const data = {
+        quizBest: snap.quizBest,
+        auth: snap.auth,
+        email: u.email || '',
+        name: u.displayName || ''
+      };
+      if (dirty.clearAll) data.memory = {};
+      dirty.ids.forEach(function (id) {
+        const v = dirty.memory && dirty.memory[id];
+        if (v) data['memory.' + id] = v;
+      });
       st.busy = true; notify();
       try {
-        await fsMod.setDoc(userDoc(u.uid), payload(u, window.__idioms.snapshot()), { merge: true });
+        await fsMod.setDoc(userDoc(u.uid), Object.assign(data, { updatedAt: fsMod.serverTimestamp() }), { merge: true });
+        window.__idioms.clearDirty(dirty.ids, dirty.clearAll);
         st.lastSync = Date.now(); st.error = '';
       } catch (e) { st.error = (e && e.code) || 'error'; }
       st.busy = false; notify();
@@ -1372,6 +1393,14 @@ try {
     st.user = user ? { uid: user.uid, name: user.displayName, email: user.email } : null;
     notify();
     if (user) mergeRemote(user); else st.lastSync = 0;
+  });
+
+  // 다른 기기에서 학습한 뒤 돌아오면 최신 기록을 다시 불러온다
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && auth.currentUser &&
+        Date.now() - (st.lastSync || 0) > 60000) {
+      mergeRemote(auth.currentUser);
+    }
   });
 } catch (e) {
   st.ready = false;

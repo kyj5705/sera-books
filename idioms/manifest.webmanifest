@@ -1,0 +1,23 @@
+{
+  "lang": "ko",
+  "name": "고사성어 1,000선 — 독자 전용 웹앱",
+  "short_name": "고사성어 1000",
+  "description": "『고사성어 1,000선』(Vol.07·08, 김용조 지음) 전권을 담은 학습 웹앱. 플래시카드·4지선다 퀴즈·뜻 검색.",
+  "id": "/sera-books/idioms/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e6",
+  "theme_color": "#1f5c4a",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "카드 학습", "short_name": "카드", "url": "./#learn", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "두뇌 퀴즈", "short_name": "퀴즈", "url": "./#quiz", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "뜻 사전", "short_name": "사전", "url": "./#dict", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] }
+  ]
+}

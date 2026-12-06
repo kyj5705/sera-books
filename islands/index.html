@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko" data-scale="1" data-mode="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>대한민국 섬노래 120 — 독자 전용 웹앱</title>
+<meta name="description" content="『대한민국 아름다운 섬 120』(Vol.13·14, 김용조 지음)과 @섬노래 120곡을 한곳에. 섬 120곳의 이야기와 노랫말, 유튜브 노래를 권역별로 만나 보세요." />
+<meta name="theme-color" content="#0f4c5c" />
+<link rel="canonical" href="https://kyj5705.github.io/sera-books/islands/" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="섬노래 120" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="김용조의 북 스페이스" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="대한민국 섬노래 120 — 독자 전용 웹앱" />
+<meta property="og:description" content="책 두 권과 노래 120곡이 손안의 앱으로. 섬 120곳의 이야기·노랫말·유튜브 노래를 권역별로." />
+<meta property="og:url" content="https://kyj5705.github.io/sera-books/islands/" />
+<meta property="og:image" content="https://kyj5705.github.io/sera-books/islands/og-cover.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  /* ===== 기본 토큰 ===== */
+  html { font-size: calc(16px * var(--scale, 1)); -webkit-text-size-adjust: 100%; }
+  :root {
+    --scale: 1;
+    --bg: #f3efe4;
+    --bg-2: #e9e2d1;
+    --paper: #fffdf7;
+    --ink: #17292e;
+    --ink-2: #46565c;
+    --ink-3: #6d7a80;
+    --line: #dcd4bf;
+    --line-strong: #c6bb9e;
+    --accent: #0f4c5c;
+    --accent-2: #1d7083;
+    --accent-ink: #ffffff;
+    --accent-soft: #dfeef1;
+    --gold: #a2700f;
+    --gold-soft: #f8edd3;
+    --ok: #146c43;
+    --ok-soft: #ddf1e4;
+    --no: #a32b1f;
+    --no-soft: #fbe2de;
+    --radius: 1.05rem;
+    --shadow: 0 .12rem .1rem rgba(30, 50, 55, .05), 0 .45rem 1.2rem rgba(30, 50, 55, .08);
+    --tap: 3.05rem;
+  }
+  html[data-scale="2"] { --scale: 1.15; }
+  html[data-scale="3"] { --scale: 1.32; }
+  html[data-mode="contrast"] {
+    --bg: #000000;
+    --bg-2: #0d0d0d;
+    --paper: #050505;
+    --ink: #ffffff;
+    --ink-2: #f0f0f0;
+    --ink-3: #d6d6d6;
+    --line: #707070;
+    --line-strong: #ffffff;
+    --accent: #ffe066;
+    --accent-2: #ffe066;
+    --accent-ink: #000000;
+    --accent-soft: #1b1b1b;
+    --gold: #ffe066;
+    --gold-soft: #1c1c00;
+    --ok: #7dffb2;
+    --ok-soft: #06210f;
+    --no: #ff9c92;
+    --no-soft: #2a0300;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: clip; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.62;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    padding-bottom: calc(5.3rem + env(safe-area-inset-bottom, 0px));
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+  a { color: var(--accent); }
+  button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: .18rem solid var(--gold);
+    outline-offset: .12rem;
+    border-radius: .5rem;
+  }
+  .wrap { width: 100%; max-width: 52rem; margin: 0 auto; padding: 0 1rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ===== 머리 (정식판: 배지·도구 버튼 없이 슬림하게) ===== */
+  .app-head { background: linear-gradient(165deg, var(--accent) 0%, #0b3a47 100%); color: #fff; padding: .95rem 0 1rem; }
+  html[data-mode="contrast"] .app-head { background: #000; border-bottom: .14rem solid var(--accent); color: var(--ink); }
+  .app-head h1 { font-size: 1.66rem; line-height: 1.22; letter-spacing: -.02em; font-weight: 900; }
+  .app-head h1 .num { color: #ffe7a8; }
+  html[data-mode="contrast"] .app-head h1 .num { color: var(--accent); }
+  .head-sub { font-size: .87rem; opacity: .94; margin-top: .2rem; }
+  .head-note { font-size: .8rem; opacity: .9; margin-top: .38rem; display: flex; gap: .4rem; align-items: flex-start; }
+  .head-note .dot { color: #ffe7a8; }
+  html[data-mode="contrast"] .head-note .dot { color: var(--accent); }
+  html[data-scale="2"] .head-note, html[data-scale="3"] .head-note { display: none; }
+
+  /* ===== 공통 ===== */
+  main { padding: 1rem 0 1.6rem; }
+  .view[hidden] { display: none !important; }
+  .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .section-title { font-size: 1.03rem; font-weight: 800; display: flex; align-items: center; gap: .4rem; margin: .2rem 0 .6rem; }
+  .section-title .sub { font-size: .82rem; font-weight: 700; color: var(--ink-3); }
+  .muted { color: var(--ink-3); font-size: .88rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+    min-height: var(--tap); padding: .6rem 1.05rem; border-radius: .85rem;
+    font-weight: 800; font-size: 1rem; border: 1px solid var(--line-strong);
+    background: var(--paper); color: var(--ink); text-decoration: none;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn-gold { background: var(--gold-soft); color: var(--ink); border-color: var(--gold); }
+  .btn-ghost { background: transparent; }
+  .btn-block { width: 100%; }
+  .btn-sm { min-height: 2.45rem; font-size: .88rem; padding: .32rem .7rem; border-radius: .6rem; }
+  .chip {
+    display: inline-flex; align-items: center; gap: .25rem;
+    border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-2);
+    border-radius: 999px; padding: .3rem .72rem; font-size: .85rem; font-weight: 700; min-height: 2.35rem;
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .chip .c { font-weight: 800; opacity: .8; font-size: .8rem; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: .38rem; }
+
+  /* ===== 탭 ===== */
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: var(--paper); border-top: 1px solid var(--line);
+    padding: .32rem .5rem calc(.32rem + env(safe-area-inset-bottom, 0px));
+    display: flex; justify-content: center; gap: .25rem;
+    box-shadow: 0 -.4rem 1.2rem rgba(30,50,55,.06);
+  }
+  .tab {
+    flex: 1 1 0; max-width: 12rem; min-height: 3.25rem; padding: 0 .15rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .06rem;
+    border-radius: .8rem; color: var(--ink-3); font-size: .75rem; font-weight: 800;
+  }
+  .tab .ico { font-size: 1.3rem; line-height: 1; }
+  .tab[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
+  html[data-mode="contrast"] .tab[aria-selected="true"] { color: var(--accent); background: #1a1a1a; }
+
+  /* ===== 잠금 ===== */
+  .lock-bar {
+    display: flex; align-items: center; gap: .55rem; flex-wrap: wrap;
+    background: var(--gold-soft); border: 1px solid var(--gold); border-radius: .85rem;
+    padding: .6rem .8rem; margin-bottom: .75rem; font-size: .86rem;
+  }
+  .lock-bar[hidden] { display: none !important; }
+  .lock-bar .txt { flex: 1 1 11rem; font-weight: 700; line-height: 1.5; }
+  .lock-bar .k { color: var(--gold); font-weight: 900; }
+  html[data-mode="contrast"] .lock-bar .k { color: var(--accent); }
+  .lock-note { padding: .95rem 1rem; display: flex; flex-direction: column; gap: .55rem; }
+  .lock-note .t { font-weight: 900; font-size: 1rem; }
+  .code-input {
+    width: 100%; min-height: 3.2rem; padding: .7rem .9rem; text-align: center;
+    border: 1.5px solid var(--line-strong); border-radius: .85rem; background: var(--paper);
+    font-size: 1.2rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .code-msg { font-size: .88rem; font-weight: 800; min-height: 1.3rem; }
+  .code-msg.bad { color: var(--no); }
+  .code-msg.good { color: var(--ok); }
+  .badge-ok { display: inline-flex; align-items: center; gap: .3rem; font-weight: 900; color: var(--ok); }
+
+  /* ===== 검색 ===== */
+  .search-row { display: flex; gap: .45rem; margin-bottom: .6rem; }
+  .search-box {
+    flex: 1 1 auto; display: flex; align-items: center; gap: .45rem;
+    background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: .85rem;
+    padding: .15rem .35rem .15rem .75rem; min-width: 0;
+  }
+  .search-box input {
+    flex: 1 1 auto; min-width: 0; min-height: 2.8rem; border: 0; background: transparent;
+    font-size: 1rem; font-weight: 600;
+  }
+  .search-box input:focus { outline: none; }
+  .search-box .mag { font-size: 1.05rem; color: var(--ink-3); }
+  .search-clear { min-height: 2.5rem; min-width: 2.5rem; font-size: 1.05rem; color: var(--ink-3); border-radius: .6rem; }
+  .region-row { margin-bottom: .55rem; }
+  .count-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin: .1rem 0 .55rem; }
+  .count-row .n { font-size: .86rem; font-weight: 800; color: var(--ink-2); }
+  .visited-line { font-size: .84rem; font-weight: 800; color: var(--ok); display: inline-flex; align-items: center; gap: .3rem; }
+
+  /* ===== 섬 카드 ===== */
+  .island-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: .55rem; }
+  .island-card {
+    display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left;
+    background: var(--paper); border: 1px solid var(--line); border-radius: .9rem;
+    padding: .65rem .7rem; box-shadow: var(--shadow); color: var(--ink);
+  }
+  .island-card:active { background: var(--bg-2); }
+  .island-card[data-locked="1"] { background: var(--bg-2); }
+  .island-card .no {
+    flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: .75rem;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent); font-weight: 900; font-size: .82rem;
+  }
+  html[data-mode="contrast"] .island-card .no { border: 1px solid var(--accent); }
+  .island-card .body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .08rem; }
+  .island-card .nm { font-size: 1.02rem; font-weight: 900; line-height: 1.25; display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; }
+  .island-card .nm .v { font-size: .72rem; font-weight: 800; color: var(--ok); background: var(--ok-soft); border-radius: 999px; padding: .05rem .4rem; }
+  .island-card .sg { font-size: .82rem; font-weight: 700; color: var(--accent); }
+  .island-card .tg { font-size: .8rem; color: var(--ink-3); line-height: 1.4; }
+  .island-card .ico-r { flex: 0 0 auto; color: var(--ink-3); font-size: 1rem; }
+  .island-card[data-locked="1"] .sg, .island-card[data-locked="1"] .tg { color: var(--ink-3); }
+
+  /* ===== 상세 시트 ===== */
+  .modal { position: fixed; inset: 0; z-index: 100; display: none; }
+  .modal.open { display: block; }
+  .modal-back { position: absolute; inset: 0; background: rgba(10, 25, 30, .48); }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; max-height: 94vh; overflow-y: auto;
+    background: var(--paper); border-radius: 1.15rem 1.15rem 0 0; box-shadow: 0 -1rem 2rem rgba(0,0,0,.22);
+    animation: sheetUp .22s ease both;
+  }
+  @keyframes sheetUp { from { transform: translateY(1.2rem); opacity: .6; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+  .sheet-head {
+    position: sticky; top: 0; z-index: 2; background: var(--paper);
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    padding: .7rem .9rem; border-bottom: 1px solid var(--line);
+  }
+  .sheet-head h2 { font-size: 1rem; font-weight: 900; line-height: 1.3; }
+  .sheet-body { padding: .9rem 1rem 1.4rem; display: flex; flex-direction: column; gap: .85rem; }
+  .detail-top { display: flex; flex-direction: column; gap: .3rem; }
+  .detail-top .kicker { font-size: .8rem; font-weight: 800; color: var(--accent); letter-spacing: .02em; }
+  .detail-top h3 { font-size: 1.55rem; font-weight: 900; line-height: 1.22; }
+  .detail-top .tag { font-size: .98rem; font-weight: 700; color: var(--ink-2); line-height: 1.5; }
+  .detail-top .area { font-size: .86rem; color: var(--ink-3); }
+  .song-line { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; font-size: .9rem; font-weight: 800; color: var(--accent); }
+  .song-line .pill { background: var(--accent-soft); border-radius: 999px; padding: .15rem .55rem; font-size: .8rem; }
+  .detail-actions { display: flex; flex-direction: column; gap: .45rem; }
+  .detail-actions .btn { font-size: 1.02rem; }
+  .detail-actions .row2 { display: flex; gap: .45rem; }
+  .detail-actions .row2 .btn { flex: 1 1 0; }
+  .block { border-top: 1px solid var(--line); padding-top: .8rem; display: flex; flex-direction: column; gap: .4rem; }
+  .block:first-of-type { border-top: 0; padding-top: 0; }
+  .block h4 { font-size: .78rem; font-weight: 900; letter-spacing: .06em; color: var(--gold); }
+  html[data-mode="contrast"] .block h4 { color: var(--accent); }
+  .narr { display: flex; flex-direction: column; gap: .35rem; font-size: .95rem; line-height: 1.78; }
+  .memo-list { display: flex; flex-direction: column; gap: .35rem; }
+  .memo-list .m { display: flex; gap: .5rem; font-size: .9rem; line-height: 1.65; }
+  .memo-list .m b { flex: 0 0 2.9rem; color: var(--accent); font-weight: 900; font-size: .84rem; padding-top: .12rem; }
+  .lyrics { display: flex; flex-direction: column; gap: .8rem; }
+  .lyr-sec { display: flex; flex-direction: column; gap: .18rem; }
+  .lyr-sec .sn { font-size: .74rem; font-weight: 900; letter-spacing: .05em; color: var(--ink-3); }
+  .lyr-sec p { font-size: .97rem; line-height: 1.75; }
+  .lyr-note { font-size: .78rem; color: var(--ink-3); line-height: 1.6; }
+  .detail-foot { display: flex; gap: .45rem; flex-wrap: wrap; }
+  .detail-foot .btn { flex: 1 1 auto; }
+
+  /* ===== 권역별 감상 ===== */
+  .region-card { padding: .85rem .9rem; display: flex; flex-direction: column; gap: .55rem; margin-bottom: .65rem; }
+  .region-card .rc-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  .region-card .rc-head .t { font-size: 1.05rem; font-weight: 900; }
+  .region-card .rc-head .n { font-size: .82rem; font-weight: 800; color: var(--ink-3); }
+  .region-card .rc-acts { display: flex; gap: .45rem; flex-wrap: wrap; }
+  .region-card .rc-acts .btn { flex: 1 1 9rem; }
+  .mini-chips { display: flex; flex-wrap: wrap; gap: .32rem; }
+  .mini { font-size: .8rem; font-weight: 700; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: .22rem .55rem; min-height: 2rem; color: var(--ink-2); }
+  .mini:active { background: var(--bg-2); }
+  .course { padding: .8rem .9rem; display: flex; flex-direction: column; gap: .45rem; margin-bottom: .55rem; }
+  .course .ct { font-size: .98rem; font-weight: 900; }
+  .course .cd { font-size: .86rem; color: var(--ink-2); line-height: 1.55; }
+
+  /* ===== 책 안내 ===== */
+  .book-hero { padding: .95rem 1rem; display: flex; flex-direction: column; gap: .45rem; }
+  .book-hero .t { font-size: 1.06rem; font-weight: 900; }
+  .book-hero .dl-pairs { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; }
+  .book-hero .dl-pairs b { color: var(--accent); }
+  .set-panel { padding: .2rem 1rem; display: flex; flex-direction: column; }
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; padding: .55rem 0; }
+  .set-row + .set-row { border-top: 1px dashed var(--line); }
+  .set-row .lbl { font-size: .92rem; font-weight: 800; }
+  .seg { display: flex; gap: .35rem; flex-wrap: wrap; }
+  .seg .chip { min-height: 2.2rem; font-size: .8rem; padding: .3rem .6rem; }
+  .steps { margin-left: 1.1rem; font-size: .9rem; display: flex; flex-direction: column; gap: .3rem; }
+  .tip-panel { padding: .85rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
+  .auth-note { font-size: .85rem; color: var(--ink-3); line-height: 1.6; }
+  .flex1 { flex: 1 1 0; }
+  .buy-card {
+    display: flex; flex-direction: column; gap: .12rem; text-decoration: none;
+    background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: .9rem;
+    padding: .8rem .9rem; box-shadow: var(--shadow); color: var(--ink);
+  }
+  .buy-card .k { font-size: .74rem; font-weight: 800; color: var(--gold); letter-spacing: .03em; }
+  html[data-mode="contrast"] .buy-card .k { color: var(--accent); }
+  .buy-card .n { font-size: 1rem; font-weight: 900; }
+  .buy-card .go { font-size: .85rem; font-weight: 800; color: var(--accent); margin-top: .15rem; }
+  footer.app-foot { text-align: center; color: var(--ink-3); font-size: .78rem; padding: 1.3rem .8rem 0; line-height: 1.7; }
+
+  @media (max-width: 26rem) {
+    .app-head h1 { font-size: 1.45rem; }
+    .detail-top h3 { font-size: 1.35rem; }
+    .tab { font-size: .7rem; }
+    .island-card .no { width: 2.3rem; height: 2.3rem; font-size: .78rem; }
+  }
+  @media (min-width: 60rem) {
+    .sheet { left: 50%; right: auto; width: 46rem; transform: translateX(-50%); border-radius: 1.15rem; bottom: 2vh; }
+    @keyframes sheetUp { from { transform: translateX(-50%) translateY(1.2rem); opacity: .6; } to { transform: translateX(-50%); opacity: 1; } }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-head">
+  <div class="wrap">
+    <h1>대한민국 섬노래 <span class="num">120</span></h1>
+    <p class="head-sub">김용조 지음 · 아름다운 섬 여행과 노래</p>
+    <p class="head-note"><span class="dot">●</span><span>책 두 권(Vol.13·14)과 노래 120곡을 한곳에. 무료 12섬은 바로, 나머지 108섬은 책 속 독자 코드로 열립니다.</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ========== 1. 섬 탐색 ========== -->
+  <section class="view" id="view-explore" role="tabpanel" aria-labelledby="tab-explore">
+    <div class="lock-bar" id="lockExplore" hidden></div>
+
+    <div class="search-row">
+      <div class="search-box">
+        <span class="mag" aria-hidden="true">🔍</span>
+        <input id="q" type="search" placeholder="섬 이름·곡명·지역으로 찾기 (예: 홍도)" aria-label="섬 이름, 곡명, 지역으로 검색" autocomplete="off" />
+        <button class="search-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+    </div>
+
+    <div class="chip-row region-row" id="regionChips" role="group" aria-label="권역 선택"></div>
+
+    <div class="count-row">
+      <span class="n" id="resultCount">120섬</span>
+      <button class="chip" id="visitedFilter" type="button" aria-pressed="false">✓ 가본 섬만</button>
+    </div>
+    <p class="visited-line" id="visitedLine" style="margin:-.2rem 0 .6rem"></p>
+
+    <div class="island-grid" id="islandGrid"></div>
+    <p class="muted" id="emptyMsg" hidden style="text-align:center;padding:1.6rem .5rem">찾는 섬이 없습니다. 다른 이름으로 검색해 보세요.</p>
+  </section>
+
+  <!-- ========== 2. 권역별 감상 ========== -->
+  <section class="view" id="view-listen" role="tabpanel" aria-labelledby="tab-listen" hidden>
+    <div class="section-title" style="margin-top:.1rem">🎵 권역별로 이어 듣기 <span class="sub">유튜브 재생목록 5개 · 120곡</span></div>
+    <p class="muted" style="margin:-.2rem 0 .7rem">권역 버튼을 누르면 유튜브에서 그 권역의 노래가 차례로 이어집니다. 섬 이름을 누르면 이 앱에서 바로 열립니다.</p>
+    <div id="regionList"></div>
+
+    <div class="section-title" style="margin-top:1.2rem">🧭 대표 추천 코스 <span class="sub">한 섬씩 눌러 들으며</span></div>
+    <div id="courseList"></div>
+  </section>
+
+  <!-- ========== 3. 책·이용 안내 ========== -->
+  <section class="view" id="view-book" role="tabpanel" aria-labelledby="tab-book" hidden>
+    <div class="panel book-hero">
+      <div class="section-title" style="margin:0">📖 『대한민국 아름다운 섬 120』</div>
+      <p class="back-text" style="font-size:.95rem;line-height:1.75">우리나라 섬 120곳을 한 섬에 네 쪽씩 담은 책입니다. 섬의 지형과 역사, 배편과 동선, 볼거리를 정리하고 같은 섬을 노래한 곡을 함께 실었습니다. 상·하 두 권에 60섬씩, 이 앱에는 120섬 전부가 들어 있습니다.</p>
+      <div class="dl-pairs">
+        <div><b>Vol.13 상권</b> 60섬 — 서해 최북단과 수도권(인천·경기), 서해 중부와 고군산(충남·전북·영광), 신안 북부에서 흑산도까지</div>
+        <div><b>Vol.14 하권</b> 60섬 — 홍도·가거도·진도권, 다도해 동부와 한려수도(완도·고흥·여수·경남·부산), 제주·울릉·독도·동해</div>
+        <div><b>판형</b> A5 · 상권 253쪽 · 하권 273쪽 · 부크크 종이책</div>
+        <div><b>노래</b> 유튜브 「대한민국 섬 여행기 @섬노래」 120편</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:1.1rem">🔑 이용 상태 · 독자 코드</div>
+    <div class="panel set-panel" id="authPanel"></div>
+
+    <div class="section-title" style="margin-top:1.1rem">🎧 노래 듣기</div>
+    <div class="panel set-panel">
+      <div class="set-row">
+        <span class="auth-note">유튜브 채널 「대한민국 섬 여행기 @섬노래」에서 120편 전편과 쇼츠를 보실 수 있습니다.</span>
+        <a class="btn btn-primary btn-sm" href="https://www.youtube.com/channel/UCvSGHPjMQVpFqn_qJUX4nfg" target="_blank" rel="noopener">채널 열기</a>
+      </div>
+      <div class="set-row">
+        <span class="auth-note">권역별 재생목록으로 이어 듣기</span>
+        <button class="btn btn-sm" type="button" id="goListen">권역별 감상 가기</button>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:1.1rem">📱 앱처럼 쓰기</div>
+    <div class="panel tip-panel">
+      <ol class="steps">
+        <li><b>안드로이드(크롬)</b> 오른쪽 위 ⋮ → “홈 화면에 추가”</li>
+        <li><b>아이폰(사파리)</b> 아래 공유 버튼 → “홈 화면에 추가”</li>
+      </ol>
+      <p class="muted">한 번 열어 두면 인터넷이 없어도 섬 120곳의 이야기와 노랫말을 볼 수 있습니다. 노래는 인터넷이 있어야 들립니다.</p>
+    </div>
+
+    <div class="section-title" style="margin-top:1.1rem">🔤 보기 설정</div>
+    <div class="panel set-panel">
+      <div class="set-row">
+        <span class="lbl">글씨 크기</span>
+        <div class="seg" id="fontSeg" role="group" aria-label="글씨 크기">
+          <button class="chip" type="button" data-scale="1" aria-pressed="true">보통</button>
+          <button class="chip" type="button" data-scale="2" aria-pressed="false">크게</button>
+          <button class="chip" type="button" data-scale="3" aria-pressed="false">아주 크게</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <span class="lbl">고대비 화면</span>
+        <button class="chip" id="btnMode" type="button" aria-pressed="false">◐ 고대비 켜기</button>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:1.1rem">✓ 가본 섬 기록</div>
+    <div class="panel set-panel" id="visitedPanel"></div>
+
+    <p class="muted" style="margin-top:1rem;line-height:1.7">가본 섬 기록과 독자 인증은 이 기기에만 저장되며 서버로 보내지 않습니다.<br />문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>
+  </section>
+
+  <footer class="app-foot">
+    『대한민국 아름다운 섬 120』 Vol.13·14 (김용조 지음) · 노래 120곡 「대한민국 섬 여행기」<br />
+    문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a>
+  </footer>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="앱 메뉴">
+  <button class="tab" id="tab-explore" role="tab" aria-selected="true" aria-controls="view-explore" data-view="explore">
+    <span class="ico" aria-hidden="true">🏝️</span><span>섬 탐색</span>
+  </button>
+  <button class="tab" id="tab-listen" role="tab" aria-selected="false" aria-controls="view-listen" data-view="listen">
+    <span class="ico" aria-hidden="true">🎵</span><span>권역별 감상</span>
+  </button>
+  <button class="tab" id="tab-book" role="tab" aria-selected="false" aria-controls="view-book" data-view="book">
+    <span class="ico" aria-hidden="true">📖</span><span>책·이용 안내</span>
+  </button>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="modal-back" data-close="1"></div>
+  <div class="sheet" role="document">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">섬</h2>
+      <button class="btn btn-sm btn-ghost" data-close="1" type="button" aria-label="닫기">✕ 닫기</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script src="./data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DATA = window.ISLANDS_DATA;
+  var ITEMS = DATA.items;
+  var REGIONS = DATA.regions;
+  var BY_EP = {};
+  ITEMS.forEach(function (x) { BY_EP[x.e] = x; });
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function ep3(n) { return ('00' + n).slice(-3); }
+
+  /* ---------- 저장소 ---------- */
+  var KEY = 'islands.v1.';
+  var store = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v); }
+      catch (e) { return d; }
+    },
+    set: function (k, v) {
+      try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {}
+    }
+  };
+  var settings = store.get('settings', { scale: 1, mode: 'light' });
+  var visited = store.get('visited', {});
+  var auth = store.get('auth', null);
+
+  /* ---------- 독자 코드 (서버 없이 SHA-256 해시 대조) ---------- */
+  var CODE_HASHES = [
+    '8b4a3e870eb062f147bb4321b8c6c5187bd1b64da334271e3f66723e350943bd', /* ISLAND120 */
+    '790dc7ad651f367c0df80b95e7baaafe49348a078efaf9a8e5b082b8a60d0597'  /* KYJ2026 */
+  ];
+  function isUnlocked() { return !!(auth && auth.ok === true); }
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  function sha256hex(s) {
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var b = [], i, c;
+    for (i = 0; i < s.length; i++) {
+      c = s.charCodeAt(i);
+      if (c < 128) b.push(c);
+      else if (c < 2048) { b.push(192 | (c >> 6), 128 | (c & 63)); }
+      else { b.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63)); }
+    }
+    var len = b.length * 8;
+    b.push(0x80);
+    while (b.length % 64 !== 56) b.push(0);
+    var hi = Math.floor(len / 4294967296), lo = len >>> 0;
+    b.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+           (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var w = new Array(64);
+    for (i = 0; i < b.length; i += 64) {
+      for (var t = 0; t < 16; t++) w[t] = (b[i + t * 4] << 24) | (b[i + t * 4 + 1] << 16) | (b[i + t * 4 + 2] << 8) | b[i + t * 4 + 3];
+      for (t = 16; t < 64; t++) {
+        var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      var a = H[0], b2 = H[1], c2 = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ ((~e) & g);
+        var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var mj = (a & b2) ^ (a & c2) ^ (b2 & c2);
+        var t2 = (S0 + mj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c2; c2 = b2; b2 = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b2) | 0; H[2] = (H[2] + c2) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  function normCode(s) { return String(s == null ? '' : s).replace(/[\s\-_]/g, '').toUpperCase(); }
+  function checkCode(v) {
+    var n = normCode(v);
+    if (!n) return false;
+    var h = sha256hex(n);
+    for (var i = 0; i < CODE_HASHES.length; i++) if (CODE_HASHES[i] === h) return true;
+    return false;
+  }
+  function grantAccess() {
+    auth = { ok: true, tier: 'reader', at: Date.now() };
+    store.set('auth', auth);
+    refreshAccess();
+  }
+  function revokeAccess() {
+    auth = null; store.set('auth', null); refreshAccess(true);
+  }
+  function isFree(x) { return !!x.free || isUnlocked(); }
+  var FREE_COUNT = ITEMS.filter(function (x) { return x.free; }).length;
+
+  /* ---------- 화면 ---------- */
+  var state = { region: 'all', q: '', visitedOnly: false, cur: null };
+
+  function showView(name) {
+    ['explore', 'listen', 'book'].forEach(function (v) {
+      var sec = $('#view-' + v), tab = $('#tab-' + v);
+      var on = v === name;
+      if (sec) sec.hidden = !on;
+      if (tab) tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    window.scrollTo(0, 0);
+    if (name === 'book') renderAuthPanel(), renderVisitedPanel();
+  }
+
+  function regionLabel(id) {
+    for (var i = 0; i < REGIONS.length; i++) if (REGIONS[i].id === id) return REGIONS[i].name;
+    return '';
+  }
+
+  function applySettings() {
+    document.documentElement.setAttribute('data-scale', String(settings.scale || 1));
+    document.documentElement.setAttribute('data-mode', settings.mode === 'contrast' ? 'contrast' : 'light');
+    $$('#fontSeg .chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-scale')) === settings.scale) ? 'true' : 'false');
+    });
+    var bm = $('#btnMode');
+    if (bm) {
+      var on = settings.mode === 'contrast';
+      bm.setAttribute('aria-pressed', on ? 'true' : 'false');
+      bm.textContent = on ? '◑ 고대비 끄기' : '◐ 고대비 켜기';
+    }
+  }
+
+  function renderRegionChips() {
+    var box = $('#regionChips');
+    var html = REGIONS.map(function (r) {
+      var n = r.id === 'all' ? ITEMS.length : ITEMS.filter(function (x) { return x.region === r.id; }).length;
+      return '<button class="chip" type="button" data-region="' + esc(r.id) + '" aria-pressed="' +
+        (state.region === r.id ? 'true' : 'false') + '">' + esc(r.name) + ' <span class="c">' + n + '</span></button>';
+    }).join('');
+    box.innerHTML = html;
+  }
+
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    return ITEMS.filter(function (x) {
+      if (state.region !== 'all' && x.region !== state.region) return false;
+      if (state.visitedOnly && !visited[x.e]) return false;
+      if (q && x.search.toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+
+  function renderGrid() {
+    var list = filtered();
+    var grid = $('#islandGrid');
+    grid.innerHTML = list.map(function (x) {
+      var locked = !isFree(x);
+      return '<button class="island-card" type="button" data-ep="' + x.e + '"' + (locked ? ' data-locked="1"' : '') + '>' +
+        '<span class="no" aria-hidden="true">' + ep3(x.e) + '</span>' +
+        '<span class="body">' +
+          '<span class="nm">' + esc(x.name) + (visited[x.e] ? ' <span class="v">✓ 가봄</span>' : '') + '</span>' +
+          '<span class="sg">' + (locked ? '🔒 노래·가사는 독자 코드로' : '🎵 ' + esc(x.song)) + '</span>' +
+          '<span class="tg">' + esc(x.tag) + '</span>' +
+        '</span>' +
+        '<span class="ico-r" aria-hidden="true">' + (locked ? '🔒' : '›') + '</span>' +
+      '</button>';
+    }).join('');
+    $('#resultCount').textContent = (state.region === 'all' ? '전체 ' : regionLabel(state.region) + ' ') + list.length + '섬';
+    $('#emptyMsg').hidden = list.length > 0;
+    var vn = Object.keys(visited).length;
+    $('#visitedLine').textContent = vn ? '✓ 지금까지 가본 섬 ' + vn + '곳' : '';
+    $('#visitedFilter').setAttribute('aria-pressed', state.visitedOnly ? 'true' : 'false');
+    $('#qClear').hidden = !state.q;
+  }
+
+  function renderLockBars() {
+    var el = $('#lockExplore');
+    if (isUnlocked()) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '<span class="txt"><span class="k">🔒 무료 체험 ' + FREE_COUNT + '섬</span> · 독자 코드를 입력하면 120섬 전체의 가사와 노래가 열립니다.</span>' +
+      '<button class="btn btn-gold btn-sm js-unlock" type="button">🔑 독자 코드 입력</button>';
+  }
+
+  function refreshAccess(forceGrid) {
+    renderLockBars();
+    renderAuthPanel();
+    if (forceGrid || !$('#view-explore').hidden) renderGrid();
+    if (state.cur) renderDetail(state.cur, true);
+  }
+
+  /* ---------- 상세 ---------- */
+  function openModal(title, html) {
+    $('#sheetTitle').textContent = title;
+    $('#sheetBody').innerHTML = html;
+    var m = $('#modal');
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var s = m.querySelector('.sheet');
+    if (s) s.scrollTop = 0;
+    var close = m.querySelector('.sheet-head .btn');
+    if (close) setTimeout(function () { close.focus(); }, 60);
+  }
+  function closeModal() {
+    $('#modal').classList.remove('open');
+    document.body.style.overflow = '';
+    state.cur = null;
+  }
+
+  function lyricsHtml(x) {
+    if (!x.lyrics || !x.lyrics.length) {
+      return '<p class="muted">노랫말은 유튜브 본편의 화면 자막으로도 볼 수 있습니다.</p>';
+    }
+    return '<div class="lyrics">' + x.lyrics.map(function (s) {
+      return '<div class="lyr-sec"><span class="sn">' + esc(s.n) + '</span>' + s.l.map(function (line) {
+        return '<p>' + esc(line) + '</p>';
+      }).join('') + '</div>';
+    }).join('') + '</div>' +
+    '<p class="lyr-note">노랫말에는 수치 정보를 넣지 않고 서정적으로 담았습니다. 배편·면적·거리 같은 정보는 위 여행 메모와 유튜브 본편 내레이션에 있습니다.</p>';
+  }
+
+  function detailHtml(x) {
+    var region = REGIONS.filter(function (r) { return r.id === x.region; })[0] || { long: '', playlist: '' };
+    var locked = !isFree(x);
+    var yt = 'https://www.youtube.com/watch?v=' + encodeURIComponent(x.vid);
+    var pl = region.playlist ? 'https://www.youtube.com/playlist?list=' + region.playlist : '';
+    var h = '<div class="detail-top">' +
+      '<span class="kicker">제' + x.e + '편 · ' + esc(region.long || x.regionName) + '</span>' +
+      '<h3>' + esc(x.name) + '</h3>' +
+      '<p class="tag">' + esc(x.tag) + '</p>' +
+      '<p class="area">' + esc(x.area) + '</p>' +
+      (locked ? '' : '<p class="song-line"><span class="pill">🎵 노래</span>' + esc(x.song) + '</p>') +
+    '</div>';
+
+    if (locked) {
+      h += '<div class="panel lock-note">' +
+        '<p class="t">🔒 이 섬의 노래와 가사는 잠겨 있습니다</p>' +
+        '<p class="auth-note">책에 인쇄된 <b>독자 코드</b>를 한 번 입력하면 120섬 전체의 이야기·가사·노래가 이 기기에서 열립니다. 무료 체험은 ' + FREE_COUNT + '섬입니다.</p>' +
+        '<button class="btn btn-primary btn-block js-unlock" type="button">🔑 독자 코드 입력</button>' +
+      '</div>';
+    } else {
+      h += '<div class="detail-actions">' +
+        '<a class="btn btn-primary btn-block" href="' + yt + '" target="_blank" rel="noopener">▶ 유튜브에서 「' + esc(x.song) + '」 듣기</a>' +
+        '<div class="row2">' +
+          (pl ? '<a class="btn btn-sm" href="' + pl + '" target="_blank" rel="noopener">🎵 ' + esc(region.name) + ' 재생목록</a>' : '') +
+          '<button class="btn btn-sm" type="button" data-toggle-visited="' + x.e + '">' + (visited[x.e] ? '✓ 가본 섬 해제' : '✓ 가본 섬으로 표시') + '</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    if (!locked && x.narr && x.narr.length) {
+      h += '<div class="block"><h4>섬 이야기</h4><div class="narr">' +
+        x.narr.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></div>';
+    }
+    if (!locked && x.memo && x.memo.length) {
+      h += '<div class="block"><h4>여행 메모</h4><div class="memo-list">' +
+        x.memo.map(function (m) { return '<div class="m"><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></div>'; }).join('') +
+      '</div></div>';
+    }
+    if (!locked) {
+      h += '<div class="block"><h4>노랫말</h4>' + lyricsHtml(x) + '</div>';
+    }
+
+    var prev = BY_EP[x.e - 1], next = BY_EP[x.e + 1];
+    h += '<div class="detail-foot">' +
+      (prev ? '<button class="btn btn-sm" type="button" data-goto="' + prev.e + '">← ' + esc(prev.name) + '</button>' : '') +
+      (next ? '<button class="btn btn-sm" type="button" data-goto="' + next.e + '">' + esc(next.name) + ' →</button>' : '') +
+    '</div>';
+    return h;
+  }
+
+  function renderDetail(x, keepOpen) {
+    if (!keepOpen) state.cur = x.e;
+    openModal('제' + x.e + '편 · ' + x.name, detailHtml(x));
+  }
+
+  function openUnlock() {
+    openModal('🔑 독자 코드 입력',
+      '<p style="font-size:.96rem;line-height:1.7">책에 인쇄된 <b>독자 코드</b>를 입력하면 <b>120섬 전체</b>(섬 이야기·여행 메모·노랫말·노래 듣기)가 열립니다. 한 번 입력하면 이 기기에 기억됩니다.</p>' +
+      '<label class="muted" for="codeInput" style="font-weight:800">독자 코드</label>' +
+      '<input id="codeInput" class="code-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="독자 코드 입력" aria-label="독자 코드" />' +
+      '<div class="code-msg" id="codeMsg" role="status" aria-live="polite"></div>' +
+      '<button class="btn btn-primary btn-block" type="button" id="codeSubmit">120섬 전체 열기</button>' +
+      '<p class="muted" style="text-align:center;line-height:1.7">무료 체험은 권역별 대표 ' + FREE_COUNT + '섬입니다.<br />코드를 잃어버렸다면 kyj5705@gmail.com 으로 문의해 주세요.</p>');
+    var inp = $('#codeInput'), msg = $('#codeMsg');
+    function submit() {
+      if (!normCode(inp.value)) { msg.className = 'code-msg bad'; msg.textContent = '코드를 입력해 주세요.'; inp.focus(); return; }
+      if (checkCode(inp.value)) {
+        grantAccess();
+        $('#sheetTitle').textContent = '🔓 인증 완료';
+        $('#sheetBody').innerHTML = '<div class="code-msg good" style="font-size:1rem">정식 독자 인증이 완료되었습니다.</div>' +
+          '<p style="font-size:.96rem;line-height:1.75">이제 <b>120섬 전체</b>의 이야기·여행 메모·노랫말·노래 듣기를 모두 이용할 수 있습니다. 다음에 열 때는 코드를 다시 입력하지 않아도 됩니다.</p>' +
+          '<button class="btn btn-primary btn-block" type="button" id="codeDone">섬 탐색으로</button>';
+        $('#codeDone').addEventListener('click', function () { closeModal(); showView('explore'); });
+      } else {
+        msg.className = 'code-msg bad';
+        msg.textContent = '코드가 맞지 않습니다. 책에 인쇄된 코드를 다시 확인해 주세요.';
+        inp.select();
+      }
+    }
+    $('#codeSubmit').addEventListener('click', submit);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    setTimeout(function () { inp.focus(); }, 80);
+  }
+
+  /* ---------- 권역별 감상 ---------- */
+  var COURSES = [
+    { n: '서해 노을 코스', d: '백령도에서 시작해 무의도, 제부도까지. 서해의 넓은 갯벌과 노을을 따라가는 세 섬입니다.', e: [1, 6, 109] },
+    { n: '다도해 뱃길 코스', d: '홍도·흑산도에서 청산도·완도·보길도로 이어지는 다도해의 섬 다섯 곳. 뱃길이 길어질수록 바다가 깊어집니다.', e: [14, 32, 69, 83, 81] },
+    { n: '제주·동해 끝 코스', d: '우도와 마라도에서 울릉도·독도까지. 우리나라 섬 여행의 양 끝을 잇는 네 섬입니다.', e: [24, 21, 99, 35] }
+  ];
+
+  function renderListen() {
+    var box = $('#regionList');
+    box.innerHTML = REGIONS.filter(function (r) { return r.id !== 'all'; }).map(function (r) {
+      var items = ITEMS.filter(function (x) { return x.region === r.id; });
+      var chips = items.map(function (x) {
+        return '<button class="mini" type="button" data-ep="' + x.e + '">' + esc(x.name) + '</button>';
+      }).join('');
+      return '<div class="panel region-card">' +
+        '<div class="rc-head"><span class="t">' + esc(r.long) + '</span><span class="n">' + items.length + '곡</span></div>' +
+        '<div class="rc-acts">' +
+          (r.playlist ? '<a class="btn btn-primary btn-sm" href="https://www.youtube.com/playlist?list=' + r.playlist + '" target="_blank" rel="noopener">▶ 이어 듣기</a>' : '') +
+          '<button class="btn btn-sm" type="button" data-goto-region="' + r.id + '">이 앱에서 보기</button>' +
+        '</div>' +
+        '<div class="mini-chips">' + chips + '</div>' +
+      '</div>';
+    }).join('');
+
+    $('#courseList').innerHTML = COURSES.map(function (c) {
+      var chips = c.e.map(function (ep, i) {
+        var x = BY_EP[ep];
+        return '<button class="mini" type="button" data-ep="' + ep + '">' + (i + 1) + '. ' + esc(x ? x.name : ep) + '</button>';
+      }).join('');
+      return '<div class="panel course"><span class="ct">' + esc(c.n) + '</span><span class="cd">' + esc(c.d) + '</span>' +
+        '<div class="mini-chips">' + chips + '</div></div>';
+    }).join('');
+  }
+
+  /* ---------- 책 안내 패널 ---------- */
+  function renderAuthPanel() {
+    var p = $('#authPanel');
+    if (!p) return;
+    if (isUnlocked()) {
+      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">상태</span>' +
+        '<span class="badge-ok">🔓 정식 독자 인증 완료 (120섬 전체)</span></div>' +
+        '<div class="set-row"><span class="auth-note">섬 이야기·여행 메모·노랫말·노래 듣기가 120섬 모두 열려 있습니다. 다른 기기에서도 그 기기에서 코드를 한 번만 입력하면 됩니다.</span>' +
+        '<button class="chip" type="button" id="btnRelock">인증 초기화</button></div>';
+      $('#btnRelock').addEventListener('click', function () {
+        openModal('인증 초기화',
+          '<p style="font-size:.96rem;line-height:1.75">이 기기의 독자 인증을 지우고 <b>무료 체험(' + FREE_COUNT + '섬)</b> 상태로 돌아갑니다. 코드를 다시 입력하면 바로 복구됩니다.</p>' +
+          '<div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn flex1" type="button" data-close="1">그만두기</button>' +
+          '<button class="btn btn-primary flex1" type="button" id="doRelock">초기화</button></div>');
+        $('#doRelock').addEventListener('click', function () { closeModal(); revokeAccess(); });
+      });
+    } else {
+      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">상태</span>' +
+        '<span class="chip" style="pointer-events:none">🔒 무료 체험 중 (' + FREE_COUNT + '섬)</span></div>' +
+        '<div class="set-row"><span class="auth-note">권역별 대표 ' + FREE_COUNT + '섬은 지금 바로 볼 수 있습니다. 책에 인쇄된 독자 코드를 입력하면 120섬 전체가 열립니다.</span>' +
+        '<button class="btn btn-primary btn-sm js-unlock" type="button">🔑 독자 코드 입력</button></div>';
+    }
+  }
+
+  function renderVisitedPanel() {
+    var p = $('#visitedPanel');
+    if (!p) return;
+    var n = Object.keys(visited).length;
+    p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">가본 섬</span><span class="badge-ok">' + n + ' / 120</span></div>' +
+      '<div class="set-row"><span class="auth-note">섬 상세 화면에서 “✓ 가본 섬으로 표시”를 누르면 여기에 쌓입니다. 여행 계획을 세울 때 지도 대신 이 목록을 보세요.</span>' +
+      '<button class="chip" type="button" id="btnVisitedReset"' + (n ? '' : ' disabled style="opacity:.5"') + '>기록 지우기</button></div>';
+    var b = $('#btnVisitedReset');
+    if (b) b.addEventListener('click', function () {
+      openModal('가본 섬 기록 지우기',
+        '<p style="font-size:.96rem;line-height:1.75">이 기기에 저장된 <b>가본 섬 ' + n + '곳</b> 기록을 모두 지웁니다. 지운 기록은 되돌릴 수 없습니다.</p>' +
+        '<div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn flex1" type="button" data-close="1">그만두기</button>' +
+        '<button class="btn btn-primary flex1" type="button" id="doVisitedReset">지우기</button></div>');
+      $('#doVisitedReset').addEventListener('click', function () {
+        visited = {}; store.set('visited', {}); closeModal(); renderVisitedPanel(); renderGrid();
+      });
+    });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var closeBtn = t.closest('[data-close]');
+    if (closeBtn) { closeModal(); return; }
+    var unlock = t.closest('.js-unlock');
+    if (unlock) { openUnlock(); return; }
+    var card = t.closest('[data-ep]');
+    if (card) { var ep = Number(card.getAttribute('data-ep')); if (BY_EP[ep]) renderDetail(BY_EP[ep]); return; }
+    var goto = t.closest('[data-goto]');
+    if (goto) { var g = Number(goto.getAttribute('data-goto')); if (BY_EP[g]) renderDetail(BY_EP[g]); return; }
+    var tog = t.closest('[data-toggle-visited]');
+    if (tog) {
+      var te = Number(tog.getAttribute('data-toggle-visited'));
+      if (visited[te]) delete visited[te]; else visited[te] = 1;
+      store.set('visited', visited);
+      renderGrid(); renderVisitedPanel();
+      if (BY_EP[te]) renderDetail(BY_EP[te], true);
+      return;
+    }
+    var gr = t.closest('[data-goto-region]');
+    if (gr) {
+      state.region = gr.getAttribute('data-goto-region');
+      state.q = ''; $('#q').value = '';
+      renderRegionChips(); renderGrid(); showView('explore');
+      return;
+    }
+    var rc = t.closest('[data-region]');
+    if (rc) { state.region = rc.getAttribute('data-region'); renderRegionChips(); renderGrid(); return; }
+    var tab = t.closest('[data-view]');
+    if (tab) { showView(tab.getAttribute('data-view')); return; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && $('#modal').classList.contains('open')) closeModal();
+  });
+
+  var qTimer = null;
+  $('#q').addEventListener('input', function (e) {
+    clearTimeout(qTimer);
+    var v = e.target.value;
+    qTimer = setTimeout(function () { state.q = v; renderGrid(); }, 90);
+  });
+  $('#qClear').addEventListener('click', function () {
+    $('#q').value = ''; state.q = ''; renderGrid(); $('#q').focus();
+  });
+  $('#visitedFilter').addEventListener('click', function () {
+    state.visitedOnly = !state.visitedOnly;
+    renderGrid();
+  });
+  $('#goListen').addEventListener('click', function () { showView('listen'); });
+  $$('#fontSeg .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      settings.scale = Number(b.getAttribute('data-scale')) || 1;
+      store.set('settings', settings);
+      applySettings();
+    });
+  });
+  $('#btnMode').addEventListener('click', function () {
+    settings.mode = settings.mode === 'contrast' ? 'light' : 'contrast';
+    store.set('settings', settings);
+    applySettings();
+  });
+
+  /* ---------- 시작 ---------- */
+  applySettings();
+  renderRegionChips();
+  renderGrid();
+  renderListen();
+  renderAuthPanel();
+  renderVisitedPanel();
+  refreshAccess(true);
+
+  // 서비스 워커 (https/localhost에서만)
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+  // 홈 화면 바로가기(#listen, #book)
+  var h = (location.hash || '').replace('#', '');
+  if (h === 'listen' || h === 'book' || h === 'explore') showView(h);
+})();
+</script>
+</body>
+</html>

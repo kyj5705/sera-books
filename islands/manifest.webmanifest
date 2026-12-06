@@ -1,0 +1,23 @@
+{
+  "lang": "ko",
+  "name": "대한민국 섬노래 120 — 독자 전용 웹앱",
+  "short_name": "섬노래 120",
+  "description": "『대한민국 아름다운 섬 120』(Vol.13·14, 김용조 지음)과 @섬노래 120곡을 한곳에. 섬 120곳의 이야기·여행 메모·노랫말·유튜브 노래를 권역별로. 무료 체험 12섬 + 독자 코드로 120섬 전체.",
+  "id": "/sera-books/islands/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3efe4",
+  "theme_color": "#0f4c5c",
+  "categories": ["travel", "books", "music"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "섬 탐색", "short_name": "탐색", "url": "./#explore", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "권역별 감상", "short_name": "감상", "url": "./#listen", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "책·이용 안내", "short_name": "안내", "url": "./#book", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] }
+  ]
+}

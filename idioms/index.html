@@ -1351,7 +1351,7 @@ try {
         email: u.email || '',
         name: u.displayName || ''
       };
-      if (dirty.clearAll) data.memory = {};
+      if (dirty.clearAll) data.memory = fsMod.deleteField();
       dirty.ids.forEach(function (id) {
         const v = dirty.memory && dirty.memory[id];
         if (v) data['memory.' + id] = v;

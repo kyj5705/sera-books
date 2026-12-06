@@ -297,6 +297,17 @@ const api = {
 
 window.SeraAuth = api;
 
+/* gate.js 같은 다른 모듈이 이름으로 바로 부를 수 있게 내보낸다 */
+export const login = api.login;
+export const logout = api.logout;
+export const refresh = api.refresh;
+export const submitRequest = api.submitRequest;
+export const loadMyRequests = api.loadMyRequests;
+export const redeemCode = api.redeemCode;
+export const adminLoad = api.adminLoad;
+export const adminDecide = api.adminDecide;
+export const adminIssue = api.adminIssue;
+
 try {
   document.dispatchEvent(new CustomEvent('sera:auth'));
 } catch (e) {}

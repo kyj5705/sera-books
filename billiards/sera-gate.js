@@ -34,7 +34,6 @@ if (root) {
     root.hidden = true;
     root.innerHTML = '';
     document.documentElement.classList.remove('gate-hold');
-    unlockedOnce = true;
   }
   function lock() {
     root.hidden = false;
@@ -109,19 +108,19 @@ if (root) {
   function render() {
     if (isOpen()) { unlock(); return; }
     // 입력하던 코드·주문번호는 다시 그려도 남긴다
-    const old = { code: '', order: '', memo: '', vendor: '', focus: '' };
-    ['#gCode', '#gOrder', '#gMemo', '#gVendor'].forEach(sel => {
-      const el = root.querySelector(sel);
-      if (el) old[sel.slice(1)] = el.value;
+    const old = { gCode: '', gOrder: '', gMemo: '', gVendor: '', focus: '' };
+    ['gCode', 'gOrder', 'gMemo', 'gVendor'].forEach(id => {
+      const el = root.querySelector('#' + id);
+      if (el) old[id] = el.value;
     });
     old.focus = (document.activeElement && document.activeElement.id) || '';
 
     root.innerHTML = head('책을 구입하신 독자에게 열리는 장입니다.') + bodyHTML();
     bind();
 
-    ['#gCode', '#gOrder', '#gMemo', '#gVendor'].forEach(sel => {
-      const el = root.querySelector(sel), v = old[sel.slice(1)];
-      if (el && v) el.value = v;
+    ['gCode', 'gOrder', 'gMemo', 'gVendor'].forEach(id => {
+      const el = root.querySelector('#' + id);
+      if (el && old[id]) el.value = old[id];
     });
     if (old.focus && root.querySelector('#' + old.focus)) {
       try { root.querySelector('#' + old.focus).focus(); } catch (e) {}

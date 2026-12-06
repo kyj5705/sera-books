@@ -262,7 +262,10 @@ html.gate-hold body > *:not(#seraGate){visibility:hidden !important}
 @media (min-width:520px){ body{font-size:calc(17.5px * var(--ts))} header.top h1{font-size:calc(25px * var(--ts))} }
 @media print{ header.top,footer,.btns{display:none} }
 </style>
-<script>try{var d=JSON.parse(localStorage.getItem('billiards.v1.data')||'null');var s=Number(d&&d.fontScale);if([1,2,3].indexOf(s)<0)s=1;document.documentElement.setAttribute('data-scale',String(s))}catch(e){}</script><script>document.documentElement.classList.add('gate-hold')</script>
+<script>try{var d=JSON.parse(localStorage.getItem('billiards.v1.data')||'null');var s=Number(d&&d.fontScale);if([1,2,3].indexOf(s)<0)s=1;document.documentElement.setAttribute('data-scale',String(s))}catch(e){}</script><script>document.documentElement.classList.add('gate-hold');
+setTimeout(function(){var g=document.getElementById('seraGate');if(!g)return;
+if(!g.innerHTML){g.hidden=false;g.innerHTML='<div class="gwrap" style="padding:22px 16px"><h1 style="font-size:21px;color:#0e4a33">🔒 정품 인증</h1><p>인증 화면을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로 고침해 주십시오.</p><p><a href="../">‹ 장 목록</a> · <a href="../ch04/">4장 무료 체험</a></p></div>';}
+},9000);</script>
 </head>
 <body>
 <header class="top">

@@ -379,7 +379,7 @@ html.gate-hold body > *:not(#seraGate){visibility:hidden !important}
   © 2026 김용조. 이 페이지의 문장과 그림의 저작권은 저자에게 있습니다.
 </footer>
 </main>
-<script src="./sera-base.js?v=20261206g"></script>
+<script src="./sera-base.js?v=20261206h"></script>
 <script>
 const TBL = {
   render(cv, draw, opt){
@@ -615,6 +615,7 @@ const TBL = {
     var st = $('#buyState');
     if (st) {
       if (open) { st.className = 'code on'; st.textContent = '✓ 인증됨 — 6개 장 전체가 열려 있습니다'; }
+      else { st.className = 'code'; st.textContent = '구입한 뒤 정품 인증하면 6개 장 전체가 열립니다'; }
     }
   }
 
@@ -896,6 +897,6 @@ const TBL = {
   }
 })();
 </script>
-<script type="module" src="./sera-auth.js?v=20261206g"></script>
+<script type="module" src="./sera-auth.js?v=20261206h"></script>
 </body>
 </html>

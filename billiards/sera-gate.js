@@ -3,7 +3,7 @@
    공통 모듈은 빌드할 때 같은 버전(?v=…)을 달아 부른다(버전이 섞이지 않도록).
    ───────────────────────────────────────────────────────────────────── */
 import { state, onChange, isOpen, cachedOpenFor, login, logout, refresh,
-         submitRequest, loadMyRequests, redeemCode } from './sera-auth.js?v=20261206g';
+         submitRequest, loadMyRequests, redeemCode } from './sera-auth.js?v=20261206h';
 
 const UPAPER = 'https://kyj5705.upaper.kr/content/1230502';
 const root = document.getElementById('seraGate');
@@ -108,6 +108,8 @@ if (root) {
 
   function render() {
     if (isOpen()) { unlock(); return; }
+    root.hidden = false;                      // 잠금 안내판을 보여 준다(정적으로 hidden 로 두었으므로)
+    document.documentElement.classList.add('gate-hold');
     // 입력하던 코드·주문번호는 다시 그려도 남긴다
     const old = { gCode: '', gOrder: '', gMemo: '', gVendor: '', focus: '' };
     ['gCode', 'gOrder', 'gMemo', 'gVendor'].forEach(id => {

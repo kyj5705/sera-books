@@ -1,5 +1,5 @@
 /* 추억의 팝송 300선 웹앱 — 오프라인 캐시 (홈 화면에 추가 후에도 열림) */
-var CACHE = 'popsong-v1';
+var CACHE = 'popsong-v2';
 var ASSETS = ['./', './index.html', './data.js', './app.js', './manifest.webmanifest',
               './icon-192.png', './icon-512.png', './cover-vol4.jpg'];
 

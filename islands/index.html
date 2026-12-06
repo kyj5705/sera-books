@@ -817,7 +817,8 @@
         ((st.error) ? '<div class="code-msg bad">' + esc(SYNC_ERR[st.error] || '로그인 중 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.') + '</div>' : '');
       return h;
     }
-    h += '<p class="auth-note">' + esc(u.email || '') + ' 계정으로 로그인되어 있습니다. 인증은 이 계정에 저장됩니다.</p>';
+    h += '<div class="set-row" style="padding:.2rem 0"><span class="auth-note" style="flex:1 1 12rem">' + esc(u.email || '') + ' 계정으로 로그인되어 있습니다. 인증은 이 계정에 저장됩니다.</span>' +
+      '<button class="chip" type="button" id="authLogout">로그아웃</button></div>';
     if (isUnlocked()) {
       h += '<p class="auth-note">' + (isAdminAccount() ? '관리자 계정은 <b>120섬 전체</b>가 열려 있습니다.' : '이 계정은 상·하권 정품 인증이 완료되어 있습니다. 다른 기기에서도 같은 계정으로 로그인하면 그대로 열립니다.') + '</p>';
     } else {
@@ -886,6 +887,8 @@
   function bindAuthSheet() {
     var lg = $('#authLogin');
     if (lg) lg.addEventListener('click', function () { if (window.__islandsLogin) window.__islandsLogin(); });
+    var lo = $('#authLogout');
+    if (lo) lo.addEventListener('click', function () { if (window.__islandsLogout) window.__islandsLogout(); });
     var rf = $('#authRefresh');
     if (rf) rf.addEventListener('click', function () {
       rf.disabled = true; rf.textContent = '확인 중…';

@@ -8,7 +8,8 @@ service cloud.firestore {
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
     // 1회용 코드를 '같은 트랜잭션에서 소진'한 경우에만 권한이 부여됩니다.
-    // 코드가 주는 권한(vol1/vol2/both)과 이번에 바뀌는 권한 필드가 정확히 맞아야 합니다.
+    // 코드가 주는 권한(vol1/vol2/both · popsong1/popsong2/popsong_both · island1/island2/island_both)과
+    // 이번에 바뀌는 권한 필드가 정확히 맞아야 합니다. 서로 다른 책의 코드로 다른 책을 열 수 없습니다.
     function codeAfter() {
       return getAfter(/databases/$(database)/documents/codes/$(string(request.resource.data.lastCode)));
     }
@@ -16,7 +17,8 @@ service cloud.firestore {
       let c = codeAfter();
       return c != null && c.data.used == true && c.data.usedByUid == uid;
     }
-    // 새 문서 만들기(첫 코드 사용)
+
+    // ── 고사성어 1,000선 (authVol1 · authVol2)
     function grantedByCodeCreate(uid) {
       let c = codeAfter();
       return codeUsableBy(uid) && (
@@ -25,13 +27,48 @@ service cloud.firestore {
         || (c.data.vol == 'vol2' && request.resource.data.keys().hasAll(['authVol2']) && !request.resource.data.keys().hasAny(['authVol1']))
       );
     }
-    // 기존 문서 고치기
     function grantedByCodeUpdate(uid) {
       let c = codeAfter();
       return codeUsableBy(uid) && (
         (c.data.vol == 'both' && request.resource.data.authVol1 == true && request.resource.data.authVol2 == true)
         || (c.data.vol == 'vol1' && request.resource.data.authVol1 == true && !changed().hasAny(['authVol2']))
         || (c.data.vol == 'vol2' && request.resource.data.authVol2 == true && !changed().hasAny(['authVol1']))
+      );
+    }
+
+    // ── 추억의 팝송 300선 상·하권 (authPopsong1 · authPopsong2)
+    function grantedByPopCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'popsong_both' && request.resource.data.keys().hasAll(['authPopsong1', 'authPopsong2']))
+        || (c.data.vol == 'popsong1' && request.resource.data.keys().hasAll(['authPopsong1']) && !request.resource.data.keys().hasAny(['authPopsong2']))
+        || (c.data.vol == 'popsong2' && request.resource.data.keys().hasAll(['authPopsong2']) && !request.resource.data.keys().hasAny(['authPopsong1']))
+      );
+    }
+    function grantedByPopUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'popsong_both' && request.resource.data.authPopsong1 == true && request.resource.data.authPopsong2 == true)
+        || (c.data.vol == 'popsong1' && request.resource.data.authPopsong1 == true && !changed().hasAny(['authPopsong2']))
+        || (c.data.vol == 'popsong2' && request.resource.data.authPopsong2 == true && !changed().hasAny(['authPopsong1']))
+      );
+    }
+
+    // ── 대한민국 섬노래 120 상·하권 (authIsland1 = Vol.13 · authIsland2 = Vol.14)
+    function grantedByIslandCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'island_both' && request.resource.data.keys().hasAll(['authIsland1', 'authIsland2']))
+        || (c.data.vol == 'island1' && request.resource.data.keys().hasAll(['authIsland1']) && !request.resource.data.keys().hasAny(['authIsland2']))
+        || (c.data.vol == 'island2' && request.resource.data.keys().hasAll(['authIsland2']) && !request.resource.data.keys().hasAny(['authIsland1']))
+      );
+    }
+    function grantedByIslandUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'island_both' && request.resource.data.authIsland1 == true && request.resource.data.authIsland2 == true)
+        || (c.data.vol == 'island1' && request.resource.data.authIsland1 == true && !changed().hasAny(['authIsland2']))
+        || (c.data.vol == 'island2' && request.resource.data.authIsland2 == true && !changed().hasAny(['authIsland1']))
       );
     }
 
@@ -42,11 +79,19 @@ service cloud.firestore {
         request.resource.data.keys().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt'])
         || (request.resource.data.keys().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
             && grantedByCodeCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authPopsong1', 'authPopsong2', 'lastCode', 'updatedAt'])
+            && grantedByPopCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authIsland1', 'authIsland2', 'lastCode', 'updatedAt'])
+            && grantedByIslandCreate(userId))
       );
       allow update: if isAdmin() || (isOwner(userId) && (
         changed().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt'])
         || (changed().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
             && grantedByCodeUpdate(userId))
+        || (changed().hasOnly(['authPopsong1', 'authPopsong2', 'lastCode', 'updatedAt'])
+            && grantedByPopUpdate(userId))
+        || (changed().hasOnly(['authIsland1', 'authIsland2', 'lastCode', 'updatedAt'])
+            && grantedByIslandUpdate(userId))
       ));
       allow delete: if isAdmin();
     }
@@ -70,8 +115,8 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'
-        && request.resource.data.book in ['vol1', 'vol2', 'both']
-        && request.resource.data.vendor in ['교보문고', '유페이퍼', '기타']
+        && request.resource.data.book in ['vol1', 'vol2', 'both', 'popsong1', 'popsong2', 'popsong_both', 'island1', 'island2', 'island_both']
+        && request.resource.data.vendor in ['교보문고', '유페이퍼', '부크크', '기타']
         && request.resource.data.orderNo is string
         && request.resource.data.orderNo.size() >= 2
         && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'book', 'vendor', 'orderNo', 'memo', 'status', 'createdAt']);

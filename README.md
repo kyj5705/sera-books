@@ -7,7 +7,7 @@
 | `/` , `/book2/` | 『시니어의 AI 활용 100일 도전』 (부크크 종이책 · 유페이퍼 전자책) | https://kyj5705.github.io/sera-books/ |
 | `/book1/` | 『AI 음악 초보자에서 수익 창출까지』 (부크크 종이책 · 유페이퍼 전자책) | https://kyj5705.github.io/sera-books/book1/ |
 | `/idioms/` | 『고사성어 1,000선』 독자 전용 웹앱 (정식판 — 카드 학습·퀴즈·뜻 사전·책 안내, 무료 체험 60선 + Ⅰ권/Ⅱ권 분리 독자 코드, Google 로그인 기록 동기화) | https://kyj5705.github.io/sera-books/idioms/ |
-| `/islands/` | 『대한민국 아름다운 섬 120』(Vol.13·14) 독자 전용 웹앱 — 섬 120곳 이야기·여행 메모·노랫말, 유튜브 `@섬노래` 120곡·권역 재생목록, 가본 섬 기록, 무료 체험 12섬 + 독자 코드 | https://kyj5705.github.io/sera-books/islands/ |
+| `/islands/` | 『대한민국 아름다운 섬 120』(Vol.13·14) 독자 전용 웹앱 — 섬 120곳 이야기·여행 메모·노랫말, 유튜브 `@섬노래` 120곡·권역 재생목록, 가본 섬 기록, 무료 체험 12섬 + 상·하권 분리 정품 인증 | https://kyj5705.github.io/sera-books/islands/ |
 | `/popsong/` | 『추억의 팝송 300선』(Vol.04·05) 독자 전용 웹앱 — 상·하권 300곡 배경 이야기·오늘의 한 소절·영어 표현, 곡 탐색·팝송 퀴즈·시대별 감상, 유튜브 공식 음원 찾기, 무료 체험 20곡 + 상·하권 분리 정품 인증 | https://kyj5705.github.io/sera-books/popsong/ |
 
 - 각 페이지는 표지 이미지를 Base64로 내장한 단일 HTML 파일이라 별도 이미지 없이 그대로 열립니다.
@@ -26,6 +26,12 @@
   - **정품 인증은 1인 1계정**: 고사성어 앱과 **같은 Firebase 프로젝트(`sera-idioms-app`)**를 공유합니다. 권한 필드는 `users/{uid}.authPopsong1`(상권)·`authPopsong2`(하권), 코드·신청의 `book` 값은 `popsong1`·`popsong2`·`popsong_both` 입니다. 코드가 주는 권한과 실제로 바뀌는 필드가 정확히 일치할 때만 부여되어, 고사성어 코드로 팝송이 열리거나 그 반대가 되는 일은 없습니다.
   - **보안 규칙**: `popsong/firestore.rules`(콘솔 게시본과 동일, 고사성어 규칙에 popsong 필드를 더한 통합본).
 - `/islands/`도 PWA 웹앱입니다. 섬 120곳 데이터는 `data.js`(생성 스크립트 `work/islands_webapp/build_data.py` — 각 편 `cfg.json`·`lyric_cues.json`·`island_playlists_20261129/assignments.tsv`에서 추출), 앱 본체는 `islands/index.html`·`islands/sw.js`·`islands/manifest.webmanifest` 입니다. 접속 QR 포스터는 `work/islands_webapp_qr.png`.
+  - **무료 체험 12섬**: 권역별 대표 12섬(1·2·14·18·21·24·35·37·69·83·102·109번)은 로그인 없이 바로 열립니다.
+  - **정품 인증은 1인 1계정**: 공통 코드(ISLAND120·KYJ2026)는 없앴습니다. 인증은 Google 계정(uid)에 귀속되고, 상권 = `users/{uid}.authIsland1`(Vol.13·1~60섬), 하권 = `authIsland2`(Vol.14·61~120섬) 가 실제 열쇠입니다(로컬 `localStorage` 값은 오프라인 표시용 사본). 두 권을 모두 인증해야 120섬 전체가 열립니다.
+  - **경로 A — 구매 인증 신청**: Google 로그인 후 구입한 책(`island1`/`island2`/`island_both`)·구매처(교보문고/부크크/기타)·주문번호를 보내면 `requests` 컬렉션에 `status:'pending'`으로 저장되고, 관리자가 승인하면 `users/{uid}` 에 권한이 기록됩니다.
+  - **경로 B — 1회용 코드**: `codes/{code}`(`vol: island1/island2/island_both`)를 `runTransaction` 으로 소진하면서 같은 트랜잭션에서 그 권한만 부여합니다. 다른 책(고사성어·팝송) 코드로는 섬노래가 열리지 않습니다.
+  - **관리자 메뉴**: `kyj5705@gmail.com` 로그인 시에만 '책·이용 안내' 탭에 표시 — 섬노래 구매 신청 승인/거절, 1회용 코드 발급.
+  - **보안 규칙**: `islands/firestore.rules`(고사성어·팝송·섬노래 세 앱을 모두 담은 통합본, 콘솔 게시본과 동일).
 - 미리보기 문구·이미지를 바꾼 뒤에는 카카오톡이 예전 이미지를 캐시하므로, 카카오 디벨로퍼스 도구(https://developers.kakao.com/tool/clear/og)에서 URL을 넣어 캐시를 지워야 새로 보입니다.
 - 새 책은 `book1/`, `vol13/` 처럼 폴더를 만들어 `index.html` 을 넣으면 `/book1/`, `/vol13/` 주소로 열립니다.
 - 문의: kyj5705@gmail.com

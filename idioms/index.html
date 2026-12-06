@@ -1345,20 +1345,27 @@ try {
       if (!u) return;
       const snap = window.__idioms.snapshot();
       const dirty = window.__idioms.takeDirty();
-      const data = {
+      const common = {
         quizBest: snap.quizBest,
         auth: snap.auth,
         email: u.email || '',
-        name: u.displayName || ''
+        name: u.displayName || '',
+        updatedAt: fsMod.serverTimestamp()
       };
-      if (dirty.clearAll) data.memory = fsMod.deleteField();
-      dirty.ids.forEach(function (id) {
-        const v = dirty.memory && dirty.memory[id];
-        if (v) data['memory.' + id] = v;
-      });
       st.busy = true; notify();
       try {
-        await fsMod.setDoc(userDoc(u.uid), Object.assign(data, { updatedAt: fsMod.serverTimestamp() }), { merge: true });
+        if (dirty.clearAll) {
+          const data = Object.assign({}, common, { memory: fsMod.deleteField() });
+          await fsMod.setDoc(userDoc(u.uid), data, { merge: true });
+        } else if (dirty.ids.length) {
+          const upd = Object.assign({}, common);
+          dirty.ids.forEach(function (id) {
+            if (dirty.memory && dirty.memory[id]) upd['memory.' + id] = dirty.memory[id];
+          });
+          await fsMod.updateDoc(userDoc(u.uid), upd);
+        } else {
+          await fsMod.setDoc(userDoc(u.uid), common, { merge: true });
+        }
         window.__idioms.clearDirty(dirty.ids, dirty.clearAll);
         st.lastSync = Date.now(); st.error = '';
       } catch (e) { st.error = (e && e.code) || 'error'; }

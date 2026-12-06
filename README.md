@@ -6,12 +6,14 @@
 |---|---|---|
 | `/` , `/book2/` | 『시니어의 AI 활용 100일 도전』 (부크크 종이책 · 유페이퍼 전자책) | https://kyj5705.github.io/sera-books/ |
 | `/book1/` | 『AI 음악 초보자에서 수익 창출까지』 (부크크 종이책 · 유페이퍼 전자책) | https://kyj5705.github.io/sera-books/book1/ |
-| `/idioms/` | 『고사성어 1,000선』 독자 전용 웹앱 (시연판 — 카드 학습·퀴즈·뜻 사전) | https://kyj5705.github.io/sera-books/idioms/ |
+| `/idioms/` | 『고사성어 1,000선』 독자 전용 웹앱 (정식판 — 카드 학습·퀴즈·뜻 사전·책 안내, 무료 체험 60선 + 독자 코드, Google 로그인 기록 동기화) | https://kyj5705.github.io/sera-books/idioms/ |
 
 - 각 페이지는 표지 이미지를 Base64로 내장한 단일 HTML 파일이라 별도 이미지 없이 그대로 열립니다.
 - 공유 미리보기(카카오톡·문자·SNS)용 자산: `og-cover.png`(1200×630), `favicon.png`(64×64), `apple-touch-icon.png`(180×180). `<head>`에 `og:title`·`og:description`·`og:image`·`og:url`·`twitter:card`·`meta description`·`canonical`을 넣어 두었습니다.
 - `/book2/`는 같은 내용의 중복 페이지라 `canonical`을 루트(`/`)로 지정해 검색 중복을 막습니다.
 - `/idioms/`는 PWA(홈 화면 추가) 지원 웹앱입니다. 원고 1,000선은 `data.js`(생성 스크립트 `work/idioms_webapp/build_data.py`), 앱 본체는 `idioms/index.html`·`idioms/sw.js`·`idioms/manifest.webmanifest` 입니다.
+  - 독자 코드(잠금 해제)는 소스에 평문을 두지 않고 SHA-256 해시만 대조하며, 인증 토큰은 `localStorage`(`idioms.v1.auth`)에 저장됩니다. 무료 체험은 12개 주제별 각 5선 = 60선.
+  - 기록 동기화는 Firebase 프로젝트 `sera-idioms-app`(Authentication: Google, Firestore: `asia-northeast3`)을 쓰며, 데이터는 `users/{uid}` 한 문서에만 저장됩니다(Firestore 규칙: `request.auth.uid == userId`만 읽기·쓰기).
 - 미리보기 문구·이미지를 바꾼 뒤에는 카카오톡이 예전 이미지를 캐시하므로, 카카오 디벨로퍼스 도구(https://developers.kakao.com/tool/clear/og)에서 URL을 넣어 캐시를 지워야 새로 보입니다.
 - 새 책은 `book1/`, `vol13/` 처럼 폴더를 만들어 `index.html` 을 넣으면 `/book1/`, `/vol13/` 주소로 열립니다.
 - 문의: kyj5705@gmail.com

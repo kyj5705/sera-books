@@ -1,5 +1,5 @@
 /* 고사성어 1,000선 웹앱 — 오프라인 캐시 (홈 화면에 추가 후에도 열림) */
-var CACHE = 'idioms-v1';
+var CACHE = 'idioms-v3';
 var ASSETS = ['./', './index.html', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>고사성어 1,000선 — 독자 전용 웹앱 (시연판)</title>
+<title>고사성어 1,000선 — 독자 전용 웹앱</title>
 <meta name="description" content="『고사성어 1,000선』(Vol.07·08, 김용조 지음) 전권 1,000선을 담은 독자 전용 학습 웹앱입니다. 플래시카드·4지선다 퀴즈·뜻 검색으로 익혀 보세요." />
 <meta name="theme-color" content="#1f5c4a" />
 <link rel="canonical" href="https://kyj5705.github.io/sera-books/idioms/" />
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="김용조의 북 스페이스" />
 <meta property="og:locale" content="ko_KR" />
-<meta property="og:title" content="고사성어 1,000선 — 독자 전용 웹앱 (시연판)" />
+<meta property="og:title" content="고사성어 1,000선 — 독자 전용 웹앱" />
 <meta property="og:description" content="책 한 권이 손안의 학습 앱으로. 1,000선 전체를 플래시카드·4지선다 퀴즈·뜻 검색으로 익혀 보세요." />
 <meta property="og:url" content="https://kyj5705.github.io/sera-books/idioms/" />
 <meta property="og:image" content="https://kyj5705.github.io/sera-books/idioms/og-cover.png" />
@@ -96,30 +96,14 @@
   .wrap { width: 100%; max-width: 52rem; margin: 0 auto; padding: 0 1rem; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* ===== 머리 ===== */
-  .app-head { background: linear-gradient(180deg, var(--accent) 0%, #17493a 100%); color: #fff; padding: 0 0 1.15rem; }
+  /* ===== 머리 (정식판: 배지·도구 버튼 없이 슬림하게) ===== */
+  .app-head { background: linear-gradient(180deg, var(--accent) 0%, #17493a 100%); color: #fff; padding: .95rem 0 1rem; }
   html[data-mode="contrast"] .app-head { background: #000; border-bottom: .14rem solid var(--accent); color: var(--ink); }
-  .head-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding-top: .8rem; }
-  .badge {
-    display: inline-flex; align-items: center; gap: .35rem;
-    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.38);
-    color: #fff; font-size: .8rem; font-weight: 700; letter-spacing: .01em;
-    padding: .3rem .7rem; border-radius: 999px;
-  }
-  html[data-mode="contrast"] .badge { background: #111; color: var(--accent); border-color: var(--accent); }
-  .tools { display: flex; gap: .4rem; flex-wrap: wrap; }
-  .tool-btn {
-    min-height: 2.6rem; padding: .4rem .8rem; border-radius: .7rem;
-    background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.4);
-    font-size: .85rem; font-weight: 700; display: inline-flex; align-items: center; gap: .3rem;
-  }
-  .tool-btn:active { transform: translateY(1px); }
-  html[data-mode="contrast"] .tool-btn { background: #111; color: var(--accent); border-color: var(--accent); }
-  .app-head h1 { font-size: 1.7rem; line-height: 1.25; letter-spacing: -.02em; margin-top: .75rem; font-weight: 900; }
+  .app-head h1 { font-size: 1.7rem; line-height: 1.22; letter-spacing: -.02em; margin-top: 0; font-weight: 900; }
   .app-head h1 .num { color: #ffe7a8; }
   html[data-mode="contrast"] .app-head h1 .num { color: var(--accent); }
-  .head-sub { font-size: .88rem; opacity: .92; margin-top: .25rem; }
-  .head-note { font-size: .8rem; opacity: .85; margin-top: .55rem; display: flex; gap: .4rem; align-items: flex-start; }
+  .head-sub { font-size: .87rem; opacity: .94; margin-top: .2rem; }
+  .head-note { font-size: .8rem; opacity: .88; margin-top: .4rem; display: flex; gap: .4rem; align-items: flex-start; }
   .head-note .dot { color: #ffe7a8; }
   html[data-mode="contrast"] .head-note .dot { color: var(--accent); }
 
@@ -153,7 +137,6 @@
   .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; }
   .chip-row[hidden] { display: none; }
   html[data-scale="2"] .head-note, html[data-scale="3"] .head-note { display: none; }
-  html[data-scale="2"] .app-head h1, html[data-scale="3"] .app-head h1 { margin-top: .45rem; }
 
   /* ===== 탭 ===== */
   .tabbar {
@@ -165,9 +148,9 @@
     box-shadow: 0 -.4rem 1.2rem rgba(70,52,20,.06);
   }
   .tab {
-    flex: 1 1 0; max-width: 12rem; min-height: 3.4rem;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
-    border-radius: .8rem; color: var(--ink-3); font-size: .8rem; font-weight: 800;
+    flex: 1 1 0; max-width: 12rem; min-height: 3.3rem; padding: 0 .15rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .08rem;
+    border-radius: .8rem; color: var(--ink-3); font-size: .74rem; font-weight: 800;
   }
   .tab .ico { font-size: 1.35rem; line-height: 1; }
   .tab[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
@@ -319,8 +302,58 @@
   .book-card .t { font-weight: 900; font-size: .98rem; }
   .book-card a { color: var(--accent); font-weight: 800; }
   .steps { margin-left: 1.1rem; font-size: .9rem; display: flex; flex-direction: column; gap: .3rem; }
+  /* ===== 잠금·독자 코드 ===== */
+  .lock-bar {
+    display: flex; align-items: center; gap: .55rem; flex-wrap: wrap;
+    background: var(--gold-soft); border: 1px solid var(--gold); border-radius: .85rem;
+    padding: .6rem .8rem; margin-bottom: .8rem; font-size: .86rem;
+  }
+  .lock-bar[hidden] { display: none !important; }
+  .lock-bar .txt { flex: 1 1 11rem; font-weight: 700; line-height: 1.5; }
+  .lock-bar .k { color: var(--gold); font-weight: 900; }
+  html[data-mode="contrast"] .lock-bar .k { color: var(--accent); }
+  .lock-bar .btn { flex: 0 0 auto; }
+  .lock-mark { flex: 0 0 auto; font-size: .7rem; font-weight: 800; color: var(--ink-2); border: 1px solid var(--line-strong); border-radius: 999px; padding: .1rem .4rem; }
+  .row[data-locked="1"] .m { color: var(--ink-3); font-weight: 700; }
+  .row[data-locked="1"] .th { color: var(--ink-3); }
+  .code-input {
+    width: 100%; min-height: 3.2rem; padding: .7rem .9rem; text-align: center;
+    border: 1.5px solid var(--line-strong); border-radius: .85rem; background: var(--paper);
+    font-size: 1.2rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .code-msg { font-size: .88rem; font-weight: 800; min-height: 1.3rem; }
+  .code-msg.bad { color: var(--no); }
+  .code-msg.good { color: var(--ok); }
+  .auth-note { font-size: .85rem; color: var(--ink-3); line-height: 1.6; }
+  .badge-ok { display: inline-flex; align-items: center; gap: .3rem; font-weight: 900; color: var(--ok); }
+
   footer.app-foot { text-align: center; color: var(--ink-3); font-size: .78rem; padding: 1.4rem .8rem 0; line-height: 1.7; }
   footer.app-foot a { color: var(--ink-2); }
+
+  /* ===== 책 안내 ===== */
+  .book-hero { padding: 1rem; display: flex; flex-direction: column; gap: .45rem; }
+  .book-hero .t { font-size: 1.08rem; font-weight: 900; }
+  .buy-list { display: flex; flex-direction: column; gap: .55rem; }
+  .buy-card {
+    display: flex; flex-direction: column; gap: .12rem; text-decoration: none;
+    background: var(--paper); border: 1.5px solid var(--line-strong); border-radius: .9rem;
+    padding: .8rem .9rem; box-shadow: var(--shadow); color: var(--ink);
+  }
+  .buy-card:active { background: var(--bg-2); }
+  .buy-card .k { font-size: .74rem; font-weight: 800; color: var(--gold); letter-spacing: .03em; }
+  html[data-mode="contrast"] .buy-card .k { color: var(--accent); }
+  .buy-card .n { font-size: 1.02rem; font-weight: 900; }
+  .buy-card .go { font-size: .86rem; font-weight: 800; color: var(--accent); margin-top: .15rem; }
+  .buy-card[data-soon="1"] { border-style: dashed; box-shadow: none; }
+  .buy-card[data-soon="1"] .go { color: var(--ink-3); font-weight: 700; }
+  .set-panel { padding: .3rem 1rem; display: flex; flex-direction: column; }
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; padding: .55rem 0; }
+  .set-row + .set-row { border-top: 1px dashed var(--line); }
+  .set-row .lbl { font-size: .92rem; font-weight: 800; }
+  .seg { display: flex; gap: .35rem; flex-wrap: wrap; }
+  .seg .chip { min-height: 2.2rem; font-size: .8rem; padding: .3rem .6rem; }
+  .tip-panel { padding: .85rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
+  .tip-panel .steps { font-size: .9rem; }
 
   /* 좁은 화면 미세 조정 */
   @media (max-width: 26rem) {
@@ -329,7 +362,7 @@
     .hanja-char { font-size: 2.2rem; }
     .card-head-word { font-size: 1.6rem; }
     .q-mean { font-size: 1.16rem; }
-    .tool-btn { font-size: .8rem; padding: .35rem .6rem; }
+    .tab { font-size: .7rem; }
   }
   @media (min-width: 60rem) {
     .card { min-height: 21rem; padding: 1.5rem 1.6rem; }
@@ -341,17 +374,9 @@
 
 <header class="app-head">
   <div class="wrap">
-    <div class="head-top">
-      <span class="badge">📱 독자 전용 웹앱 · 시연판</span>
-      <div class="tools">
-        <button class="tool-btn" id="btnFont" type="button" aria-live="polite">가 글씨 보통</button>
-        <button class="tool-btn" id="btnMode" type="button" aria-pressed="false">◐ 고대비</button>
-        <button class="tool-btn" id="btnInfo" type="button">ⓘ 안내</button>
-      </div>
-    </div>
     <h1>고사성어 <span class="num">1,000</span>선</h1>
-    <p class="head-sub">김용조 지음 · 세라북스 Vol.07·08 — 사람과 삶, 세상과 지혜</p>
-    <p class="head-note"><span class="dot">●</span><span>책 속 1,000선 전체를 그대로 담았습니다. 설치 없이 누르면 바로 시작됩니다.</span></p>
+    <p class="head-sub">김용조 지음 · 사람과 삶, 세상과 지혜</p>
+    <p class="head-note"><span class="dot">●</span><span>책 속 1,000선 전체를 담았습니다. 설치 없이 누르면 바로 시작됩니다.</span></p>
   </div>
 </header>
 
@@ -359,6 +384,7 @@
 
   <!-- ========== 1. 플래시카드 ========== -->
   <section class="view" id="view-learn" role="tabpanel" aria-labelledby="tab-learn">
+    <div class="lock-bar" id="lockLearn" hidden></div>
     <div class="fc-top">
       <div class="fc-select-wrap">
         <label for="themeSelect" class="muted" style="font-weight:800">주제</label>
@@ -385,6 +411,7 @@
 
   <!-- ========== 2. 두뇌 퀴즈 ========== -->
   <section class="view" id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <div class="lock-bar" id="lockQuiz" hidden></div>
     <div class="quiz-head">
       <div class="section-title" style="margin:0">📝 두뇌 퀴즈 <span class="muted" style="font-weight:700">4지선다 · 10문제</span></div>
       <div class="quiz-score" id="quizScore">정답 <b>0</b> / 0문제</div>
@@ -394,6 +421,7 @@
 
   <!-- ========== 3. 사전 ========== -->
   <section class="view" id="view-dict" role="tabpanel" aria-labelledby="tab-dict" hidden>
+    <div class="lock-bar" id="lockDict" hidden></div>
     <div class="searchbox">
       <input id="searchInput" type="search" inputmode="search" autocomplete="off"
              placeholder="성어·한자·뜻 검색 (예: 새옹지마)" aria-label="고사성어 검색" />
@@ -410,8 +438,73 @@
     <div class="list" id="dictList"></div>
   </section>
 
+  <!-- ========== 4. 책 안내 ========== -->
+  <section class="view" id="view-book" role="tabpanel" aria-labelledby="tab-book" hidden>
+    <div class="panel book-hero">
+      <div class="section-title" style="margin:0">📖 『고사성어 1,000선』</div>
+      <p class="back-text">사람과 삶, 세상과 지혜를 담은 고사성어 1,000선. 상·하 두 권으로 나누어 한 권에 500선씩 담았고, 이 앱에는 두 권의 1,000선이 그대로 들어 있습니다.</p>
+      <div class="dl-pairs">
+        <div><b>상권 Ⅰ</b> 사람과 삶 · 500선 (사람 사이, 나를 세우는 일, 살아가는 지혜, 배움과 성장, 말과 마음, 사람을 보는 눈)</div>
+        <div><b>하권 Ⅱ</b> 세상과 지혜 · 500선 (권력과 정치, 탐욕과 기만, 흥망과 운명, 세태와 풍속, 자연과 사물, 통찰과 깨달음)</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:1.1rem">🔑 이용 상태 · 독자 코드</div>
+    <div class="panel set-panel" id="authPanel"></div>
+
+    <div class="section-title" style="margin-top:1.1rem">☁️ 기기 간 기록 동기화</div>
+    <div class="panel set-panel" id="syncPanel"></div>
+
+    <div class="section-title" style="margin-top:1.1rem">🛒 구입하기</div>
+    <div class="buy-list">
+      <a class="buy-card" href="https://kyj5705.upaper.kr/content/1230500" target="_blank" rel="noopener">
+        <span class="k">유페이퍼 전자책</span>
+        <span class="n">『고사성어 1,000선』 Ⅰ 사람과 삶</span>
+        <span class="go">상권 500선 · 바로 보기 →</span>
+      </a>
+      <a class="buy-card" href="https://kyj5705.upaper.kr/content/1230501" target="_blank" rel="noopener">
+        <span class="k">유페이퍼 전자책</span>
+        <span class="n">『고사성어 1,000선』 Ⅱ 세상과 지혜</span>
+        <span class="go">하권 500선 · 바로 보기 →</span>
+      </a>
+      <div class="buy-card" data-soon="1">
+        <span class="k">교보문고 퍼플 종이책</span>
+        <span class="n">Ⅰ·Ⅱ (A5, 각 282쪽)</span>
+        <span class="go">출간 준비 중 — 심사가 끝나면 이곳에 링크를 더합니다</span>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:.55rem">전자책은 유페이퍼에서 바로 구입할 수 있습니다. 종이책은 교보문고 바로출판(퍼플)에서 출간을 준비하고 있습니다.</p>
+
+    <div class="section-title" style="margin-top:1.1rem">📱 앱처럼 쓰기</div>
+    <div class="panel tip-panel">
+      <ol class="steps">
+        <li><b>안드로이드(크롬)</b> 오른쪽 위 ⋮ → “홈 화면에 추가”</li>
+        <li><b>아이폰(사파리)</b> 아래 공유 버튼 → “홈 화면에 추가”</li>
+      </ol>
+      <p class="muted">한 번 열어 두면 인터넷이 없어도 1,000선을 볼 수 있습니다.</p>
+    </div>
+
+    <div class="section-title" style="margin-top:1.1rem">🔤 보기 설정</div>
+    <div class="panel set-panel">
+      <div class="set-row">
+        <span class="lbl">글씨 크기</span>
+        <div class="seg" id="fontSeg" role="group" aria-label="글씨 크기">
+          <button class="chip" type="button" data-scale="1" aria-pressed="true">보통</button>
+          <button class="chip" type="button" data-scale="2" aria-pressed="false">크게</button>
+          <button class="chip" type="button" data-scale="3" aria-pressed="false">아주 크게</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <span class="lbl">고대비 화면</span>
+        <button class="chip" id="btnMode" type="button" aria-pressed="false">◐ 고대비 켜기</button>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:1rem;line-height:1.7">학습 기록(외운 카드)은 이 기기에만 저장되며 서버로 보내지 않습니다.<br />문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>
+  </section>
+
   <footer class="app-foot">
-    『고사성어 1,000선』 Ⅰ·Ⅱ (김용조 지음, 세라북스) 원고에서 그대로 옮겼습니다.<br />
+    『고사성어 1,000선』 Ⅰ·Ⅱ (김용조 지음) 원고에서 그대로 옮겼습니다.<br />
     문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a>
   </footer>
 </main>
@@ -425,6 +518,9 @@
   </button>
   <button class="tab" id="tab-dict" role="tab" aria-selected="false" aria-controls="view-dict" data-view="dict">
     <span class="ico" aria-hidden="true">🔍</span><span>뜻 사전</span>
+  </button>
+  <button class="tab" id="tab-book" role="tab" aria-selected="false" aria-controls="view-book" data-view="book">
+    <span class="ico" aria-hidden="true">📖</span><span>책 안내</span>
   </button>
 </nav>
 
@@ -473,24 +569,270 @@
   var memory = store.get('memory', {});        // id -> 'k'(외움) | 'r'(다시)
   var quizBest = store.get('quizBest', { score: 0, total: 10 });
 
-  function saveMemory() { store.set('memory', memory); }
+  function saveMemory() { store.set('memory', memory); cloudPush(); }
+  function cloudPush() {
+    if (applyingRemote) return;
+    if (window.__idiomsPush) window.__idiomsPush();
+  }
+
+  /* ---------- 독자 코드 잠금 (서버 없이 동작) ---------- */
+  // 코드는 평문으로 두지 않고 SHA-256 해시끼리만 대조합니다.
+  var CODE_HASHES = [
+    'a376b0acb100a37eda1854813485e00826acc5e2a9251a14c4bec036626369c1',
+    '790dc7ad651f367c0df80b95e7baaafe49348a078efaf9a8e5b082b8a60d0597'
+  ];
+  var auth = store.get('auth', null);
+  function isUnlocked() { return !!(auth && auth.ok === true); }
+
+  var FREE_SET = {}, FREE_IDS = null, FREE_PER_THEME = 5;
+  function buildFreeSet() {
+    if (FREE_IDS) return;
+    FREE_IDS = [];
+    var cnt = {};
+    ITEMS.forEach(function (x) {
+      var n = cnt[x.th] || 0;
+      if (n < FREE_PER_THEME) { cnt[x.th] = n + 1; FREE_IDS.push(x.i); }
+    });
+    FREE_IDS.forEach(function (id) { FREE_SET[id] = 1; });
+  }
+  function isAvailable(id) { return isUnlocked() || !!FREE_SET[id]; }
+  function poolOf(list) { return list.filter(function (x) { return isAvailable(x.i); }); }
+
+  function normCode(s) { return String(s == null ? '' : s).replace(/[\s\-_]/g, '').toUpperCase(); }
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  function sha256hex(s) {
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var b = [], i, c;
+    for (i = 0; i < s.length; i++) {
+      c = s.charCodeAt(i);
+      if (c < 128) b.push(c);
+      else if (c < 2048) { b.push(192 | (c >> 6), 128 | (c & 63)); }
+      else { b.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63)); }
+    }
+    var len = b.length * 8;
+    b.push(0x80);
+    while (b.length % 64 !== 56) b.push(0);
+    var hi = Math.floor(len / 4294967296), lo = len >>> 0;
+    b.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+           (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var w = new Array(64);
+    for (i = 0; i < b.length; i += 64) {
+      for (var t = 0; t < 16; t++) w[t] = (b[i + t * 4] << 24) | (b[i + t * 4 + 1] << 16) | (b[i + t * 4 + 2] << 8) | b[i + t * 4 + 3];
+      for (t = 16; t < 64; t++) {
+        var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      var a = H[0], b2 = H[1], c2 = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ ((~e) & g);
+        var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var mj = (a & b2) ^ (a & c2) ^ (b2 & c2);
+        var t2 = (S0 + mj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c2; c2 = b2; b2 = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b2) | 0; H[2] = (H[2] + c2) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  function checkCode(v) {
+    var n = normCode(v);
+    if (!n) return false;
+    var h = sha256hex(n);
+    for (var i = 0; i < CODE_HASHES.length; i++) if (CODE_HASHES[i] === h) return true;
+    return false;
+  }
+  function grantAccess() {
+    auth = { ok: true, tier: 'reader', at: Date.now() };
+    store.set('auth', auth);
+    cloudPush();
+  }
+  function revokeAccess() {
+    auth = null; store.set('auth', null); cloudPush(); refreshAccess(true);
+  }
+
+  function openUnlock() {
+    openModal('🔑 독자 코드 입력',
+      '<p class="back-text">책에 인쇄된 <b>독자 코드</b>를 입력하면 <b>1,000선 전체</b>(카드 학습·두뇌 퀴즈·뜻 사전)가 열립니다. 한 번 입력하면 이 기기에 기억됩니다.</p>' +
+      '<label class="muted" for="codeInput" style="font-weight:800">독자 코드</label>' +
+      '<input id="codeInput" class="code-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="독자 코드 입력" aria-label="독자 코드" />' +
+      '<div class="code-msg" id="codeMsg" role="status" aria-live="polite"></div>' +
+      '<button class="btn btn-primary btn-block" type="button" id="codeSubmit">1,000선 전체 열기</button>' +
+      '<p class="muted" style="text-align:center;line-height:1.7">무료 체험은 12개 주제별 각 5선, 모두 60선입니다.<br />코드를 잃어버렸다면 kyj5705@gmail.com 으로 문의해 주세요.</p>');
+    var inp = $('#codeInput');
+    var msg = $('#codeMsg');
+    function submit() {
+      if (!normCode(inp.value)) { msg.className = 'code-msg bad'; msg.textContent = '코드를 입력해 주세요.'; inp.focus(); return; }
+      if (checkCode(inp.value)) {
+        grantAccess();
+        refreshAccess();
+        $('#sheetTitle').textContent = '🔓 인증 완료';
+        $('#sheetBody').innerHTML = '<div class="code-msg good" style="font-size:1rem">정식 독자 인증이 완료되었습니다.</div>' +
+          '<p class="back-text">이제 <b>1,000선 전체</b>를 카드 학습·두뇌 퀴즈·뜻 사전에서 모두 이용할 수 있습니다. 다음에 열 때는 코드를 다시 입력하지 않아도 됩니다.</p>' +
+          '<button class="btn btn-primary btn-block" type="button" id="codeDone">시작하기</button>';
+        $('#codeDone').addEventListener('click', function () { closeModal(); showView('learn'); });
+      } else {
+        msg.className = 'code-msg bad';
+        msg.textContent = '코드가 맞지 않습니다. 책에 인쇄된 코드를 다시 확인해 주세요.';
+        inp.select();
+      }
+    }
+    $('#codeSubmit').addEventListener('click', submit);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    setTimeout(function () { inp.focus(); }, 80);
+  }
+
+  function updateLockBars() {
+    ['#lockLearn', '#lockQuiz', '#lockDict'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      if (isUnlocked()) { el.hidden = true; el.innerHTML = ''; return; }
+      el.hidden = false;
+      el.innerHTML = '<span class="txt"><span class="k">🔒 무료 체험 ' + num(FREE_IDS.length) + '선</span> · 독자 코드를 입력하면 1,000선 전체가 열립니다.</span>' +
+        '<button class="btn btn-gold btn-sm js-unlock" type="button">🔑 독자 코드 입력</button>';
+    });
+  }
+
+  function renderAuthPanel() {
+    var p = $('#authPanel');
+    if (!p) return;
+    if (isUnlocked()) {
+      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">상태</span>' +
+        '<span class="badge-ok">🔓 정식 독자 인증 완료 (1,000선 전체)</span></div>' +
+        '<div class="set-row"><span class="auth-note">카드 학습·두뇌 퀴즈·뜻 사전 모두 1,000선 전체가 열려 있습니다.</span></div>' +
+        '<div class="set-row"><span class="auth-note">다른 기기(휴대폰·PC)에서도 그 기기에서 코드를 한 번만 입력하면 됩니다.</span>' +
+        '<button class="chip" type="button" id="btnRelock">인증 초기화</button></div>';
+      $('#btnRelock').addEventListener('click', function () {
+        openModal('인증 초기화',
+          '<p class="back-text">이 기기의 독자 인증을 지우고 <b>무료 체험(60선)</b> 상태로 돌아갑니다. 코드를 다시 입력하면 바로 복구됩니다.</p>' +
+          '<div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn flex1" type="button" data-close="1">그만두기</button>' +
+          '<button class="btn btn-primary flex1" type="button" id="doRelock">초기화</button></div>');
+        $('#doRelock').addEventListener('click', function () { closeModal(); revokeAccess(); });
+      });
+    } else {
+      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">상태</span>' +
+        '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">🔒 무료 체험 중 (' + num(FREE_IDS.length) + '선)</span></div>' +
+        '<div class="set-row"><span class="auth-note">무료 체험은 12개 주제별 각 5선, 모두 ' + num(FREE_IDS.length) + '선입니다.</span></div>' +
+        '<div class="set-row"><span class="auth-note">책에 인쇄된 독자 코드를 입력하면 1,000선 전체가 열립니다.</span>' +
+        '<button class="btn btn-primary btn-sm" type="button" id="btnAuth">🔑 독자 코드 입력</button></div>';
+      $('#btnAuth').addEventListener('click', openUnlock);
+    }
+  }
+
+  /* ---------- 클라우드 동기화 연결부 (Firebase 모듈과의 경계) ---------- */
+  var applyingRemote = false;
+  var SYNC_ERR = {
+    'auth/popup-closed-by-user': '로그인 창을 닫으셨습니다. 다시 시도해 주세요.',
+    'auth/cancelled-popup-request': '로그인 창이 취소되었습니다. 다시 시도해 주세요.',
+    'auth/popup-blocked': '브라우저가 로그인 창을 막았습니다. 한 번 더 눌러 주세요.',
+    'auth/disallowed-useragent': '카카오톡·인스타그램 같은 앱 안에서는 구글 로그인이 막혀 있습니다. 오른쪽 위 ⋯ 메뉴에서 “다른 브라우저로 열기”를 눌러 크롬·사파리에서 다시 시도해 주세요.',
+    'auth/network-request-failed': '인터넷 연결을 확인해 주세요.',
+    'auth/unauthorized-domain': '이 주소에서는 로그인이 아직 허용되지 않았습니다.',
+    'auth/operation-not-allowed': '구글 로그인 설정이 완료되지 않았습니다.',
+    'permission-denied': '보안 규칙 때문에 저장이 막혔습니다. 잠시 뒤 다시 시도해 주세요.',
+    'unavailable': '지금은 서버에 연결할 수 없습니다. 잠시 뒤 다시 시도해 주세요.',
+    'failed-precondition': '서버 준비가 끝나지 않았습니다. 잠시 뒤 다시 시도해 주세요.',
+    'sdk': '인터넷에 연결되면 기기 간 동기화를 켜 수 있습니다.'
+  };
+  function syncState() { return window.__syncState || null; }
+
+  function renderSyncPanel() {
+    var p = $('#syncPanel');
+    if (!p) return;
+    var st = syncState();
+    if (!st || !st.ready) {
+      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">Google 로그인</span>' +
+        '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">준비 중</span></div>' +
+        '<div class="set-row"><span class="auth-note">' +
+        (st && st.error ? esc(SYNC_ERR[st.error] || '동기화 기능을 불러오지 못했습니다.') : '동기화 기능을 불러오는 중입니다…') +
+        '</span></div>';
+      return;
+    }
+    if (!st.user) {
+      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="auth-note">Google 계정으로 로그인하면 <b>외운 카드·퀴즈 최고 기록·독자 코드 인증</b>이 기기 간에 그대로 이어집니다. 새 휴대폰이나 PC에서도 같은 곳에서 이어서 학습할 수 있습니다.</span></div>' +
+        '<div class="set-row"><span class="auth-note">로그인하지 않아도 이 기기에는 그대로 저장됩니다.</span>' +
+        '<button class="btn btn-primary btn-sm" type="button" id="btnGoogle">Google 계정으로 로그인</button></div>' +
+        (st.error ? '<div class="code-msg bad" style="padding-bottom:.5rem">' + esc(SYNC_ERR[st.error] || '로그인 중 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.') + '</div>' : '');
+      var gb = $('#btnGoogle');
+      if (gb) gb.addEventListener('click', function () { if (window.__idiomsLogin) window.__idiomsLogin(); });
+      return;
+    }
+    var when = st.lastSync ? new Date(st.lastSync) : null;
+    var hhmm = when ? (('0' + when.getHours()).slice(-2) + ':' + ('0' + when.getMinutes()).slice(-2)) : '';
+    p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">로그인</span>' +
+      '<span class="badge-ok">✓ ' + esc(st.user.name || 'Google 계정') + '</span></div>' +
+      '<div class="set-row"><span class="auth-note">' + esc(st.user.email || '') + '<br />' +
+      (st.busy ? '동기화 중…' : (when ? '마지막 동기화 ' + hhmm : '동기화 준비됨')) + '</span>' +
+      '<button class="chip" type="button" id="btnSyncNow">지금 동기화</button></div>' +
+      '<div class="set-row"><span class="auth-note">다른 기기에서 같은 계정으로 로그인하면 기록이 그대로 나타납니다.</span>' +
+      '<button class="chip" type="button" id="btnLogout">로그아웃</button></div>' +
+      (st.error ? '<div class="code-msg bad" style="padding-bottom:.5rem">' + esc(SYNC_ERR[st.error] || '동기화 중 문제가 생겼습니다.') + '</div>' : '');
+    var sn = $('#btnSyncNow');
+    if (sn) sn.addEventListener('click', function () { if (window.__idiomsSyncNow) window.__idiomsSyncNow(); });
+    var lo = $('#btnLogout');
+    if (lo) lo.addEventListener('click', function () { if (window.__idiomsLogout) window.__idiomsLogout(); });
+  }
+
+  window.__idioms = {
+    snapshot: function () { return { memory: memory, quizBest: quizBest, auth: auth }; },
+    merge: function (local, remote) {
+      var out = { memory: {}, quizBest: local.quizBest, auth: local.auth || null };
+      if (remote && typeof remote === 'object') {
+        if (remote.memory && typeof remote.memory === 'object') out.memory = Object.assign({}, remote.memory);
+        if (remote.quizBest && typeof remote.quizBest.score === 'number' &&
+            remote.quizBest.score > (local.quizBest && local.quizBest.score || 0)) out.quizBest = remote.quizBest;
+        if (remote.auth && remote.auth.ok) out.auth = { ok: true, tier: 'reader', at: remote.auth.at || Date.now() };
+      }
+      if (local.memory) Object.assign(out.memory, local.memory);
+      if (local.auth && local.auth.ok) out.auth = local.auth;
+      return out;
+    },
+    apply: function (d) {
+      if (!d) return;
+      applyingRemote = true;
+      if (d.memory && typeof d.memory === 'object') { memory = d.memory; store.set('memory', memory); }
+      if (d.quizBest && typeof d.quizBest.score === 'number') { quizBest = d.quizBest; store.set('quizBest', quizBest); }
+      if (d.auth && d.auth.ok) { auth = { ok: true, tier: 'reader', at: d.auth.at || Date.now() }; store.set('auth', auth); }
+      applyingRemote = false;
+      refreshAccess(true);
+    },
+    onSyncState: function () { renderSyncPanel(); }
+  };
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.js-unlock') : null;
+    if (b) openUnlock();
+  });
 
   /* ---------- 글씨·고대비 ---------- */
-  var FONT_LABEL = ['가 글씨 보통', '가 글씨 크게', '가 글씨 아주 크게'];
   function applySettings() {
     document.documentElement.setAttribute('data-scale', String(settings.scale));
     document.documentElement.setAttribute('data-mode', settings.mode);
-    var fb = $('#btnFont');
-    fb.textContent = FONT_LABEL[settings.scale - 1] || FONT_LABEL[0];
+    $$('#fontSeg [data-scale]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-scale')) === settings.scale));
+    });
     var mb = $('#btnMode');
     mb.setAttribute('aria-pressed', settings.mode === 'contrast' ? 'true' : 'false');
-    mb.textContent = settings.mode === 'contrast' ? '☀ 밝게' : '◐ 고대비';
+    mb.textContent = settings.mode === 'contrast' ? '☀ 밝게 보기' : '◐ 고대비 켜기';
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', settings.mode === 'contrast' ? '#000000' : '#1f5c4a');
   }
-  $('#btnFont').addEventListener('click', function () {
-    settings.scale = settings.scale >= 3 ? 1 : settings.scale + 1;
-    store.set('settings', settings); applySettings();
+  $$('#fontSeg [data-scale]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      settings.scale = Number(b.getAttribute('data-scale')) || 1;
+      store.set('settings', settings); applySettings();
+    });
   });
   $('#btnMode').addEventListener('click', function () {
     settings.mode = settings.mode === 'contrast' ? 'light' : 'contrast';
@@ -498,7 +840,7 @@
   });
 
   /* ---------- 탭 ---------- */
-  var VIEWS = ['learn', 'quiz', 'dict'];
+  var VIEWS = ['learn', 'quiz', 'dict', 'book'];
   function showView(name, push) {
     if (VIEWS.indexOf(name) < 0) name = 'learn';
     VIEWS.forEach(function (v) {
@@ -570,7 +912,7 @@
   var fc = { theme: '전체', ids: [], pos: 0, flipped: false, shuffled: false };
 
   function buildDeck() {
-    fc.ids = ITEMS.filter(function (x) { return fc.theme === '전체' || x.th === fc.theme; }).map(function (x) { return x.i; });
+    fc.ids = ITEMS.filter(function (x) { return (fc.theme === '전체' || x.th === fc.theme) && isAvailable(x.i); }).map(function (x) { return x.i; });
     if (fc.shuffled) shuffle(fc.ids);
     var last = store.get('lastPos', null);
     fc.pos = 0;
@@ -707,27 +1049,45 @@
   });
 
   var themeSelect = $('#themeSelect');
-  themeSelect.innerHTML = '<option value="전체">전체 1,000선</option>' + THEMES.map(function (t) {
-    return '<option value="' + esc(t.name) + '">' + esc(t.name) + '</option>';
-  }).join('');
+  function buildThemeSelect() {
+    var total = 0;
+    var opts = THEMES.map(function (t) {
+      var n = 0;
+      ITEMS.forEach(function (x) { if (x.th === t.name && isAvailable(x.i)) n++; });
+      total += n;
+      return '<option value="' + esc(t.name) + '">' + esc(t.name) + ' (' + num(n) + '선)</option>';
+    }).join('');
+    themeSelect.innerHTML = '<option value="전체">전체 ' + num(total) + '선</option>' + opts;
+    if (fc.theme !== '전체' && !THEMES.some(function (t) { return t.name === fc.theme; })) fc.theme = '전체';
+    themeSelect.value = fc.theme;
+  }
   themeSelect.addEventListener('change', function () { fc.theme = themeSelect.value; buildDeck(); });
+
+  function refreshAccess(keepQuiz) {
+    updateLockBars();
+    renderAuthPanel();
+    buildThemeSelect();
+    buildDeck();
+    renderDict();
+    if (!keepQuiz && !$('#view-quiz').hidden) startQuiz();
+  }
 
   /* ---------- 퀴즈 ---------- */
   var quiz = { list: [], i: 0, score: 0, answered: false, wrong: [], started: false };
 
   function pickQuizItems() {
-    var pool = ITEMS.slice();
+    var pool = poolOf(ITEMS);
     shuffle(pool);
-    return pool.slice(0, 10);
+    return pool.slice(0, Math.min(10, pool.length));
   }
   function makeOptions(x) {
-    var same = ITEMS.filter(function (y) { return y.th === x.th && y.i !== x.i; });
+    var same = poolOf(ITEMS).filter(function (y) { return y.th === x.th && y.i !== x.i; });
     shuffle(same);
     var opts = [x];
     var used = {}; used[x.i] = 1;
     same.forEach(function (y) { if (opts.length < 4 && !used[y.i]) { used[y.i] = 1; opts.push(y); } });
     if (opts.length < 4) {
-      var rest = ITEMS.filter(function (y) { return !used[y.i]; });
+      var rest = poolOf(ITEMS).filter(function (y) { return !used[y.i]; });
       shuffle(rest);
       rest.forEach(function (y) { if (opts.length < 4) { used[y.i] = 1; opts.push(y); } });
     }
@@ -790,7 +1150,7 @@
       : quiz.score >= 8 ? '아주 훌륭합니다! 조금만 더 다듬으면 완벽해요.'
       : quiz.score >= 5 ? '좋은 출발입니다. 틀린 성어만 다시 보면 금방 늘어요.'
       : '괜찮습니다. 카드 학습에서 뜻과 유래를 한 번 더 보고 오세요.';
-    if (quiz.score > quizBest.score) { quizBest = { score: quiz.score, total: total }; store.set('quizBest', quizBest); }
+    if (quiz.score > quizBest.score) { quizBest = { score: quiz.score, total: total }; store.set('quizBest', quizBest); cloudPush(); }
     $('#quizScore').innerHTML = '정답 <b>' + quiz.score + '</b> / ' + total + '문제';
     var wrongs = quiz.wrong.map(function (x) {
       return '<div class="wrong-item"><b>' + esc(x.n) + '</b> <span class="han muted">' + esc(x.h) + '</span><br />' + esc(x.m) + '</div>';
@@ -839,11 +1199,15 @@
   }
   function renderDict() {
     var list = filtered();
+    var availN = 0;
+    list.forEach(function (x) { if (isAvailable(x.i)) availN++; });
     $('#themeBar').style.display = dict.q ? 'none' : '';
     $('#themeChips').hidden = !!dict.q || !dict.chipsOpen;
     $('#btnThemes').setAttribute('aria-expanded', String(!!dict.chipsOpen));
     $('#btnThemes').textContent = (dict.theme === '전체' ? '주제 전체' : dict.theme) + ' ▾';
-    $('#dictCount').textContent = num(list.length) + '선' + (dict.q ? ' · “' + dict.q + '”' : '');
+    $('#dictCount').textContent = isUnlocked()
+      ? num(list.length) + '선' + (dict.q ? ' · “' + dict.q + '”' : '')
+      : num(list.length) + '선 중 ' + num(availN) + '선 열람' + (dict.q ? ' · “' + dict.q + '”' : '');
     var box = $('#dictList');
     if (!list.length) {
       box.innerHTML = '<div class="empty"><div class="big">🔍</div>찾는 성어가 없습니다.<br />다른 낱말로 찾아보세요. (예: 새옹지마, 지혜, 노력)</div>';
@@ -851,6 +1215,12 @@
     }
     var shown = list.slice(0, dict.limit);
     box.innerHTML = shown.map(function (x) {
+      if (!isAvailable(x.i)) {
+        return '<button class="row" type="button" data-id="' + x.i + '" data-locked="1">' +
+          '<span class="row-head"><span class="h">' + esc(x.n) + '</span><span class="j han">' + esc(x.h) + '</span></span>' +
+          '<span class="row-body"><span class="m">🔒 독자 코드를 입력하면 뜻이 열립니다</span><span class="th">' + esc(x.th) + '</span></span>' +
+          '<span class="lock-mark">잠금</span></button>';
+      }
       var mark = memory[x.i] === 'k' ? '<span class="mark">외움</span>' : '';
       return '<button class="row" type="button" data-id="' + x.i + '">' +
         '<span class="row-head"><span class="h">' + esc(x.n) + '</span><span class="j han">' + esc(x.h) + '</span></span>' +
@@ -859,6 +1229,7 @@
     }).join('') + (list.length > dict.limit ? '<button class="btn btn-block" type="button" id="moreBtn">더 보기 (' + num(list.length - dict.limit) + '개)</button>' : '');
     $$('#dictList .row').forEach(function (r) {
       r.addEventListener('click', function () {
+        if (r.getAttribute('data-locked') === '1') { openUnlock(); return; }
         var x = BY_ID[r.getAttribute('data-id')];
         openModal(x.n + ' · ' + x.h, detailHTML(x));
       });
@@ -882,31 +1253,15 @@
     renderDict();
   });
 
-  /* ---------- 안내 ---------- */
-  $('#btnInfo').addEventListener('click', function () {
-    openModal('앱 안내 · 책 정보',
-      '<div class="book-card"><span class="t">『고사성어 1,000선』 Ⅰ 사람과 삶</span>' +
-      '<span class="muted">상권 500선 · 제1~6장 (사람 사이, 나를 세우는 일, 살아가는 지혜, 배움과 성장, 말과 마음, 사람을 보는 눈)</span>' +
-      '<a href="https://kyj5705.upaper.kr/content/1230500" target="_blank" rel="noopener">유페이퍼에서 보기 →</a></div>' +
-      '<div class="book-card"><span class="t">『고사성어 1,000선』 Ⅱ 세상과 지혜</span>' +
-      '<span class="muted">하권 500선 · 제1~6장 (권력과 정치, 탐욕과 기만, 흥망과 운명, 세태와 풍속, 자연과 사물, 통찰과 깨달음)</span>' +
-      '<a href="https://kyj5705.upaper.kr/content/1230501" target="_blank" rel="noopener">유페이퍼에서 보기 →</a></div>' +
-      '<p class="back-text">종이책은 교보문고 바로출판(퍼플)에서 심사 중입니다. 출간되면 이 안내에 링크를 더합니다.</p>' +
-      '<div class="back-block"><div class="back-label">홈 화면에 추가 (앱처럼 쓰기)</div><ol class="steps">' +
-      '<li><b>안드로이드(크롬)</b>: 오른쪽 위 ⋮ → “홈 화면에 추가”</li>' +
-      '<li><b>아이폰(사파리)</b>: 아래 공유 버튼 → “홈 화면에 추가”</li></ol></div>' +
-      '<div class="back-block"><div class="back-label">이 앱에 대하여</div>' +
-      '<p class="back-text">책 두 권의 원고 1,000선을 그대로 담은 <b>독자 전용 학습 시연판</b>입니다. 학습 기록(외운 카드)은 이 기기에만 저장되고 서버로 보내지 않습니다.<br />' +
-      '· 카드 학습: 앞면 한자·독음 → 눌러서 뜻·유래·예문<br />' +
-      '· 두뇌 퀴즈: 뜻을 보고 성어 고르기 (10문제)<br />' +
-      '· 뜻 사전: 성어·한자·뜻·주제로 찾기</p></div>' +
-      '<p class="muted">문의: kyj5705@gmail.com</p>');
-  });
-
   /* ---------- 시작 ---------- */
   buildSearchIndex();
+  buildFreeSet();
   applySettings();
+  updateLockBars();
+  renderAuthPanel();
+  renderSyncPanel();
   renderChips();
+  buildThemeSelect();
   renderDict();
   buildDeck();
   var hash = (location.hash || '').replace('#', '');
@@ -919,6 +1274,111 @@
     });
   }
 })();
+</script>
+
+<script type="module">
+/* ── 정식판: Google 로그인 + Firestore 기기 간 동기화 ── */
+const FV = '13.4.0';
+const firebaseConfig = {
+  apiKey: 'AIzaSyBpBW6HZpHmAAFEuzWQ7WSH2jXCNbO2dHE',
+  authDomain: 'sera-idioms-app.firebaseapp.com',
+  projectId: 'sera-idioms-app',
+  storageBucket: 'sera-idioms-app.firebasestorage.app',
+  messagingSenderId: '20169850267',
+  appId: '1:20169850267:web:64cc34b458d0563821b53e'
+};
+window.__syncState = { ready: false, user: null, lastSync: 0, busy: false, error: '' };
+const st = window.__syncState;
+function notify() { if (window.__idioms && window.__idioms.onSyncState) window.__idioms.onSyncState(); }
+notify();
+
+try {
+  const [appMod, authMod, fsMod] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/' + FV + '/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/' + FV + '/firebase-auth.js'),
+    import('https://www.gstatic.com/firebasejs/' + FV + '/firebase-firestore.js')
+  ]);
+  const app = appMod.initializeApp(firebaseConfig);
+  const auth = authMod.getAuth(app);
+  const db = fsMod.getFirestore(app);
+  try { await authMod.setPersistence(auth, authMod.browserLocalPersistence); } catch (e) {}
+
+  const userDoc = function (uid) { return fsMod.doc(db, 'users', uid); };
+  let pushTimer = null;
+
+  function payload(user, data) {
+    return Object.assign({}, data, {
+      email: user.email || '',
+      name: user.displayName || '',
+      updatedAt: fsMod.serverTimestamp()
+    });
+  }
+
+  async function mergeRemote(user) {
+    st.busy = true; st.error = ''; notify();
+    try {
+      const snap = await fsMod.getDoc(userDoc(user.uid));
+      const local = window.__idioms.snapshot();
+      const remote = snap.exists() ? snap.data() : null;
+      const merged = window.__idioms.merge(local, remote);
+      window.__idioms.apply(merged);
+      await fsMod.setDoc(userDoc(user.uid), payload(user, merged), { merge: true });
+      st.lastSync = Date.now();
+    } catch (e) {
+      st.error = (e && e.code) || 'error';
+    }
+    st.busy = false; notify();
+  }
+
+  window.__idiomsPush = function () {
+    if (!auth.currentUser) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(async function () {
+      const u = auth.currentUser;
+      if (!u) return;
+      st.busy = true; notify();
+      try {
+        await fsMod.setDoc(userDoc(u.uid), payload(u, window.__idioms.snapshot()), { merge: true });
+        st.lastSync = Date.now(); st.error = '';
+      } catch (e) { st.error = (e && e.code) || 'error'; }
+      st.busy = false; notify();
+    }, 1200);
+  };
+
+  window.__idiomsLogin = async function () {
+    st.error = ''; notify();
+    const provider = new authMod.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    try {
+      await authMod.signInWithPopup(auth, provider);
+    } catch (e) {
+      const code = (e && e.code) || 'error';
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+        try { await authMod.signInWithRedirect(auth, provider); return; } catch (e2) { st.error = (e2 && e2.code) || code; }
+      } else { st.error = code; }
+      notify();
+    }
+  };
+  window.__idiomsLogout = async function () {
+    try { await authMod.signOut(auth); } catch (e) {}
+    st.lastSync = 0; st.error = ''; notify();
+  };
+  window.__idiomsSyncNow = function () { if (auth.currentUser) mergeRemote(auth.currentUser); };
+
+  try { await authMod.getRedirectResult(auth); } catch (e) { st.error = (e && e.code) || 'error'; }
+
+  authMod.onAuthStateChanged(auth, function (user) {
+    st.ready = true;
+    st.user = user ? { uid: user.uid, name: user.displayName, email: user.email } : null;
+    notify();
+    if (user) mergeRemote(user); else st.lastSync = 0;
+  });
+} catch (e) {
+  st.ready = false;
+  st.error = 'sdk';
+  notify();
+  console.warn('[sync] Firebase SDK load failed', e);
+}
 </script>
 </body>
 </html>

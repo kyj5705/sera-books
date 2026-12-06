@@ -631,7 +631,7 @@
     document.documentElement.setAttribute('data-scale', String(settings.scale || 1));
     document.documentElement.setAttribute('data-mode', settings.mode === 'contrast' ? 'contrast' : 'light');
     $$('#fontSeg .chip').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-scale')) === settings.scale) ? 'true' : 'false');
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-scale')) === Number(settings.scale) ? 'true' : 'false');
     });
     var bm = $('#btnMode');
     if (bm) {

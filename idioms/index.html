@@ -332,6 +332,15 @@
   .lock-bar .sub { display: block; font-weight: 700; color: var(--ink-2); margin-top: .1rem; }
   .buy-card .code { display: block; font-size: .78rem; font-weight: 700; color: var(--ink-3); margin-top: .1rem; }
   .buy-card .code.on { color: var(--ok); }
+  .auth-card { border: 1px solid var(--line); border-radius: .9rem; padding: .8rem .85rem; background: var(--bg-2); display: flex; flex-direction: column; gap: .4rem; }
+  .auth-card .auth-card-t { font-size: .96rem; font-weight: 900; }
+  .auth-card .fld { font-size: .8rem; font-weight: 800; color: var(--ink-2); margin-top: .1rem; }
+  .req-row { display: flex; gap: .5rem; align-items: center; justify-content: space-between; border-top: 1px dashed var(--line); padding: .5rem 0; font-size: .85rem; flex-wrap: wrap; }
+  .adm-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; letter-spacing: .04em; }
+  .pill { font-size: .7rem; font-weight: 800; border-radius: 999px; padding: .1rem .45rem; border: 1px solid var(--line-strong); }
+  .pill.pending { color: var(--gold); border-color: var(--gold); }
+  .pill.approved { color: var(--ok); border-color: var(--ok); }
+  .pill.rejected { color: var(--no); border-color: var(--no); }
 
   footer.app-foot { text-align: center; color: var(--ink-3); font-size: .78rem; padding: 1.4rem .8rem 0; line-height: 1.7; }
   footer.app-foot a { color: var(--ink-2); }
@@ -453,14 +462,16 @@
         <div><b>상권 Ⅰ</b> 사람과 삶 · 500선 (사람 사이, 나를 세우는 일, 살아가는 지혜, 배움과 성장, 말과 마음, 사람을 보는 눈)</div>
         <div><b>하권 Ⅱ</b> 세상과 지혜 · 500선 (권력과 정치, 탐욕과 기만, 흥망과 운명, 세태와 풍속, 자연과 사물, 통찰과 깨달음)</div>
       </div>
-      <p class="back-text" style="border-top:1px dashed var(--line-strong);padding-top:.5rem">한 권을 사면 <b>그 권의 500선</b>이 열리고, <b>두 권을 모두</b> 사면 <b>1,000선 전체</b>가 열립니다. 책마다 인쇄된 독자 코드가 다릅니다.</p>
+      <p class="back-text" style="border-top:1px dashed var(--line-strong);padding-top:.5rem">한 권을 사면 <b>그 권의 500선</b>이 열리고, <b>두 권을 모두</b> 사면 <b>1,000선 전체</b>가 열립니다. 구입한 뒤 <b>Google 계정으로 구매 인증</b>을 신청해 주세요.</p>
     </div>
 
-    <div class="section-title" style="margin-top:1.1rem">🔑 이용 상태 · 독자 코드</div>
+    <div class="section-title" style="margin-top:1.1rem">🔑 이용 상태 · 정품 인증</div>
     <div class="panel set-panel" id="authPanel"></div>
 
     <div class="section-title" style="margin-top:1.1rem">☁️ 기기 간 기록 동기화</div>
     <div class="panel set-panel" id="syncPanel"></div>
+
+    <div id="adminPanel" hidden></div>
 
     <div class="section-title" style="margin-top:1.1rem">🛒 구입하기</div>
     <div class="buy-list">
@@ -468,13 +479,13 @@
         <span class="k">유페이퍼 전자책</span>
         <span class="n">『고사성어 1,000선』 Ⅰ 사람과 삶</span>
         <span class="go">상권 500선 · 바로 보기 →</span>
-        <span class="code" id="buyState1">책 속 독자 코드로 Ⅰ권 500선이 열립니다</span>
+        <span class="code" id="buyState1">사면 Ⅰ권 500선 · 구매 인증으로 열립니다</span>
       </a>
       <a class="buy-card" href="https://kyj5705.upaper.kr/content/1230501" target="_blank" rel="noopener">
         <span class="k">유페이퍼 전자책</span>
         <span class="n">『고사성어 1,000선』 Ⅱ 세상과 지혜</span>
         <span class="go">하권 500선 · 바로 보기 →</span>
-        <span class="code" id="buyState2">책 속 독자 코드로 Ⅱ권 500선이 열립니다</span>
+        <span class="code" id="buyState2">사면 Ⅱ권 500선 · 구매 인증으로 열립니다</span>
       </a>
       <div class="buy-card" data-soon="1">
         <span class="k">교보문고 퍼플 종이책</span>
@@ -482,7 +493,7 @@
         <span class="go">출간 준비 중 — 심사가 끝나면 이곳에 링크를 더합니다</span>
       </div>
     </div>
-    <p class="muted" style="margin-top:.55rem">전자책은 유페이퍼에서 바로 구입할 수 있습니다. 종이책은 교보문고 바로출판(퍼플)에서 출간을 준비하고 있습니다.<br />Ⅰ권 코드는 Ⅰ권 500선을, Ⅱ권 코드는 Ⅱ권 500선을 열어 줍니다. 두 권을 모두 구입하시면 1,000선 전체가 열립니다.</p>
+    <p class="muted" style="margin-top:.55rem">전자책은 유페이퍼에서 바로 구입할 수 있습니다. 종이책은 교보문고 바로출판(퍼플)에서 출간을 준비하고 있습니다.<br />구입한 책을 <b>책 안내 → 정품 인증</b>에서 신청하시면 확인 후 그 Google 계정에 열어 드립니다. 한 권이면 그 권 500선, 두 권이면 1,000선 전체입니다.</p>
 
     <div class="section-title" style="margin-top:1.1rem">📱 앱처럼 쓰기</div>
     <div class="panel tip-panel">
@@ -583,33 +594,43 @@
     if (applyingRemote) return;
     if (window.__idiomsPush) window.__idiomsPush();
   }
+  /* ---------- 정품 인증: 1인 1계정 (Firestore) ---------- */
+  // 공통 코드는 두지 않습니다. 인증은 Google 계정(uid)에 귀속되고,
+  // Firestore users/{uid}.authVol1·authVol2 만이 진짜 열쇠입니다.
+  // 이 기기의 localStorage 값은 서버에서 받아 둔 사본(오프라인 표시용)입니다.
+  var ADMIN_EMAIL = 'kyj5705@gmail.com';
+  var authVol1 = store.get('authVol1', false) === true;
+  var authVol2 = store.get('authVol2', false) === true;
+  var authSynced = store.get('authSynced', 0);
+  store.set('auth', null);   // 예전 공통 코드 인증은 더 이상 쓰지 않습니다
 
-  /* ---------- 독자 코드 잠금 (서버 없이 동작) ---------- */
-  // 코드는 평문으로 두지 않고 SHA-256 해시끼리만 대조합니다.
-  // Ⅰ권 책 → Ⅰ권 500선, Ⅱ권 책 → Ⅱ권 500선. 두 권 코드를 모두 넣어야 1,000선 전체가 열립니다.
-  var CODE_V1 = ['44f4d2cae969300f61625a5ddc1f3e969648a7a22c4882950e196f97eb89f9ef'];   // Ⅰ권 독자 코드
-  var CODE_V2 = ['629baf4c5ee398c1b1d5103f01f1610874a6671e56f18830a375e14ef763f6ec'];   // Ⅱ권 독자 코드
-  var CODE_BOTH = [
-    '790dc7ad651f367c0df80b95e7baaafe49348a078efaf9a8e5b082b8a60d0597',                 // 강의·저자용 전체 코드
-    'a376b0acb100a37eda1854813485e00826acc5e2a9251a14c4bec036626369c1'                  // 이전 전체 코드(기존 안내 호환)
-  ];
-
-  // 이전 버전의 단일 인증(auth.ok)은 두 권 전체 인증으로 옮깁니다.
-  var LEGACY_AUTH = store.get('auth', null);
-  var LEGACY_FULL = !!(LEGACY_AUTH && LEGACY_AUTH.ok === true);
-  var authVol1 = store.get('authVol1', LEGACY_FULL) === true;
-  var authVol2 = store.get('authVol2', LEGACY_FULL) === true;
-  if (LEGACY_FULL) { store.set('authVol1', true); store.set('authVol2', true); store.set('auth', null); }
-
-  function isVolOpen(v) { return v === 1 ? authVol1 : authVol2; }
-  function isUnlocked() { return authVol1 && authVol2; }
+  function authUser() {
+    var st = syncState();
+    return (st && st.user) ? st.user : null;
+  }
+  function isAdminAccount() {
+    var u = authUser();
+    return !!(u && String(u.email || '').toLowerCase() === ADMIN_EMAIL);
+  }
+  function isVolOpen(v) { return isAdminAccount() || (v === 1 ? authVol1 : authVol2); }
+  function isUnlocked() { return isVolOpen(1) && isVolOpen(2); }
   function statusSummary() {
-    if (authVol1 && authVol2) return 'Ⅰ·Ⅱ권 전체 해제 (1,000선)';
-    if (authVol1) return 'Ⅰ권 해제됨 (500선) · Ⅱ권 잠금';
-    if (authVol2) return 'Ⅱ권 해제됨 (500선) · Ⅰ권 잠금';
-    return '무료 체험 60선 (미인증)';
+    if (isAdminAccount()) return '관리자 계정 — 전체 열람 (1,000선)';
+    if (authVol1 && authVol2) return 'Ⅰ·Ⅱ권 인증 완료 (1,000선)';
+    if (authVol1) return 'Ⅰ권 인증됨 (500선) · Ⅱ권 잠금';
+    if (authVol2) return 'Ⅱ권 인증됨 (500선) · Ⅰ권 잠금';
+    return authUser() ? '무료 체험 60선 · 정품 인증 전' : '무료 체험 60선 · 로그인 전';
+  }
+  // 서버에서 받은 권한을 이 기기에 반영합니다(오프라인에서도 표시되도록 저장).
+  function setAuthFlags(v1, v2, fromServer) {
+    var changed = (authVol1 !== !!v1) || (authVol2 !== !!v2);
+    authVol1 = !!v1; authVol2 = !!v2;
+    store.set('authVol1', authVol1); store.set('authVol2', authVol2);
+    if (fromServer) { authSynced = Date.now(); store.set('authSynced', authSynced); }
+    return changed;
   }
 
+  var FREE_SET = {}, FREE_IDS = null
   var FREE_SET = {}, FREE_IDS = null, FREE_PER_THEME = 5;
   function buildFreeSet() {
     if (FREE_IDS) return;
@@ -629,76 +650,10 @@
   }
   function poolOf(list) { return list.filter(function (x) { return isAvailable(x.i); }); }
 
-  function normCode(s) { return String(s == null ? '' : s).replace(/[\s\-_]/g, '').toUpperCase(); }
-  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
-  function sha256hex(s) {
-    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
-    var b = [], i, c;
-    for (i = 0; i < s.length; i++) {
-      c = s.charCodeAt(i);
-      if (c < 128) b.push(c);
-      else if (c < 2048) { b.push(192 | (c >> 6), 128 | (c & 63)); }
-      else { b.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63)); }
-    }
-    var len = b.length * 8;
-    b.push(0x80);
-    while (b.length % 64 !== 56) b.push(0);
-    var hi = Math.floor(len / 4294967296), lo = len >>> 0;
-    b.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
-           (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
-    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-    var w = new Array(64);
-    for (i = 0; i < b.length; i += 64) {
-      for (var t = 0; t < 16; t++) w[t] = (b[i + t * 4] << 24) | (b[i + t * 4 + 1] << 16) | (b[i + t * 4 + 2] << 8) | b[i + t * 4 + 3];
-      for (t = 16; t < 64; t++) {
-        var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
-        var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
-        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
-      }
-      var a = H[0], b2 = H[1], c2 = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
-      for (t = 0; t < 64; t++) {
-        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-        var ch = (e & f) ^ ((~e) & g);
-        var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
-        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-        var mj = (a & b2) ^ (a & c2) ^ (b2 & c2);
-        var t2 = (S0 + mj) | 0;
-        h = g; g = f; f = e; e = (d + t1) | 0; d = c2; c2 = b2; b2 = a; a = (t1 + t2) | 0;
-      }
-      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b2) | 0; H[2] = (H[2] + c2) | 0; H[3] = (H[3] + d) | 0;
-      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
-    }
-    return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
-  }
-  function inList(list, h) { for (var i = 0; i < list.length; i++) if (list[i] === h) return true; return false; }
-  // 어느 권의 코드인지 돌려줍니다: 'v1' | 'v2' | 'both' | null
-  function checkCode(v) {
-    var n = normCode(v);
-    if (!n) return null;
-    var h = sha256hex(n);
-    if (inList(CODE_BOTH, h)) return 'both';
-    if (inList(CODE_V1, h)) return 'v1';
-    if (inList(CODE_V2, h)) return 'v2';
-    return null;
-  }
-  function grantAccess(kind) {
-    if (kind === 'v1' || kind === 'both') authVol1 = true;
-    if (kind === 'v2' || kind === 'both') authVol2 = true;
-    store.set('authVol1', authVol1);
-    store.set('authVol2', authVol2);
-    cloudPush();
-  }
-  function revokeAccess() {
-    authVol1 = false; authVol2 = false;
-    store.set('authVol1', false); store.set('authVol2', false);
-    cloudPush(); refreshAccess(true);
+  function normCode(s) { return String(s == null ? '' : s).replace(/[^A-Za-z0-9]/g, '').toUpperCase(); }
+  function fmtCode(id) {
+    var t = normCode(id);
+    return t.length === 11 ? (t.slice(0, 3) + '-' + t.slice(3, 7) + '-' + t.slice(7)) : t;
   }
 
   function volStateHTML() {
@@ -711,63 +666,134 @@
     return '<div class="vol-state">' + line(1, 'Ⅰ권 · 사람과 삶') + line(2, 'Ⅱ권 · 세상과 지혜') + '</div>';
   }
 
-  function openUnlock() {
-    var noneOpen = !authVol1 && !authVol2;
-    openModal('🔑 독자 코드 입력',
-      '<p class="back-text">책에 인쇄된 <b>독자 코드</b>를 넣으면 <b>그 권의 500선</b>이 열립니다. Ⅰ권과 Ⅱ권 코드를 <b>모두</b> 넣으면 <b>1,000선 전체</b>가 열립니다.</p>' +
-      volStateHTML() +
-      '<label class="muted" for="codeInput" style="font-weight:800">독자 코드</label>' +
-      '<input id="codeInput" class="code-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="독자 코드 입력" aria-label="독자 코드" />' +
-      '<div class="code-msg" id="codeMsg" role="status" aria-live="polite"></div>' +
-      '<button class="btn btn-primary btn-block" type="button" id="codeSubmit">코드 확인</button>' +
-      '<p class="muted" style="text-align:center;line-height:1.7">무료 체험은 12개 주제별 각 5선(Ⅰ권 ' + freeCountOf(1) + '선 · Ⅱ권 ' + freeCountOf(2) + '선), 모두 ' + num(FREE_IDS.length) + '선입니다.<br />코드를 잃어버렸다면 kyj5705@gmail.com 으로 문의해 주세요.</p>');
-    var inp = $('#codeInput');
-    var msg = $('#codeMsg');
-    function closeAndGo(view) { return function () { closeModal(); if (view) showView(view); }; }
-    function submit() {
-      if (!normCode(inp.value)) { msg.className = 'code-msg bad'; msg.textContent = '코드를 입력해 주세요.'; inp.focus(); return; }
-      var kind = checkCode(inp.value);
-      if (!kind) {
-        msg.className = 'code-msg bad';
-        msg.textContent = '코드가 맞지 않습니다. 책에 인쇄된 코드를 다시 확인해 주세요.';
-        inp.select();
-        return;
-      }
-      var was1 = authVol1, was2 = authVol2;
-      grantAccess(kind);
-      refreshAccess();
-      var already = (kind === 'v1' && was1) || (kind === 'v2' && was2) || (kind === 'both' && was1 && was2);
-      var body, head;
-      if (isUnlocked()) {
-        head = '🔓 Ⅰ·Ⅱ권 전체 인증 완료';
-        body = '<div class="code-msg good" style="font-size:1rem">1,000선 전체가 열렸습니다.</div>' +
-          (already ? '<p class="muted">이미 인증되어 있던 코드입니다.</p>' : '') +
-          '<p class="back-text">이제 <b>Ⅰ권 500선과 Ⅱ권 500선 전부</b>를 카드 학습·두뇌 퀴즈·뜻 사전에서 이용할 수 있습니다. 다음에 열 때는 코드를 다시 입력하지 않아도 됩니다.</p>' +
-          volStateHTML() +
-          '<button class="btn btn-primary btn-block" type="button" id="codeDone">시작하기</button>';
-      } else {
-        var openVol = authVol1 ? 'Ⅰ' : 'Ⅱ';
-        var closedVol = authVol1 ? 'Ⅱ' : 'Ⅰ';
-        var closedArg = authVol1 ? 'v2' : 'v1';
-        head = '🔓 ' + openVol + '권 인증 완료 (500선)';
-        body = '<div class="code-msg good" style="font-size:1rem">' + openVol + '권 500선이 열렸습니다.</div>' +
-          (already ? '<p class="muted">이미 인증되어 있던 코드입니다.</p>' : '') +
-          volStateHTML() +
-          '<p class="back-text">' + closedVol + '권은 지금 <b>무료 체험 ' + freeCountOf(closedArg === 'v1' ? 1 : 2) + '선</b>만 열려 있습니다. ' + closedVol + '권 책의 독자 코드를 넣으면 <b>1,000선 전체</b>가 열립니다.</p>' +
-          '<div style="display:flex;gap:.5rem;flex-wrap:wrap">' +
-          '<button class="btn btn-gold flex1" type="button" id="codeMore">🔑 ' + closedVol + '권 코드 넣기</button>' +
-          '<button class="btn btn-primary flex1" type="button" id="codeDone">시작하기</button></div>';
-      }
-      $('#sheetTitle').textContent = head;
-      $('#sheetBody').innerHTML = body;
-      var done = $('#codeDone');
-      if (done) done.addEventListener('click', closeAndGo('learn'));
-      var more = $('#codeMore');
-      if (more) more.addEventListener('click', function () { openUnlock(); });
+  var authSheetOpen = false;
+  function openAuth() {
+    authSheetOpen = true;
+    $('#sheetTitle').textContent = '🔑 정품 인증';
+    renderAuthSheet();
+    modal.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+    lastFocus = document.activeElement;
+  }
+  function authSheetHTML() {
+    var st = syncState();
+    var u = authUser();
+    var h = volStateHTML();
+    if (!st || !st.ready) {
+      h += '<p class="auth-note">' + esc((st && st.error) ? (SYNC_ERR[st.error] || '인증 서버에 연결하지 못했습니다.') : '인증 서버에 연결하는 중입니다…') + '</p>';
+      return h;
     }
-    $('#codeSubmit').addEventListener('click', submit);
-    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
-    setTimeout(function () { inp.focus(); }, 80);
+    if (!u) {
+      h += '<p class="back-text">정품 인증은 <b>Google 계정</b>에 연결됩니다. 로그인한 그 계정으로 폰·PC 어디서나 열리고, 다른 사람은 쓸 수 없습니다.</p>' +
+        '<button class="btn btn-primary btn-block" type="button" id="authLogin">Google 계정으로 로그인</button>' +
+        ((st.error) ? '<div class="code-msg bad">' + esc(SYNC_ERR[st.error] || '로그인 중 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.') + '</div>' : '');
+      return h;
+    }
+    h += '<p class="auth-note">' + esc(u.email || '') + ' 계정으로 로그인되어 있습니다. 인증은 이 계정에 저장됩니다.</p>';
+    if (isUnlocked()) {
+      h += '<p class="back-text">' + (isAdminAccount() ? '관리자 계정은 <b>1,000선 전체</b>가 열려 있습니다.' : '이 계정은 정품 인증이 완료되어 있습니다. 다른 기기에서도 같은 계정으로 로그인하면 그대로 열립니다.') + '</p>';
+    } else {
+      h += '<div class="auth-card"><div class="auth-card-t">① 책을 사셨다면 — 구매 인증 신청</div>' +
+        '<p class="auth-note">구입한 책과 주문 정보를 보내 주세요. 확인 후 이 계정에 인증을 넣어 드립니다.</p>' +
+        '<label class="fld" for="reqBook">구입한 책</label>' +
+        '<select id="reqBook" class="theme-select"><option value="vol1">Ⅰ권 · 사람과 삶 (500선)</option><option value="vol2">Ⅱ권 · 세상과 지혜 (500선)</option><option value="both">Ⅰ·Ⅱ권 모두 (1,000선)</option></select>' +
+        '<label class="fld" for="reqVendor">구매처</label>' +
+        '<select id="reqVendor" class="theme-select"><option>교보문고</option><option>유페이퍼</option><option>기타</option></select>' +
+        '<label class="fld" for="reqOrder">주문번호 또는 구매자명</label>' +
+        '<input id="reqOrder" class="code-input" type="text" autocomplete="off" spellcheck="false" placeholder="예: 2026120612345678" style="font-size:1rem;letter-spacing:0;font-weight:700" />' +
+        '<label class="fld" for="reqMemo">메모 (선택)</label>' +
+        '<input id="reqMemo" class="code-input" type="text" autocomplete="off" spellcheck="false" placeholder="예: 12월 6일 구입" style="font-size:1rem;letter-spacing:0;font-weight:700" />' +
+        '<div class="code-msg" id="reqMsg" role="status" aria-live="polite"></div>' +
+        '<button class="btn btn-primary btn-block" type="button" id="reqSubmit">인증 신청하기</button>' +
+        '<div id="myReq"></div></div>' +
+        '<div class="auth-card"><div class="auth-card-t">② 1회용 코드가 있다면 — 코드 사용</div>' +
+        '<p class="auth-note">직접 구입·강의·증정으로 받은 <b>1회용 코드</b>를 넣으세요. 한 번 쓰면 이 계정에만 열리고 다시는 쓸 수 없습니다.</p>' +
+        '<input id="codeInput" class="code-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KYJ-XXXX-XXXX" aria-label="1회용 코드" />' +
+        '<div class="code-msg" id="codeMsg" role="status" aria-live="polite"></div>' +
+        '<button class="btn btn-primary btn-block" type="button" id="codeSubmit">코드 사용</button></div>';
+    }
+    h += '<div class="set-row" style="justify-content:center"><button class="chip" type="button" id="authRefresh">인증 상태 새로고침</button></div>';
+    if (isAdminAccount()) h += '<p class="auth-note" style="text-align:center">관리자 계정입니다. 신청 승인과 코드 발급은 <b>책 안내</b> 탭의 관리자 메뉴에서 하세요.</p>';
+    return h;
+  }
+  function renderAuthSheet() {
+    if (!authSheetOpen) return;
+    var body = $('#sheetBody');
+    if (!body) return;
+    body.innerHTML = authSheetHTML();
+    bindAuthSheet();
+    if ($('#myReq') && authUser() && !isUnlocked()) loadMyRequests();
+  }
+  function bindAuthSheet() {
+    var lg = $('#authLogin');
+    if (lg) lg.addEventListener('click', function () { if (window.__idiomsLogin) window.__idiomsLogin(); });
+    var rf = $('#authRefresh');
+    if (rf) rf.addEventListener('click', function () {
+      rf.disabled = true; rf.textContent = '확인 중…';
+      if (window.__idiomsRefreshAuth) window.__idiomsRefreshAuth().then(function () {
+        renderAuthSheet();
+        if ($('#btnReload')) return;
+      });
+      setTimeout(function () { if ($('#authRefresh')) { $('#authRefresh').disabled = false; $('#authRefresh').textContent = '인증 상태 새로고침'; } }, 1500);
+    });
+    var sub = $('#reqSubmit');
+    if (sub) sub.addEventListener('click', function () {
+      var msg = $('#reqMsg');
+      var order = ($('#reqOrder').value || '').trim();
+      if (order.length < 2) { msg.className = 'code-msg bad'; msg.textContent = '주문번호나 구매자명을 적어 주세요.'; $('#reqOrder').focus(); return; }
+      if (!window.__idiomsSubmitRequest) { msg.className = 'code-msg bad'; msg.textContent = '지금은 인증 서버에 연결할 수 없습니다. 인터넷 연결을 확인해 주세요.'; return; }
+      sub.disabled = true; sub.textContent = '보내는 중…';
+      window.__idiomsSubmitRequest({
+        book: $('#reqBook').value, vendor: $('#reqVendor').value,
+        orderNo: order, memo: ($('#reqMemo').value || '').trim()
+      }).then(function (r) {
+        sub.disabled = false; sub.textContent = '인증 신청하기';
+        if (r && r.ok) { msg.className = 'code-msg good'; msg.textContent = '신청이 접수되었습니다. 확인 후 인증되면 자동으로 열립니다.'; $('#reqOrder').value = ''; $('#reqMemo').value = ''; loadMyRequests(); }
+        else { msg.className = 'code-msg bad'; msg.textContent = (r && r.code === 'auth') ? '먼저 Google 로그인해 주세요.' : '신청을 보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.'; }
+      });
+    });
+    var cd = $('#codeSubmit');
+    if (cd) cd.addEventListener('click', function () {
+      var inp = $('#codeInput'), msg = $('#codeMsg');
+      var id = normCode(inp.value);
+      if (!id) { msg.className = 'code-msg bad'; msg.textContent = '코드를 입력해 주세요.'; inp.focus(); return; }
+      if (!window.__idiomsRedeemCode) { msg.className = 'code-msg bad'; msg.textContent = '지금은 인증 서버에 연결할 수 없습니다. 인터넷 연결을 확인해 주세요.'; return; }
+      cd.disabled = true; cd.textContent = '확인 중…';
+      window.__idiomsRedeemCode(id).then(function (r) {
+        cd.disabled = false; cd.textContent = '코드 사용';
+        if (r && r.ok) {
+          var nm = r.vol === 'both' ? 'Ⅰ·Ⅱ권' : (r.vol === 'vol1' ? 'Ⅰ권' : 'Ⅱ권');
+          msg.className = 'code-msg good';
+          msg.textContent = nm + ' 인증이 완료되었습니다. ' + (isUnlocked() ? '1,000선 전체가 열렸습니다.' : '이제 그 권 500선이 열렸습니다.');
+          setTimeout(renderAuthSheet, 400);
+        } else if (r && r.code === 'used') {
+          msg.className = 'code-msg bad'; msg.textContent = '이미 사용된 코드입니다. 다른 코드를 확인해 주세요.';
+        } else if (r && r.code === 'not-found') {
+          msg.className = 'code-msg bad'; msg.textContent = '그런 코드가 없습니다. 코드를 다시 확인해 주세요.';
+        } else if (r && r.code === 'auth') {
+          msg.className = 'code-msg bad'; msg.textContent = '먼저 Google 로그인해 주세요.';
+        } else {
+          msg.className = 'code-msg bad'; msg.textContent = '코드를 사용하지 못했습니다. 잠시 뒤 다시 시도해 주세요.' + (r && r.code ? ' (' + r.code + ')' : '');
+        }
+      });
+    });
+    var ci = $('#codeInput');
+    if (ci) ci.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if ($('#codeSubmit')) $('#codeSubmit').click(); } });
+  }
+  function loadMyRequests() {
+    var box = $('#myReq');
+    if (!box || !window.__idiomsLoadMyRequests) return;
+    window.__idiomsLoadMyRequests().then(function (r) {
+      var into = $('#myReq');
+      if (!into) return;
+      if (!r || !r.ok || !r.items.length) { into.innerHTML = ''; return; }
+      var names = { vol1: 'Ⅰ권', vol2: 'Ⅱ권', both: 'Ⅰ·Ⅱ권' };
+      var stt = { pending: '확인 중', approved: '승인됨', rejected: '반려' };
+      into.innerHTML = '<div class="fld" style="margin-top:.3rem">내 신청</div>' + r.items.slice(0, 3).map(function (x) {
+        return '<div class="req-row"><span>' + esc(names[x.book] || x.book) + ' · ' + esc(x.vendor || '') + ' · ' + esc(x.orderNo || '') + '</span>' +
+          '<span class="pill ' + esc(x.status) + '">' + esc(stt[x.status] || x.status) + '</span></div>';
+      }).join('');
+    });
   }
 
   function updateLockBars() {
@@ -776,16 +802,15 @@
       if (!el) return;
       if (isUnlocked()) { el.hidden = true; el.innerHTML = ''; return; }
       el.hidden = false;
-      var txt, btn = '🔑 독자 코드 입력';
+      var txt, btn = '🔑 정품 인증';
       if (!authVol1 && !authVol2) {
         txt = '<span class="k">🔒 무료 체험 ' + num(FREE_IDS.length) + '선</span>' +
-          '<span class="sub">Ⅰ권 코드를 넣으면 Ⅰ권 500선이, Ⅱ권 코드를 넣으면 Ⅱ권 500선이 열립니다.</span>';
+          '<span class="sub">책을 사셨다면 구매 인증을, 1회용 코드가 있다면 코드를 넣어 주세요. Google 계정에 연결됩니다.</span>';
       } else {
         var openVol = authVol1 ? 'Ⅰ' : 'Ⅱ', closedVol = authVol1 ? 'Ⅱ' : 'Ⅰ';
         var closedFree = authVol1 ? freeCountOf(2) : freeCountOf(1);
-        btn = '🔑 ' + closedVol + '권 코드 입력';
         txt = '<span class="k">🔓 ' + openVol + '권 500선 열림</span>' +
-          '<span class="sub">' + closedVol + '권은 체험 ' + closedFree + '선. ' + closedVol + '권 코드를 넣으면 1,000선 전체가 열립니다.</span>';
+          '<span class="sub">' + closedVol + '권은 체험 ' + closedFree + '선. ' + closedVol + '권 책의 인증을 넣으면 1,000선 전체가 열립니다.</span>';
       }
       el.innerHTML = '<span class="txt">' + txt + '</span>' +
         '<button class="btn btn-gold btn-sm js-unlock" type="button">' + btn + '</button>';
@@ -795,6 +820,7 @@
   function renderAuthPanel() {
     var p = $('#authPanel');
     if (!p) return;
+    var u = authUser();
     var badges = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">상태</span>' +
       (isUnlocked()
         ? '<span class="badge-ok">🔓 ' + statusSummary() + '</span>'
@@ -803,40 +829,134 @@
       var label = vol === 1 ? 'Ⅰ권 인증 · 사람과 삶' : 'Ⅱ권 인증 · 세상과 지혜';
       if (isVolOpen(vol)) {
         return '<div class="set-row"><span class="lbl">' + label + '</span>' +
-          '<span class="badge-ok">🔓 해제됨 · 500선 전체</span></div>';
+          '<span class="badge-ok">🔓 ' + (isAdminAccount() ? '관리자 열람' : '인증됨') + ' · 500선 전체</span></div>';
       }
       return '<div class="set-row"><span class="lbl">' + label + '</span>' +
-        '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">🔒 체험 ' + freeCountOf(vol) + '선</span>' +
-        '<button class="btn btn-primary btn-sm js-unlock" type="button">🔑 ' + (vol === 1 ? 'Ⅰ' : 'Ⅱ') + '권 코드 입력</button></div>';
+        '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">🔒 체험 ' + freeCountOf(vol) + '선</span></div>';
     }).join('');
     var note;
-    if (isUnlocked()) {
-      note = '<div class="set-row"><span class="auth-note">카드 학습·두뇌 퀴즈·뜻 사전 모두 <b>1,000선 전체</b>가 열려 있습니다. 다른 기기(휴대폰·PC)에서도 그 기기에서 코드를 한 번만 넣으면 됩니다.</span></div>';
-    } else if (authVol1 || authVol2) {
-      var closedVol = authVol1 ? 'Ⅱ' : 'Ⅰ';
-      note = '<div class="set-row"><span class="auth-note">' + closedVol + '권 책의 독자 코드를 넣으면 <b>1,000선 전체</b>가 열립니다. (나머지 ' + closedVol + '권 ' + (authVol1 ? freeCountOf(2) : freeCountOf(1)) + '선은 무료 체험으로 열려 있습니다.)</span></div>';
+    if (!u) {
+      note = '<div class="set-row"><span class="auth-note">정품 인증은 <b>Google 계정</b>에 연결됩니다. 아래 <b>🔑 정품 인증</b>에서 로그인한 뒤 구매 인증을 신청하거나 1회용 코드를 넣어 주세요.</span>' +
+        '<button class="btn btn-primary btn-sm js-unlock" type="button">🔑 정품 인증</button></div>';
+    } else if (isUnlocked()) {
+      note = '<div class="set-row"><span class="auth-note">' + esc(u.email || '') + ' 계정으로 <b>1,000선 전체</b>가 열려 있습니다. 다른 기기에서도 같은 계정으로 로그인하면 그대로 이어집니다.</span>' +
+        '<button class="chip" type="button" id="btnAuthSheet">인증 상태</button></div>';
     } else {
-      note = '<div class="set-row"><span class="auth-note">책에 인쇄된 독자 코드를 넣으면 그 권의 500선이 열립니다. <b>Ⅰ권·Ⅱ권 코드를 모두</b> 넣으면 1,000선 전체가 열립니다.</span></div>';
+      note = '<div class="set-row"><span class="auth-note">' + esc(u.email || '') + ' 계정으로 로그인되어 있습니다. 구매 인증을 신청하거나 1회용 코드를 넣으세요.</span>' +
+        '<button class="btn btn-primary btn-sm js-unlock" type="button">🔑 정품 인증</button></div>';
     }
-    var reset = (authVol1 || authVol2)
-      ? '<div class="set-row"><span class="auth-note">인증을 지우면 무료 체험(' + num(FREE_IDS.length) + '선)으로 돌아갑니다.</span>' +
-        '<button class="chip" type="button" id="btnRelock">인증 초기화</button></div>'
-      : '';
-    p.innerHTML = badges + rows + note + reset;
-    var rl = $('#btnRelock');
-    if (rl) rl.addEventListener('click', function () {
-      openModal('인증 초기화',
-        '<p class="back-text">이 기기의 독자 인증(Ⅰ권·Ⅱ권)을 지우고 <b>무료 체험(' + num(FREE_IDS.length) + '선)</b> 상태로 돌아갑니다. 코드를 다시 넣으면 바로 복구됩니다.</p>' +
-        '<div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn flex1" type="button" data-close="1">그만두기</button>' +
-        '<button class="btn btn-primary flex1" type="button" id="doRelock">초기화</button></div>');
-      $('#doRelock').addEventListener('click', function () { closeModal(); revokeAccess(); });
-    });
+    p.innerHTML = badges + rows + note;
+    var bs = $('#btnAuthSheet');
+    if (bs) bs.addEventListener('click', openAuth);
     [1, 2].forEach(function (vol) {
       var el = $('#buyState' + vol);
       if (!el) return;
       var nm = vol === 1 ? 'Ⅰ' : 'Ⅱ';
       if (isVolOpen(vol)) { el.className = 'code on'; el.textContent = '✓ ' + nm + '권 인증됨 · 500선 열림'; }
-      else { el.className = 'code'; el.textContent = '책 속 독자 코드로 ' + nm + '권 500선이 열립니다'; }
+      else { el.className = 'code'; el.textContent = '이 책을 사면 ' + nm + '권 500선이 열립니다 · 구매 인증 필요'; }
+    });
+  }
+
+  /* ---------- 관리자 메뉴 (kyj5705@gmail.com 로그인 시에만) ---------- */
+  var admLoading = false, admData = null;
+  var BOOK_NAMES = { vol1: 'Ⅰ권', vol2: 'Ⅱ권', both: 'Ⅰ·Ⅱ권' };
+  var STATUS_NAMES = { pending: '확인 중', approved: '승인됨', rejected: '반려' };
+  function renderAdminSection() {
+    var box = $('#adminPanel');
+    if (!box) return;
+    if (!isAdminAccount()) { box.hidden = true; box.innerHTML = ''; admData = null; return; }
+    box.hidden = false;
+    if (!box.dataset.built) {
+      box.dataset.built = '1';
+      box.innerHTML =
+        '<div class="section-title" style="margin-top:1.1rem">🛠️ 관리자 (구매 승인 · 1회용 코드 발급)</div>' +
+        '<div class="panel set-panel">' +
+        '<div class="set-row"><span class="lbl">구매 인증 신청</span><button class="chip" type="button" id="admReload">새로고침</button></div>' +
+        '<div id="admRequests" class="auth-note">불러오는 중…</div>' +
+        '<div class="set-row" style="margin-top:.6rem"><span class="lbl">1회용 코드 발급</span>' +
+        '<span style="display:flex;gap:.4rem;flex-wrap:wrap">' +
+        '<select id="admVol" class="theme-select" style="min-height:2.2rem;font-size:.82rem"><option value="vol1">Ⅰ권</option><option value="vol2">Ⅱ권</option><option value="both">Ⅰ·Ⅱ권</option></select>' +
+        '<select id="admCount" class="theme-select" style="min-height:2.2rem;font-size:.82rem"><option>1</option><option>5</option><option>10</option><option>20</option></select>' +
+        '<button class="btn btn-primary btn-sm" type="button" id="admIssue">발급</button></span></div>' +
+        '<div class="code-msg" id="admMsg" role="status"></div>' +
+        '<div id="admCodes" class="auth-note">불러오는 중…</div>' +
+        '</div>';
+      $('#admReload').addEventListener('click', function () { loadAdmin(true); });
+      $('#admIssue').addEventListener('click', function () {
+        var btn = $('#admIssue'), msg = $('#admMsg');
+        var vol = $('#admVol').value, n = Number($('#admCount').value) || 1;
+        btn.disabled = true; btn.textContent = '발급 중…';
+        if (!window.__idiomsAdminIssue) { btn.disabled = false; btn.textContent = '발급'; msg.className = 'code-msg bad'; msg.textContent = '인증 서버에 연결할 수 없습니다.'; return; }
+        window.__idiomsAdminIssue(vol, n).then(function (r) {
+          btn.disabled = false; btn.textContent = '발급';
+          if (r && r.ok) { msg.className = 'code-msg good'; msg.textContent = r.codes.length + '개를 발급했습니다. 아래 목록에서 복사하세요.'; loadAdmin(true); }
+          else { msg.className = 'code-msg bad'; msg.textContent = '발급하지 못했습니다.' + (r && r.code ? ' (' + r.code + ')' : ''); }
+        });
+      });
+    }
+    if (!admData && !admLoading) loadAdmin(false);
+  }
+  function loadAdmin(force) {
+    if (!isAdminAccount() || admLoading) return;
+    admLoading = true;
+    if (!window.__idiomsAdminLoad) { admLoading = false; var bx = $('#admRequests'); if (bx) bx.textContent = '인증 서버에 연결할 수 없습니다.'; return; }
+    window.__idiomsAdminLoad().then(function (r) {
+      admLoading = false;
+      if (!r || !r.ok) {
+        var box = $('#admRequests');
+        if (box) box.textContent = '불러오지 못했습니다.' + (r && r.code ? ' (' + r.code + ')' : '');
+        return;
+      }
+      admData = r;
+      drawAdmin();
+    });
+  }
+  function drawAdmin() {
+    if (!admData) return;
+    var reqBox = $('#admRequests');
+    if (reqBox) {
+      var pend = admData.requests.filter(function (x) { return x.status === 'pending'; });
+      var rest = admData.requests.filter(function (x) { return x.status !== 'pending'; }).slice(0, 8);
+      if (!admData.requests.length) reqBox.innerHTML = '<span class="auth-note">아직 신청이 없습니다.</span>';
+      else reqBox.innerHTML = (pend.length ? '' : '<div class="auth-note">확인할 신청이 없습니다.</div>') +
+        pend.concat(rest).map(function (x) {
+          return '<div class="req-row" data-req="' + esc(x.id) + '">' +
+            '<span style="flex:1 1 12rem"><b>' + esc(BOOK_NAMES[x.book] || x.book) + '</b> · ' + esc(x.vendor || '') + ' · ' + esc(x.orderNo || '') +
+            '<br /><span class="auth-note">' + esc(x.email || x.name || x.uid) + ' · ' + esc(STATUS_NAMES[x.status] || x.status) + '</span></span>' +
+            (x.status === 'pending'
+              ? '<span style="display:flex;gap:.35rem"><button class="btn btn-primary btn-sm" type="button" data-approve="' + esc(x.id) + '">승인</button>' +
+                '<button class="chip" type="button" data-reject="' + esc(x.id) + '">거절</button></span>'
+              : '<span class="pill ' + esc(x.status) + '">' + esc(STATUS_NAMES[x.status] || x.status) + '</span>') +
+            '</div>';
+        }).join('');
+      $$('#admRequests [data-approve]').forEach(function (b) {
+        b.addEventListener('click', function () { decide(b.getAttribute('data-approve'), 'approved', b); });
+      });
+      $$('#admRequests [data-reject]').forEach(function (b) {
+        b.addEventListener('click', function () { decide(b.getAttribute('data-reject'), 'rejected', b); });
+      });
+    }
+    var codeBox = $('#admCodes');
+    if (codeBox) {
+      if (!admData.codes.length) codeBox.innerHTML = '<span class="auth-note">발급한 코드가 없습니다.</span>';
+      else {
+        var unused = admData.codes.filter(function (c) { return !c.used; });
+        var used = admData.codes.filter(function (c) { return c.used; });
+        codeBox.innerHTML =
+          '<div class="auth-note" style="margin:.2rem 0 .3rem">미사용 ' + unused.length + '개 · 사용됨 ' + used.length + '개</div>' +
+          unused.concat(used).slice(0, 30).map(function (c) {
+            return '<div class="req-row"><span class="adm-code">' + esc(fmtCode(c.id)) + '</span>' +
+              '<span>' + esc(BOOK_NAMES[c.vol] || c.vol) + ' · ' + (c.used ? ('사용됨 ' + esc(c.usedByEmail || '')) : '미사용') + '</span></div>';
+          }).join('');
+      }
+    }
+  }
+  function decide(reqId, decision, btn) {
+    if (btn) { btn.disabled = true; }
+    if (!window.__idiomsAdminDecide) { if (btn) btn.disabled = false; return; }
+    window.__idiomsAdminDecide(reqId, decision).then(function (r) {
+      if (r && r.ok) { admData = null; loadAdmin(true); }
+      else if (btn) { btn.disabled = false; }
     });
   }
 
@@ -871,7 +991,7 @@
       return;
     }
     if (!st.user) {
-      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="auth-note">Google 계정으로 로그인하면 <b>외운 카드·퀴즈 최고 기록·독자 코드 인증</b>이 기기 간에 그대로 이어집니다. 새 휴대폰이나 PC에서도 같은 곳에서 이어서 학습할 수 있습니다.</span></div>' +
+      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="auth-note">Google 계정으로 로그인하면 <b>외운 카드·퀴즈 최고 기록과 정품 인증</b>이 기기 간에 그대로 이어집니다. 새 휴대폰이나 PC에서도 같은 곳에서 이어서 학습할 수 있습니다.</span></div>' +
         '<div class="set-row"><span class="auth-note">로그인하지 않아도 이 기기에는 그대로 저장됩니다.</span>' +
         '<button class="btn btn-primary btn-sm" type="button" id="btnGoogle">Google 계정으로 로그인</button></div>' +
         (st.error ? '<div class="code-msg bad" style="padding-bottom:.5rem">' + esc(SYNC_ERR[st.error] || '로그인 중 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.') + '</div>' : '');
@@ -896,23 +1016,19 @@
   }
 
   window.__idioms = {
-    snapshot: function () { return { memory: memory, quizBest: quizBest, authVol1: !!authVol1, authVol2: !!authVol2 }; },
+    // 학습 기록만 서버로 보냅니다. 권한(authVol1·authVol2)은 관리자 승인·1회용 코드로만 바뀝니다.
+    snapshot: function () { return { memory: memory, quizBest: quizBest }; },
     takeDirty: function () { return { ids: Object.keys(dirtyIds), clearAll: memoryCleared, memory: memory }; },
     clearDirty: function (ids, clearAll) {
       if (clearAll) memoryCleared = false;
       (ids || []).forEach(function (id) { delete dirtyIds[id]; });
     },
     merge: function (local, remote) {
-      var out = { memory: {}, quizBest: local.quizBest, authVol1: !!(local && local.authVol1), authVol2: !!(local && local.authVol2) };
+      var out = { memory: {}, quizBest: local.quizBest };
       if (remote && typeof remote === 'object') {
         if (remote.memory && typeof remote.memory === 'object') out.memory = Object.assign({}, remote.memory);
         if (remote.quizBest && typeof remote.quizBest.score === 'number' &&
             remote.quizBest.score > (local.quizBest && local.quizBest.score || 0)) out.quizBest = remote.quizBest;
-        // 권별 인증은 한 번 열린 뒤에는 유지(합집합)
-        if (remote.authVol1 === true) out.authVol1 = true;
-        if (remote.authVol2 === true) out.authVol2 = true;
-        // 예전 단일 인증(auth.ok)은 두 권 전체 인증으로 본다
-        if (remote.auth && remote.auth.ok === true) { out.authVol1 = true; out.authVol2 = true; }
       }
       if (local.memory) Object.assign(out.memory, local.memory);
       return out;
@@ -922,18 +1038,37 @@
       applyingRemote = true;
       if (d.memory && typeof d.memory === 'object') { memory = d.memory; store.set('memory', memory); }
       if (d.quizBest && typeof d.quizBest.score === 'number') { quizBest = d.quizBest; store.set('quizBest', quizBest); }
-      if (d.authVol1 === true && !authVol1) { authVol1 = true; store.set('authVol1', true); }
-      if (d.authVol2 === true && !authVol2) { authVol2 = true; store.set('authVol2', true); }
       dirtyIds = {}; memoryCleared = false;
       applyingRemote = false;
       refreshAccess(true);
     },
-    onSyncState: function () { renderSyncPanel(); }
+    onSyncState: function () {
+      renderSyncPanel();
+      renderAuthPanel();
+      renderAdminSection();
+      updateLockBars();
+      buildThemeSelect();
+      renderDict();
+      buildDeck();
+      if (authSheetOpen) renderAuthSheet();
+    }
+  };
+
+  // Firebase 모듈이 서버의 권한 상태를 이 기기에 반영할 때 부릅니다.
+  window.__idiomsAuthSet = function (v1, v2, fromServer) {
+    var changed = setAuthFlags(v1, v2, fromServer);
+    renderAuthPanel();
+    updateLockBars();
+    buildThemeSelect();
+    buildDeck();
+    renderDict();
+    if (authSheetOpen) renderAuthSheet();
+    return changed;
   };
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.js-unlock') : null;
-    if (b) openUnlock();
+    if (b) openAuth();
   });
 
   /* ---------- 글씨·고대비 ---------- */
@@ -993,6 +1128,7 @@
     if (closeBtn) closeBtn.focus();
   }
   function closeModal() {
+    authSheetOpen = false;
     modal.removeAttribute('open');
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1341,7 +1477,7 @@
       if (!isAvailable(x.i)) {
         return '<button class="row" type="button" data-id="' + x.i + '" data-locked="1">' +
           '<span class="row-head"><span class="h">' + esc(x.n) + '</span><span class="j han">' + esc(x.h) + '</span></span>' +
-          '<span class="row-body"><span class="m">🔒 ' + (x.v === 1 ? 'Ⅰ' : 'Ⅱ') + '권 독자 코드를 넣으면 뜻이 열립니다</span><span class="th">' + esc(x.th) + '</span></span>' +
+          '<span class="row-body"><span class="m">🔒 ' + (x.v === 1 ? 'Ⅰ' : 'Ⅱ') + '권을 인증하면 뜻이 열립니다</span><span class="th">' + esc(x.th) + '</span></span>' +
           '<span class="lock-mark">잠금</span></button>';
       }
       var mark = memory[x.i] === 'k' ? '<span class="mark">외움</span>' : '';
@@ -1352,7 +1488,7 @@
     }).join('') + (list.length > dict.limit ? '<button class="btn btn-block" type="button" id="moreBtn">더 보기 (' + num(list.length - dict.limit) + '개)</button>' : '');
     $$('#dictList .row').forEach(function (r) {
       r.addEventListener('click', function () {
-        if (r.getAttribute('data-locked') === '1') { openUnlock(); return; }
+        if (r.getAttribute('data-locked') === '1') { openAuth(); return; }
         var x = BY_ID[r.getAttribute('data-id')];
         openModal(x.n + ' · ' + x.h, detailHTML(x));
       });
@@ -1400,8 +1536,9 @@
 </script>
 
 <script type="module">
-/* ── 정식판: Google 로그인 + Firestore 기기 간 동기화 ── */
+/* ── Google 로그인 · 권한(1인 1계정) · 기록 동기화 ── */
 const FV = '13.4.0';
+const ADMIN_EMAIL = 'kyj5705@gmail.com';
 const firebaseConfig = {
   apiKey: 'AIzaSyBpBW6HZpHmAAFEuzWQ7WSH2jXCNbO2dHE',
   authDomain: 'sera-idioms-app.firebaseapp.com',
@@ -1426,26 +1563,35 @@ try {
   const db = fsMod.getFirestore(app);
   try { await authMod.setPersistence(auth, authMod.browserLocalPersistence); } catch (e) {}
 
-  const userDoc = function (uid) { return fsMod.doc(db, 'users', uid); };
+  const userDoc = (uid) => fsMod.doc(db, 'users', uid);
   let pushTimer = null;
 
-  function payload(user, data) {
-    return Object.assign({}, data, {
-      email: user.email || '',
-      name: user.displayName || '',
-      updatedAt: fsMod.serverTimestamp()
-    });
+  function isAdminUser(u) { return !!(u && String(u.email || '').toLowerCase() === ADMIN_EMAIL); }
+
+  // 서버 문서의 권한을 이 기기에 반영
+  function applyFlagsFromDoc(data) {
+    const v1 = !!(data && data.authVol1 === true);
+    const v2 = !!(data && data.authVol2 === true);
+    if (window.__idiomsAuthSet) window.__idiomsAuthSet(v1, v2, true);
   }
 
   async function mergeRemote(user) {
     st.busy = true; st.error = ''; notify();
     try {
       const snap = await fsMod.getDoc(userDoc(user.uid));
+      const data = snap.exists() ? snap.data() : null;
+      applyFlagsFromDoc(data);
       const local = window.__idioms.snapshot();
-      const remote = snap.exists() ? snap.data() : null;
-      const merged = window.__idioms.merge(local, remote);
+      const merged = window.__idioms.merge(local, data);
       window.__idioms.apply(merged);
-      await fsMod.setDoc(userDoc(user.uid), payload(user, merged), { merge: true });
+      const patch = {
+        email: user.email || '',
+        name: user.displayName || '',
+        quizBest: merged.quizBest,
+        updatedAt: fsMod.serverTimestamp()
+      };
+      if (merged.memory && Object.keys(merged.memory).length) patch.memory = merged.memory;
+      await fsMod.setDoc(userDoc(user.uid), patch, { merge: true });
       st.lastSync = Date.now();
     } catch (e) {
       st.error = (e && e.code) || 'error';
@@ -1461,10 +1607,9 @@ try {
       if (!u) return;
       const snap = window.__idioms.snapshot();
       const dirty = window.__idioms.takeDirty();
+      // 권한 필드는 절대 쓰지 않습니다(규칙이 막고, 인증은 승인·코드로만).
       const common = {
         quizBest: snap.quizBest,
-        authVol1: !!snap.authVol1,
-        authVol2: !!snap.authVol2,
         email: u.email || '',
         name: u.displayName || '',
         updatedAt: fsMod.serverTimestamp()
@@ -1472,8 +1617,7 @@ try {
       st.busy = true; notify();
       try {
         if (dirty.clearAll) {
-          const data = Object.assign({}, common, { memory: fsMod.deleteField() });
-          await fsMod.setDoc(userDoc(u.uid), data, { merge: true });
+          await fsMod.setDoc(userDoc(u.uid), Object.assign({}, common, { memory: fsMod.deleteField() }), { merge: true });
         } else if (dirty.ids.length) {
           const upd = Object.assign({}, common);
           dirty.ids.forEach(function (id) {
@@ -1509,6 +1653,173 @@ try {
     st.lastSync = 0; st.error = ''; notify();
   };
   window.__idiomsSyncNow = function () { if (auth.currentUser) mergeRemote(auth.currentUser); };
+  window.__idiomsRefreshAuth = async function () {
+    if (!auth.currentUser) return { ok: false, code: 'auth' };
+    await mergeRemote(auth.currentUser);
+    return { ok: true };
+  };
+
+  /* ---------- 경로 A: 구매 인증 신청 ---------- */
+  window.__idiomsSubmitRequest = async function (p) {
+    if (!auth.currentUser) return { ok: false, code: 'auth' };
+    const u = auth.currentUser;
+    try {
+      const ref = fsMod.doc(fsMod.collection(db, 'requests'));
+      await fsMod.setDoc(ref, {
+        uid: u.uid,
+        email: u.email || '',
+        name: u.displayName || '',
+        book: (p && p.book) || 'vol1',
+        vendor: (p && p.vendor) || '기타',
+        orderNo: String((p && p.orderNo) || '').slice(0, 120),
+        memo: String((p && p.memo) || '').slice(0, 300),
+        status: 'pending',
+        createdAt: fsMod.serverTimestamp()
+      });
+      return { ok: true, id: ref.id };
+    } catch (e) {
+      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
+    }
+  };
+
+  function millis(v) { return (v && typeof v.toMillis === 'function') ? v.toMillis() : 0; }
+
+  window.__idiomsLoadMyRequests = async function () {
+    if (!auth.currentUser) return { ok: false, code: 'auth', items: [] };
+    try {
+      const q = fsMod.query(fsMod.collection(db, 'requests'), fsMod.where('uid', '==', auth.currentUser.uid));
+      const snap = await fsMod.getDocs(q);
+      const items = snap.docs.map(function (d) {
+        const x = d.data();
+        return { id: d.id, book: x.book, vendor: x.vendor, orderNo: x.orderNo, status: x.status, at: millis(x.createdAt) };
+      });
+      items.sort(function (a, b) { return b.at - a.at; });
+      return { ok: true, items: items };
+    } catch (e) {
+      return { ok: false, code: (e && e.code) || 'error', items: [] };
+    }
+  };
+
+  /* ---------- 경로 B: 1회용 코드 (트랜잭션으로 1회만) ---------- */
+  window.__idiomsRedeemCode = async function (raw) {
+    if (!auth.currentUser) return { ok: false, code: 'auth' };
+    const id = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!id) return { ok: false, code: 'empty' };
+    const u = auth.currentUser;
+    const codeRef = fsMod.doc(db, 'codes', id);
+    try {
+      const vol = await fsMod.runTransaction(db, async function (tx) {
+        const snap = await tx.get(codeRef);
+        if (!snap.exists()) { const e = new Error('not-found'); e.code = 'not-found'; throw e; }
+        const d = snap.data();
+        if (d.used === true) { const e = new Error('used'); e.code = 'used'; throw e; }
+        tx.update(codeRef, {
+          used: true,
+          usedByUid: u.uid,
+          usedByEmail: u.email || '',
+          usedAt: fsMod.serverTimestamp()
+        });
+        const patch = { lastCode: id, updatedAt: fsMod.serverTimestamp() };
+        if (d.vol === 'vol1' || d.vol === 'both') patch.authVol1 = true;
+        if (d.vol === 'vol2' || d.vol === 'both') patch.authVol2 = true;
+        tx.set(userDoc(u.uid), patch, { merge: true });
+        return d.vol;
+      });
+      const snap2 = await fsMod.getDoc(userDoc(u.uid));
+      applyFlagsFromDoc(snap2.exists() ? snap2.data() : null);
+      return { ok: true, vol: vol };
+    } catch (e) {
+      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
+    }
+  };
+
+  /* ---------- 관리자: 승인 · 코드 발급 ---------- */
+  window.__idiomsAdminLoad = async function () {
+    if (!isAdminUser(auth.currentUser)) return { ok: false, code: 'not-admin' };
+    try {
+      const rq = await fsMod.getDocs(fsMod.query(fsMod.collection(db, 'requests'), fsMod.limit(200)));
+      const cs = await fsMod.getDocs(fsMod.query(fsMod.collection(db, 'codes'), fsMod.limit(200)));
+      const requests = rq.docs.map(function (d) {
+        const x = d.data();
+        return { id: d.id, uid: x.uid, email: x.email, name: x.name, book: x.book, vendor: x.vendor,
+                 orderNo: x.orderNo, memo: x.memo, status: x.status, at: millis(x.createdAt) };
+      });
+      requests.sort(function (a, b) {
+        const pa = a.status === 'pending' ? 0 : 1, pb = b.status === 'pending' ? 0 : 1;
+        return pa - pb || b.at - a.at;
+      });
+      const codes = cs.docs.map(function (d) {
+        const x = d.data();
+        return { id: d.id, vol: x.vol, used: x.used === true, usedByEmail: x.usedByEmail || '' };
+      });
+      codes.sort(function (a, b) { return (a.used ? 1 : 0) - (b.used ? 1 : 0); });
+      return { ok: true, requests: requests, codes: codes };
+    } catch (e) {
+      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
+    }
+  };
+
+  window.__idiomsAdminDecide = async function (reqId, decision) {
+    if (!isAdminUser(auth.currentUser)) return { ok: false, code: 'not-admin' };
+    if (decision !== 'approved' && decision !== 'rejected') return { ok: false, code: 'bad-decision' };
+    const rRef = fsMod.doc(db, 'requests', reqId);
+    try {
+      await fsMod.runTransaction(db, async function (tx) {
+        const snap = await tx.get(rRef);
+        if (!snap.exists()) { const e = new Error('not-found'); e.code = 'not-found'; throw e; }
+        const r = snap.data();
+        tx.update(rRef, {
+          status: decision,
+          decidedAt: fsMod.serverTimestamp(),
+          decidedBy: auth.currentUser.email || ''
+        });
+        if (decision === 'approved' && r.uid) {
+          const patch = { updatedAt: fsMod.serverTimestamp() };
+          if (r.book === 'vol1' || r.book === 'both') patch.authVol1 = true;
+          if (r.book === 'vol2' || r.book === 'both') patch.authVol2 = true;
+          tx.set(userDoc(r.uid), patch, { merge: true });
+        }
+      });
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
+    }
+  };
+
+  window.__idiomsAdminIssue = async function (vol, count) {
+    if (!isAdminUser(auth.currentUser)) return { ok: false, code: 'not-admin' };
+    const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const n = Math.max(1, Math.min(30, Number(count) || 1));
+    const v = (vol === 'vol1' || vol === 'vol2' || vol === 'both') ? vol : 'both';
+    function rnd(k) {
+      const a = new Uint32Array(k);
+      crypto.getRandomValues(a);
+      let out = '';
+      for (let i = 0; i < k; i++) out += A[a[i] % A.length];
+      return out;
+    }
+    const made = [];
+    try {
+      for (let i = 0; i < n; i++) {
+        let id = null;
+        for (let t = 0; t < 6; t++) {
+          const cand = 'KYJ' + rnd(8);
+          const ex = await fsMod.getDoc(fsMod.doc(db, 'codes', cand));
+          if (!ex.exists()) { id = cand; break; }
+        }
+        if (!id) continue;
+        await fsMod.setDoc(fsMod.doc(db, 'codes', id), {
+          vol: v, used: false, note: '',
+          createdBy: auth.currentUser.email || '',
+          createdAt: fsMod.serverTimestamp()
+        });
+        made.push(id);
+      }
+      return { ok: true, codes: made };
+    } catch (e) {
+      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '', codes: made };
+    }
+  };
 
   try { await authMod.getRedirectResult(auth); } catch (e) { st.error = (e && e.code) || 'error'; }
 
@@ -1516,13 +1827,17 @@ try {
     st.ready = true;
     st.user = user ? { uid: user.uid, name: user.displayName, email: user.email } : null;
     notify();
-    if (user) mergeRemote(user); else st.lastSync = 0;
+    if (user) mergeRemote(user);
+    else {
+      st.lastSync = 0;
+      if (window.__idiomsAuthSet) window.__idiomsAuthSet(false, false, false);
+    }
   });
 
-  // 다른 기기에서 학습한 뒤 돌아오면 최신 기록을 다시 불러온다
+  // 다른 기기에서 학습하거나 관리자가 승인한 뒤 돌아오면 최신 상태를 다시 불러온다
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && auth.currentUser &&
-        Date.now() - (st.lastSync || 0) > 60000) {
+        Date.now() - (st.lastSync || 0) > 30000) {
       mergeRemote(auth.currentUser);
     }
   });

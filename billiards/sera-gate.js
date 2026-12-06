@@ -1,7 +1,7 @@
 /* ── 하위 장 잠금 — 책을 구입하지 않은 독자가 주소로 바로 들어와도 안내 ─────
    인증 전에는 본문을 가리고 이 안내판을 띄운다. 인증되면 본문이 그대로 열린다.
    ───────────────────────────────────────────────────────────────────── */
-import { state, onChange, isOpen, cachedOpen, login, logout, refresh,
+import { state, onChange, isOpen, cachedOpenFor, login, logout, refresh,
          submitRequest, loadMyRequests, redeemCode } from '../sera-auth.js';
 
 const UPAPER = 'https://kyj5705.upaper.kr/content/1230502';
@@ -209,5 +209,6 @@ if (root) {
   if (isOpen()) unlock(); else render();
 
   // 서버 응답이 오래 걸리고 이 기기에 인증 사본이 있으면 연다
-  setTimeout(function () { if (!state.ready && cachedOpen()) unlock(); }, 6000);
+  // 로그인은 되었는데 서버 응답이 늦는 경우 — 그 계정으로 인증한 적 있는 기기면 연다
+  setTimeout(function () { if (!state.ready && state.user && cachedOpenFor(state.user.uid)) unlock(); }, 6000);
 }

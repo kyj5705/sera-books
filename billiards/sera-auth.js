@@ -32,6 +32,12 @@ export function cachedOpen() {
   const c = readLS('authCache', null);
   return !!(c && c.open && c.at && (Date.now() - c.at) < 1000 * 60 * 60 * 24 * 120);
 }
+// 신호가 약해 서버를 못 만났을 때 — 그 계정으로 이 기기에서 이미 인증한 적이 있을 때만 연다.
+// (로그아웃했거나 다른 계정으로 들어오면 열리지 않는다)
+export function cachedOpenFor(uid) {
+  const c = readLS('authCache', null);
+  return !!(c && c.open && c.uid === uid && c.at && (Date.now() - c.at) < 1000 * 60 * 60 * 24 * 120);
+}
 
 function pushPayload(patch) {
   // { all:true } 이면 이 앱의 기록을 통째로 올리고, 그 밖에는 바뀐 키만 올린다(null = 삭제)

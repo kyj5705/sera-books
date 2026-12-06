@@ -875,7 +875,7 @@
 
   /* ---------- 관리자 메뉴 (kyj5705@gmail.com 로그인 시에만) ---------- */
   var admLoading = false, admData = null;
-  var BOOK_NAMES = { vol1: 'Ⅰ권', vol2: 'Ⅱ권', both: 'Ⅰ·Ⅱ권' };
+  var BOOK_NAMES = { vol1: 'Ⅰ권', vol2: 'Ⅱ권', both: 'Ⅰ·Ⅱ권', billiards: '3쿠션' };
   var STATUS_NAMES = { pending: '확인 중', approved: '승인됨', rejected: '반려' };
   function renderAdminSection() {
     var box = $('#adminPanel');
@@ -1795,6 +1795,7 @@ try {
           const patch = { updatedAt: fsMod.serverTimestamp() };
           if (r.book === 'vol1' || r.book === 'both') patch.authVol1 = true;
           if (r.book === 'vol2' || r.book === 'both') patch.authVol2 = true;
+          if (r.book === 'billiards') patch.authBilliards = true;   // 3쿠션 시스템 신청
           tx.set(userDoc(r.uid), patch, { merge: true });
         }
       });

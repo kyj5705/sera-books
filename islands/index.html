@@ -537,7 +537,7 @@
   // Firestore users/{uid}.authIsland1·authIsland2 만이 진짜 열쇠입니다.
   // 이 기기에 저장한 값은 서버에서 받아 둔 사본(오프라인 표시용)입니다.
   var ADMIN_EMAIL = 'kyj5705@gmail.com';
-  var BOOK_NAMES = { island1: '상권', island2: '하권', island_both: '상·하권' };
+  var BOOK_NAMES = { island1: '상권', island2: '하권', island_both: '상·하권', billiards: '3쿠션' };
   var STATUS_NAMES = { pending: '확인 중', approved: '승인됨', rejected: '반려' };
   var authIsland1 = store.get('authIsland1', false) === true;
   var authIsland2 = store.get('authIsland2', false) === true;
@@ -1459,6 +1459,7 @@ try {
           const patch = { updatedAt: fsMod.serverTimestamp() };
           if (r.book === 'island1' || r.book === 'island_both') patch.authIsland1 = true;
           if (r.book === 'island2' || r.book === 'island_both') patch.authIsland2 = true;
+          if (r.book === 'billiards') patch.authBilliards = true;   // 3쿠션 시스템 신청
           tx.set(userDoc(r.uid), patch, { merge: true });
         }
       });

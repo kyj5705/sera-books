@@ -723,7 +723,7 @@
     return t.length === 11 ? (t.slice(0, 3) + '-' + t.slice(3, 7) + '-' + t.slice(7)) : t;
   }
 
-  var BOOK_NAMES = { popsong1: '상권', popsong2: '하권', popsong_both: '상·하권' };
+  var BOOK_NAMES = { popsong1: '상권', popsong2: '하권', popsong_both: '상·하권', billiards: '3쿠션' };
   var STATUS_NAMES = { pending: '확인 중', approved: '승인됨', rejected: '반려' };
 
   function volStateHTML() {
@@ -1815,6 +1815,7 @@ try {
           const patch = { updatedAt: fsMod.serverTimestamp() };
           if (r.book === 'popsong1' || r.book === 'popsong_both') patch.authPopsong1 = true;
           if (r.book === 'popsong2' || r.book === 'popsong_both') patch.authPopsong2 = true;
+          if (r.book === 'billiards') patch.authBilliards = true;   // 3쿠션 시스템 신청
           tx.set(userDoc(r.uid), patch, { merge: true });
         }
       });

@@ -17,14 +17,18 @@
   --gold:#b9801a; --goldl:#f8d98a; --orange:#e8590c;
   --cream:#f8f4ec; --cream2:#efe8db; --ink:#14201a;
   --ink2:#3b4741; --grey:#67716c; --line:#ded6c7; --white:#fff;
+  --ts:1;
 }
+/* 글씨 크기 — 보통 1 · 크게 1.14 · 아주 크게 1.30 (--ts 하나로 전체 글자가 커진다) */
+html[data-scale="2"]{--ts:1.14}
+html[data-scale="3"]{--ts:1.30}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--cream); color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",
     "Malgun Gothic","맑은 고딕",system-ui,sans-serif;
-  font-size:17px; line-height:1.66; -webkit-font-smoothing:antialiased;
+  font-size:calc(17px * var(--ts)); line-height:1.66; -webkit-font-smoothing:antialiased;
   word-break:keep-all;
 }
 a{color:var(--green2)}
@@ -35,24 +39,25 @@ header.top{
 }
 header.top .row{max-width:660px;margin:0 auto;display:flex;align-items:center;gap:10px}
 header.top a.back{
-  color:#cfe6da; text-decoration:none; font-size:14px; font-weight:700;
+  color:#cfe6da; text-decoration:none; font-size:calc(14px * var(--ts)); font-weight:700;
   border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:5px 11px;
   flex:0 0 auto;
 }
-header.top .brand{font-size:12.5px;color:#a9cbbd;letter-spacing:.02em;line-height:1.35}
-header.top h1{margin:10px auto 0;max-width:660px;font-size:23px;line-height:1.34;
+header.top .brand{font-size:calc(12.5px * var(--ts));color:#a9cbbd;letter-spacing:.02em;line-height:1.35;
+  flex:1 1 auto;min-width:0}
+header.top h1{margin:10px auto 0;max-width:660px;font-size:calc(23px * var(--ts));line-height:1.34;
   letter-spacing:-.01em}
-header.top h1 small{display:block;font-size:13px;font-weight:500;color:#b8d6c8;margin-top:6px;
+header.top h1 small{display:block;font-size:calc(13px * var(--ts));font-weight:500;color:#b8d6c8;margin-top:6px;
   letter-spacing:0}
 main{padding-top:18px}
 p{margin:.7em 0}
-h2{font-size:20px;line-height:1.4;margin:30px 0 8px;color:var(--green);
+h2{font-size:calc(20px * var(--ts));line-height:1.4;margin:30px 0 8px;color:var(--green);
   padding-bottom:7px;border-bottom:2px solid var(--green)}
 h2:first-child{margin-top:6px}
-h3{font-size:17px;margin:22px 0 6px;color:var(--green)}
-.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--gold);
+h3{font-size:calc(17px * var(--ts));margin:22px 0 6px;color:var(--green)}
+.kicker{font-size:calc(12px * var(--ts));font-weight:800;letter-spacing:.12em;color:var(--gold);
   text-transform:uppercase;margin:0 0 2px}
-.lead{color:var(--ink2);font-size:16.5px}
+.lead{color:var(--ink2);font-size:calc(16.5px * var(--ts))}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;
   margin:12px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
 .card h3{margin-top:0}
@@ -61,37 +66,37 @@ h3{font-size:17px;margin:22px 0 6px;color:var(--green)}
 .card.felt h3,.card.felt h2{color:#fff;border:0;margin-top:0}
 .card.felt .lead{color:#cfe6da}
 .note{background:#fff;border-left:5px solid var(--green2);border-radius:0 12px 12px 0;
-  padding:12px 14px;margin:14px 0;font-size:15.5px;color:var(--ink2);
+  padding:12px 14px;margin:14px 0;font-size:calc(15.5px * var(--ts));color:var(--ink2);
   border-top:1px solid var(--line);border-right:1px solid var(--line);
   border-bottom:1px solid var(--line)}
 .note.gold{border-left-color:var(--gold)}
 .note b{color:var(--ink)}
-.note .t{display:block;font-weight:800;color:var(--green);font-size:14.5px;margin-bottom:3px}
+.note .t{display:block;font-weight:800;color:var(--green);font-size:calc(14.5px * var(--ts));margin-bottom:3px}
 ul,ol{margin:.6em 0;padding-left:1.15em}
 li{margin:.34em 0}
-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:calc(15px * var(--ts));
   background:#fff;border-radius:10px;overflow:hidden}
 th,td{padding:8px 9px;border-bottom:1px solid #ece5d7;text-align:left;vertical-align:top}
-th{background:var(--green);color:#fff;font-size:13.5px;font-weight:800;border:0}
+th{background:var(--green);color:#fff;font-size:calc(13.5px * var(--ts));font-weight:800;border:0}
 tr:nth-child(even) td{background:#fbf8f2}
 td.c,th.c{text-align:center}
 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-.big{font-size:30px;font-weight:800;color:var(--green);line-height:1.15;
+.big{font-size:calc(30px * var(--ts));font-weight:800;color:var(--green);line-height:1.15;
   font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
 .chip{background:var(--cream2);border:1px solid #e2d8c5;border-radius:999px;
-  padding:4px 11px;font-size:13.5px;font-weight:700;color:var(--ink)}
+  padding:4px 11px;font-size:calc(13.5px * var(--ts));font-weight:700;color:var(--ink)}
 .chip b{color:var(--green);font-weight:800}
 .chip.hot{background:#fdeee6;border-color:#f6cdb8;color:#9c3b09}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
-.stat .k{font-size:12.5px;color:var(--grey);font-weight:700}
-.stat .v{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
-.stat .s{font-size:12.5px;color:var(--grey)}
+.stat .k{font-size:calc(12.5px * var(--ts));color:var(--grey);font-weight:700}
+.stat .v{font-size:calc(22px * var(--ts));font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.stat .s{font-size:calc(12.5px * var(--ts));color:var(--grey)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 button,.btna{
-  font:inherit;font-weight:700;font-size:15.5px;min-height:44px;padding:9px 15px;
+  font:inherit;font-weight:700;font-size:calc(15.5px * var(--ts));min-height:44px;padding:9px 15px;
   border-radius:11px;border:1.5px solid #cfc4ae;background:#fff;color:var(--ink);
   cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
   justify-content:center;
@@ -99,54 +104,173 @@ button,.btna{
 button:active{transform:translateY(1px)}
 button.on{background:var(--green);border-color:var(--green);color:#fff}
 button.go{background:var(--green);border-color:var(--green);color:#fff}
-label.f{display:block;font-size:13.5px;font-weight:800;color:var(--grey);margin:10px 0 2px}
+label.f{display:block;font-size:calc(13.5px * var(--ts));font-weight:800;color:var(--grey);margin:10px 0 2px}
 input[type=range]{width:100%;height:34px;accent-color:var(--green)}
 input[type=number],input[type=text]{
-  font:inherit;font-size:17px;padding:9px 11px;border:1.5px solid #cfc4ae;
+  font:inherit;font-size:calc(17px * var(--ts));padding:9px 11px;border:1.5px solid #cfc4ae;
   border-radius:10px;width:100%;background:#fff;color:var(--ink)
 }
 .box{display:inline-block;width:17px;height:17px;border:1.5px solid currentColor;
   border-radius:4px;margin-left:8px;font-size:12px;line-height:15px;text-align:center;
   flex:0 0 auto}
 button.on .box{border-color:#fff}
-#filters button{font-size:14.5px;padding:8px 12px}
+#filters button{font-size:calc(14.5px * var(--ts));padding:8px 12px}
 button[data-check]{flex:1 1 100%;justify-content:space-between;text-align:left}
 canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:manipulation}
 .formula{background:var(--green);color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0}
-.formula .f{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
-.formula .ex{font-size:14.5px;color:var(--goldl);margin-top:6px;font-weight:700}
+.formula .f{font-size:calc(21px * var(--ts));font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.formula .ex{font-size:calc(14.5px * var(--ts));color:var(--goldl);margin-top:6px;font-weight:700}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
   margin:10px 0}
-details summary{font-weight:800;color:var(--green);cursor:pointer;font-size:16px}
+details summary{font-weight:800;color:var(--green);cursor:pointer;font-size:calc(16px * var(--ts))}
 details[open] summary{margin-bottom:8px}
 .q{font-weight:700;margin:0}
 .ans{color:var(--orange);font-weight:800}
-.fr{font-size:14px;color:var(--grey)}
+.fr{font-size:calc(14px * var(--ts));color:var(--grey)}
 footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
-  font-size:12.5px;color:var(--grey);line-height:1.7}
+  font-size:calc(12.5px * var(--ts));color:var(--grey);line-height:1.7}
 footer b{color:var(--ink2)}
 .toc{display:grid;gap:10px}
 .toc a{display:block;text-decoration:none;color:inherit;background:#fff;
   border:1px solid var(--line);border-radius:14px;padding:13px 15px;
   border-left:6px solid var(--green2)}
 .toc a:active{background:#fbf8f2}
-.toc .n{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.08em}
-.toc .t{font-size:17.5px;font-weight:800;color:var(--green);margin:1px 0 3px}
-.toc .d{font-size:14.5px;color:var(--ink2)}
-.toc .u{font-size:12px;color:var(--grey);margin-top:6px;word-break:break-all}
-.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;
+.toc .n{font-size:calc(12px * var(--ts));font-weight:800;color:var(--gold);letter-spacing:.08em}
+.toc .t{font-size:calc(17.5px * var(--ts));font-weight:800;color:var(--green);margin:1px 0 3px}
+.toc .d{font-size:calc(14.5px * var(--ts));color:var(--ink2)}
+.toc .u{font-size:calc(12px * var(--ts));color:var(--grey);margin-top:6px;word-break:break-all}
+.tag{display:inline-block;font-size:calc(12px * var(--ts));font-weight:800;padding:2px 8px;border-radius:999px;
   background:var(--cream2);color:var(--green);border:1px solid #e2d8c5}
 .take{background:#fdf6e6;border:1px solid #efdcaa;border-radius:12px;padding:10px 13px;
-  margin:10px 0;font-size:15.5px}
+  margin:10px 0;font-size:calc(15.5px * var(--ts))}
 .take b{color:#8a5b00}
 .hr{height:1px;background:var(--line);margin:26px 0}
-@media (min-width:520px){ body{font-size:17.5px} header.top h1{font-size:25px} }
+/* ── 글씨 크기 단추 (헤더 오른쪽) ────────────────────────────────── */
+.fsz{display:flex;gap:3px;margin-left:auto;flex:0 0 auto}
+.fsz button{
+  min-height:34px;padding:0 7px;border-radius:9px;background:rgba(255,255,255,.10);
+  border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:800;line-height:1;
+  display:inline-flex;align-items:flex-end;justify-content:center;cursor:pointer}
+.fsz button[aria-pressed="true"]{background:#fff;color:var(--green);border-color:#fff}
+.fsz button:nth-child(1){font-size:12px}
+.fsz button:nth-child(2){font-size:15px}
+.fsz button:nth-child(3){font-size:18px}
+
+/* ── 단추 · 이용 상태 줄 · 구입 카드 · 인증 카드 ──────────────────── */
+.btn{
+  font:inherit;font-weight:700;font-size:calc(15px * var(--ts));min-height:44px;padding:9px 15px;
+  border-radius:11px;border:1.5px solid #cfc4ae;background:#fff;color:var(--ink);
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;
+  justify-content:center;gap:6px;line-height:1.35}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.6}
+.btn-primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-ghost{background:#fff;color:var(--green)}
+.btn-sm{min-height:38px;padding:6px 11px;font-size:calc(14px * var(--ts))}
+.btn-block{display:flex;width:100%;margin:7px 0}
+.lock-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;
+  border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;
+  padding:12px 14px;margin:14px 0}
+.lock-bar.ok{border-left-color:var(--green2);background:#f2f7f3}
+.lock-bar .txt{flex:1 1 12rem;line-height:1.5;font-size:calc(14.5px * var(--ts))}
+.lock-bar .k{display:block;font-weight:800;color:var(--green);font-size:calc(15.5px * var(--ts))}
+.lock-bar .sub{display:block;font-size:calc(13.5px * var(--ts));color:var(--grey);font-weight:700;margin-top:2px}
+.buy-list{display:grid;gap:10px;margin:10px 0}
+.buy-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:13px 15px;border-left:6px solid var(--gold)}
+.buy-card:active{background:#fbf8f2}
+.buy-card .k{display:block;font-size:calc(12px * var(--ts));font-weight:800;color:#8a5b00;letter-spacing:.04em}
+.buy-card .n{display:block;font-size:calc(16.5px * var(--ts));font-weight:800;color:var(--green);margin-top:2px}
+.buy-card .go{display:block;font-size:calc(14px * var(--ts));font-weight:800;color:var(--green2);margin-top:4px}
+.buy-card .code{display:block;font-size:calc(12.5px * var(--ts));color:var(--grey);font-weight:700;margin-top:3px}
+.buy-card .code.on{color:var(--green2)}
+.buy-card[data-soon="1"]{border-left-style:dashed;border-left-color:#cfc4ae}
+.buy-card[data-soon="1"] .go{color:var(--grey);font-weight:700}
+.auth-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;margin:10px 0}
+.auth-card .t{font-weight:800;color:var(--green);font-size:calc(15.5px * var(--ts));margin-bottom:4px}
+.auth-note{font-size:calc(14px * var(--ts));color:var(--ink2);line-height:1.6;margin:6px 0}
+.sec{font-weight:800;color:var(--green);font-size:calc(15.5px * var(--ts));margin-bottom:4px}
+.set-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:9px 0;border-top:1px dashed var(--line)}
+.set-row:first-child{border-top:0;padding-top:0}
+.set-row .lbl{font-weight:800;font-size:calc(14.5px * var(--ts));color:var(--ink)}
+.badge-ok{font-weight:800;color:var(--green2);font-size:calc(13.5px * var(--ts))}
+.lock-mark{font-size:calc(13px * var(--ts));font-weight:800;color:#8a5b00;background:#fdf6e6;
+  border:1px solid #efdcaa;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill{font-size:calc(12px * var(--ts));font-weight:800;border-radius:999px;padding:1px 8px;
+  border:1px solid var(--line);white-space:nowrap}
+.pill.pending{color:#8a5b00;border-color:#efdcaa;background:#fdf6e6}
+.pill.approved{color:var(--green2);border-color:#bcd8c7;background:#f2f7f3}
+.pill.rejected{color:#9c3b09;border-color:#f6cdb8;background:#fdeee6}
+.code-input{font:inherit;font-size:calc(16px * var(--ts));letter-spacing:.08em;font-weight:800;
+  padding:9px 11px;border:1.5px solid #cfc4ae;border-radius:10px;width:100%;background:#fff;color:var(--ink)}
+.code-msg{font-size:calc(13.5px * var(--ts));font-weight:700;margin-top:6px;min-height:1em;line-height:1.5}
+.code-msg.good{color:var(--green2)}
+.code-msg.bad{color:#9c3b09}
+.req-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  border-top:1px dashed var(--line);padding:8px 0;font-size:calc(14px * var(--ts))}
+select.theme-select{font:inherit;font-size:calc(15px * var(--ts));padding:8px 10px;border:1.5px solid #cfc4ae;
+  border-radius:10px;background:#fff;color:var(--ink);width:100%;max-width:100%}
+.chip[aria-pressed="true"],button.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ── 장 목록 배지 ───────────────────────────────────────────────── */
+.toc a .badge{display:inline-block;font-size:calc(12px * var(--ts));font-weight:800;
+  padding:2px 9px;border-radius:999px;margin-top:5px;border:1px solid #e2d8c5;
+  background:var(--cream2);color:var(--green)}
+.toc a .badge.lock{background:#fdf6e6;border-color:#efdcaa;color:#8a5b00}
+.toc a .badge.ok{background:#f2f7f3;border-color:#bcd8c7;color:var(--green2)}
+.toc a .badge.free{background:#f2f7f3;border-color:#bcd8c7;color:var(--green2)}
+.toc a.locked{border-left-color:var(--gold)}
+
+/* ── 아래에서 올라오는 시트(정품 인증 모달) ──────────────────────── */
+.modal{position:fixed;inset:0;z-index:150;display:none}
+.modal[open]{display:block}
+.modal-back{position:absolute;inset:0;background:rgba(10,30,22,.55)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--cream);
+  border-radius:18px 18px 0 0;padding:14px 16px 26px;box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;
+  background:var(--cream);padding-bottom:8px;border-bottom:1px solid var(--line);z-index:2}
+.sheet-head h2{border:0;margin:0;padding:0;font-size:calc(18px * var(--ts))}
+.sheet-body{padding-top:10px}
+
+/* ── 하위 장 잠금판 ─────────────────────────────────────────────── */
+html.gate-hold body > *:not(#seraGate){visibility:hidden !important}
+#seraGate{position:fixed;inset:0;z-index:180;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--cream)}
+#seraGate[hidden]{display:none}
+#seraGate .ghead{background:var(--green);color:#fff;padding:18px 16px 16px;border-bottom:4px solid var(--gold)}
+#seraGate .gin{max-width:560px;margin:0 auto}
+#seraGate .gbrand{font-size:calc(12px * var(--ts));color:#a9cbbd;font-weight:700}
+#seraGate .ghead h1{margin:8px 0 0;font-size:calc(21px * var(--ts));line-height:1.35;letter-spacing:-.01em}
+#seraGate .ghead p{margin:8px 0 0;font-size:calc(14.5px * var(--ts));color:#cfe6da;line-height:1.6}
+#seraGate .gwrap{max-width:560px;margin:0 auto;padding:14px 16px 40px}
+#seraGate .card{margin:12px 0}
+#seraGate .btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+#seraGate .btna{flex:1 1 8rem}
+
+/* ── 샷 즐겨찾기·연습 체크 · 30일 루틴 ─────────────────────────── */
+.sh-acts{display:flex;gap:6px;margin-left:auto;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+.act{min-height:36px;padding:4px 10px;font-size:calc(13.5px * var(--ts));border-radius:10px;
+  border:1.5px solid #cfc4ae;background:#fff;color:var(--grey);font-weight:800;line-height:1.2}
+.act[aria-pressed="true"]{background:#f2f7f3;border-color:#bcd8c7;color:var(--green2)}
+.act.fav[aria-pressed="true"]{background:#fdeee6;border-color:#f6cdb8;color:#9c3b09}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.day{min-height:42px;border-radius:10px;border:1.5px solid #cfc4ae;background:#fff;font-weight:800;
+  font-size:calc(13.5px * var(--ts));color:var(--grey);padding:0}
+.day[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.prog{font-weight:800;color:var(--green)}
+@media (min-width:520px){ body{font-size:calc(17.5px * var(--ts))} header.top h1{font-size:calc(25px * var(--ts))} }
 @media print{ header.top,footer,.btns{display:none} }
 </style>
+<script>try{var d=JSON.parse(localStorage.getItem('billiards.v1.data')||'null');var s=Number(d&&d.fontScale);if([1,2,3].indexOf(s)<0)s=1;document.documentElement.setAttribute('data-scale',String(s))}catch(e){}</script>
 </head>
 <body>
 <header class="top">
-  <div class="row"><div class="brand">그림과 QR로 끝내는 3쿠션 시스템</div></div>
+  <div class="row"><div class="brand">그림과 QR로 끝내는 3쿠션 시스템</div><div class="fsz" id="fsz" role="group" aria-label="글씨 크기">
+    <button type="button" data-fs="1" aria-pressed="true" aria-label="글씨 보통" title="글씨 보통">가</button>
+    <button type="button" data-fs="2" aria-pressed="false" aria-label="글씨 크게" title="글씨 크게">가</button>
+    <button type="button" data-fs="3" aria-pressed="false" aria-label="글씨 아주 크게" title="글씨 아주 크게">가</button>
+  </div></div>
   <h1>3쿠션 시스템 스마트폰 뷰어<small>『그림과 QR로 끝내는 3쿠션 시스템』 · 장별 뷰어</small></h1>
 </header>
 <main class="wrap">
@@ -154,31 +278,69 @@ footer b{color:var(--ink2)}
 <p class="lead">책에 인쇄된 QR을 찍으면 그 장의 뷰어가 바로 열립니다. 손가락으로 값을 바꾸면
 책과 같은 눈금으로 궤적과 숫자가 다시 그려집니다. 아래에서 장을 골라도 됩니다.</p>
 
+<div class="lock-bar" id="lockBar"></div>
+
+<h2>장별 뷰어</h2>
 <div class="toc">
-  <a href="ch04/"><div class="n">4장</div><div class="t">파이브 앤 하프 계산기</div>
+  <a href="ch04/" data-free="1"><div class="n">4장</div><div class="t">파이브 앤 하프 계산기</div>
     <div class="d">수구 수와 1쿠션 수를 바꾸면 3쿠션 도착점과 궤적이 다시 그려집니다.</div>
-    <div class="u">kyj5705.github.io/sera-books/billiards/ch04</div></a>
+    <div class="u">kyj5705.github.io/sera-books/billiards/ch04</div>
+    <span class="badge free">✓ 로그인 없이 무료</span></a>
 
-  <a href="ch05/"><div class="n">5장</div><div class="t">볼 시스템 조합 계산기</div>
+  <a href="ch05/" data-lock="1"><div class="n">5장</div><div class="t">볼 시스템 조합 계산기</div>
     <div class="d">1적구수 · 3쿠션수 · 기울기를 넣으면 두께+팁 조합을 모두 만들어 줍니다.</div>
-    <div class="u">kyj5705.github.io/sera-books/billiards/ch05</div></a>
+    <div class="u">kyj5705.github.io/sera-books/billiards/ch05</div>
+    <span class="badge lock">🔒 정품 인증</span></a>
 
-  <a href="ch06/"><div class="n">6장</div><div class="t">플러스 · 무회전 뷰어</div>
+  <a href="ch06/" data-lock="1"><div class="n">6장</div><div class="t">플러스 · 무회전 뷰어</div>
     <div class="d">출발 지점을 누르면 코너 도착값과 무회전 겨냥이 나옵니다.</div>
-    <div class="u">kyj5705.github.io/sera-books/billiards/ch06</div></a>
+    <div class="u">kyj5705.github.io/sera-books/billiards/ch06</div>
+    <span class="badge lock">🔒 정품 인증</span></a>
 
-  <a href="ch07/"><div class="n">7장</div><div class="t">실전 암산 치트시트</div>
+  <a href="ch07/" data-lock="1"><div class="n">7장</div><div class="t">실전 암산 치트시트</div>
     <div class="d">기준선 · 보정값 · 3초 순서 — 당구대 옆에서 두 번 눌러 보는 요약.</div>
-    <div class="u">kyj5705.github.io/sera-books/billiards/ch07</div></a>
+    <div class="u">kyj5705.github.io/sera-books/billiards/ch07</div>
+    <span class="badge lock">🔒 정품 인증</span></a>
 
-  <a href="ch08/"><div class="n">8~11장</div><div class="t">실전 샷 20선 모바일 도감</div>
+  <a href="ch08/" data-lock="1"><div class="n">8~11장</div><div class="t">실전 샷 20선 모바일 도감</div>
     <div class="d">샷을 누르면 두께 · 당점 · 속도와 궤적이 화면에 그려집니다.</div>
-    <div class="u">kyj5705.github.io/sera-books/billiards/ch08</div></a>
+    <div class="u">kyj5705.github.io/sera-books/billiards/ch08</div>
+    <span class="badge lock">🔒 정품 인증 · 즐겨찾기</span></a>
 
-  <a href="ch14/"><div class="n">14장</div><div class="t">실전 핸드북</div>
+  <a href="ch14/" data-lock="1"><div class="n">14장</div><div class="t">실전 핸드북</div>
     <div class="d">시스템 선택표 · 키스 회피 3원칙 · 30일 루틴 · 15분 워밍업.</div>
-    <div class="u">kyj5705.github.io/sera-books/billiards/ch14</div></a>
+    <div class="u">kyj5705.github.io/sera-books/billiards/ch14</div>
+    <span class="badge lock">🔒 정품 인증 · 30일 체크</span></a>
 </div>
+<p class="fr">4장은 로그인 없이 무료입니다. 5장부터는 책을 구입하신 독자에게 열립니다.
+책에 인쇄된 QR로 들어오셨다면 그 장을 그대로 보시면 됩니다.</p>
+
+<h2>정품 인증 · 이용 상태</h2>
+<div class="card" id="authPanel"></div>
+
+<h2>구입하기</h2>
+<div class="buy-list">
+  <a class="buy-card" href="https://kyj5705.upaper.kr/content/1230502" target="_blank" rel="noopener">
+    <span class="k">유페이퍼 전자책</span>
+    <span class="n">『그림과 QR로 끝내는 3쿠션 시스템』</span>
+    <span class="go">11,000원 · 유페이퍼에서 바로 구입하기 →</span>
+    <span class="code" id="buyState">구입한 뒤 정품 인증하면 6개 장 전체가 열립니다</span>
+  </a>
+  <div class="buy-card" data-soon="1">
+    <span class="k">교보문고 (퍼플) · 종이책</span>
+    <span class="n">종이책에 인쇄된 QR이 바로 이 뷰어로 이어집니다</span>
+    <span class="go">출간 준비 중 — 승인되면 이곳에 구입 링크를 더합니다</span>
+  </div>
+  <a class="buy-card" href="mailto:kyj5705@gmail.com?subject=%5B3%EC%BF%A0%EC%85%98%5D%20%EA%B5%AC%EC%9E%85%20%EB%AC%B8%EC%9D%98">
+    <span class="k">직접 구입 · 강의 · 단체</span>
+    <span class="n">저자에게 바로 문의하기</span>
+    <span class="go">kyj5705@gmail.com →</span>
+  </a>
+</div>
+<p class="fr">책을 사신 뒤 위 <b>정품 인증</b>에서 구입한 책의 주문번호를 보내 주시면 확인 후
+그 Google 계정에 인증이 들어갑니다. 1회용 코드를 받으셨다면 코드를 넣으셔도 됩니다.</p>
+
+<section id="adminPanel" hidden></section>
 
 <h2>이 뷰어를 쓰는 법</h2>
 <div class="note">
@@ -190,6 +352,9 @@ footer b{color:var(--ink2)}
   <li><b>신호가 약한 구장에서도</b> 열립니다. 한 번 열어 둔 페이지는 홈 화면에 추가해 두면
       앱처럼 바로 뜹니다.</li>
   <li><b>값은 손가락으로</b> — 슬라이더와 숫자 단추를 누르면 그림이 즉시 바뀝니다.</li>
+  <li><b>글씨 크기</b> — 오른쪽 위 <b>가·가·가</b>로 보통 · 크게 · 아주 크게를 고릅니다.
+      고른 크기는 이 폰에 저장되고, Google 로그인하면 다른 기기에서도 그대로 나옵니다.</li>
+  <li><b>오늘 이 대의 쿠션 보정</b> — 4장 · 5장 계산기에 −3 ~ +3으로 넣으면 겨냥과 궤적에 반영됩니다.</li>
   <li>QR이 열리지 않으면 주소를 직접 입력하십시오. 주소가 바뀌면 같은 주소로 이어 받습니다.</li>
 </ul>
 
@@ -197,12 +362,24 @@ footer b{color:var(--ink2)}
 조건이 틀린 것입니다 — 두께 1/8 다시 세기 → 당점 다시 잡기 → 힘 2.5레일 → 그 대의 보정값
 의심(7장).</div>
 
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="modal-back" data-close="1"></div>
+  <div class="sheet" role="document">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">정품 인증</h2>
+      <button class="btn btn-sm btn-ghost" data-close="1" type="button" aria-label="닫기">✕ 닫기</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
 <footer>
   <b>『그림과 QR로 끝내는 3쿠션 시스템』</b> · 김용조 지음 · 퍼플(PubPle)<br>
   스마트폰 뷰어 · 책과 화면의 눈금과 숫자는 같습니다.<br>
   © 2026 김용조. 이 페이지의 문장과 그림의 저작권은 저자에게 있습니다.
 </footer>
 </main>
+<script src="./sera-base.js"></script>
 <script>
 const TBL = {
   render(cv, draw, opt){
@@ -326,6 +503,398 @@ const TBL = {
     g.restore();
   }
 };
+
+(function () {
+  'use strict';
+  var UPAPER = 'https://kyj5705.upaper.kr/content/1230502';
+  var A = null, sheetOpen = false, admBuilt = false, admData = null, admLoading = false;
+  var lastSheetSig = '';
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var ERR = {
+    'auth/popup-closed-by-user': '로그인 창을 닫으셨습니다. 다시 시도해 주세요.',
+    'auth/cancelled-popup-request': '로그인 창이 취소되었습니다. 다시 시도해 주세요.',
+    'auth/popup-blocked': '브라우저가 로그인 창을 막았습니다. 한 번 더 눌러 주세요.',
+    'auth/disallowed-useragent': '카카오톡·인스타그램 같은 앱 안에서는 구글 로그인이 막혀 있습니다. 오른쪽 위 ⋯ 메뉴에서 “다른 브라우저로 열기”를 눌러 크롬·사파리에서 다시 시도해 주세요.',
+    'auth/network-request-failed': '인터넷 연결을 확인해 주세요.',
+    'auth/unauthorized-domain': '이 주소에서는 로그인이 아직 허용되지 않았습니다.',
+    'auth/operation-not-allowed': '구글 로그인 설정이 완료되지 않았습니다.',
+    'permission-denied': '보안 규칙 때문에 저장이 막혔습니다. 잠시 뒤 다시 시도해 주세요.',
+    'unavailable': '지금은 서버에 연결할 수 없습니다. 잠시 뒤 다시 시도해 주세요.',
+    'sdk': '인증 서버를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'
+  };
+  function errText(c) { return ERR[c] || '문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.'; }
+
+  var BOOK = {
+    billiards: '3쿠션 시스템',
+    vol1: '고사성어 Ⅰ', vol2: '고사성어 Ⅱ', both: '고사성어 Ⅰ·Ⅱ',
+    popsong1: '팝송 상권', popsong2: '팝송 하권', popsong_both: '팝송 상·하권',
+    island1: '섬노래 Vol.13', island2: '섬노래 Vol.14', island_both: '섬노래 Vol.13·14'
+  };
+  var STATUS = { pending: '확인 중', approved: '승인됨', rejected: '반려' };
+
+  function S() {
+    return A ? A.state : { ready: false, user: null, auth: false, admin: false, error: '', busy: false };
+  }
+  function openNow() { return A ? A.isOpen() : false; }
+  function isAdmin() { return !!(A && A.state.admin); }
+
+  /* ── 상태 줄 ─────────────────────────────────────────── */
+  function renderBar() {
+    var bar = $('#lockBar');
+    if (!bar) return;
+    var s = S();
+    if (!s.ready) {
+      bar.className = 'lock-bar';
+      bar.innerHTML = '<span class="txt"><span class="k">🔑 정품 인증</span>' +
+        '<span class="sub">' + esc(s.error ? errText(s.error) : '인증 서버에 연결하는 중입니다…') + '</span></span>';
+      return;
+    }
+    if (openNow()) {
+      bar.className = 'lock-bar ok';
+      bar.innerHTML = '<span class="txt"><span class="k">🔓 ' +
+        (isAdmin() ? '관리자 — 전체 열람' : '정품 인증 완료 — 6개 장 전체') + '</span>' +
+        '<span class="sub">' + esc((s.user && s.user.email) || '') + '</span></span>' +
+        '<button class="btn btn-ghost btn-sm" type="button" id="btnAuth2">인증 상태</button>';
+      $('#btnAuth2').addEventListener('click', openSheet);
+    } else {
+      bar.className = 'lock-bar';
+      bar.innerHTML = '<span class="txt"><span class="k">🔒 무료 체험 — 4장</span>' +
+        '<span class="sub">5장부터는 책을 구입하신 독자에게 열립니다. 책을 사셨다면 정품 인증을 해 주세요. (11,000원 · 유페이퍼)</span></span>' +
+        '<button class="btn btn-gold btn-sm" type="button" id="btnAuth">🔑 정품 인증</button>';
+      $('#btnAuth').addEventListener('click', openSheet);
+    }
+  }
+
+  function statusRows() {
+    var h = '';
+    h += '<div class="set-row"><span class="lbl">4장 · 파이브 앤 하프</span><span class="badge-ok">✓ 무료 · 로그인 없이</span></div>';
+    h += '<div class="set-row"><span class="lbl">5 · 6 · 7 · 8~11 · 14장</span>' +
+      (openNow() ? '<span class="badge-ok">🔓 열림 — 6개 장 전체</span>' : '<span class="lock-mark">🔒 정품 인증 후</span>') + '</div>';
+    return h;
+  }
+
+  function renderPanel() {
+    var p = $('#authPanel');
+    if (!p) return;
+    var s = S(), h = statusRows();
+    if (!s.ready) {
+      h += '<p class="auth-note">' + esc(s.error ? errText(s.error) : '인증 서버에 연결하는 중입니다…') + '</p>';
+    } else if (!s.user) {
+      h += '<div class="set-row"><span class="auth-note">정품 인증은 <b>Google 계정</b>에 붙습니다. 그 계정으로 폰·PC 어디서나 열리고, 다른 사람은 쓸 수 없습니다.</span>' +
+        '<button class="btn btn-primary btn-sm" type="button" id="btnLogin">Google 계정으로 로그인</button></div>';
+    } else if (openNow()) {
+      h += '<div class="set-row"><span class="auth-note">' + esc(s.user.email || '') + ' 계정으로 열려 있습니다. 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다.</span>' +
+        '<button class="chip" type="button" id="btnSheet">인증 상태</button></div>';
+    } else {
+      h += '<div class="set-row"><span class="auth-note">' + esc(s.user.email || '') + ' 계정으로 로그인되어 있습니다. 구입한 책의 주문번호를 보내시거나 1회용 코드를 넣어 주세요.</span>' +
+        '<button class="btn btn-primary btn-sm" type="button" id="btnSheet">🔑 정품 인증</button></div>';
+    }
+    p.innerHTML = h;
+    var bl = $('#btnLogin');
+    if (bl) bl.addEventListener('click', function () { if (A) A.login(); });
+    var bs = $('#btnSheet');
+    if (bs) bs.addEventListener('click', openSheet);
+  }
+
+  function renderToc() {
+    var open = openNow();
+    $$('.toc a[data-lock]').forEach(function (a) {
+      a.classList.toggle('locked', !open);
+      var b = a.querySelector('.badge');
+      if (!b) return;
+      b.className = 'badge ' + (open ? 'ok' : 'lock');
+      b.textContent = open ? '🔓 열림' : '🔒 정품 인증';
+    });
+    var st = $('#buyState');
+    if (st) {
+      if (open) { st.className = 'code on'; st.textContent = '✓ 인증됨 — 6개 장 전체가 열려 있습니다'; }
+    }
+  }
+
+  /* ── 정품 인증 시트 ──────────────────────────────────── */
+  var modal = $('#modal');
+  function openSheet() {
+    sheetOpen = true;
+    lastSheetSig = '';
+    $('#sheetTitle').textContent = '🔑 정품 인증';
+    renderSheet();
+    modal.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    sheetOpen = false;
+    modal.removeAttribute('open');
+    document.body.style.overflow = '';
+  }
+  $$('[data-close]').forEach(function (el) { el.addEventListener('click', closeSheet); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheetOpen) closeSheet(); });
+
+  function sheetHTML() {
+    var s = S(), h = '';
+    h += '<div class="card"><div class="sec">📖 전자책 구입 — 11,000원</div>' +
+      '<a class="btn btn-gold btn-block" href="' + UPAPER + '" target="_blank" rel="noopener">유페이퍼에서 『그림과 QR로 끝내는 3쿠션 시스템』 구입하기 →</a>' +
+      '<p class="auth-note">종이책은 교보문고(퍼플)에서 출간 준비 중입니다.</p></div>';
+    h += '<div class="card"><div class="sec">이용 상태</div>' + statusRows() + '</div>';
+    if (!s.ready) {
+      h += '<p class="auth-note">' + esc(s.error ? errText(s.error) : '인증 서버에 연결하는 중입니다…') + '</p>';
+      return h;
+    }
+    if (!s.user) {
+      h += '<button class="btn btn-primary btn-block" type="button" id="shLogin">Google 계정으로 로그인</button>';
+      if (s.error) h += '<div class="code-msg bad">' + esc(errText(s.error)) + '</div>';
+      return h;
+    }
+    h += '<p class="auth-note">' + esc(s.user.email || '') + ' 계정으로 로그인되어 있습니다.</p>';
+    if (!openNow()) {
+      h += '<div class="auth-card"><div class="t">① 책을 사셨다면 — 구매 인증 신청</div>' +
+        '<p class="auth-note">구입한 책의 주문번호(또는 구매자명)를 보내 주세요. 확인 후 이 계정에 인증을 넣어 드립니다.</p>' +
+        '<label class="f" for="reqVendor">구매처</label>' +
+        '<select id="reqVendor" class="theme-select"><option>유페이퍼</option><option>교보문고</option><option>기타</option></select>' +
+        '<label class="f" for="reqOrder">주문번호 또는 구매자명</label>' +
+        '<input id="reqOrder" class="code-input" type="text" style="letter-spacing:0" autocomplete="off" placeholder="예: 2026120612345678">' +
+        '<label class="f" for="reqMemo">메모 (선택)</label>' +
+        '<input id="reqMemo" class="code-input" type="text" style="letter-spacing:0" autocomplete="off" placeholder="예: 12월 6일 구입">' +
+        '<div class="code-msg" id="reqMsg" role="status" aria-live="polite"></div>' +
+        '<button class="btn btn-primary btn-block" type="button" id="reqSend">인증 신청하기</button>' +
+        '<div id="myReq"></div></div>' +
+        '<div class="auth-card"><div class="t">② 1회용 코드가 있다면</div>' +
+        '<p class="auth-note">직접 구입·강의·증정으로 받은 <b>1회용 코드</b>를 넣으세요. 한 번 쓰면 이 계정에만 열립니다.</p>' +
+        '<input id="codeInput" class="code-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KYJ-XXXX-XXXX" aria-label="1회용 코드">' +
+        '<div class="code-msg" id="codeMsg" role="status" aria-live="polite"></div>' +
+        '<button class="btn btn-primary btn-block" type="button" id="codeSend">코드 사용</button></div>';
+    } else {
+      h += '<p class="auth-note">' + (isAdmin() ? '관리자 계정은 <b>6개 장 전체</b>가 열려 있습니다.' :
+        '정품 인증이 완료되어 있습니다. 다른 기기에서 같은 계정으로 로그인하면 그대로 열립니다.') + '</p>';
+    }
+    h += '<div class="set-row"><button class="chip" type="button" id="shRefresh">인증 상태 새로고침</button>' +
+      '<button class="chip" type="button" id="shLogout">로그아웃</button></div>';
+    if (isAdmin()) h += '<p class="auth-note" style="text-align:center">관리자 계정입니다. 승인과 코드 발급은 아래 <b>관리자</b>에서 하세요.</p>';
+    return h;
+  }
+
+  function sig() {
+    var s = S();
+    return [s.ready, s.auth, s.admin, s.error, (s.user && s.user.email) || ''].join('|');
+  }
+
+  function renderSheet() {
+    if (!sheetOpen) return;
+    var body = $('#sheetBody');
+    if (!body) return;
+    var keep = {};
+    ['#codeInput', '#reqOrder', '#reqMemo'].forEach(function (sel) {
+      var el = $(sel); if (el) keep[sel] = el.value;
+    });
+    body.innerHTML = sheetHTML();
+    bindSheet();
+    ['#codeInput', '#reqOrder', '#reqMemo'].forEach(function (sel) {
+      if (keep[sel] && $(sel)) $(sel).value = keep[sel];
+    });
+    if (S().user && !openNow()) loadMine();
+    lastSheetSig = sig();
+  }
+
+  function bindSheet() {
+    var lg = $('#shLogin');
+    if (lg) lg.addEventListener('click', function () {
+      lg.disabled = true; lg.textContent = '로그인 창을 여는 중…';
+      if (A) A.login().then(function (r) { if (!r || !r.ok) { lg.disabled = false; lg.textContent = 'Google 계정으로 로그인'; renderSheet(); } });
+    });
+    var rf = $('#shRefresh');
+    if (rf) rf.addEventListener('click', function () {
+      rf.disabled = true; rf.textContent = '확인 중…';
+      if (A) A.refresh().then(function () { renderSheet(); });
+    });
+    var lo = $('#shLogout');
+    if (lo) lo.addEventListener('click', function () { if (A) A.logout().then(function () { closeSheet(); }); });
+
+    var cs = $('#codeSend');
+    if (cs) cs.addEventListener('click', function () {
+      var inp = $('#codeInput'), msg = $('#codeMsg');
+      if (!(inp.value || '').trim()) { msg.className = 'code-msg bad'; msg.textContent = '코드를 입력해 주세요.'; inp.focus(); return; }
+      cs.disabled = true; cs.textContent = '확인 중…';
+      A.redeemCode(inp.value).then(function (r) {
+        cs.disabled = false; cs.textContent = '코드 사용';
+        if (r.ok) {
+          msg.className = 'code-msg good';
+          msg.textContent = '인증이 완료되었습니다. 이제 6개 장 전체가 열립니다.';
+          setTimeout(function () { renderSheet(); }, 400);
+        } else if (r.code === 'used') { msg.className = 'code-msg bad'; msg.textContent = '이미 사용된 코드입니다. 다른 코드를 확인해 주세요.'; }
+        else if (r.code === 'not-found') { msg.className = 'code-msg bad'; msg.textContent = '그런 코드가 없습니다. 코드를 다시 확인해 주세요.'; }
+        else if (r.code === 'wrong-book') { msg.className = 'code-msg bad'; msg.textContent = '다른 책의 코드입니다. 3쿠션 시스템 코드를 넣어 주세요.'; }
+        else { msg.className = 'code-msg bad'; msg.textContent = errText(r.code); }
+      });
+    });
+    var ci = $('#codeInput');
+    if (ci) ci.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if ($('#codeSend')) $('#codeSend').click(); } });
+
+    var rs = $('#reqSend');
+    if (rs) rs.addEventListener('click', function () {
+      var msg = $('#reqMsg'), order = ($('#reqOrder').value || '').trim();
+      if (order.length < 2) { msg.className = 'code-msg bad'; msg.textContent = '주문번호나 구매자명을 적어 주세요.'; $('#reqOrder').focus(); return; }
+      rs.disabled = true; rs.textContent = '보내는 중…';
+      A.submitRequest({ vendor: $('#reqVendor').value, orderNo: order, memo: ($('#reqMemo').value || '').trim() })
+        .then(function (r) {
+          rs.disabled = false; rs.textContent = '인증 신청하기';
+          if (r.ok) {
+            msg.className = 'code-msg good';
+            msg.textContent = '신청이 접수되었습니다. 확인 후 인증되면 자동으로 열립니다.';
+            $('#reqOrder').value = ''; $('#reqMemo').value = '';
+            loadMine();
+          } else { msg.className = 'code-msg bad'; msg.textContent = errText(r.code); }
+        });
+    });
+  }
+
+  function loadMine() {
+    if (!A) return;
+    A.loadMyRequests().then(function (r) {
+      var into = $('#myReq');
+      if (!into) return;
+      if (!r.ok || !r.items.length) { into.innerHTML = ''; return; }
+      into.innerHTML = '<label class="f">내 신청</label>' + r.items.slice(0, 3).map(function (x) {
+        return '<div class="req-row"><span>' + esc(BOOK[x.book] || x.book) + ' · ' + esc(x.vendor || '') + ' · ' + esc(x.orderNo || '') + '</span>' +
+          '<span class="pill ' + esc(x.status) + '">' + esc(STATUS[x.status] || x.status) + '</span></div>';
+      }).join('');
+    });
+  }
+
+  /* ── 관리자 — 승인 · 코드 발급 ───────────────────────── */
+  function renderAdmin() {
+    var box = $('#adminPanel');
+    if (!box) return;
+    if (!isAdmin()) { box.hidden = true; box.innerHTML = ''; admBuilt = false; admData = null; return; }
+    box.hidden = false;
+    if (!admBuilt) {
+      admBuilt = true;
+      box.innerHTML =
+        '<h2>🛠️ 관리자 — 구매 승인 · 1회용 코드</h2>' +
+        '<div class="card">' +
+        '<div class="set-row"><span class="lbl">3쿠션 구매 인증 신청</span><button class="chip" type="button" id="admReload">새로고침</button></div>' +
+        '<div id="admReq" class="auth-note">불러오는 중…</div>' +
+        '<div id="admOther" class="auth-note"></div>' +
+        '</div>' +
+        '<div class="card">' +
+        '<div class="set-row"><span class="lbl">1회용 코드 발급 (3쿠션)</span>' +
+        '<span style="display:flex;gap:6px;flex-wrap:wrap">' +
+        '<select id="admCount" class="theme-select" style="width:auto;min-height:38px;padding:4px 8px">' +
+        '<option>1</option><option>5</option><option>10</option><option>20</option></select>' +
+        '<button class="btn btn-primary btn-sm" type="button" id="admIssue">발급</button></span></div>' +
+        '<div class="code-msg" id="admMsg" role="status"></div>' +
+        '<div id="admCodes" class="auth-note">불러오는 중…</div>' +
+        '</div>';
+      $('#admReload').addEventListener('click', function () { admData = null; loadAdmin(); });
+      $('#admIssue').addEventListener('click', issueCodes);
+    }
+    if (!admData && !admLoading) loadAdmin();
+  }
+
+  function loadAdmin() {
+    if (!isAdmin() || admLoading || !A) return;
+    admLoading = true;
+    A.adminLoad().then(function (r) {
+      admLoading = false;
+      if (!r.ok) { var b = $('#admReq'); if (b) b.textContent = '불러오지 못했습니다.' + (r.code ? ' (' + r.code + ')' : ''); return; }
+      admData = r; drawAdmin();
+    });
+  }
+
+  function drawAdmin() {
+    if (!admData) return;
+    var mine = admData.requests.filter(function (x) { return x.book === 'billiards'; });
+    var others = admData.requests.filter(function (x) { return x.book !== 'billiards'; });
+    var reqBox = $('#admReq');
+    if (reqBox) {
+      if (!mine.length) reqBox.innerHTML = '<span class="auth-note">아직 3쿠션 신청이 없습니다.</span>';
+      else reqBox.innerHTML = mine.slice(0, 20).map(function (x) {
+        return '<div class="req-row">' +
+          '<span style="flex:1 1 12rem"><b>' + esc(x.orderNo || '') + '</b> · ' + esc(x.vendor || '') +
+          '<br><span class="auth-note">' + esc(x.email || x.name || x.uid) + ' · ' + esc(STATUS[x.status] || x.status) + '</span></span>' +
+          (x.status === 'pending'
+            ? '<span style="display:flex;gap:6px"><button class="btn btn-primary btn-sm" type="button" data-approve="' + esc(x.id) + '">승인</button>' +
+              '<button class="chip" type="button" data-reject="' + esc(x.id) + '">거절</button></span>'
+            : '<span class="pill ' + esc(x.status) + '">' + esc(STATUS[x.status] || x.status) + '</span>') +
+          '</div>';
+      }).join('');
+      $$('#admReq [data-approve]').forEach(function (b) {
+        b.addEventListener('click', function () { decide(b.getAttribute('data-approve'), 'approved', b); });
+      });
+      $$('#admReq [data-reject]').forEach(function (b) {
+        b.addEventListener('click', function () { decide(b.getAttribute('data-reject'), 'rejected', b); });
+      });
+    }
+    var ob = $('#admOther');
+    if (ob) {
+      ob.innerHTML = others.length
+        ? '<div class="set-row" style="border-top:1px dashed var(--line)"><span class="auth-note">다른 책 신청 ' + others.length + '건 — 그 책의 앱(고사성어·팝송·섬노래)에서 승인하십시오.</span></div>'
+        : '';
+    }
+    var codeBox = $('#admCodes');
+    if (codeBox) {
+      var mineCodes = admData.codes.filter(function (c) { return c.vol === 'billiards'; });
+      if (!mineCodes.length) codeBox.innerHTML = '<span class="auth-note">발급한 3쿠션 코드가 없습니다.</span>';
+      else {
+        var unused = mineCodes.filter(function (c) { return !c.used; });
+        var used = mineCodes.filter(function (c) { return c.used; });
+        codeBox.innerHTML = '<div class="auth-note" style="margin:.2rem 0 .3rem">미사용 ' + unused.length + '개 · 사용됨 ' + used.length + '개</div>' +
+          unused.concat(used).slice(0, 40).map(function (c) {
+            return '<div class="req-row"><span class="code-input" style="border:0;padding:0;background:transparent;letter-spacing:.06em">' + fmtCode(c.id) + '</span>' +
+              '<span class="auth-note">' + (c.used ? ('사용됨 ' + esc(c.usedByEmail || '')) : '미사용') + '</span></div>';
+          }).join('');
+      }
+    }
+  }
+
+  function fmtCode(id) {
+    var t = String(id || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    return t.length === 11 ? (t.slice(0, 3) + '-' + t.slice(3, 7) + '-' + t.slice(7)) : t;
+  }
+
+  function decide(id, decision, btn) {
+    if (btn) btn.disabled = true;
+    if (!A) return;
+    A.adminDecide(id, decision).then(function (r) {
+      if (r.ok) { admData = null; loadAdmin(); }
+      else { if (btn) btn.disabled = false; var m = $('#admMsg'); if (m) { m.className = 'code-msg bad'; m.textContent = errText(r.code); } }
+    });
+  }
+
+  function issueCodes() {
+    var btn = $('#admIssue'), msg = $('#admMsg');
+    if (!A) return;
+    btn.disabled = true; btn.textContent = '발급 중…';
+    A.adminIssue(Number($('#admCount').value) || 1).then(function (r) {
+      btn.disabled = false; btn.textContent = '발급';
+      if (r.ok) { msg.className = 'code-msg good'; msg.textContent = r.codes.length + '개를 발급했습니다. 아래에서 복사해 쓰십시오.'; admData = null; loadAdmin(); }
+      else { msg.className = 'code-msg bad'; msg.textContent = '발급하지 못했습니다.' + (r.code ? ' (' + r.code + ')' : ''); }
+    });
+  }
+
+  /* ── 연결 ────────────────────────────────────────────── */
+  function renderAll() {
+    renderBar(); renderPanel(); renderToc(); renderAdmin();
+    if (sheetOpen && sig() !== lastSheetSig) renderSheet();
+  }
+
+  SeraB.whenAuth(function (authObj) {
+    A = authObj;
+    if (!A) return;
+    A.onChange(function () { renderAll(); });
+    renderAll();
+  });
+
+  // 해시 #auth 로 들어오면 정품 인증 시트를 바로 연다
+  if ((location.hash || '').replace('#', '') === 'auth') {
+    setTimeout(openSheet, 400);
+  }
+})();
 </script>
 </body>
 </html>

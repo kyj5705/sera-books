@@ -326,6 +326,12 @@
   .code-msg.good { color: var(--ok); }
   .auth-note { font-size: .85rem; color: var(--ink-3); line-height: 1.6; }
   .badge-ok { display: inline-flex; align-items: center; gap: .3rem; font-weight: 900; color: var(--ok); }
+  .vol-state { border: 1px solid var(--line); border-radius: .8rem; padding: .15rem .8rem; background: var(--bg-2); display: flex; flex-direction: column; }
+  .vol-state .set-row { padding: .42rem 0; }
+  .vol-state .set-row + .set-row { border-top: 1px dashed var(--line); }
+  .lock-bar .sub { display: block; font-weight: 700; color: var(--ink-2); margin-top: .1rem; }
+  .buy-card .code { display: block; font-size: .78rem; font-weight: 700; color: var(--ink-3); margin-top: .1rem; }
+  .buy-card .code.on { color: var(--ok); }
 
   footer.app-foot { text-align: center; color: var(--ink-3); font-size: .78rem; padding: 1.4rem .8rem 0; line-height: 1.7; }
   footer.app-foot a { color: var(--ink-2); }
@@ -447,6 +453,7 @@
         <div><b>상권 Ⅰ</b> 사람과 삶 · 500선 (사람 사이, 나를 세우는 일, 살아가는 지혜, 배움과 성장, 말과 마음, 사람을 보는 눈)</div>
         <div><b>하권 Ⅱ</b> 세상과 지혜 · 500선 (권력과 정치, 탐욕과 기만, 흥망과 운명, 세태와 풍속, 자연과 사물, 통찰과 깨달음)</div>
       </div>
+      <p class="back-text" style="border-top:1px dashed var(--line-strong);padding-top:.5rem">한 권을 사면 <b>그 권의 500선</b>이 열리고, <b>두 권을 모두</b> 사면 <b>1,000선 전체</b>가 열립니다. 책마다 인쇄된 독자 코드가 다릅니다.</p>
     </div>
 
     <div class="section-title" style="margin-top:1.1rem">🔑 이용 상태 · 독자 코드</div>
@@ -461,11 +468,13 @@
         <span class="k">유페이퍼 전자책</span>
         <span class="n">『고사성어 1,000선』 Ⅰ 사람과 삶</span>
         <span class="go">상권 500선 · 바로 보기 →</span>
+        <span class="code" id="buyState1">책 속 독자 코드로 Ⅰ권 500선이 열립니다</span>
       </a>
       <a class="buy-card" href="https://kyj5705.upaper.kr/content/1230501" target="_blank" rel="noopener">
         <span class="k">유페이퍼 전자책</span>
         <span class="n">『고사성어 1,000선』 Ⅱ 세상과 지혜</span>
         <span class="go">하권 500선 · 바로 보기 →</span>
+        <span class="code" id="buyState2">책 속 독자 코드로 Ⅱ권 500선이 열립니다</span>
       </a>
       <div class="buy-card" data-soon="1">
         <span class="k">교보문고 퍼플 종이책</span>
@@ -473,7 +482,7 @@
         <span class="go">출간 준비 중 — 심사가 끝나면 이곳에 링크를 더합니다</span>
       </div>
     </div>
-    <p class="muted" style="margin-top:.55rem">전자책은 유페이퍼에서 바로 구입할 수 있습니다. 종이책은 교보문고 바로출판(퍼플)에서 출간을 준비하고 있습니다.</p>
+    <p class="muted" style="margin-top:.55rem">전자책은 유페이퍼에서 바로 구입할 수 있습니다. 종이책은 교보문고 바로출판(퍼플)에서 출간을 준비하고 있습니다.<br />Ⅰ권 코드는 Ⅰ권 500선을, Ⅱ권 코드는 Ⅱ권 500선을 열어 줍니다. 두 권을 모두 구입하시면 1,000선 전체가 열립니다.</p>
 
     <div class="section-title" style="margin-top:1.1rem">📱 앱처럼 쓰기</div>
     <div class="panel tip-panel">
@@ -577,12 +586,29 @@
 
   /* ---------- 독자 코드 잠금 (서버 없이 동작) ---------- */
   // 코드는 평문으로 두지 않고 SHA-256 해시끼리만 대조합니다.
-  var CODE_HASHES = [
-    'a376b0acb100a37eda1854813485e00826acc5e2a9251a14c4bec036626369c1',
-    '790dc7ad651f367c0df80b95e7baaafe49348a078efaf9a8e5b082b8a60d0597'
+  // Ⅰ권 책 → Ⅰ권 500선, Ⅱ권 책 → Ⅱ권 500선. 두 권 코드를 모두 넣어야 1,000선 전체가 열립니다.
+  var CODE_V1 = ['44f4d2cae969300f61625a5ddc1f3e969648a7a22c4882950e196f97eb89f9ef'];   // Ⅰ권 독자 코드
+  var CODE_V2 = ['629baf4c5ee398c1b1d5103f01f1610874a6671e56f18830a375e14ef763f6ec'];   // Ⅱ권 독자 코드
+  var CODE_BOTH = [
+    '790dc7ad651f367c0df80b95e7baaafe49348a078efaf9a8e5b082b8a60d0597',                 // 강의·저자용 전체 코드
+    'a376b0acb100a37eda1854813485e00826acc5e2a9251a14c4bec036626369c1'                  // 이전 전체 코드(기존 안내 호환)
   ];
-  var auth = store.get('auth', null);
-  function isUnlocked() { return !!(auth && auth.ok === true); }
+
+  // 이전 버전의 단일 인증(auth.ok)은 두 권 전체 인증으로 옮깁니다.
+  var LEGACY_AUTH = store.get('auth', null);
+  var LEGACY_FULL = !!(LEGACY_AUTH && LEGACY_AUTH.ok === true);
+  var authVol1 = store.get('authVol1', LEGACY_FULL) === true;
+  var authVol2 = store.get('authVol2', LEGACY_FULL) === true;
+  if (LEGACY_FULL) { store.set('authVol1', true); store.set('authVol2', true); store.set('auth', null); }
+
+  function isVolOpen(v) { return v === 1 ? authVol1 : authVol2; }
+  function isUnlocked() { return authVol1 && authVol2; }
+  function statusSummary() {
+    if (authVol1 && authVol2) return 'Ⅰ·Ⅱ권 전체 해제 (1,000선)';
+    if (authVol1) return 'Ⅰ권 해제됨 (500선) · Ⅱ권 잠금';
+    if (authVol2) return 'Ⅱ권 해제됨 (500선) · Ⅰ권 잠금';
+    return '무료 체험 60선 (미인증)';
+  }
 
   var FREE_SET = {}, FREE_IDS = null, FREE_PER_THEME = 5;
   function buildFreeSet() {
@@ -595,7 +621,12 @@
     });
     FREE_IDS.forEach(function (id) { FREE_SET[id] = 1; });
   }
-  function isAvailable(id) { return isUnlocked() || !!FREE_SET[id]; }
+  function isAvailable(id) { var x = BY_ID[id]; return !!FREE_SET[id] || (!!x && isVolOpen(x.v)); }
+  function freeCountOf(vol) {
+    var n = 0;
+    if (FREE_IDS) FREE_IDS.forEach(function (id) { if (BY_ID[id] && BY_ID[id].v === vol) n++; });
+    return n;
+  }
   function poolOf(list) { return list.filter(function (x) { return isAvailable(x.i); }); }
 
   function normCode(s) { return String(s == null ? '' : s).replace(/[\s\-_]/g, '').toUpperCase(); }
@@ -646,47 +677,93 @@
     }
     return H.map(function (x) { return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
   }
+  function inList(list, h) { for (var i = 0; i < list.length; i++) if (list[i] === h) return true; return false; }
+  // 어느 권의 코드인지 돌려줍니다: 'v1' | 'v2' | 'both' | null
   function checkCode(v) {
     var n = normCode(v);
-    if (!n) return false;
+    if (!n) return null;
     var h = sha256hex(n);
-    for (var i = 0; i < CODE_HASHES.length; i++) if (CODE_HASHES[i] === h) return true;
-    return false;
+    if (inList(CODE_BOTH, h)) return 'both';
+    if (inList(CODE_V1, h)) return 'v1';
+    if (inList(CODE_V2, h)) return 'v2';
+    return null;
   }
-  function grantAccess() {
-    auth = { ok: true, tier: 'reader', at: Date.now() };
-    store.set('auth', auth);
+  function grantAccess(kind) {
+    if (kind === 'v1' || kind === 'both') authVol1 = true;
+    if (kind === 'v2' || kind === 'both') authVol2 = true;
+    store.set('authVol1', authVol1);
+    store.set('authVol2', authVol2);
     cloudPush();
   }
   function revokeAccess() {
-    auth = null; store.set('auth', null); cloudPush(); refreshAccess(true);
+    authVol1 = false; authVol2 = false;
+    store.set('authVol1', false); store.set('authVol2', false);
+    cloudPush(); refreshAccess(true);
+  }
+
+  function volStateHTML() {
+    function line(vol, label) {
+      var open = isVolOpen(vol);
+      return '<div class="set-row"><span class="lbl">' + label + '</span>' +
+        (open ? '<span class="badge-ok">🔓 해제됨 · 500선</span>'
+              : '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">🔒 잠금 · 체험 ' + freeCountOf(vol) + '선</span>') + '</div>';
+    }
+    return '<div class="vol-state">' + line(1, 'Ⅰ권 · 사람과 삶') + line(2, 'Ⅱ권 · 세상과 지혜') + '</div>';
   }
 
   function openUnlock() {
+    var noneOpen = !authVol1 && !authVol2;
     openModal('🔑 독자 코드 입력',
-      '<p class="back-text">책에 인쇄된 <b>독자 코드</b>를 입력하면 <b>1,000선 전체</b>(카드 학습·두뇌 퀴즈·뜻 사전)가 열립니다. 한 번 입력하면 이 기기에 기억됩니다.</p>' +
+      '<p class="back-text">책에 인쇄된 <b>독자 코드</b>를 넣으면 <b>그 권의 500선</b>이 열립니다. Ⅰ권과 Ⅱ권 코드를 <b>모두</b> 넣으면 <b>1,000선 전체</b>가 열립니다.</p>' +
+      volStateHTML() +
       '<label class="muted" for="codeInput" style="font-weight:800">독자 코드</label>' +
       '<input id="codeInput" class="code-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="독자 코드 입력" aria-label="독자 코드" />' +
       '<div class="code-msg" id="codeMsg" role="status" aria-live="polite"></div>' +
-      '<button class="btn btn-primary btn-block" type="button" id="codeSubmit">1,000선 전체 열기</button>' +
-      '<p class="muted" style="text-align:center;line-height:1.7">무료 체험은 12개 주제별 각 5선, 모두 60선입니다.<br />코드를 잃어버렸다면 kyj5705@gmail.com 으로 문의해 주세요.</p>');
+      '<button class="btn btn-primary btn-block" type="button" id="codeSubmit">코드 확인</button>' +
+      '<p class="muted" style="text-align:center;line-height:1.7">무료 체험은 12개 주제별 각 5선(Ⅰ권 ' + freeCountOf(1) + '선 · Ⅱ권 ' + freeCountOf(2) + '선), 모두 ' + num(FREE_IDS.length) + '선입니다.<br />코드를 잃어버렸다면 kyj5705@gmail.com 으로 문의해 주세요.</p>');
     var inp = $('#codeInput');
     var msg = $('#codeMsg');
+    function closeAndGo(view) { return function () { closeModal(); if (view) showView(view); }; }
     function submit() {
       if (!normCode(inp.value)) { msg.className = 'code-msg bad'; msg.textContent = '코드를 입력해 주세요.'; inp.focus(); return; }
-      if (checkCode(inp.value)) {
-        grantAccess();
-        refreshAccess();
-        $('#sheetTitle').textContent = '🔓 인증 완료';
-        $('#sheetBody').innerHTML = '<div class="code-msg good" style="font-size:1rem">정식 독자 인증이 완료되었습니다.</div>' +
-          '<p class="back-text">이제 <b>1,000선 전체</b>를 카드 학습·두뇌 퀴즈·뜻 사전에서 모두 이용할 수 있습니다. 다음에 열 때는 코드를 다시 입력하지 않아도 됩니다.</p>' +
-          '<button class="btn btn-primary btn-block" type="button" id="codeDone">시작하기</button>';
-        $('#codeDone').addEventListener('click', function () { closeModal(); showView('learn'); });
-      } else {
+      var kind = checkCode(inp.value);
+      if (!kind) {
         msg.className = 'code-msg bad';
         msg.textContent = '코드가 맞지 않습니다. 책에 인쇄된 코드를 다시 확인해 주세요.';
         inp.select();
+        return;
       }
+      var was1 = authVol1, was2 = authVol2;
+      grantAccess(kind);
+      refreshAccess();
+      var already = (kind === 'v1' && was1) || (kind === 'v2' && was2) || (kind === 'both' && was1 && was2);
+      var body, head;
+      if (isUnlocked()) {
+        head = '🔓 Ⅰ·Ⅱ권 전체 인증 완료';
+        body = '<div class="code-msg good" style="font-size:1rem">1,000선 전체가 열렸습니다.</div>' +
+          (already ? '<p class="muted">이미 인증되어 있던 코드입니다.</p>' : '') +
+          '<p class="back-text">이제 <b>Ⅰ권 500선과 Ⅱ권 500선 전부</b>를 카드 학습·두뇌 퀴즈·뜻 사전에서 이용할 수 있습니다. 다음에 열 때는 코드를 다시 입력하지 않아도 됩니다.</p>' +
+          volStateHTML() +
+          '<button class="btn btn-primary btn-block" type="button" id="codeDone">시작하기</button>';
+      } else {
+        var openVol = authVol1 ? 'Ⅰ' : 'Ⅱ';
+        var closedVol = authVol1 ? 'Ⅱ' : 'Ⅰ';
+        var closedArg = authVol1 ? 'v2' : 'v1';
+        head = '🔓 ' + openVol + '권 인증 완료 (500선)';
+        body = '<div class="code-msg good" style="font-size:1rem">' + openVol + '권 500선이 열렸습니다.</div>' +
+          (already ? '<p class="muted">이미 인증되어 있던 코드입니다.</p>' : '') +
+          volStateHTML() +
+          '<p class="back-text">' + closedVol + '권은 지금 <b>무료 체험 ' + freeCountOf(closedArg === 'v1' ? 1 : 2) + '선</b>만 열려 있습니다. ' + closedVol + '권 책의 독자 코드를 넣으면 <b>1,000선 전체</b>가 열립니다.</p>' +
+          '<div style="display:flex;gap:.5rem;flex-wrap:wrap">' +
+          '<button class="btn btn-gold flex1" type="button" id="codeMore">🔑 ' + closedVol + '권 코드 넣기</button>' +
+          '<button class="btn btn-primary flex1" type="button" id="codeDone">시작하기</button></div>';
+      }
+      $('#sheetTitle').textContent = head;
+      $('#sheetBody').innerHTML = body;
+      var done = $('#codeDone');
+      if (done) done.addEventListener('click', closeAndGo('learn'));
+      var more = $('#codeMore');
+      if (more) more.addEventListener('click', function () { openUnlock(); });
     }
     $('#codeSubmit').addEventListener('click', submit);
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
@@ -699,35 +776,68 @@
       if (!el) return;
       if (isUnlocked()) { el.hidden = true; el.innerHTML = ''; return; }
       el.hidden = false;
-      el.innerHTML = '<span class="txt"><span class="k">🔒 무료 체험 ' + num(FREE_IDS.length) + '선</span> · 독자 코드를 입력하면 1,000선 전체가 열립니다.</span>' +
-        '<button class="btn btn-gold btn-sm js-unlock" type="button">🔑 독자 코드 입력</button>';
+      var txt, btn = '🔑 독자 코드 입력';
+      if (!authVol1 && !authVol2) {
+        txt = '<span class="k">🔒 무료 체험 ' + num(FREE_IDS.length) + '선</span>' +
+          '<span class="sub">Ⅰ권 코드를 넣으면 Ⅰ권 500선이, Ⅱ권 코드를 넣으면 Ⅱ권 500선이 열립니다.</span>';
+      } else {
+        var openVol = authVol1 ? 'Ⅰ' : 'Ⅱ', closedVol = authVol1 ? 'Ⅱ' : 'Ⅰ';
+        var closedFree = authVol1 ? freeCountOf(2) : freeCountOf(1);
+        btn = '🔑 ' + closedVol + '권 코드 입력';
+        txt = '<span class="k">🔓 ' + openVol + '권 500선 열림</span>' +
+          '<span class="sub">' + closedVol + '권은 체험 ' + closedFree + '선. ' + closedVol + '권 코드를 넣으면 1,000선 전체가 열립니다.</span>';
+      }
+      el.innerHTML = '<span class="txt">' + txt + '</span>' +
+        '<button class="btn btn-gold btn-sm js-unlock" type="button">' + btn + '</button>';
     });
   }
 
   function renderAuthPanel() {
     var p = $('#authPanel');
     if (!p) return;
+    var badges = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">상태</span>' +
+      (isUnlocked()
+        ? '<span class="badge-ok">🔓 ' + statusSummary() + '</span>'
+        : '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">' + ((authVol1 || authVol2) ? '🔓 ' : '🔒 ') + statusSummary() + '</span>') + '</div>';
+    var rows = [1, 2].map(function (vol) {
+      var label = vol === 1 ? 'Ⅰ권 인증 · 사람과 삶' : 'Ⅱ권 인증 · 세상과 지혜';
+      if (isVolOpen(vol)) {
+        return '<div class="set-row"><span class="lbl">' + label + '</span>' +
+          '<span class="badge-ok">🔓 해제됨 · 500선 전체</span></div>';
+      }
+      return '<div class="set-row"><span class="lbl">' + label + '</span>' +
+        '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">🔒 체험 ' + freeCountOf(vol) + '선</span>' +
+        '<button class="btn btn-primary btn-sm js-unlock" type="button">🔑 ' + (vol === 1 ? 'Ⅰ' : 'Ⅱ') + '권 코드 입력</button></div>';
+    }).join('');
+    var note;
     if (isUnlocked()) {
-      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">상태</span>' +
-        '<span class="badge-ok">🔓 정식 독자 인증 완료 (1,000선 전체)</span></div>' +
-        '<div class="set-row"><span class="auth-note">카드 학습·두뇌 퀴즈·뜻 사전 모두 1,000선 전체가 열려 있습니다.</span></div>' +
-        '<div class="set-row"><span class="auth-note">다른 기기(휴대폰·PC)에서도 그 기기에서 코드를 한 번만 입력하면 됩니다.</span>' +
-        '<button class="chip" type="button" id="btnRelock">인증 초기화</button></div>';
-      $('#btnRelock').addEventListener('click', function () {
-        openModal('인증 초기화',
-          '<p class="back-text">이 기기의 독자 인증을 지우고 <b>무료 체험(60선)</b> 상태로 돌아갑니다. 코드를 다시 입력하면 바로 복구됩니다.</p>' +
-          '<div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn flex1" type="button" data-close="1">그만두기</button>' +
-          '<button class="btn btn-primary flex1" type="button" id="doRelock">초기화</button></div>');
-        $('#doRelock').addEventListener('click', function () { closeModal(); revokeAccess(); });
-      });
+      note = '<div class="set-row"><span class="auth-note">카드 학습·두뇌 퀴즈·뜻 사전 모두 <b>1,000선 전체</b>가 열려 있습니다. 다른 기기(휴대폰·PC)에서도 그 기기에서 코드를 한 번만 넣으면 됩니다.</span></div>';
+    } else if (authVol1 || authVol2) {
+      var closedVol = authVol1 ? 'Ⅱ' : 'Ⅰ';
+      note = '<div class="set-row"><span class="auth-note">' + closedVol + '권 책의 독자 코드를 넣으면 <b>1,000선 전체</b>가 열립니다. (나머지 ' + closedVol + '권 ' + (authVol1 ? freeCountOf(2) : freeCountOf(1)) + '선은 무료 체험으로 열려 있습니다.)</span></div>';
     } else {
-      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">상태</span>' +
-        '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">🔒 무료 체험 중 (' + num(FREE_IDS.length) + '선)</span></div>' +
-        '<div class="set-row"><span class="auth-note">무료 체험은 12개 주제별 각 5선, 모두 ' + num(FREE_IDS.length) + '선입니다.</span></div>' +
-        '<div class="set-row"><span class="auth-note">책에 인쇄된 독자 코드를 입력하면 1,000선 전체가 열립니다.</span>' +
-        '<button class="btn btn-primary btn-sm" type="button" id="btnAuth">🔑 독자 코드 입력</button></div>';
-      $('#btnAuth').addEventListener('click', openUnlock);
+      note = '<div class="set-row"><span class="auth-note">책에 인쇄된 독자 코드를 넣으면 그 권의 500선이 열립니다. <b>Ⅰ권·Ⅱ권 코드를 모두</b> 넣으면 1,000선 전체가 열립니다.</span></div>';
     }
+    var reset = (authVol1 || authVol2)
+      ? '<div class="set-row"><span class="auth-note">인증을 지우면 무료 체험(' + num(FREE_IDS.length) + '선)으로 돌아갑니다.</span>' +
+        '<button class="chip" type="button" id="btnRelock">인증 초기화</button></div>'
+      : '';
+    p.innerHTML = badges + rows + note + reset;
+    var rl = $('#btnRelock');
+    if (rl) rl.addEventListener('click', function () {
+      openModal('인증 초기화',
+        '<p class="back-text">이 기기의 독자 인증(Ⅰ권·Ⅱ권)을 지우고 <b>무료 체험(' + num(FREE_IDS.length) + '선)</b> 상태로 돌아갑니다. 코드를 다시 넣으면 바로 복구됩니다.</p>' +
+        '<div style="display:flex;gap:.5rem;margin-top:.8rem"><button class="btn flex1" type="button" data-close="1">그만두기</button>' +
+        '<button class="btn btn-primary flex1" type="button" id="doRelock">초기화</button></div>');
+      $('#doRelock').addEventListener('click', function () { closeModal(); revokeAccess(); });
+    });
+    [1, 2].forEach(function (vol) {
+      var el = $('#buyState' + vol);
+      if (!el) return;
+      var nm = vol === 1 ? 'Ⅰ' : 'Ⅱ';
+      if (isVolOpen(vol)) { el.className = 'code on'; el.textContent = '✓ ' + nm + '권 인증됨 · 500선 열림'; }
+      else { el.className = 'code'; el.textContent = '책 속 독자 코드로 ' + nm + '권 500선이 열립니다'; }
+    });
   }
 
   /* ---------- 클라우드 동기화 연결부 (Firebase 모듈과의 경계) ---------- */
@@ -786,22 +896,25 @@
   }
 
   window.__idioms = {
-    snapshot: function () { return { memory: memory, quizBest: quizBest, auth: auth }; },
+    snapshot: function () { return { memory: memory, quizBest: quizBest, authVol1: !!authVol1, authVol2: !!authVol2 }; },
     takeDirty: function () { return { ids: Object.keys(dirtyIds), clearAll: memoryCleared, memory: memory }; },
     clearDirty: function (ids, clearAll) {
       if (clearAll) memoryCleared = false;
       (ids || []).forEach(function (id) { delete dirtyIds[id]; });
     },
     merge: function (local, remote) {
-      var out = { memory: {}, quizBest: local.quizBest, auth: local.auth || null };
+      var out = { memory: {}, quizBest: local.quizBest, authVol1: !!(local && local.authVol1), authVol2: !!(local && local.authVol2) };
       if (remote && typeof remote === 'object') {
         if (remote.memory && typeof remote.memory === 'object') out.memory = Object.assign({}, remote.memory);
         if (remote.quizBest && typeof remote.quizBest.score === 'number' &&
             remote.quizBest.score > (local.quizBest && local.quizBest.score || 0)) out.quizBest = remote.quizBest;
-        if (remote.auth && remote.auth.ok) out.auth = { ok: true, tier: 'reader', at: remote.auth.at || Date.now() };
+        // 권별 인증은 한 번 열린 뒤에는 유지(합집합)
+        if (remote.authVol1 === true) out.authVol1 = true;
+        if (remote.authVol2 === true) out.authVol2 = true;
+        // 예전 단일 인증(auth.ok)은 두 권 전체 인증으로 본다
+        if (remote.auth && remote.auth.ok === true) { out.authVol1 = true; out.authVol2 = true; }
       }
       if (local.memory) Object.assign(out.memory, local.memory);
-      if (local.auth && local.auth.ok) out.auth = local.auth;
       return out;
     },
     apply: function (d) {
@@ -809,7 +922,8 @@
       applyingRemote = true;
       if (d.memory && typeof d.memory === 'object') { memory = d.memory; store.set('memory', memory); }
       if (d.quizBest && typeof d.quizBest.score === 'number') { quizBest = d.quizBest; store.set('quizBest', quizBest); }
-      if (d.auth && d.auth.ok) { auth = { ok: true, tier: 'reader', at: d.auth.at || Date.now() }; store.set('auth', auth); }
+      if (d.authVol1 === true && !authVol1) { authVol1 = true; store.set('authVol1', true); }
+      if (d.authVol2 === true && !authVol2) { authVol2 = true; store.set('authVol2', true); }
       dirtyIds = {}; memoryCleared = false;
       applyingRemote = false;
       refreshAccess(true);
@@ -1058,13 +1172,15 @@
   var themeSelect = $('#themeSelect');
   function buildThemeSelect() {
     var total = 0;
-    var opts = THEMES.map(function (t) {
+    var groups = { 1: '<optgroup label="Ⅰ권 · 사람과 삶">', 2: '<optgroup label="Ⅱ권 · 세상과 지혜">' };
+    THEMES.forEach(function (t) {
       var n = 0;
       ITEMS.forEach(function (x) { if (x.th === t.name && isAvailable(x.i)) n++; });
       total += n;
-      return '<option value="' + esc(t.name) + '">' + esc(t.name) + ' (' + num(n) + '선)</option>';
-    }).join('');
-    themeSelect.innerHTML = '<option value="전체">전체 ' + num(total) + '선</option>' + opts;
+      groups[t.vol === 2 ? 2 : 1] += '<option value="' + esc(t.name) + '">' + esc(t.name) + ' (' + num(n) + '선)</option>';
+    });
+    themeSelect.innerHTML = '<option value="전체">전체 ' + num(total) + '선</option>' +
+      groups[1] + '</optgroup>' + groups[2] + '</optgroup>';
     if (fc.theme !== '전체' && !THEMES.some(function (t) { return t.name === fc.theme; })) fc.theme = '전체';
     themeSelect.value = fc.theme;
   }
@@ -1225,7 +1341,7 @@
       if (!isAvailable(x.i)) {
         return '<button class="row" type="button" data-id="' + x.i + '" data-locked="1">' +
           '<span class="row-head"><span class="h">' + esc(x.n) + '</span><span class="j han">' + esc(x.h) + '</span></span>' +
-          '<span class="row-body"><span class="m">🔒 독자 코드를 입력하면 뜻이 열립니다</span><span class="th">' + esc(x.th) + '</span></span>' +
+          '<span class="row-body"><span class="m">🔒 ' + (x.v === 1 ? 'Ⅰ' : 'Ⅱ') + '권 독자 코드를 넣으면 뜻이 열립니다</span><span class="th">' + esc(x.th) + '</span></span>' +
           '<span class="lock-mark">잠금</span></button>';
       }
       var mark = memory[x.i] === 'k' ? '<span class="mark">외움</span>' : '';
@@ -1347,7 +1463,8 @@ try {
       const dirty = window.__idioms.takeDirty();
       const common = {
         quizBest: snap.quizBest,
-        auth: snap.auth,
+        authVol1: !!snap.authVol1,
+        authVol2: !!snap.authVol2,
         email: u.email || '',
         name: u.displayName || '',
         updatedAt: fsMod.serverTimestamp()

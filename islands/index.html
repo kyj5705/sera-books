@@ -211,6 +211,7 @@
   .island-card .body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .08rem; }
   .island-card .nm { font-size: 1.02rem; font-weight: 900; line-height: 1.25; display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; }
   .island-card .nm .v { font-size: .72rem; font-weight: 800; color: var(--ok); background: var(--ok-soft); border-radius: 999px; padding: .05rem .4rem; }
+  .island-card .nm .v.free { color: var(--gold); background: var(--gold-soft); }
   .island-card .sg { font-size: .82rem; font-weight: 700; color: var(--accent); }
   .island-card .tg { font-size: .8rem; color: var(--ink-3); line-height: 1.4; }
   .island-card .ico-r { flex: 0 0 auto; color: var(--ink-3); font-size: 1rem; }
@@ -308,6 +309,7 @@
     .island-card .no { width: 2.3rem; height: 2.3rem; font-size: .78rem; }
   }
   @media (min-width: 60rem) {
+    .wrap { max-width: 58rem; }
     .sheet { left: 50%; right: auto; width: 46rem; transform: translateX(-50%); border-radius: 1.15rem; bottom: 2vh; }
     @keyframes sheetUp { from { transform: translateX(-50%) translateY(1.2rem); opacity: .6; } to { transform: translateX(-50%); opacity: 1; } }
   }
@@ -614,7 +616,8 @@
       return '<button class="island-card" type="button" data-ep="' + x.e + '"' + (locked ? ' data-locked="1"' : '') + '>' +
         '<span class="no" aria-hidden="true">' + ep3(x.e) + '</span>' +
         '<span class="body">' +
-          '<span class="nm">' + esc(x.name) + (visited[x.e] ? ' <span class="v">✓ 가봄</span>' : '') + '</span>' +
+          '<span class="nm">' + esc(x.name) + (visited[x.e] ? ' <span class="v">✓ 가봄</span>' : '') +
+            (!isUnlocked() && x.free ? ' <span class="v free">무료 체험</span>' : '') + '</span>' +
           '<span class="sg">' + (locked ? '🔒 노래·가사는 독자 코드로' : '🎵 ' + esc(x.song)) + '</span>' +
           '<span class="tg">' + esc(x.tag) + '</span>' +
         '</span>' +

@@ -537,17 +537,24 @@
 
     <div id="adminPanel" hidden></div>
 
-    <div class="section-title" style="margin-top:1.1rem">🛒 구입 안내</div>
+    <div class="section-title" style="margin-top:1.1rem">🛒 구입하기</div>
     <div class="buy-list">
+      <a class="buy-card" href="https://kyj5705.upaper.kr/content/1230496" target="_blank" rel="noopener">
+        <span class="k">유페이퍼 전자책</span>
+        <span class="n">『추억의 팝송 300선』 상권 · Track 001–150</span>
+        <span class="go">19,900원 · 유페이퍼에서 바로 구입하기 →</span>
+        <span class="code" id="buyState1">사면 상권 150곡 · 구매 인증으로 열립니다</span>
+      </a>
+      <a class="buy-card" href="https://kyj5705.upaper.kr/content/1230497" target="_blank" rel="noopener">
+        <span class="k">유페이퍼 전자책</span>
+        <span class="n">『추억의 팝송 300선』 하권 · Track 151–300</span>
+        <span class="go">19,900원 · 유페이퍼에서 바로 구입하기 →</span>
+        <span class="code" id="buyState2">사면 하권 150곡 · 구매 인증으로 열립니다</span>
+      </a>
       <div class="buy-card" data-soon="1">
-        <span class="k">교보문고 퍼플 · 종이책</span>
+        <span class="k">교보문고 (퍼플) · 종이책</span>
         <span class="n">『추억의 팝송 300선』 상권 · 하권</span>
-        <span class="go">출간 준비 중 — 심사가 끝나면 이곳에 구입 링크를 더합니다</span>
-      </div>
-      <div class="buy-card" data-soon="1">
-        <span class="k">부크크 · 종이책</span>
-        <span class="n">상권 Track 001–150 · 하권 Track 151–300</span>
-        <span class="go">출간 준비 중 — 심사가 끝나면 이곳에 구입 링크를 더합니다</span>
+        <span class="go">출간 심사 중 — 승인되면 이곳에 구입 링크를 더합니다</span>
       </div>
       <a class="buy-card" href="mailto:kyj5705@gmail.com?subject=%5B%ED%8C%9D%EC%86%A1%20300%EC%84%A0%5D%20%EA%B5%AC%EC%9E%85%20%EB%AC%B8%EC%9D%98">
         <span class="k">직접 구입 · 강의 · 단체</span>
@@ -555,7 +562,7 @@
         <span class="go">kyj5705@gmail.com →</span>
       </a>
     </div>
-    <p class="muted" style="margin-top:.55rem">책을 사신 뒤 <b>책 안내 → 정품 인증</b>에서 구입한 권과 주문번호를 보내 주시면 확인 후 그 Google 계정에 열어 드립니다. 한 권이면 그 권 150곡, 두 권이면 300곡 전체입니다.</p>
+    <p class="muted" style="margin-top:.55rem">전자책은 유페이퍼에서 바로 구입할 수 있고, 종이책은 교보문고(퍼플)에서 출간 심사 중입니다.<br />책을 사신 뒤 <b>책 안내 → 정품 인증</b>에서 구입한 권과 주문번호를 보내 주시면 확인 후 그 Google 계정에 열어 드립니다. 한 권이면 그 권 150곡, 두 권이면 300곡 전체입니다.</p>
 
     <div class="section-title" style="margin-top:1.1rem">📱 앱처럼 쓰기</div>
     <div class="panel tip-panel">
@@ -743,6 +750,12 @@
     var st = syncState();
     var u = authUser();
     var h = volStateHTML();
+    if (!isUnlocked()) {
+      h += '<div class="auth-card"><div class="auth-card-t">📖 전자책 바로 구입하기</div>' +
+        '<p class="auth-note">유페이퍼에서 상권·하권을 바로 살 수 있고, 종이책은 교보문고(퍼플)에서 출간 심사 중입니다.</p>' +
+        '<a class="btn btn-gold btn-block" href="https://kyj5705.upaper.kr/content/1230496" target="_blank" rel="noopener">상권 · Track 001–150 구입하기 →</a>' +
+        '<a class="btn btn-gold btn-block" href="https://kyj5705.upaper.kr/content/1230497" target="_blank" rel="noopener">하권 · Track 151–300 구입하기 →</a></div>';
+    }
     if (!st || !st.ready) {
       h += '<p class="auth-note">' + esc((st && st.error) ? (SYNC_ERR[st.error] || '인증 서버에 연결하지 못했습니다.') : '인증 서버에 연결하는 중입니다…') + '</p>';
       return h;
@@ -915,6 +928,11 @@
     p.innerHTML = badges + rows + note;
     var bs = $('#btnAuthSheet');
     if (bs) bs.addEventListener('click', openAuth);
+    [1, 2].forEach(function (vol) {
+      var el = $('#buyState' + vol);
+      if (!el) return;
+      if (isVolOpen(vol)) { el.className = 'code on'; el.textContent = '✓ 인증됨 · 150곡 열림'; }
+    });
   }
 
   /* ---------- 관리자 메뉴 (kyj5705@gmail.com 로그인 시에만) ---------- */

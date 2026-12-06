@@ -1,8 +1,9 @@
 /* ── 하위 장 잠금 — 책을 구입하지 않은 독자가 주소로 바로 들어와도 안내 ─────
    인증 전에는 본문을 가리고 이 안내판을 띄운다. 인증되면 본문이 그대로 열린다.
+   공통 모듈은 빌드할 때 같은 버전(?v=…)을 달아 부른다(버전이 섞이지 않도록).
    ───────────────────────────────────────────────────────────────────── */
 import { state, onChange, isOpen, cachedOpenFor, login, logout, refresh,
-         submitRequest, loadMyRequests, redeemCode } from '../sera-auth.js';
+         submitRequest, loadMyRequests, redeemCode } from '../sera-auth.js?v=20261206c';
 
 const UPAPER = 'https://kyj5705.upaper.kr/content/1230502';
 const root = document.getElementById('seraGate');

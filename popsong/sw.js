@@ -1,6 +1,8 @@
-/* 추억의 팝송 300선 웹앱 — 오프라인 캐시 (홈 화면에 추가 후에도 열림) */
-var CACHE = 'popsong-v3';
-var ASSETS = ['./', './index.html', './data.js', './app.js', './manifest.webmanifest',
+/* 추억의 팝송 300선 웹앱 — 오프라인 캐시 (홈 화면에 추가 후에도 열림)
+   같은 사이트 파일은 '네트워크 우선'으로 받아 늘 최신을 보여 주고,
+   인터넷이 없을 때만 캐시로 대신합니다. */
+var CACHE = 'popsong-v4';
+var ASSETS = ['./', './index.html', './data.js', './manifest.webmanifest',
               './icon-192.png', './icon-512.png', './cover-vol4.jpg'];
 
 self.addEventListener('install', function (e) {
@@ -21,28 +23,16 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).then(function (res) {
+  e.respondWith(
+    fetch(req).then(function (res) {
+      if (res && res.status === 200 && res.type === 'basic') {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () {
-        return caches.match(req).then(function (r) { return r || caches.match('./index.html'); });
-      })
-    );
-    return;
-  }
-
-  e.respondWith(
-    caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.status === 200 && res.type === 'basic') {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        return hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined);
       });
     })
   );

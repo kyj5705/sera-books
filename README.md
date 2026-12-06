@@ -13,8 +13,11 @@
 - 공유 미리보기(카카오톡·문자·SNS)용 자산: `og-cover.png`(1200×630), `favicon.png`(64×64), `apple-touch-icon.png`(180×180). `<head>`에 `og:title`·`og:description`·`og:image`·`og:url`·`twitter:card`·`meta description`·`canonical`을 넣어 두었습니다.
 - `/book2/`는 같은 내용의 중복 페이지라 `canonical`을 루트(`/`)로 지정해 검색 중복을 막습니다.
 - `/idioms/`는 PWA(홈 화면 추가) 지원 웹앱입니다. 원고 1,000선은 `data.js`(생성 스크립트 `work/idioms_webapp/build_data.py`), 앱 본체는 `idioms/index.html`·`idioms/sw.js`·`idioms/manifest.webmanifest` 입니다.
-  - 독자 코드(잠금 해제)는 소스에 평문을 두지 않고 SHA-256 해시만 대조하며, 인증 토큰은 `localStorage`(`idioms.v1.authVol1`·`idioms.v1.authVol2`)에 저장됩니다. 무료 체험은 12개 주제별 각 5선 = 60선.
-  - **Ⅰ권/Ⅱ권 분리 인증**: Ⅰ권 코드 → Ⅰ권 500선만, Ⅱ권 코드 → Ⅱ권 500선만 열립니다(두 권 합계 530선 = 500 + 반대 권 체험 30선). Ⅰ·Ⅱ권 코드를 모두 넣거나 강의·저자용 전체 코드를 넣으면 1,000선 전체가 열립니다. Firestore `users/{uid}` 문서에는 `authVol1`·`authVol2` 불리언으로 저장되며, 예전 단일 `auth` 필드는 두 권 전체 인증으로 읽어 마이그레이션합니다.
+  - **정품 인증은 1인 1계정**: 공통 코드는 두지 않습니다. 인증은 Google 계정(uid)에 귀속되고 Firestore `users/{uid}.authVol1`·`authVol2` 가 실제 열쇠입니다(로컬 `localStorage` 값은 오프라인 표시용 사본). 무료 체험은 12개 주제별 각 5선 = 60선.
+  - **경로 A — 구매 인증 신청**: 독자가 Google 로그인 후 구입한 책(vol1/vol2/both)·구매처(교보문고/유페이퍼/기타)·주문번호를 보내면 `requests` 컬렉션에 `status:'pending'`으로 저장되고, 관리자가 승인하면 `users/{uid}` 에 권한이 기록됩니다.
+  - **경로 B — 1회용 코드**: `codes/{code}`(vol1/vol2/both, `used:false`)를 `runTransaction` 으로 미사용→사용 처리(`usedByUid`·`usedAt`)하면서 같은 트랜잭션에서 권한을 부여합니다. 이미 사용된 코드는 거부됩니다.
+  - **관리자 메뉴**: `kyj5705@gmail.com` 로그인 시에만 '책 안내' 탭에 표시 — 구매 신청 승인/거절, 1회용 코드 발급.
+  - **보안 규칙**: `idioms/firestore.rules`(콘솔 게시본과 동일). 본인은 학습 기록(`memory`·`quizBest`·`email`·`name`·`updatedAt`)만 수정할 수 있고, `authVol1/2` 는 관리자이거나 '미사용 코드를 같은 트랜잭션에서 소진한 경우'(rules `getAfter` 검사)에만 바뀝니다.
   - 기록 동기화는 Firebase 프로젝트 `sera-idioms-app`(Authentication: Google, Firestore: `asia-northeast3`)을 쓰며, 데이터는 `users/{uid}` 한 문서에만 저장됩니다(Firestore 규칙: `request.auth.uid == userId`만 읽기·쓰기).
 - `/islands/`도 PWA 웹앱입니다. 섬 120곳 데이터는 `data.js`(생성 스크립트 `work/islands_webapp/build_data.py` — 각 편 `cfg.json`·`lyric_cues.json`·`island_playlists_20261129/assignments.tsv`에서 추출), 앱 본체는 `islands/index.html`·`islands/sw.js`·`islands/manifest.webmanifest` 입니다. 접속 QR 포스터는 `work/islands_webapp_qr.png`.
 - 미리보기 문구·이미지를 바꾼 뒤에는 카카오톡이 예전 이미지를 캐시하므로, 카카오 디벨로퍼스 도구(https://developers.kakao.com/tool/clear/og)에서 URL을 넣어 캐시를 지워야 새로 보입니다.

@@ -898,6 +898,8 @@
   }
   function loadAdmin(force) {
     if (!isAdminAccount() || admLoading) return;
+    var mm = $('#admMsg');
+    if (mm) { mm.textContent = ''; mm.className = 'code-msg'; }
     admLoading = true;
     if (!window.__idiomsAdminLoad) { admLoading = false; var bx = $('#admRequests'); if (bx) bx.textContent = '인증 서버에 연결할 수 없습니다.'; return; }
     window.__idiomsAdminLoad().then(function (r) {

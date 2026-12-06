@@ -7,36 +7,50 @@ service cloud.firestore {
     function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
-    // 권한(authVol1·authVol2)은 관리자만, 또는 '미사용 1회용 코드를 같은 트랜잭션에서
-    // 소진한 경우' 에만 부여됩니다. 본인이 임의로 true를 쓸 수 없습니다.
-    function grantedByCode(uid) {
-      let c = getAfter(/databases/$(database)/documents/codes/$(string(request.resource.data.lastCode)));
-      return c != null
-        && c.data.used == true
-        && c.data.usedByUid == uid
-        && (c.data.vol == 'both'
-            || (c.data.vol == 'vol1' && request.resource.data.authVol1 == true)
-            || (c.data.vol == 'vol2' && request.resource.data.authVol2 == true));
+    // 1회용 코드를 '같은 트랜잭션에서 소진'한 경우에만 권한이 부여됩니다.
+    // 코드가 주는 권한(vol1/vol2/both)과 이번에 바뀌는 권한 필드가 정확히 맞아야 합니다.
+    function codeAfter() {
+      return getAfter(/databases/$(database)/documents/codes/$(string(request.resource.data.lastCode)));
+    }
+    function codeUsableBy(uid) {
+      let c = codeAfter();
+      return c != null && c.data.used == true && c.data.usedByUid == uid;
+    }
+    // 새 문서 만들기(첫 코드 사용)
+    function grantedByCodeCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'both' && request.resource.data.keys().hasAll(['authVol1', 'authVol2']))
+        || (c.data.vol == 'vol1' && request.resource.data.keys().hasAll(['authVol1']) && !request.resource.data.keys().hasAny(['authVol2']))
+        || (c.data.vol == 'vol2' && request.resource.data.keys().hasAll(['authVol2']) && !request.resource.data.keys().hasAny(['authVol1']))
+      );
+    }
+    // 기존 문서 고치기
+    function grantedByCodeUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'both' && request.resource.data.authVol1 == true && request.resource.data.authVol2 == true)
+        || (c.data.vol == 'vol1' && request.resource.data.authVol1 == true && !changed().hasAny(['authVol2']))
+        || (c.data.vol == 'vol2' && request.resource.data.authVol2 == true && !changed().hasAny(['authVol1']))
+      );
     }
 
-    // 회원 문서: 학습 기록은 본인만, 권한 필드는 관리자 승인/코드 소진으로만
     match /users/{userId} {
       allow get: if isOwner(userId) || isAdmin();
       allow list: if isAdmin();
       allow create: if isOwner(userId) && (
         request.resource.data.keys().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt'])
         || (request.resource.data.keys().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
-            && grantedByCode(userId))
+            && grantedByCodeCreate(userId))
       );
       allow update: if isAdmin() || (isOwner(userId) && (
         changed().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt'])
         || (changed().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
-            && grantedByCode(userId))
+            && grantedByCodeUpdate(userId))
       ));
       allow delete: if isAdmin();
     }
 
-    // 1회용 코드: 발급·삭제는 관리자만, 소진은 '미사용 → 사용' 한 번만
     match /codes/{codeId} {
       allow get: if isSignedIn();
       allow list: if isAdmin();
@@ -51,7 +65,6 @@ service cloud.firestore {
       );
     }
 
-    // 구매 인증 신청: 본인 신청 생성·조회만, 승인·거절은 관리자만
     match /requests/{reqId} {
       allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
       allow create: if isSignedIn()

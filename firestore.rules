@@ -85,11 +85,24 @@ service cloud.firestore {
         && changed().hasOnly(['authBilliards', 'lastCode', 'updatedAt']);
     }
 
+    // ── 중학 과학 브릿지 웹앱 (authScience) — 전자책 1권 · 1~8장 + 특강 A·B·C
+    function grantedByScienceCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'science'
+        && request.resource.data.keys().hasAll(['authScience', 'lastCode', 'updatedAt']);
+    }
+    function grantedByScienceUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'science'
+        && request.resource.data.authScience == true
+        && changed().hasOnly(['authScience', 'lastCode', 'updatedAt']);
+    }
+
     match /users/{userId} {
       allow get: if isOwner(userId) || isAdmin();
       allow list: if isAdmin();
       allow create: if isOwner(userId) && (
-        request.resource.data.keys().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards'])
+        request.resource.data.keys().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science'])
         || (request.resource.data.keys().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
             && grantedByCodeCreate(userId))
         || (request.resource.data.keys().hasOnly(['authPopsong1', 'authPopsong2', 'lastCode', 'updatedAt'])
@@ -98,9 +111,11 @@ service cloud.firestore {
             && grantedByIslandCreate(userId))
         || (request.resource.data.keys().hasOnly(['authBilliards', 'lastCode', 'updatedAt'])
             && grantedByBilliardsCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authScience', 'lastCode', 'updatedAt'])
+            && grantedByScienceCreate(userId))
       );
       allow update: if isAdmin() || (isOwner(userId) && (
-        changed().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards'])
+        changed().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science'])
         || (changed().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
             && grantedByCodeUpdate(userId))
         || (changed().hasOnly(['authPopsong1', 'authPopsong2', 'lastCode', 'updatedAt'])
@@ -109,6 +124,8 @@ service cloud.firestore {
             && grantedByIslandUpdate(userId))
         || (changed().hasOnly(['authBilliards', 'lastCode', 'updatedAt'])
             && grantedByBilliardsUpdate(userId))
+        || (changed().hasOnly(['authScience', 'lastCode', 'updatedAt'])
+            && grantedByScienceUpdate(userId))
       ));
       allow delete: if isAdmin();
     }
@@ -132,7 +149,7 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'
-        && request.resource.data.book in ['vol1', 'vol2', 'both', 'popsong1', 'popsong2', 'popsong_both', 'island1', 'island2', 'island_both', 'billiards']
+        && request.resource.data.book in ['vol1', 'vol2', 'both', 'popsong1', 'popsong2', 'popsong_both', 'island1', 'island2', 'island_both', 'billiards', 'science']
         && request.resource.data.vendor in ['교보문고', '유페이퍼', '부크크', '기타']
         && request.resource.data.orderNo is string
         && request.resource.data.orderNo.size() >= 2

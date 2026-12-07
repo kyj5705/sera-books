@@ -9,6 +9,7 @@
 | `/idioms/` | 『고사성어 1,000선』 독자 전용 웹앱 (정식판 — 카드 학습·퀴즈·뜻 사전·책 안내, 무료 체험 60선 + Ⅰ권/Ⅱ권 분리 독자 코드, Google 로그인 기록 동기화) | https://kyj5705.github.io/sera-books/idioms/ |
 | `/islands/` | 『대한민국 아름다운 섬 120』(Vol.13·14) 독자 전용 웹앱 — 섬 120곳 이야기·여행 메모·노랫말, 유튜브 `@섬노래` 120곡·권역 재생목록, 가본 섬 기록, 무료 체험 12섬 + 상·하권 분리 정품 인증 | https://kyj5705.github.io/sera-books/islands/ |
 | `/popsong/` | 『추억의 팝송 300선』(Vol.04·05) 독자 전용 웹앱 — 상·하권 300곡 배경 이야기·오늘의 한 소절·영어 표현, 곡 탐색·팝송 퀴즈·시대별 감상, 유튜브 공식 음원 찾기, 무료 체험 20곡 + 상·하권 분리 정품 인증 | https://kyj5705.github.io/sera-books/popsong/ |
+| `/science/` | 『중학 과학 브릿지』(2022 개정 · 242쪽) 독자 전용 학습 웹앱 — 1~8장 개념·함정 3가지·고1 직결, 실전 60문항 5지선다와 보기별 ‘왜 틀렸을까’, 오답 노트·3일·7일 복습, 8주·12주 로드맵, **1장·로드맵 무료 + 나머지 1인 1계정 정품 인증** | https://kyj5705.github.io/sera-books/science/ |
 
 - 각 페이지는 표지 이미지를 Base64로 내장한 단일 HTML 파일이라 별도 이미지 없이 그대로 열립니다.
 - 공유 미리보기(카카오톡·문자·SNS)용 자산: `og-cover.png`(1200×630), `favicon.png`(64×64), `apple-touch-icon.png`(180×180). `<head>`에 `og:title`·`og:description`·`og:image`·`og:url`·`twitter:card`·`meta description`·`canonical`을 넣어 두었습니다.
@@ -32,6 +33,11 @@
   - **경로 B — 1회용 코드**: `codes/{code}`(`vol: island1/island2/island_both`)를 `runTransaction` 으로 소진하면서 같은 트랜잭션에서 그 권한만 부여합니다. 다른 책(고사성어·팝송) 코드로는 섬노래가 열리지 않습니다.
   - **관리자 메뉴**: `kyj5705@gmail.com` 로그인 시에만 '책·이용 안내' 탭에 표시 — 섬노래 구매 신청 승인/거절, 1회용 코드 발급.
   - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래 세 앱 통합본, 콘솔 게시본과 동일). `islands/firestore.rules`도 같은 내용입니다.
+- `/science/`도 PWA 웹앱입니다. 책 본문·퀴즈·해설은 `data.js`(생성 스크립트 `work/science_webapp/build_data.py` — `work/science_bridge_book/`의 장별 조판 HTML과 `quiz_chNN.json`·`data_chNN.py`의 보기별 해설·`special/spc.py`의 `GUIDE_C`에서 추출), 앱 본체는 `science/index.html`+`science/app.js`(해시 라우터·퀴즈·오답노트·동기화), 공통 인증은 `science/sera-auth.js`(당구 앱과 같은 모듈 구조)입니다. 접속 QR은 `work/science_bridge_book/qr_science_webapp.png`.
+  - **무료 체험**: 1장(화학 반응의 규칙성) 전체 + 8주·12주 로드맵은 로그인 없이 열립니다.
+  - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authScience`가 실제 열쇠. 코드·신청의 `book` 값은 `science`, 코드의 `vol`도 `science`. 학습 기록은 `users/{uid}.science` 한 칸에만 씁니다(다른 앱 기록 보존).
+  - **재현율**: 실전 60문항 = 1~8장 각 5문항 + 특강 C 20문항. 특강 A·B의 확인 5문항씩은 본편 진도에 넣지 않고 보너스로 둡니다.
+  - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래·당구·통합과학 통합본). `science/firestore.rules`도 같은 내용입니다. `science` 분기는 기존 앱 규칙을 건드리지 않고 덧붙이기만 했습니다.
 - 미리보기 문구·이미지를 바꾼 뒤에는 카카오톡이 예전 이미지를 캐시하므로, 카카오 디벨로퍼스 도구(https://developers.kakao.com/tool/clear/og)에서 URL을 넣어 캐시를 지워야 새로 보입니다.
 - 새 책은 `book1/`, `vol13/` 처럼 폴더를 만들어 `index.html` 을 넣으면 `/book1/`, `/vol13/` 주소로 열립니다.
 - 문의: kyj5705@gmail.com

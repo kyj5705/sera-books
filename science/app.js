@@ -1,7 +1,7 @@
-/* ── 『중학 과학 브릿지』(중1·중2 기초부터 중3 핵심·고1 통합과학까지) 독자 전용 학습 웹앱 ──
-   책 1~8장 + 특강 A·B·C 본문을 그대로 읽고, 실전 200문항(장별 20 × 8 + 특강 40)을
-   5지선다로 풀며 보기별 '왜 틀렸을까'를 확인한다. 오답은 3일·7일 복습으로 다시 만난다.
-   문항에는 ‘책 수록’과 ‘웹앱 전용’ 배지가 붙고, 1장은 책의 5문항만 무료(나머지 195문항은 인증 후).
+/* ── 『중학 과학 브릿지』(중1·중2 기초에서 중3 핵심, 고1 통합과학까지) 독자 전용 학습 웹앱 ──
+   정본 320쪽(2026-12-08) 그대로: ① 기초 다지기 → ② 핵심 개념 → ③ 특강 A·B·C → ④ 실전 문제편.
+   책 뒤 실전 문제편은 주관식 74문항, 이 웹앱은 같은 단원을 5지선다 자동채점 200문항으로 확인한다.
+   오답은 3일·7일 복습으로 다시 만난다. 1장은 5문항이 무료(나머지 195문항은 인증 후).
    ───────────────────────────────────────────────────────────────────────── */
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
@@ -241,6 +241,20 @@ function weekLabel(u) {
   if (b) parts.push('12주 ' + b);
   return parts.join(' · ');
 }
+function sectionGroups(u) {
+  if (u.kind === 'special') {
+    return [{ label: '③ 브릿지 특강 ' + u.label.replace('특강 ', '') + ' — 책 순서 그대로', items: u.sections }];
+  }
+  const groups = [
+    { kind: 'basic', label: '① 기초 다지기 — 중1·중2 개념 중 이 장에 필요한 만큼' },
+    { kind: 'core', label: '② 핵심 개념 완전 정복 — 개념 · 도해 · 탐구 · 예제 · 함정' },
+    { kind: 'summary', label: '한 장 정리' },
+    { kind: 'real', label: '④ 실전 문제편 — 책 뒤 주관식(웹앱은 ④ 탭에서 자동채점)' }
+  ];
+  return groups.map(g => ({ label: g.label, items: u.sections.filter(s => s.kind === g.kind) }))
+    .filter(g => g.items.length);
+}
+
 function unitRow(u) {
   const r = unitRead(u);
   const st = quizStat(u.id);
@@ -250,7 +264,7 @@ function unitRow(u) {
     : (r.done ? `읽은 절 ${r.done}/${r.total} · 푼 문항 ${st.solved}/${st.total}`
       : `절 ${r.total}개 · 문항 ${st.total}개`);
   return `<button class="unit${u.free ? ' free' : ''}" type="button" data-go="#/unit/${u.id}">
-    <span class="no">${esc(u.label.replace('특강 ', '특강<br>'))}</span>
+    <span class="no">${esc(u.label).replace('특강 ', '특강<br>')}</span>
     <span class="bd">
       <span class="t">${esc(u.title)}</span>
       <span class="s">${sub}${!locked && lk ? ` · 🔒 ${lk}문항 인증 후` : ''}</span>
@@ -283,8 +297,8 @@ function viewHome() {
   <div class="h2" style="margin-top:1.1rem"><span class="n">브릿지</span>특강</div>
   ${UNITS.filter(u => u.kind === 'special').map(unitRow).join('')}
 
-  <p class="foot">『${esc(D.book.title)}』 ${esc(D.book.author)} 지음 · 242쪽<br>
-  이 앱의 본문·문항·해설은 책의 원고에서 그대로 옮겼습니다.<br>인터넷/서버 장애 시 서비스가 제한될 수 있습니다.<br>문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>`;
+  <p class="foot">『${esc(D.book.title)}』 ${esc(D.book.author)} 지음 · ${D.book.pages}쪽<br>
+  본문·도해·지면 쪽수는 책의 원고 그대로이고, 5지선다 문항과 보기별 해설은 같은 단원을 웹앱용으로 엮었습니다.<br>인터넷/서버 장애 시 서비스가 제한될 수 있습니다.<br>문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>`;
 }
 
 /* ── 화면: 단원 ─────────────────────────────────────────── */
@@ -323,31 +337,33 @@ function viewUnit(id) {
     <div class="card" style="margin-top:.7rem">
       <div class="h2"><span class="n">미리보기</span>이 장의 구성</div>
       <ul style="margin:.2rem 0 0 1.05rem;font-size:.88rem;line-height:1.75">
-        <li>⓪ 중1·중2 복습 → 핵심 원리 ${u.sections.filter(s => s.kind === 'core').length || '여러'}개 절</li>
-        <li>② 헷갈리는 함정 3가지</li>
-        <li>③ 고1 통합과학 직결 포인트</li>
-        <li>④ 실전 ${u.quiz.length}문항 + 보기별 ‘왜 틀렸을까’ 해설</li>
+        <li>① 기초 다지기 — 중1·중2 개념 중 이 장에 필요한 만큼</li>
+        <li>② 핵심 개념 ${u.sections.filter(s => s.kind === 'core').length || '여러'}개 절 — 개념 · 도해 · 탐구 · 예제 · 함정</li>
+        <li>③ 브릿지 특강 B — 이 장에서 이어지는 고1 통합과학</li>
+        <li>④ 실전 문제편 — 책은 주관식, 웹앱은 자동채점 ${u.quiz.length}문항</li>
       </ul>
     </div>`;
   }
 
   return head + `
   <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">읽기</span>개념 ${u.sections.length}개 절</div>
-    ${u.sections.map(s => {
-      const done = !!data.read[s.id];
-      return `<button class="secitem${done ? ' read' : ''}" type="button" data-go="#/sec/${s.id}">
-        <span class="bdg">${esc(s.badge || '·')}</span>
-        <span class="t">${esc(s.title)}</span>
-        <span class="ck" aria-hidden="true">${done ? '✓' : ''}</span>
-      </button>`;
-    }).join('')}
+    <div class="h2"><span class="n">읽기</span>${u.sections.length}개 절 — 책 순서 그대로</div>
+    ${sectionGroups(u).map(g => `
+      <p class="tiny" style="margin:.55rem 0 .15rem;font-weight:800;color:var(--accent)">${esc(g.label)}</p>
+      ${g.items.map(s => {
+        const done = !!data.read[s.id];
+        return `<button class="secitem${done ? ' read' : ''}" type="button" data-go="#/sec/${s.id}">
+          <span class="bdg">${esc(s.badge || '·')}</span>
+          <span class="t">${esc(s.title)}${s.page ? ` <span class="tiny" style="color:var(--ink-3)">p.${s.page}</span>` : ''}</span>
+          <span class="ck" aria-hidden="true">${done ? '✓' : ''}</span>
+        </button>`;
+      }).join('')}`).join('')}
   </div>
   <div class="card" style="margin-top:.7rem">
     <div class="row">
       <div class="sp">
         <div class="h2" style="margin:0"><span class="n">④</span>실전 ${u.quiz.length}문항</div>
-        <p class="tiny" style="margin-top:.2rem">책 수록 ${u.quiz.filter(q => q.src === 'book').length} · 웹앱 전용 ${u.quiz.filter(q => q.src === 'web').length}${lockCount(u) ? ` (${lockCount(u)}문항은 인증 후)` : ''}</p>
+        <p class="tiny" style="margin-top:.2rem">자동채점 ${u.quiz.length}문항${lockCount(u) ? ` (${lockCount(u)}문항은 인증 후)` : ''} · 보기별 ‘왜 틀렸을까’ 해설</p>
         <p class="tiny" style="margin-top:.2rem">푼 문항 ${st.solved}/${st.total} · 맞힌 문항 ${st.ok}${st.solved ? ` · 정답률 ${Math.round(st.ok / st.solved * 100)}%` : ''}</p>
       </div>
       <button class="btn sm" type="button" data-go="#/run/${u.id}">${st.solved ? '이어서 풀기' : '문제 풀기'}</button>
@@ -412,8 +428,8 @@ function viewQuizList() {
   return `
   ${mockHomeCard(0)}
   <div class="card">
-    <div class="h2"><span class="n">실전</span>200문항 — 장별 20 × 8 + 특강 40</div>
-    <p class="tiny" style="margin-top:.3rem">책 수록 ${D.stats.bookQuestions}문항 + 웹앱 전용 ${D.stats.webQuestions}문항 · 모두 보기별 해설과 되돌아갈 곳이 있습니다.</p>
+    <div class="h2"><span class="n">실전</span>${TOTALN}문항 — 장별 20 × 8 + 특강 40</div>
+    <p class="tiny" style="margin-top:.3rem">같은 단원을 5지선다로 자동채점합니다. 책 뒤 실전 문제편이 <b>주관식 ${D.stats.subjective || 74}문항</b>이니, 책으로 서술을 쓰고 웹앱으로 빠르게 확인하세요. 모두 보기별 해설과 되돌아갈 곳이 있습니다.</p>
     <div class="stat" style="margin-top:.5rem">
       <div><b>${solved}</b><span>푼 문항 / ${TOTALN}</span></div>
       <div><b>${ok}</b><span>맞힌 문항</span></div>
@@ -428,7 +444,7 @@ function viewQuizList() {
   <div class="card" style="margin-top:.7rem">
     <div class="h2"><span class="n">단원별</span>문항</div>
     ${rows}
-    <p class="tiny" style="margin-top:.6rem">1장은 책의 5문항이 무료이고, 웹앱 전용 15문항은 정품 인증 뒤에 열립니다. 나머지 장과 특강은 인증 후 모두 열립니다.</p>
+    <p class="tiny" style="margin-top:.6rem">1장은 5문항이 무료이고 15문항은 정품 인증 뒤에 열립니다. 나머지 장과 특강은 인증 후 모두 열립니다.</p>
   </div>`;
 }
 
@@ -467,9 +483,7 @@ function questionCard(q, i, n) {
   const u = U[q.unit];
   const sel = answered ? s.a : 0;
   const show = answered;
-  const srcBadge = q.src === 'web'
-    ? '<span class="badge gold">웹앱 전용</span>'
-    : '<span class="badge">책 수록</span>';
+  const srcBadge = '<span class="badge">자동채점</span>';
   return `
   <div class="qbar">
     <span class="n">${esc(u.label)} ${i + 1}/${n}</span>
@@ -510,7 +524,7 @@ function verdictBlock(q, s) {
     <h3>정답 근거</h3>
     <div class="txt">${esc(q.solution)}</div>
     <p class="tiny" style="margin-top:.6rem">${ok ? (s.r7 ? `7일 뒤(${fmtDate(s.r7)})에 한 번 더 만납니다.` : (s.r3 ? `3일 뒤(${fmtDate(s.r3)})에 다시 확인합니다.` : '오답 노트에 담아 두었습니다.')) : `오답 노트에 담고 3일 뒤(${fmtDate(s.r3)}) 다시 냅니다.`}</p>
-    ${(q.back || q.backId) ? `<p class="tiny" style="margin-top:.3rem">되돌아갈 곳 — ${q.backId ? `<a href="#/sec/${q.backId}">${esc(q.back || '이 장의 개념')}</a>` : esc(q.back || '')}</p>` : ''}
+    ${(q.back || q.backId) ? `<p class="tiny" style="margin-top:.3rem">되돌아갈 곳 — ${q.backId ? `<a href="#/sec/${q.backId}">${esc(q.back || '이 장의 개념')}</a>` : esc(q.back || '')}${q.backPage ? ` <span style="color:var(--ink-3)">· 책 p.${q.backPage}</span>` : ''}</p>` : ''}
   </div>`;
 }
 
@@ -632,7 +646,7 @@ function viewRoad() {
     </table></div>
     <p class="tiny" style="margin-top:.5rem">중간에 닫아도 됩니다. 문항 하나 단위로 저장되고, 다음에 열면 지난 자리에서 이어집니다.</p>
   </div>
-  <p class="foot">8주 코스는 1~8장을 한 주에 한 장씩, 9~10주는 특강 A·B(선택)입니다.<br>12주 코스는 계산이 많은 장(2·4·6장)에 2주를 씁니다.</p>`;
+  <p class="foot">8주 코스는 1~8장을 한 주에 한 장씩, 9~10주는 특강 A·B(선택)입니다.<br>12주 코스는 계산이 많은 장(2·4·6장)에 2주를 쓰고, 마지막 주에 특강 A·B·C를 봅니다.</p>`;
 }
 
 /* ── 화면: 책·인증 ──────────────────────────────────────── */
@@ -660,10 +674,10 @@ function viewAuth() {
   <div class="card">
     <div class="h2"><span class="n">책</span>${esc(D.book.title)}</div>
     <p class="muted" style="font-size:.9rem">${esc(D.book.sub || '')} · ${D.book.pages}쪽 · ${esc(D.book.author)} 지음</p>
-    <p style="font-size:.88rem;line-height:1.65;margin-top:.55rem">중2에서 배운 것이 중3에서 어떻게 이어지고, 고1에서 어떻게 다시 만나는지 — 책의 개념·함정 3가지·고1 직결을 손안에서.</p>
-    <p class="tiny" style="margin-top:.4rem">1~8장 + 특강 A·B·C · 실전 200문항 · 보기별 해설</p>
+    <p style="font-size:.88rem;line-height:1.65;margin-top:.55rem">2022 개정 정본 1~8장(수권과 해수의 순환 포함)을 ① 기초 다지기 → ② 핵심 개념 → ③ 브릿지 특강 → ④ 실전 문제편 순서로. 중2에서 배운 것이 중3에서 어떻게 이어지고, 고1에서 어떻게 다시 만나는지가 한눈에 보입니다.</p>
+    <p class="tiny" style="margin-top:.4rem">1~8장 ${D.book.facts ? D.book.facts.sections : 95}개 절 · 도해 ${D.book.facts ? D.book.facts.figures : 89}종 · 특강 A·B·C · 책 주관식 ${D.book.facts ? D.book.facts.quizSubjective : 74}문항 · 웹앱 자동채점 ${TOTALN}문항</p>
     <div class="hr"></div>
-    <div class="row"><span class="badge">1~8장</span><span class="badge">특강 A·B·C</span><span class="badge">실전 200문항</span></div>
+    <div class="row"><span class="badge">1~8장</span><span class="badge">특강 A·B·C</span><span class="badge">도해 89종</span><span class="badge">주관식 74</span><span class="badge">자동채점 ${TOTALN}</span></div>
     <div class="hr"></div>
     <div class="row">
       <div class="sp"><b style="font-size:.92rem">지금 상태</b>
@@ -674,11 +688,23 @@ function viewAuth() {
 
   <div class="card" style="margin-top:.7rem;background:var(--gold-soft);border-color:transparent">
     <div class="h2" style="margin-bottom:.35rem;color:var(--gold)"><span class="n" style="background:#fff8e4;color:var(--gold)">무료</span>1장 화학 반응의 규칙성</div>
-    <p class="tiny">로그인 없이 1장 개념 6개 절과 책의 실전 5문항을 그대로 볼 수 있습니다. <b>정품 인증을 하면 웹앱 전용 15문항까지 더해 195문항이 열립니다.</b> 8주·12주 로드맵도 무료입니다.</p>
+    <p class="tiny">로그인 없이 1장 ${U.ch1 ? U.ch1.sections.length : 13}개 절(① 기초 5 · ② 핵심 6 · 정리 2 · ④ 문제편 안내)과 실전 5문항을 그대로 볼 수 있습니다. <b>정품 인증을 하면 1장의 나머지 15문항까지 더해 ${TOTALN}문항이 열립니다.</b> 8주·12주 로드맵도 무료입니다.</p>
     <div class="row" style="margin-top:.55rem">
       <button class="btn sm gold" type="button" data-go="#/unit/ch1">1장 무료로 보기</button>
       <button class="btn sm ghost" type="button" data-go="#/road">로드맵 보기</button>
     </div>
+  </div>
+
+  <div class="card" style="margin-top:.7rem">
+    <div class="h2"><span class="n">흐름</span>책과 웹앱을 이렇게 함께 씁니다</div>
+    <div class="tw"><table style="width:100%;border-collapse:collapse;font-size:.84rem">
+      <tr><th style="background:var(--mint);text-align:left;padding:.4rem">파트</th><th style="background:var(--mint);text-align:left;padding:.4rem">책</th><th style="background:var(--mint);text-align:left;padding:.4rem">웹앱</th></tr>
+      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)"><b>① 기초 다지기</b></td><td style="padding:.4rem;border-bottom:1px solid var(--line)">중1·중2 개념 중 이 장에 필요한 만큼</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">같은 절을 손안에서 (p. 표시)</td></tr>
+      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)"><b>② 핵심 개념</b></td><td style="padding:.4rem;border-bottom:1px solid var(--line)">개념 → 도해 → 탐구 → 예제 → 함정 → 정리</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">도해까지 그대로, 진도는 계정에 저장</td></tr>
+      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)"><b>③ 브릿지 특강</b></td><td style="padding:.4rem;border-bottom:1px solid var(--line)">A 중2 연결 · B 고1 미리보기 1~8장 · C 자료 해석 20문항</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">특강 A·B·C 그대로 + 10문항</td></tr>
+      <tr><td style="padding:.4rem"><b>④ 실전 문제편</b></td><td style="padding:.4rem">주관식 74문항 · 정답표 · 핵심 풀이</td><td style="padding:.4rem">5지선다 자동채점 200문항 · 보기별 해설</td></tr>
+    </table></div>
+    <p class="tiny" style="margin-top:.5rem">서술형·계산 과정은 <b>종이책 주관식</b>으로, 빠른 확인과 오답 관리는 <b>웹앱 자동채점</b>으로 나눴습니다. 같은 단원을 두 방식으로 만나면 서술형과 객관식이 함께 잡힙니다.</p>
   </div>
 
   <div class="card" style="margin-top:.7rem">
@@ -691,7 +717,7 @@ function viewAuth() {
     <div class="h2"><span class="n">2</span>Google 계정으로 인증 (1인 1계정)</div>
     ${!s.ready ? `<p class="muted" style="font-size:.9rem">${s.error ? esc(errText(s.error)) : '인증 서버에 연결하는 중입니다…'}</p>` :
       !s.user ? `
-      <p class="muted" style="font-size:.9rem">로그인한 그 계정에 인증이 붙습니다. 200문항 전체가 이 계정에만 붙고, 폰·PC 어디서나 같은 기록으로 이어집니다.</p>
+      <p class="muted" style="font-size:.9rem">로그인한 그 계정에 인증이 붙습니다. 자동채점 ${TOTALN}문항 전체가 이 계정에만 붙고, 폰·PC 어디서나 같은 기록으로 이어집니다.</p>
       <button class="btn block" style="margin-top:.6rem" type="button" id="btnLogin">Google 계정으로 로그인</button>
       ${s.error ? `<p class="tiny" style="color:var(--no);margin-top:.4rem">${esc(errText(s.error))}</p>` : ''}` : `
       <p class="muted" style="font-size:.9rem"><b>${esc(s.user.email || '')}</b> 계정으로 로그인됨${s.admin ? ' (관리자)' : ''}</p>

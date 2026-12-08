@@ -1,5 +1,5 @@
 /* 중학 과학 브릿지 학습 웹앱 — 오프라인 캐시 */
-const CACHE = 'science-v1-20261208p';
+const CACHE = 'science-v1-20261208y';
 const SHELL = [
   './', './index.html', './data.js', './mock.js', './app.js', './sera-auth.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',

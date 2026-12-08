@@ -807,6 +807,18 @@ function viewAuth() {
   </div>
 
   <div class="card" style="margin-top:.7rem">
+    <div class="h2"><span class="n">흐름</span>책과 웹앱을 이렇게 함께 씁니다</div>
+    <div class="tw"><table style="width:100%;border-collapse:collapse;font-size:.84rem">
+      <tr><th style="background:var(--mint);text-align:left;padding:.4rem">파트</th><th style="background:var(--mint);text-align:left;padding:.4rem">책</th><th style="background:var(--mint);text-align:left;padding:.4rem">웹앱</th></tr>
+      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)"><b>① 기초 다지기</b></td><td style="padding:.4rem;border-bottom:1px solid var(--line)">중1·중2 개념 중 이 장에 필요한 만큼</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">같은 절을 손안에서</td></tr>
+      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)"><b>② 핵심 개념</b></td><td style="padding:.4rem;border-bottom:1px solid var(--line)">Ⅰ~Ⅷ장 개념·함정 3가지·고1 직결</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">같은 본문 그대로, 진도는 계정에 저장</td></tr>
+      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)"><b>③ 브릿지 특강</b></td><td style="padding:.4rem;border-bottom:1px solid var(--line)">특강 A·B·C · 부록 A 성취기준 원문</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">특강 본문 + 문항</td></tr>
+      <tr><td style="padding:.4rem"><b>④ 실전 문제편</b></td><td style="padding:.4rem">주관식 문항 · 정답과 핵심 풀이</td><td style="padding:.4rem">5지선다 자동채점 132문항 · 보기별 해설</td></tr>
+    </table></div>
+    <p class="tiny" style="margin-top:.5rem">새 참고서 표준(① 기초 다지기 → ② 핵심 개념 → ③ 브릿지 특강 → ④ 실전 문제편)에 맞춰 개편하고 있습니다. 지금 이 웹앱은 ② 핵심 개념(Ⅰ~Ⅷ장)과 ③ 특강 A·B·C를 그대로 담았고, <b>같은 단원의 5지선다 자동채점 132문항</b>을 함께 풉니다. 종이책은 서술·계산 과정을 <b>주관식</b>으로, 웹앱은 <b>객관식 자동채점</b>으로 나눠 서술형과 객관식을 함께 잡습니다.</p>
+  </div>
+
+  <div class="card" style="margin-top:.7rem">
     <div class="h2"><span class="n">1</span>책 구입</div>
     <p class="muted" style="font-size:.9rem">종이책은 <b>교보문고(퍼플)</b>에서 출간을 준비하고 있습니다. 판매가 열리면 이 자리에 구매 링크가 표시됩니다.</p>
     <p class="tiny" style="margin-top:.4rem">전자책(유페이퍼)도 준비 중입니다. 그때까지는 강의·직접 구입 독자에게 <b>1회용 코드</b>로 열어 드립니다.</p>

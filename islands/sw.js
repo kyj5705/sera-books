@@ -1,5 +1,5 @@
 /* 대한민국 섬노래 120 웹앱 — 오프라인 캐시 (홈 화면에 추가 후에도 열림) */
-var CACHE = 'islands-v1';
+var CACHE = 'islands-v2';
 var ASSETS = ['./', './index.html', './data.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {

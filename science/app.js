@@ -312,7 +312,7 @@ function viewHome() {
   ${UNITS.filter(u => u.kind === 'special').map(unitRow).join('')}
 
   <p class="foot">『${esc(D.book.title)}』 ${esc(D.book.author)} 지음 · 242쪽<br>
-  이 앱의 본문·문항·해설은 책의 원고에서 그대로 옮겼습니다.<br>문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>`;
+  이 앱의 본문·문항·해설은 책의 원고에서 그대로 옮겼습니다.<br>인터넷/서버 장애 시 서비스가 제한될 수 있습니다.<br>문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>`;
 }
 
 /* ── 화면: 단원 ─────────────────────────────────────────── */
@@ -763,6 +763,7 @@ function viewAuth() {
   </div></div>` : ''}
 
   <p class="foot">기록은 Google 계정 문서 한 칸(users/uid.science)에만 저장되고 다른 사람은 읽을 수 없습니다.<br>
+  인터넷/서버 장애 시 서비스가 제한될 수 있습니다.<br>
   문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>`;
 }
 
@@ -940,7 +941,7 @@ function viewMock() {
     <button class="btn sm ghost block" style="margin-top:.45rem" type="button" data-go="#/mock/result">결과와 해설 보기</button>
   </div>` : ''}
 
-  <p class="foot">${esc(MK.sub || '')}<br>문항·해설은 『${esc(D.book.title)}』의 2022 개정 교육과정 범위에서 새로 출제했습니다.</p>`;
+  <p class="foot">${esc(MK.sub || '')}<br>문항·해설은 『${esc(D.book.title)}』의 2022 개정 교육과정 범위에서 새로 출제했습니다.<br>인터넷/서버 장애 시 서비스가 제한될 수 있습니다.</p>`;
 }
 
 /* 화면: 응시 */

@@ -14,7 +14,7 @@ const U = {};
 UNITS.forEach(u => { U[u.id] = u; });
 const Q = {}, ALLQ = [];
 UNITS.forEach(u => u.quiz.forEach(q => { q.unit = u.id; Q[q.id] = q; ALLQ.push(q); }));
-/* 전체 200문항 = 책 70(1~8장 각 5 + 특강 C 20) + 웹앱 전용 130(장별 15 + 특강 A·B 각 5) */
+/* 전체 200문항(자동채점) = 장별 20 × 8 + 특강 40 — 책 뒤 주관식 74문항과 역할을 나눈다 */
 const TOTALN = ALLQ.length;
 /* 1~8장 본문 절 수(특강 제외) — 책·인증 탭 표기 */
 const CH_SECS = UNITS.filter(u => u.kind === 'chapter').reduce((a, u) => a + u.sections.length, 0);

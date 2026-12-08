@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261208b';
+} from './sera-auth.js?v=20261208c';
 
 const D = window.SCIENCE_DATA;
 const UNITS = D.units;
@@ -998,12 +998,13 @@ app.addEventListener('touchend', e => {
 }, { passive: true });
 
 /* ── 인증 상태가 바뀌면 화면 갱신 ───────────────────────── */
+let authSig = '';
 onAuth(() => {
-  if (['auth', 'unit', 'sec', 'run', 'quiz'].includes(route.name)) render();
-  else {
-    const t = tabOf(route);
-    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
-  }
+  const sig = [AUTH.ready, AUTH.auth, AUTH.admin, AUTH.error, (AUTH.user && AUTH.user.email) || ''].join('|');
+  const changed = sig !== authSig;
+  authSig = sig;
+  if (!changed) return;                    // 동기화 시각·busy 변화로는 화면을 그리지 않는다(입력 보존)
+  render();
 });
 
 /* ── 시작 ───────────────────────────────────────────────── */

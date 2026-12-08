@@ -212,7 +212,7 @@ function record(qid, choice, ok) {
 }
 
 /* ── 라우팅 ─────────────────────────────────────────────── */
-const TITLES = { learn: '학습', quiz: '실전 132문항', timeline: '연표 247', review: '오답·복습', road: '8주·12주 로드맵', auth: '책 안내·정품 인증' };
+const TITLES = { learn: '학습', quiz: '실전 132문항', timeline: '연표 247', review: '오답·복습', road: '8주·12주 로드맵', auth: '책 안내·정품 인증', mock: '모의고사', mockrun: '모의고사 응시', mockres: '모의고사 결과' };
 let route = { name: 'home' };
 
 function parseHash() {
@@ -227,6 +227,7 @@ function parseHash() {
   if (p[0] === 'review') return { name: 'review' };
   if (p[0] === 'road') return { name: 'road' };
   if (p[0] === 'auth') return { name: 'auth' };
+  if (p[0] === 'mock') return { name: p[1] === 'run' ? 'mockrun' : (p[1] === 'result' ? 'mockres' : 'mock') };
   return { name: 'home' };
 }
 function go(hash, replace) {
@@ -236,7 +237,7 @@ function go(hash, replace) {
 }
 function tabOf(r) {
   if (r.name === 'home' || r.name === 'unit' || r.name === 'sec' || r.name === 'timeline') return 'learn';
-  if (r.name === 'quiz' || r.name === 'run') return 'quiz';
+  if (r.name === 'quiz' || r.name === 'run' || r.name === 'mock' || r.name === 'mockrun' || r.name === 'mockres') return 'quiz';
   return r.name;
 }
 window.addEventListener('hashchange', () => render());
@@ -290,6 +291,7 @@ function viewHome() {
       <span>Ⅰ~Ⅷ장 + 특강 A·B·C</span><span>실전 132문항</span><span>보기별 판정·근거</span>
     </div>
   </div>
+  ${mockHomeCard()}
 
   <div class="card" style="margin-top:.7rem">
     <div class="row">
@@ -473,6 +475,7 @@ function viewQuizList() {
     </button>`;
   }).join('');
   return `
+  ${mockEntryCard()}
   <div class="card">
     <div class="h2"><span class="n">실전</span>132문항 — Ⅰ~Ⅷ장 112 + 특강 C 20</div>
     <p class="tiny" style="margin-top:.3rem">책 ④ QR 훈련 ${D.stats.questions}문항 · 보기 ①~⑤마다 판정(사실 ○·오류 ×·정답)과 근거, 되돌아갈 곳이 있습니다.</p>
@@ -895,6 +898,422 @@ function viewAuth() {
   <a href="../">김용조의 북 스페이스</a></p>`;
 }
 
+/* ── 수능형 실전 모의고사(모듈) ─────────────────────────── */
+/* ── 수능형 실전 모의고사 (EBS 연계 · 자료·보기 조합형 20문항) ─────────────
+   시험지 화면·제한시간 타이머·OMR·자동 채점·보기별 해설을 이 파일 안에서만 다룬다.
+   응시 기록은 이 기기(localStorage)에만 저장한다(Firestore 스키마·규칙은 건드리지 않음).
+   ─────────────────────────────────────────────────────────────────────── */
+const MK = window.HIS_MOCK;
+const MK_ITEMS = (MK && MK.items) || [];
+const MK_BY_NO = {};
+MK_ITEMS.forEach(q => { MK_BY_NO[q.no] = q; });
+const MK_FREE = (MK && MK.freeCount) || 4;
+const MK_MIN = (MK && MK.minutes) || 30;
+const MK_PMIN = (MK && MK.previewMinutes) || 10;
+const mkOpen = no => isOpen() || no <= MK_FREE;
+let mkRun = null;          // { mode, ids:[no], answers:{no:choice}, flags:{no:true}, idx, startedAt, deadline, pausedLeft }
+let mkTimer = null;
+let mkOnlyWrong = false;    // 결과 화면 '오답만 보기'
+
+function mkFmt(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+function mkLeft() {
+  if (!mkRun) return 0;
+  return mkRun.pausedLeft != null ? mkRun.pausedLeft : Math.max(0, mkRun.deadline - Date.now());
+}
+function mkSaveLive() { store.set('mockLive', mkRun || null); }
+function mkStopTimer() { if (mkTimer) { clearInterval(mkTimer); mkTimer = null; } }
+function mkStartTimer() {
+  mkStopTimer();
+  if (!mkRun || mkRun.pausedLeft != null) return;
+  const tick = () => {
+    const el = document.getElementById('mkTimer');
+    if (!el) { mkStopTimer(); return; }
+    const left = mkLeft();
+    el.textContent = mkFmt(left);
+    el.classList.toggle('warn', left <= 5 * 60000);
+    if (left <= 0) { mkStopTimer(); mkSubmit(true); }
+  };
+  tick();
+  mkTimer = setInterval(tick, 500);
+}
+function mkResume() {
+  if (mkRun) return mkRun;
+  const l = store.get('mockLive', null);
+  if (!l || !l.ids || !l.ids.length) return null;
+  const left = l.pausedLeft != null ? l.pausedLeft : (l.deadline - Date.now());
+  if (left <= 0) { store.set('mockLive', null); return null; }   // 시간이 다 지난 응시는 버린다
+  mkRun = l;
+  return mkRun;
+}
+function mkBegin(mode) {
+  const ids = MK_ITEMS.filter(q => mode === 'preview' ? q.no <= MK_FREE : true).map(q => q.no);
+  if (!ids.length) { toast('모의고사를 시작할 수 없습니다'); return; }
+  const live = store.get('mockLive', null);
+  if (live && live.ids && live.ids.length) {
+    sheet('이어서 풀까요, 새로 시작할까요?', `
+      <p class="muted" style="font-size:.9rem">아직 제출하지 않은 응시가 있습니다. 이어서 풀면 남은 시간과 고른 답이 그대로 살아납니다.</p>
+      <div class="row" style="margin-top:.8rem">
+        <button class="btn ghost" type="button" data-mk-resume="1">이어서 풀기</button>
+        <button class="btn" type="button" data-mk-new="${mode}">새로 시작</button>
+      </div>`, () => {});
+    return;
+  }
+  mkFresh(mode, ids);
+}
+function mkFresh(mode, ids) {
+  const mins = mode === 'preview' ? MK_PMIN : MK_MIN;
+  mkRun = { mode, ids: ids || MK_ITEMS.map(q => q.no), answers: {}, flags: {}, idx: 0,
+    startedAt: Date.now(), deadline: Date.now() + mins * 60000, pausedLeft: null };
+  mkSaveLive();
+  closeSheet();
+  go('#/mock/run');
+}
+function mkGrade(pct) {
+  if (pct >= 90) return 1; if (pct >= 80) return 2; if (pct >= 70) return 3;
+  if (pct >= 60) return 4; if (pct >= 50) return 5; if (pct >= 40) return 6;
+  if (pct >= 30) return 7; if (pct >= 20) return 8; return 9;
+}
+function mkGradeWord(g) {
+  return g <= 2 ? '최상위권 — 고1 진학 전 실전 감각이 충분합니다.'
+    : g <= 4 ? '상위권 — 틀린 문항의 해설만 정리해도 한 단계 더 오릅니다.'
+      : g <= 6 ? '중위권 — 자료를 읽는 순서(무엇을 묻는가 → 근거 찾기)를 다시 잡아 보세요.'
+        : '기초를 다시 세울 때입니다. 틀린 문항의 ‘되돌아갈 단원’부터 읽고 다시 응시해 보세요.';
+}
+function mkChList() {
+  const out = [];
+  MK_ITEMS.forEach(q => {
+    const last = out[out.length - 1];
+    if (last && last.ch === q.ch) last.n.push(q.no);
+    else out.push({ ch: q.ch, label: q.chLabel, n: [q.no] });
+  });
+  return out;
+}
+function mkLast() { return store.get('mockLast', null); }
+/* 칸을 고를 때는 스크롤 위치를 지킨다(전체 다시 그리기는 맨 위로 올라가므로) */
+function mkRerender() {
+  const y = window.scrollY;
+  render();
+  window.scrollTo({ top: y, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+
+/* 홈·실전 탭에서 쓰는 진입 카드 */
+function mockHomeCard() {
+  const last = mkLast();
+  const open = isOpen();
+  return `<div class="card mk-banner" style="margin-top:.7rem">
+    <div class="row"><span class="badge gold">EBS 연계</span><span class="badge">${MK_ITEMS.length}문항 · ${MK_MIN}분</span>
+      <span class="sp"></span><span class="tiny">수능형</span></div>
+    <div class="h2" style="margin:.4rem 0 .2rem"><span class="n">실전</span>수능형 실전 모의고사</div>
+    <p class="tiny">실험·그래프·표·사료 같은 <b>자료</b>를 읽고 <b>보기 ㄱ·ㄴ·ㄷ</b>을 조합해 고르는 수능·학평식 ${MK_ITEMS.length}문항. ${MK_MIN}분 타이머, 제출하면 바로 채점·등급·보기별 해설.</p>
+    ${last ? `<p class="tiny" style="margin-top:.35rem">지난 응시 — ${new Date(last.at).getMonth() + 1}/${new Date(last.at).getDate()} · ${last.score}/${last.total} (${Math.round(last.score / last.total * 100)}점)</p>` : ''}
+    <div class="row" style="margin-top:.55rem">
+      <button class="btn sm gold" type="button" data-go="#/mock">${open ? '모의고사 보기' : '미리보기 1~4번'}</button>
+      ${last ? `<button class="btn sm ghost" type="button" data-go="#/mock/result">지난 결과 해설</button>` : ''}
+    </div>
+  </div>`;
+}
+function mockEntryCard() {
+  return `<div class="card" style="margin-top:.7rem;border-color:var(--accent)">
+    <div class="row">
+      <div class="sp">
+        <div class="h2" style="margin:0"><span class="n">모의고사</span>수능형 실전 ${MK_ITEMS.length}문항</div>
+        <p class="tiny" style="margin-top:.2rem">자료 제시 + 보기 조합형 · ${MK_MIN}분 제한시간 · 자동 채점·등급 · 보기별 해설</p>
+      </div>
+      <button class="btn sm" type="button" data-go="#/mock">들어가기</button>
+    </div>
+  </div>`;
+}
+
+/* 화면: 모의고사 안내 */
+function viewMock() {
+  const last = mkLast();
+  const open = isOpen();
+  const live = store.get('mockLive', null);
+  const rows = mkChList().map(g => `<tr><td>${esc(g.label)}</td><td>${g.n.join(', ')}번</td></tr>`).join('');
+  return `
+  <div class="card mk-banner">
+    <div class="row"><span class="badge gold">EBS 연계</span><span class="badge">자료·보기 조합형</span>
+      <span class="sp"></span><span class="tiny">${MK_ITEMS.length}문항 · ${MK_MIN}분</span></div>
+    <h2 style="font-size:1.24rem;margin:.5rem 0 .25rem;letter-spacing:-.02em">수능형 실전 모의고사</h2>
+    <p class="muted" style="font-size:.9rem">${esc(MK.note || '')}</p>
+    <div class="mk-st"><span>${MK_ITEMS.length}문항</span><span>${MK_MIN}분</span><span>보기별 해설</span><span>등급 산출</span></div>
+  </div>
+
+  <div class="card" style="margin-top:.7rem">
+    <div class="h2"><span class="n">응시</span>${open ? '20문항 전체 응시' : `1~${MK_FREE}번 미리보기`}</div>
+    ${open ? `<p class="muted" style="font-size:.9rem">제한시간 ${MK_MIN}분이 지나면 자동으로 제출됩니다. 답은 언제든 고칠 수 있고, OMR에서 번호를 눌러 바로 그 문항으로 갈 수 있습니다.</p>`
+      : `<p class="muted" style="font-size:.9rem">정품 인증 전에는 <b>1~${MK_FREE}번</b>만 풀 수 있습니다(제한시간 ${MK_PMIN}분). 인증하면 ${MK_ITEMS.length}문항 전체와 등급 산출이 열립니다.</p>`}
+    <div class="row" style="margin-top:.6rem">
+      ${open ? `<button class="btn" type="button" data-mk-start="full">모의고사 시작 (${MK_ITEMS.length}문항 · ${MK_MIN}분)</button>`
+        : `<button class="btn" type="button" data-mk-start="preview">미리보기 시작 (${MK_FREE}문항 · ${MK_PMIN}분)</button>`}
+    </div>
+    ${live ? `<button class="btn ghost block sm" style="margin-top:.45rem" type="button" data-go="#/mock/run">응시 중인 시험 이어서 풀기</button>` : ''}
+    ${!open ? `<button class="btn ghost block sm" style="margin-top:.45rem" type="button" data-go="#/auth">정품 인증 안내 보기</button>` : ''}
+    <p class="tiny" style="margin-top:.5rem">응시 기록은 이 기기에만 저장됩니다. 계정에는 올리지 않습니다.</p>
+  </div>
+
+  <div class="card" style="margin-top:.7rem">
+    <div class="h2"><span class="n">구성</span>단원별 문항</div>
+    <div class="tw"><table class="mtb" style="margin-top:.35rem"><tr><th>단원</th><th>문항</th></tr>${rows}</table></div>
+    <p class="tiny" style="margin-top:.4rem">${MK_ITEMS.filter(q => q.bogi).length}문항은 &lt;보기&gt; 조합형, ${MK_ITEMS.filter(q => !q.bogi).length}문항은 자료 해석형입니다.</p>
+  </div>
+
+  ${last ? `<div class="card" style="margin-top:.7rem">
+    <div class="h2"><span class="n">기록</span>지난 응시</div>
+    <div class="stat" style="margin-top:.45rem">
+      <div><b>${last.score}/${last.total}</b><span>맞힌 문항</span></div>
+      <div><b>${Math.round(last.score / last.total * 100)}</b><span>100점 환산</span></div>
+      <div><b>${mkGrade(Math.round(last.score / last.total * 100))}</b><span>등급</span></div>
+    </div>
+    <p class="tiny" style="margin-top:.4rem">${new Date(last.at).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })} 응시${last.auto ? ' · 시간 종료로 자동 제출' : ''}${last.mode === 'preview' ? ' · 미리보기' : ''}</p>
+    <button class="btn sm ghost block" style="margin-top:.45rem" type="button" data-go="#/mock/result">결과와 해설 보기</button>
+  </div>` : ''}
+
+  <p class="foot">${esc(MK.sub || '')}<br>문항·해설은 『${esc(D.book.title)}』의 2022 개정 교육과정 범위에서 새로 출제했습니다.</p>`;
+}
+
+/* 화면: 응시 */
+function viewMockRun() {
+  const r = mkResume();
+  if (!r) {
+    return `<div class="card"><div class="h2"><span class="n">모의고사</span>응시 중인 시험이 없습니다</div>
+      <p class="muted" style="font-size:.9rem">제한시간이 끝났거나 아직 시작하지 않았습니다. 모의고사 안내에서 다시 시작해 주세요.</p>
+      <button class="btn block" style="margin-top:.6rem" type="button" data-go="#/mock">모의고사 안내로</button></div>`;
+  }
+  const no = r.ids[r.idx];
+  const q = MK_BY_NO[no];
+  if (!q) { mkStopTimer(); mkRun = null; mkSaveLive(); return `<div class="card">문항을 찾을 수 없습니다.</div>`; }
+  const ans = r.answers[no] || 0;
+  const doneN = r.ids.filter(n => r.answers[n]).length;
+
+  const omr = r.ids.map(n => {
+    const c = ['omr-b'];
+    if (r.answers[n]) c.push('done');
+    if (r.flags[n]) c.push('flag');
+    if (n === no) c.push('cur');
+    return `<button class="${c.join(' ')}" type="button" data-mk-jump="${n}" aria-label="${n}번${r.answers[n] ? ' 답함' : ''}${r.flags[n] ? ' 체크' : ''}">${n}</button>`;
+  }).join('');
+
+  const opts = q.choices.map((c, k) => {
+    const n = k + 1;
+    return `<button class="mopt${ans === n ? ' sel' : ''}" type="button" data-mk-pick="${n}">
+      <span class="cn">${CIRC[k]}</span><span style="flex:1">${esc(c)}</span></button>`;
+  }).join('');
+
+  return `
+  <div class="mk-timerbar">
+    <div class="tl"><span class="k">남은 시간</span><b id="mkTimer" class="${mkLeft() <= 5 * 60000 ? 'warn' : ''}">${mkFmt(mkLeft())}</b></div>
+    <div class="tr">
+      ${r.pausedLeft != null ? `<button class="chip" type="button" data-mk-pause="resume">계속</button>`
+        : `<button class="chip" type="button" data-mk-pause="pause">일시정지</button>`}
+      <button class="chip go" type="button" data-mk-submit="1">제출</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:.55rem">
+    <div class="row"><span class="tiny">답한 문항 <b>${doneN}</b>/${r.ids.length}</span><span class="sp"></span>
+      <span class="tiny">${r.mode === 'preview' ? `미리보기 ${MK_FREE}문항` : `${MK_ITEMS.length}문항·${MK_MIN}분`}</span></div>
+    <div class="omr" style="margin-top:.4rem">${omr}</div>
+    <p class="tiny" style="margin-top:.35rem">번호를 누르면 그 문항으로 갑니다. <span class="omr-key done">답</span> <span class="omr-key flag">✓</span> 체크는 나중에 다시 볼 문항입니다.</p>
+  </div>
+  <div class="card" style="margin-top:.7rem">
+    <div class="row"><span class="badge">${q.no}번</span><span class="tiny">${esc(q.chLabel)}</span><span class="sp"></span>
+      <button class="chip${r.flags[no] ? ' on' : ''}" type="button" data-mk-flag="${no}">${r.flags[no] ? '✓ 체크됨' : '나중에 보기'}</button></div>
+    ${q.mat ? `<div class="matbox">${q.mat}</div>` : ''}
+    <p class="qstem" style="margin-top:.5rem">${esc(q.stem)}</p>
+    ${q.bogi ? `<div class="bogibox"><div class="bh">〈보기〉</div>${q.bogi.map((b, i) => `<div class="bl"><b>${['ㄱ', 'ㄴ', 'ㄷ'][i]}.</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
+    ${opts}
+  </div>
+  <div class="row" style="margin-top:.8rem">
+    <button class="btn ghost${r.idx === 0 ? ' off' : ''}" type="button" data-mk-move="-1" ${r.idx === 0 ? 'disabled' : ''}>‹ 이전</button>
+    ${no !== r.ids[r.ids.length - 1]
+      ? `<button class="btn" type="button" data-mk-move="1">다음 문항 ›</button>`
+      : `<button class="btn" type="button" data-mk-submit="1">제출하고 채점</button>`}
+  </div>
+  <p class="tiny" style="text-align:center;margin-top:.5rem">답을 고르면 OMR에 바로 표시됩니다. 채점은 제출할 때 한 번에 합니다.</p>`;
+}
+
+/* 채점·제출 */
+function mkSubmit(auto) {
+  if (!mkRun) return;
+  const r = mkRun;
+  const unanswered = r.ids.filter(n => !r.answers[n]).length;
+  const finish = () => {
+    let right = 0;
+    r.ids.forEach(n => { if (r.answers[n] === MK_BY_NO[n].answer) right++; });
+    const res = { at: Date.now(), mode: r.mode, answers: r.answers, score: right, total: r.ids.length,
+      auto: !!auto, spent: Math.max(1, Math.round((Date.now() - r.startedAt) / 60000)) };
+    store.set('mockLast', res);
+    store.set('mockLive', null);
+    mkRun = null; mkStopTimer();
+    mkOnlyWrong = false;
+    closeSheet();
+    go('#/mock/result');
+    toast(auto ? '제한시간이 끝나 자동 제출되었습니다' : '채점이 끝났습니다 — 해설을 확인하세요');
+  };
+  if (auto) { finish(); return; }
+  sheet('제출하고 채점할까요?', `
+    <p class="muted" style="font-size:.9rem">${unanswered ? `아직 답하지 않은 문항이 <b>${unanswered}개</b> 있습니다. 미응답은 오답으로 채점됩니다.` : '모든 문항에 답했습니다.'}</p>
+    <p class="tiny" style="margin-top:.35rem">제출하면 바로 채점되고 보기별 해설이 열립니다.</p>
+    <div class="row" style="margin-top:.8rem">
+      <button class="btn ghost" type="button" data-close="1">계속 풀기</button>
+      <button class="btn" type="button" id="mkDoSubmit">제출</button>
+    </div>`, root => {
+    const b = root.querySelector('#mkDoSubmit');
+    if (b) b.addEventListener('click', finish);
+  });
+}
+
+/* 화면: 결과·해설 */
+function viewMockResult() {
+  const res = mkLast();
+  if (!res) {
+    return `<div class="card"><div class="h2"><span class="n">모의고사</span>아직 응시 기록이 없습니다</div>
+      <p class="muted" style="font-size:.9rem">모의고사를 풀고 제출하면 점수·등급과 보기별 해설이 여기에 남습니다.</p>
+      <button class="btn block" style="margin-top:.6rem" type="button" data-go="#/mock">모의고사 보기</button></div>`;
+  }
+  const pct = Math.round(res.score / res.total * 100);
+  const g = mkGrade(pct);
+  const wrong = res.total - res.score;
+  const shown = MK_ITEMS.filter(q => res.mode === 'preview' ? q.no <= res.total : true)
+    .filter(q => !mkOnlyWrong || res.answers[q.no] !== q.answer);
+
+  const strip = MK_ITEMS.filter(q => res.mode === 'preview' ? q.no <= res.total : true).map(q => {
+    const a = res.answers[q.no];
+    const ok = a === q.answer;
+    return `<button class="mk-num ${ok ? 'ok' : (a ? 'no' : 'blank')}" type="button" data-mk-jump2="${q.no}" title="${q.no}번 ${ok ? '정답' : (a ? '오답' : '미응답')}">${q.no}</button>`;
+  }).join('');
+
+  const items = shown.map(q => {
+    const a = res.answers[q.no];
+    const ok = a === q.answer;
+    const opts = q.choices.map((c, k) => {
+      const n = k + 1;
+      const cls = n === q.answer ? ' right' : (n === a ? ' wrong' : '');
+      const mark = n === q.answer ? '정답' : (n === a ? '내 답' : '');
+      return `<div class="mopt${cls}" style="cursor:default"><span class="cn">${CIRC[k]}</span>
+        <span style="flex:1">${esc(c)}${mark ? ` <b class="tag">${mark}</b>` : ''}</span></div>`;
+    }).join('');
+    const whys = [1, 2, 3, 4, 5].map(k => {
+      const label = q.bogi ? ['ㄱ', 'ㄴ', 'ㄱ, ㄴ', 'ㄴ, ㄷ', 'ㄱ, ㄴ, ㄷ'][k - 1] : CIRC[k - 1];
+      return `<div class="wh${k === q.answer ? ' right' : ''}"><b>${CIRC[k - 1]} ${label}</b><span>${esc(q.why[String(k)] || '')}</span></div>`;
+    }).join('');
+    return `<details class="mk-q" id="mkq-${q.no}"${ok ? '' : ' open'}>
+      <summary><span class="mk-no-badge">${q.no}</span><span class="badge ${ok ? 'ok' : 'lock'}">${ok ? '정답' : (a ? '오답' : '미응답')}</span>
+        <span class="t">${esc(q.chLabel)} · 정답 ${CIRC[q.answer - 1]}</span></summary>
+      <div class="body">
+        ${q.mat ? `<div class="matbox">${q.mat}</div>` : ''}
+        <p class="qstem" style="margin-top:.4rem">${esc(q.stem)}</p>
+        ${q.bogi ? `<div class="bogibox"><div class="bh">〈보기〉</div>${q.bogi.map((b, i) => `<div class="bl"><b>${['ㄱ', 'ㄴ', 'ㄷ'][i]}.</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
+        ${opts}
+        <div class="sol" style="margin-top:.6rem"><h3>정답 근거</h3><div class="txt">${esc(q.why[String(q.answer)])}</div></div>
+        <div class="whylist">${whys}</div>
+        <div class="ptbox"><b>핵심 출제 포인트</b><br>${esc(q.point)}</div>
+      </div></details>`;
+  }).join('');
+
+  return `
+  <div class="card mk-banner">
+    <div class="row"><span class="badge gold">${res.mode === 'preview' ? `미리보기 ${res.total}문항` : `${MK_ITEMS.length}문항`}</span>
+      <span class="sp"></span><span class="tiny">${new Date(res.at).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span></div>
+    <div class="row" style="margin-top:.5rem;align-items:flex-end">
+      <div class="sp"><b class="mk-score">${res.score}<small>/${res.total}</small></b>
+        <p class="tiny" style="margin-top:.1rem">100점 환산 ${pct}점 · ${res.spent}분 사용${res.auto ? ' · 자동 제출' : ''}</p></div>
+      <div style="text-align:center"><b class="mk-grade">${g}<small>등급</small></b></div>
+    </div>
+    <div class="meter" style="margin-top:.6rem"><i style="width:${pct}%"></i></div>
+    <p class="tiny" style="margin-top:.45rem">${mkGradeWord(g)}</p>
+    <div class="mk-numstrip">${strip}</div>
+    ${res.mode === 'preview' ? `<div class="ptbox" style="margin-top:.6rem"><b>미리보기 4문항 채점입니다.</b> 정품 인증을 하면 ${MK_ITEMS.length}문항 전체 응시와 등급 산출이 열립니다.
+      <div style="margin-top:.4rem"><button class="btn sm gold" type="button" data-go="#/auth">정품 인증 안내</button></div></div>` : ''}
+  </div>
+
+  <div class="card" style="margin-top:.7rem">
+    <div class="row">
+      <div class="sp"><div class="h2" style="margin:0"><span class="n">문항</span>${mkOnlyWrong ? `오답 ${wrong}문항` : `전체 ${res.total}문항`}</div>
+        <p class="tiny" style="margin-top:.2rem">문항을 누르면 자료·보기·선지별 해설이 펼쳐집니다.</p></div>
+      <button class="chip${mkOnlyWrong ? ' on' : ''}" type="button" data-mk-only="${mkOnlyWrong ? '0' : '1'}">${mkOnlyWrong ? '전체 보기' : '오답만 보기'}</button>
+    </div>
+    ${items || `<div class="empty">틀린 문항이 없습니다. 아주 좋습니다!</div>`}
+    <div class="row" style="margin-top:.8rem">
+      <button class="btn sm" type="button" data-mk-start="${isOpen() ? 'full' : 'preview'}">다시 응시</button>
+      <button class="btn sm ghost" type="button" data-go="#/mock">모의고사 안내</button>
+      <button class="btn sm ghost" type="button" data-go="#/review">오답·복습</button>
+    </div>
+  </div>`;
+}
+
+/* 모의고사 조작 */
+function mockClick(e) {
+  const st = e.target.closest('[data-mk-start]');
+  if (st) { mkBegin(st.getAttribute('data-mk-start')); return true; }
+  const nw = e.target.closest('[data-mk-new]');
+  if (nw) { mkFresh(nw.getAttribute('data-mk-new')); return true; }
+  if (e.target.closest('[data-mk-resume]')) {
+    const r = mkResume();
+    closeSheet();
+    if (r) { go('#/mock/run'); } else { toast('이어서 풀 응시가 없습니다'); render(); }
+    return true;
+  }
+  const pk = e.target.closest('[data-mk-pick]');
+  if (pk && mkRun) {
+    const no = mkRun.ids[mkRun.idx];
+    mkRun.answers[no] = Number(pk.getAttribute('data-mk-pick'));
+    delete mkRun.flags[no];
+    mkSaveLive();
+    mkRerender();
+    return true;
+  }
+  const jp = e.target.closest('[data-mk-jump]');
+  if (jp && mkRun) {
+    const no = Number(jp.getAttribute('data-mk-jump'));
+    const i = mkRun.ids.indexOf(no);
+    if (i >= 0) { mkRun.idx = i; mkSaveLive(); render(); }
+    return true;
+  }
+  const j2 = e.target.closest('[data-mk-jump2]');
+  if (j2) {
+    const no = Number(j2.getAttribute('data-mk-jump2'));
+    mkOnlyWrong = false;
+    render();
+    const el = document.getElementById('mkq-' + no);
+    if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); }
+    return true;
+  }
+  const mv = e.target.closest('[data-mk-move]');
+  if (mv && mkRun) {
+    const d = Number(mv.getAttribute('data-mk-move'));
+    mkRun.idx = Math.max(0, Math.min(mkRun.ids.length - 1, mkRun.idx + d));
+    mkSaveLive(); render();
+    return true;
+  }
+  const fl = e.target.closest('[data-mk-flag]');
+  if (fl && mkRun) {
+    const no = Number(fl.getAttribute('data-mk-flag'));
+    if (mkRun.flags[no]) delete mkRun.flags[no]; else mkRun.flags[no] = true;
+    mkSaveLive(); mkRerender();
+    return true;
+  }
+  const pa = e.target.closest('[data-mk-pause]');
+  if (pa && mkRun) {
+    if (pa.getAttribute('data-mk-pause') === 'pause') {
+      mkRun.pausedLeft = Math.max(0, mkRun.deadline - Date.now());
+      mkStopTimer();
+    } else {
+      mkRun.deadline = Date.now() + (mkRun.pausedLeft || 0);
+      mkRun.pausedLeft = null;
+    }
+    mkSaveLive(); render(); mkStartTimer();
+    return true;
+  }
+  if (e.target.closest('[data-mk-submit]')) { if (mkRun) mkSubmit(false); else toast('응시 중인 시험이 없습니다'); return true; }
+  const on = e.target.closest('[data-mk-only]');
+  if (on) { mkOnlyWrong = on.getAttribute('data-mk-only') === '1'; render(); return true; }
+  return false;
+}
+
 /* ── 그리기 ─────────────────────────────────────────────── */
 function render() {
   route = parseHash();
@@ -913,6 +1332,9 @@ function render() {
   else if (route.name === 'review') { html = viewReview(); title = '오답·복습'; }
   else if (route.name === 'road') { html = viewRoad(); title = '8주·12주 로드맵'; }
   else if (route.name === 'auth') { html = viewAuth(); title = '책 안내·정품 인증'; }
+  else if (route.name === 'mock') { html = viewMock(); title = '모의고사'; }
+  else if (route.name === 'mockrun') { html = viewMockRun(); title = '모의고사 응시'; }
+  else if (route.name === 'mockres') { html = viewMockResult(); title = '모의고사 결과'; }
 
   app.innerHTML = html;
   $('#abTitle').textContent = title;
@@ -921,6 +1343,7 @@ function render() {
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   if (route.name === 'auth') afterAuth();
+  if (route.name === 'mockrun') mkStartTimer(); else mkStopTimer();
 }
 
 /* ── 이벤트 ─────────────────────────────────────────────── */
@@ -939,6 +1362,7 @@ document.querySelectorAll('.tab').forEach(b => {
 
 /* 위임 — 화면마다 다시 붙이지 않아도 되는 클릭 */
 app.addEventListener('click', e => {
+  if (mockClick(e)) return;
   const g = e.target.closest('[data-go]');
   if (g) { go(g.getAttribute('data-go')); return; }
   const pick = e.target.closest('[data-pick]');

@@ -38,12 +38,14 @@
 - `/social/`도 PWA 웹앱입니다. 책 본문·문항·해설·도해는 `data.js`(생성 스크립트 `work/social_webapp/build_data.py` — `work/social_bridge_book/book/*.md` 원고와 부록 B 해설, `work/social_bridge_book/figures/*.svg` 60종에서 그대로 추출, 보조 `work/social_webapp/mdlite.py`), 앱 본체는 `social/index.html`+`social/app.js`, 인증은 `social/sera-auth.js`(과학·당구 앱과 같은 모듈 구조)입니다. 접속 QR은 `work/social_bridge_book/qr_social_webapp.png`.
   - **무료 체험**: Ⅰ장(세계의 지역) 개념 12절 + 실전 14문항 전체와 8주·12주 로드맵은 로그인 없이 열립니다.
   - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authSocial`이 실제 열쇠. 코드·신청의 `book` 값은 `social`, 코드의 `vol`도 `social`. 학습 기록은 `users/{uid}.social` 한 칸에만 씁니다(다른 앱 기록 보존).
+  - **수능형 실전 모의고사(웹앱 전용)**: `social/mock.js` — EBS 연계 자료(표·그래프·법령·통계) + 보기 조합형 20문항 1회분(Ⅰ~Ⅷ장, 정답 ①~⑤ 각 4문항, 선지별 해설·핵심 출제 포인트). 30분 타이머·OMR·자동 채점·등급·오답만 보기. 1~4번 무료(10분), 5~20번은 인증 후. 응시 기록은 기기(localStorage)에만 저장.
   - **문항 구성(104)**: Ⅰ~Ⅷ장 84(14·9·12·9·9·12·12·7) + 특강 C 자료 해석 20. 모든 문항에 보기 ①~⑤의 ○/× 판정 520개와 한 줄 해설, 해설의 쪽 표기로 되돌아갈 절이 붙습니다.
   - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래·당구·통합과학·중학사회 통합본). `social/firestore.rules`도 같은 내용입니다. `social` 분기는 기존 앱 규칙을 건드리지 않고 덧붙이기만 했습니다.
     콘솔 게시본은 **2026-12-08 오후 12:11** 리비전입니다. 콘솔 편집기에서 문구를 증분 입력해 게시했으므로 주석 위치·줄바꿈은 이 파일과 다르고(동작 동일), 규칙 내용(`grantedBySocialCreate/Update`, users 필드 목록 `social`, `authSocial` 분기, `requests.book` 값 `social`)은 게시본에서 그대로 확인했습니다.
 - `/history/`도 PWA 웹앱입니다. 책 본문·문항·보기별 해설·연표는 `data.js`(생성 스크립트 `work/history_webapp/build_data.py` — `work/history_bridge_book/book/*.md` 확정 원고와 부록 B 해설 660줄, `work/history_bridge_book/data/timeline.tsv` 247행, `work/history_bridge_book/figures/*.svg` 55종에서 그대로 추출, 보조 `work/history_webapp/mdlite.py`), 앱 본체는 `history/index.html`+`history/app.js`, 인증은 `history/sera-auth.js`(과학·사회 앱과 같은 모듈 구조)입니다. 접속 QR은 `work/history_bridge_book/qr_history_webapp.png`.
   - **무료 체험**: Ⅰ장(역사를 읽는 법, 선사와 고대 문명) 개념 16절 + 실전 14문항 전체, 8주·12주 로드맵, 연표 247행은 로그인 없이 열립니다.
   - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authHistory`가 실제 열쇠. 코드·신청의 `book` 값은 `history`, 코드의 `vol`도 `history`. 학습 기록은 `users/{uid}.history` 한 칸에만 씁니다(다른 앱 기록 보존).
+  - **수능형 실전 모의고사(웹앱 전용)**: `history/mock.js` — EBS 연계 연표·사료 자료 + 보기 조합형 20문항 1회분(Ⅰ~Ⅷ장, 정답 ①~⑤ 각 4문항, 선지별 해설·핵심 출제 포인트). 30분 타이머·OMR·자동 채점·등급·오답만 보기. 1~4번 무료(10분), 5~20번은 인증 후. 응시 기록은 기기(localStorage)에만 저장.
   - **문항 구성(132)**: Ⅰ~Ⅷ장 112(14·14·14·14·14·14·15·13) + 특강 C 자료 해석 20. 모든 문항에 보기 ①~⑤의 판정 660개(사실 120·오류 408·정답 132)와 근거가 붙고, 문항 배지는 책의 앱 과제 번호(`HIS-Ⅰ-01` 등)입니다. 정답 분포 ①29·②25·③27·④22·⑤29.
   - **쪽 번호**: 원고의 쪽 참조는 조판된 본문 PDF(224쪽)의 실제 쪽으로 다시 계산해 넣었습니다(본문 안의 `Ⅰ장 ①-7(p.016)` 같은 참조 포함).
   - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래·당구·통합과학·중학사회·중학역사 통합본). `history/firestore.rules`도 같은 내용입니다. `history` 분기는 기존 앱 규칙을 건드리지 않고 덧붙이기만 했습니다.
@@ -52,6 +54,7 @@
   - **무료 체험**: 1장(화학 반응의 규칙성) 개념 전체 + 책의 실전 5문항 + 8주·12주 로드맵은 로그인 없이 열립니다. 1장의 웹앱 전용 15문항은 인증 후 열립니다.
   - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authScience`가 실제 열쇠. 코드·신청의 `book` 값은 `science`, 코드의 `vol`도 `science`. 학습 기록은 `users/{uid}.science` 한 칸에만 씁니다(다른 앱 기록 보존).
   - **문항 구성(200문항)**: 1~8장 각 20문항(책 5 + 웹앱 전용 15) = 160문항, 특강 A 10(책 5 + 웹앱 5)·특강 B 10(책 5 + 웹앱 5)·특강 C 20 = 40문항. 웹앱 전용 130문항은 `work/science_webapp/extra/q_ch01~08.py`·`q_special.py`가 원본이고, `verify_200.py`가 5지선다 구조·틀린 보기 4개 해설·되돌아갈 곳·계산 독립 검산·정답 분포(①~⑤ 각 40)를 검사합니다.
+  - **수능형 실전 모의고사(웹앱 전용)**: `science/mock.js` — EBS 연계 자료 제시형 + 보기(ㄱ·ㄴ·ㄷ) 조합형 20문항 1회분(1~8장·특강 A·B, 정답 ①~⑤ 각 4문항, 문항마다 정답·선지별 해설·핵심 출제 포인트). 홈·실전 탭에서 들어가 30분 카운트다운(일시정지)·OMR(답함/체크)·자동 채점·등급·오답만 보기·문항별 해설. 미인증은 1~4번 미리보기(10분), 인증하면 20문항 전체. 응시 기록은 기기(localStorage)에만 저장하고 `users/{uid}` 스키마·규칙은 건드리지 않습니다.
   - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래·당구·통합과학 통합본). `science/firestore.rules`도 같은 내용입니다. `science` 분기는 기존 앱 규칙을 건드리지 않고 덧붙이기만 했습니다(허용 필드 목록에 `science` 추가 + `science` 코드 분기 + `requests.book` 허용값). 콘솔 게시본은 **2026-12-08 오전 8:56** 리비전이며 규칙은 이 파일과 같습니다(설명 주석 두 줄만 파일 끝에 있습니다 — 동작 차이 없음).
 - 미리보기 문구·이미지를 바꾼 뒤에는 카카오톡이 예전 이미지를 캐시하므로, 카카오 디벨로퍼스 도구(https://developers.kakao.com/tool/clear/og)에서 URL을 넣어 캐시를 지워야 새로 보입니다.
 - 새 책은 `book1/`, `vol13/` 처럼 폴더를 만들어 `index.html` 을 넣으면 `/book1/`, `/vol13/` 주소로 열립니다.

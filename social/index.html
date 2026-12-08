@@ -386,6 +386,75 @@
 
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .foot { text-align: center; font-size: .76rem; color: var(--ink-3); margin: 1.4rem 0 .6rem; line-height: 1.7; }
+  /* ===== 수능형 실전 모의고사 ===== */
+  .mk-st { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+  .mk-st span { font-size: .72rem; font-weight: 700; color: var(--accent); background: var(--mint); border-radius: 2rem; padding: .18rem .62rem; }
+  .mk-banner { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), var(--paper) 70%); }
+  .mk-timerbar {
+    position: sticky; top: calc(var(--ab-h) + .2rem); z-index: 30;
+    display: flex; align-items: center; gap: .6rem;
+    background: var(--paper); border: 1.5px solid var(--accent);
+    border-radius: .9rem; padding: .45rem .7rem; box-shadow: var(--shadow);
+  }
+  .mk-timerbar .tl { display: flex; align-items: baseline; gap: .4rem; }
+  .mk-timerbar .k { font-size: .7rem; font-weight: 700; color: var(--ink-3); }
+  .mk-timerbar b { font-size: 1.3rem; font-weight: 800; letter-spacing: .02em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .mk-timerbar b.warn { color: var(--no); }
+  .mk-timerbar .tr { margin-left: auto; display: flex; gap: .3rem; }
+  .mk-timerbar .chip.go { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 800; }
+  .omr { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .26rem; }
+  .omr-b {
+    position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center;
+    border: 1.4px solid var(--line-2); border-radius: .45rem; background: var(--paper);
+    font-size: .78rem; font-weight: 800; color: var(--ink-2); padding: 0;
+  }
+  .omr-b.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .omr-b.flag { border-color: var(--gold); }
+  .omr-b.flag::after { content: "✓"; position: absolute; top: -2px; right: 2px; font-size: .55rem; color: var(--gold); font-weight: 900; }
+  .omr-b.cur { outline: 2.5px solid var(--gold); outline-offset: 1px; }
+  .omr-key { display: inline-block; min-width: 1.15rem; text-align: center; border-radius: .3rem; font-size: .66rem; font-weight: 800; padding: 0 .2rem; border: 1.2px solid var(--line-2); }
+  .omr-key.done { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .omr-key.flag { color: var(--gold); border-color: var(--gold); }
+  .matbox { background: var(--mint); border: 1px solid var(--line-2); border-radius: .8rem; padding: .6rem .7rem; margin-top: .5rem; overflow-x: auto; }
+  .matbox .mt { font-size: .84rem; line-height: 1.6; margin: .15rem 0; }
+  .mtb { width: 100%; border-collapse: collapse; font-size: .78rem; line-height: 1.45; margin: .3rem 0; }
+  .mtb th, .mtb td { border: 1px solid var(--line-2); padding: .28rem .32rem; text-align: left; vertical-align: middle; }
+  .mtb th { background: var(--mint-2); font-weight: 800; }
+  .bogibox { border: 1.5px solid var(--accent); border-radius: .7rem; padding: .5rem .65rem; margin-top: .55rem; background: var(--paper); }
+  .bogibox .bh { font-weight: 800; font-size: .78rem; color: var(--accent); text-align: center; margin-bottom: .25rem; letter-spacing: .05em; }
+  .bogibox .bl { display: flex; gap: .4rem; font-size: .86rem; line-height: 1.55; padding: .12rem 0; }
+  .bogibox .bl b { flex: 0 0 .9rem; color: var(--accent); }
+  .mopt { display: flex; gap: .5rem; align-items: flex-start; width: 100%; text-align: left; padding: .58rem .65rem; border: 1.5px solid var(--line-2); border-radius: .7rem; margin-top: .4rem; background: var(--paper); font-size: .88rem; line-height: 1.55; }
+  .mopt .cn { flex: 0 0 1.1rem; font-weight: 800; color: var(--accent); }
+  .mopt.sel { border-color: var(--accent); background: var(--mint); }
+  .mopt.right { border-color: var(--ok); background: var(--ok-soft); }
+  .mopt.wrong { border-color: var(--no); background: var(--no-soft); }
+  .mopt .tag { font-size: .68rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .mopt.right .tag { color: var(--ok); }
+  .mopt.wrong .tag { color: var(--no); }
+  .mk-score { font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1.05; }
+  .mk-score small { font-size: .95rem; color: var(--ink-3); font-weight: 700; }
+  .mk-grade { font-size: 2rem; font-weight: 800; color: var(--gold); line-height: 1.05; }
+  .mk-grade small { display: block; font-size: .66rem; color: var(--ink-3); font-weight: 700; }
+  .mk-numstrip { display: flex; flex-wrap: wrap; gap: .22rem; margin-top: .55rem; }
+  .mk-num { width: 1.72rem; height: 1.72rem; border-radius: .4rem; font-size: .72rem; font-weight: 800; border: 1.3px solid var(--line-2); background: var(--paper); color: var(--ink-2); }
+  .mk-num.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .mk-num.no { background: var(--no-soft); border-color: var(--no); color: var(--no); }
+  .mk-num.blank { color: var(--ink-3); border-style: dashed; }
+  details.mk-q { border: 1px solid var(--line); border-radius: .8rem; margin-top: .55rem; background: var(--paper); overflow: hidden; }
+  details.mk-q > summary { list-style: none; display: flex; gap: .4rem; align-items: center; padding: .55rem .65rem; cursor: pointer; font-size: .84rem; line-height: 1.4; }
+  details.mk-q > summary::-webkit-details-marker { display: none; }
+  details.mk-q > summary .t { flex: 1; min-width: 0; color: var(--ink-2); }
+  .mk-no-badge { flex: 0 0 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: .45rem; background: var(--mint-2); color: var(--accent); font-weight: 800; font-size: .76rem; }
+  details.mk-q .body { padding: 0 .7rem .7rem; border-top: 1px dashed var(--line); }
+  .ptbox { background: var(--gold-soft); border-radius: .6rem; padding: .55rem .7rem; margin-top: .55rem; font-size: .84rem; line-height: 1.6; }
+  .ptbox b { color: var(--gold); }
+  .whylist .wh { display: flex; gap: .4rem; font-size: .83rem; line-height: 1.6; padding: .35rem 0; border-top: 1px dashed var(--line); }
+  .whylist .wh b { flex: 0 0 4.2rem; color: var(--ink-3); font-size: .78rem; }
+  .whylist .wh.right b { color: var(--ok); }
+  .whylist .wh.right span { color: var(--ink); }
+  .btn.off { opacity: .45; }
+
 </style>
 </head>
 <body>
@@ -422,7 +491,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./data.js?v=20261208s1"></script>
-<script type="module" src="./app.js?v=20261208s1"></script>
+<script src="./data.js?v=20261208m"></script>
+<script src="./mock.js?v=20261208m"></script>
+<script type="module" src="./app.js?v=20261208m"></script>
 </body>
 </html>

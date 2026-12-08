@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261208h3';
+} from './sera-auth.js?v=20261208h4';
 
 const D = window.HISTORY_DATA;
 const UNITS = D.units;

@@ -16,6 +16,8 @@ const Q = {}, ALLQ = [];
 UNITS.forEach(u => u.quiz.forEach(q => { q.unit = u.id; Q[q.id] = q; ALLQ.push(q); }));
 /* 전체 200문항 = 책 70(1~8장 각 5 + 특강 C 20) + 웹앱 전용 130(장별 15 + 특강 A·B 각 5) */
 const TOTALN = ALLQ.length;
+/* 1~8장 본문 절 수(특강 제외) — 책·인증 탭 표기 */
+const CH_SECS = UNITS.filter(u => u.kind === 'chapter').reduce((a, u) => a + u.sections.length, 0);
 /* 1장의 웹앱 전용 15문항은 정품 인증 뒤에 열린다(책의 5문항은 무료) */
 const lockedQ = q => !!(q.premium && !isOpen());
 const openIds = u => u.quiz.filter(q => !lockedQ(q)).map(q => q.id);
@@ -623,7 +625,7 @@ function viewRoad() {
   return `
   <div class="card">
     <div class="h2"><span class="n">무료</span>${base} 완주 로드맵</div>
-    <p class="muted" style="font-size:.88rem">책 표지에 적힌 주차를 그대로 모았습니다. 하루 3분 앱 학습 + 주말 90분 두 번이면 ${base} 안에 한 바퀴 돕니다.</p>
+    <p class="muted" style="font-size:.88rem">1~8장을 한 주에 한 장씩 도는 8주 코스와, 계산이 많은 장(2·4·6장)에 2주를 주는 12주 코스입니다. 하루 3분 앱 학습 + 주말 90분 두 번이면 ${base} 안에 한 바퀴 돕니다.</p>
     <div class="row" style="margin-top:.6rem">
       <button class="chip" type="button" data-step="w8" aria-pressed="${roadStep === 'w8'}">8주 코스</button>
       <button class="chip" type="button" data-step="w12" aria-pressed="${roadStep === 'w12'}">12주 코스</button>
@@ -675,7 +677,7 @@ function viewAuth() {
     <div class="h2"><span class="n">책</span>${esc(D.book.title)}</div>
     <p class="muted" style="font-size:.9rem">${esc(D.book.sub || '')} · ${D.book.pages}쪽 · ${esc(D.book.author)} 지음</p>
     <p style="font-size:.88rem;line-height:1.65;margin-top:.55rem">2022 개정 정본 1~8장(수권과 해수의 순환 포함)을 ① 기초 다지기 → ② 핵심 개념 → ③ 브릿지 특강 → ④ 실전 문제편 순서로. 중2에서 배운 것이 중3에서 어떻게 이어지고, 고1에서 어떻게 다시 만나는지가 한눈에 보입니다.</p>
-    <p class="tiny" style="margin-top:.4rem">1~8장 ${D.book.facts ? D.book.facts.sections : 95}개 절 · 도해 ${D.book.facts ? D.book.facts.figures : 89}종 · 특강 A·B·C · 책 주관식 ${D.book.facts ? D.book.facts.quizSubjective : 74}문항 · 웹앱 자동채점 ${TOTALN}문항</p>
+    <p class="tiny" style="margin-top:.4rem">1~8장 ${CH_SECS}개 절 · 도해 ${D.book.facts ? D.book.facts.figures : 89}종 · 특강 A·B·C · 책 주관식 ${D.book.facts ? D.book.facts.quizSubjective : 74}문항 · 웹앱 자동채점 ${TOTALN}문항</p>
     <div class="hr"></div>
     <div class="row"><span class="badge">1~8장</span><span class="badge">특강 A·B·C</span><span class="badge">도해 89종</span><span class="badge">주관식 74</span><span class="badge">자동채점 ${TOTALN}</span></div>
     <div class="hr"></div>

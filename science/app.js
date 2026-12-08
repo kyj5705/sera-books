@@ -506,7 +506,7 @@ function questionCard(q, i, n) {
       ${srcBadge}
       ${q.target ? `<span class="tiny">${esc(q.target)}</span>` : ''}
     </div>
-    <p class="qstem">${esc(q.stem)}</p>
+    <p class="qstem">${esc(q.stem).replace(/\n/g, '<br>')}</p>
     ${q.choices.map((c, k) => {
       const no = k + 1;
       let cls = 'choice';

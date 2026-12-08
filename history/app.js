@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261208h1';
+} from './sera-auth.js?v=20261208h2';
 
 const D = window.HISTORY_DATA;
 const UNITS = D.units;
@@ -615,7 +615,7 @@ function verdictBlock(q, s) {
   <div class="sol">
     <h3>정답 근거</h3>
     <div class="txt">${esc(q.solution)}</div>
-    <p class="tiny" style="margin-top:.6rem">${ok ? (s.r7 ? `7일 뒤(${fmtDate(s.r7)})에 한 번 더 만납니다.` : (s.r3 ? `3일 뒤(${fmtDate(s.r3)})에 다시 확인합니다.` : '오답 노트에 담아 두었습니다.')) : `오답 노트에 담고 3일 뒤(${fmtDate(s.r3)}) 다시 냅니다.`}</p>
+    <p class="tiny" style="margin-top:.6rem">${ok ? (s.r7 ? `7일 뒤(${fmtDate(s.r7)})에 한 번 더 만납니다.` : (s.r3 ? `3일 뒤(${fmtDate(s.r3)})에 다시 확인합니다.` : '맞힌 문항으로 기록했습니다.')) : `오답 노트에 담고 3일 뒤(${fmtDate(s.r3)}) 다시 냅니다.`}</p>
     ${(q.back || q.backId) ? `<p class="tiny" style="margin-top:.3rem">되돌아갈 곳 — ${q.backId ? `<a href="#/sec/${q.backId}">${esc(q.back || '이 장의 개념')}</a>` : esc(q.back || '')}</p>` : ''}
   </div>
   <div class="sol" style="margin-top:.6rem">

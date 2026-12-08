@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261208h2';
+} from './sera-auth.js?v=20261208h3';
 
 const D = window.HISTORY_DATA;
 const UNITS = D.units;
@@ -24,6 +24,15 @@ const DAY = 86400000;
 const ADMIN = 'kyj5705@gmail.com';
 
 const $ = (s, r) => (r || document).querySelector(s);
+/* 받침에 맞춰 조사를 고른다 — 'Ⅱ장은' / '특강 A는' */
+function eun(w) {
+  const c = String(w || '').trim().slice(-1);
+  if (!c) return '은';
+  const code = c.charCodeAt(0);
+  if (code >= 0xAC00 && code <= 0xD7A3) return (code - 0xAC00) % 28 ? '은' : '는';
+  if (/[A-Za-z]/.test(c)) return '는';
+  return '은';
+}
 const app = $('#app');
 
 /* ── 저장소 ─────────────────────────────────────────────── */
@@ -424,7 +433,7 @@ function viewSec(sid) {
   if (!f) return `<div class="empty">찾을 수 없는 절입니다.</div>`;
   const { u, s, i } = f;
   if (!u.free && !isOpen()) {
-    return `<div class="card"><div class="h2"><span class="n">🔒</span>${esc(u.label)}은 인증 후 열립니다</div>
+    return `<div class="card"><div class="h2"><span class="n">🔒</span>${esc(u.label)}${eun(u.label)} 인증 후 열립니다</div>
       <p class="muted" style="font-size:.9rem">책을 구입하신 독자에게 열리는 절입니다. Ⅰ장은 무료로 보실 수 있습니다.</p>
       <div class="row" style="margin-top:.7rem"><button class="btn" data-go="#/auth">정품 인증 안내</button>
       <button class="btn ghost" data-go="#/unit/ch1">Ⅰ장 무료 체험</button></div></div>`;

@@ -1,0 +1,19 @@
+{
+  "name": "중학 사회 브릿지 — 독자 전용 학습 웹앱",
+  "short_name": "사회 브릿지",
+  "description": "중1·중2 24단원에서 중3 정리, 2028년 고1 통합사회까지 — Ⅰ~Ⅷ장 개념과 자체 제작 지도·도해 60종, 실전 104문항 보기별 ○/× 해설, 부록 C 팩트북·기준일 카드",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f3e9",
+  "theme_color": "#1f5c4a",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

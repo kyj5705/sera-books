@@ -10,6 +10,7 @@
 | `/islands/` | 『대한민국 아름다운 섬 120』(Vol.13·14) 독자 전용 웹앱 — 섬 120곳 이야기·여행 메모·노랫말, 유튜브 `@섬노래` 120곡·권역 재생목록, 가본 섬 기록, 무료 체험 12섬 + 상·하권 분리 정품 인증 | https://kyj5705.github.io/sera-books/islands/ |
 | `/popsong/` | 『추억의 팝송 300선』(Vol.04·05) 독자 전용 웹앱 — 상·하권 300곡 배경 이야기·오늘의 한 소절·영어 표현, 곡 탐색·팝송 퀴즈·시대별 감상, 유튜브 공식 음원 찾기, 무료 체험 20곡 + 상·하권 분리 정품 인증 | https://kyj5705.github.io/sera-books/popsong/ |
 | `/science/` | 『중학 과학 브릿지』(2022 개정 · 242쪽) 독자 전용 학습 웹앱 — 1~8장 개념·함정 3가지·고1 직결, 실전 200문항(책 70 + 웹앱 전용 130) 5지선다와 보기별 ‘왜 틀렸을까’, 오답 노트·3일·7일 복습, 8주·12주 로드맵, **1장 무료 5문항 + 나머지 195문항 1인 1계정 정품 인증** | https://kyj5705.github.io/sera-books/science/ |
+| `/social/` | 『중학 사회 브릿지』(2022 개정 24단원 · 198쪽) 독자 전용 학습 웹앱 — Ⅰ~Ⅷ장 개념·함정 3가지·고1 직결, 자체 제작 지도·도해 60종, 실전 104문항 5지선다와 보기 ①~⑤별 ○/× 판정·‘왜 틀렸을까’, 부록 C 팩트북·기준일 카드, 오답 노트·3일·7일 복습, 8주·12주 로드맵, **Ⅰ장 무료(개념 12절·14문항) + 나머지 90문항·팩트북 1인 1계정 정품 인증** | https://kyj5705.github.io/sera-books/social/ |
 
 - 각 페이지는 표지 이미지를 Base64로 내장한 단일 HTML 파일이라 별도 이미지 없이 그대로 열립니다.
 - 공유 미리보기(카카오톡·문자·SNS)용 자산: `og-cover.png`(1200×630), `favicon.png`(64×64), `apple-touch-icon.png`(180×180). `<head>`에 `og:title`·`og:description`·`og:image`·`og:url`·`twitter:card`·`meta description`·`canonical`을 넣어 두었습니다.
@@ -33,6 +34,11 @@
   - **경로 B — 1회용 코드**: `codes/{code}`(`vol: island1/island2/island_both`)를 `runTransaction` 으로 소진하면서 같은 트랜잭션에서 그 권한만 부여합니다. 다른 책(고사성어·팝송) 코드로는 섬노래가 열리지 않습니다.
   - **관리자 메뉴**: `kyj5705@gmail.com` 로그인 시에만 '책·이용 안내' 탭에 표시 — 섬노래 구매 신청 승인/거절, 1회용 코드 발급.
   - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래 세 앱 통합본, 콘솔 게시본과 동일). `islands/firestore.rules`도 같은 내용입니다.
+- `/social/`도 PWA 웹앱입니다. 책 본문·문항·해설·도해는 `data.js`(생성 스크립트 `work/social_webapp/build_data.py` — `work/social_bridge_book/book/*.md` 원고와 부록 B 해설, `work/social_bridge_book/figures/*.svg` 60종에서 그대로 추출, 보조 `work/social_webapp/mdlite.py`), 앱 본체는 `social/index.html`+`social/app.js`, 인증은 `social/sera-auth.js`(과학·당구 앱과 같은 모듈 구조)입니다. 접속 QR은 `work/social_bridge_book/qr_social_webapp.png`.
+  - **무료 체험**: Ⅰ장(세계의 지역) 개념 12절 + 실전 14문항 전체와 8주·12주 로드맵은 로그인 없이 열립니다.
+  - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authSocial`이 실제 열쇠. 코드·신청의 `book` 값은 `social`, 코드의 `vol`도 `social`. 학습 기록은 `users/{uid}.social` 한 칸에만 씁니다(다른 앱 기록 보존).
+  - **문항 구성(104)**: Ⅰ~Ⅷ장 84(14·9·12·9·9·12·12·7) + 특강 C 자료 해석 20. 모든 문항에 보기 ①~⑤의 ○/× 판정 520개와 한 줄 해설, 해설의 쪽 표기로 되돌아갈 절이 붙습니다.
+  - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래·당구·통합과학·중학사회 통합본). `social/firestore.rules`도 같은 내용입니다. `social` 분기는 기존 앱 규칙을 건드리지 않고 덧붙이기만 했습니다.
 - `/science/`도 PWA 웹앱입니다. 책 본문·퀴즈·해설은 `data.js`(생성 스크립트 `work/science_webapp/build_data.py` — `work/science_bridge_book/`의 장별 조판 HTML과 `quiz_chNN.json`·`data_chNN.py`의 보기별 해설·`special/spc.py`의 `GUIDE_C`에서 추출), 앱 본체는 `science/index.html`+`science/app.js`(해시 라우터·퀴즈·오답노트·동기화), 공통 인증은 `science/sera-auth.js`(당구 앱과 같은 모듈 구조)입니다. 접속 QR은 `work/science_bridge_book/qr_science_webapp.png`.
   - **무료 체험**: 1장(화학 반응의 규칙성) 개념 전체 + 책의 실전 5문항 + 8주·12주 로드맵은 로그인 없이 열립니다. 1장의 웹앱 전용 15문항은 인증 후 열립니다.
   - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authScience`가 실제 열쇠. 코드·신청의 `book` 값은 `science`, 코드의 `vol`도 `science`. 학습 기록은 `users/{uid}.science` 한 칸에만 씁니다(다른 앱 기록 보존).

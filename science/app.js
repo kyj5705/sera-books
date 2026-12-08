@@ -1,7 +1,7 @@
 /* ── 『중학 과학 브릿지』(중1·중2 기초부터 중3 핵심·고1 통합과학까지) 독자 전용 학습 웹앱 ──
-   책 1~8장 + 특강 A·B·C 본문을 그대로 읽고, 실전 60문항(장별 5 × 8 + 특강 C 20)을
+   책 1~8장 + 특강 A·B·C 본문을 그대로 읽고, 실전 200문항(장별 20 × 8 + 특강 40)을
    5지선다로 풀며 보기별 '왜 틀렸을까'를 확인한다. 오답은 3일·7일 복습으로 다시 만난다.
-   1장과 8주·12주 로드맵은 로그인 없이 무료. 나머지는 Google 로그인 + 주문번호 1인 1계정.
+   문항에는 ‘책 수록’과 ‘웹앱 전용’ 배지가 붙고, 1장은 책의 5문항만 무료(나머지 195문항은 인증 후).
    ───────────────────────────────────────────────────────────────────────── */
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
@@ -14,9 +14,12 @@ const U = {};
 UNITS.forEach(u => { U[u.id] = u; });
 const Q = {}, ALLQ = [];
 UNITS.forEach(u => u.quiz.forEach(q => { q.unit = u.id; Q[q.id] = q; ALLQ.push(q); }));
-/* 본편 60문항 = 1~8장 각 5 + 특강 C 20 (특강 A·B 5문항씩은 보너스) */
-const MAINQ = ALLQ.filter(q => U[q.unit].kind === 'chapter' || q.unit === 'spc');
-const MAINIDS = new Set(MAINQ.map(q => q.id));
+/* 전체 200문항 = 책 70(1~8장 각 5 + 특강 C 20) + 웹앱 전용 130(장별 15 + 특강 A·B 각 5) */
+const TOTALN = ALLQ.length;
+/* 1장의 웹앱 전용 15문항은 정품 인증 뒤에 열린다(책의 5문항은 무료) */
+const lockedQ = q => !!(q.premium && !isOpen());
+const openIds = u => u.quiz.filter(q => !lockedQ(q)).map(q => q.id);
+const lockCount = u => u.quiz.filter(q => lockedQ(q)).length;
 const DAY = 86400000;
 const ADMIN = 'kyj5705@gmail.com';
 
@@ -129,7 +132,7 @@ $('#btnMode').addEventListener('click', () => {
 
 /* ── 진도·복습 계산 ──────────────────────────────────────── */
 function qstate(id) { return data.q[id] || null; }
-function solvedCount(ids) { return (ids || MAINQ.map(q => q.id)).filter(id => data.q[id]).length; }
+function solvedCount(ids) { return (ids || ALLQ.map(q => q.id)).filter(id => data.q[id]).length; }
 function noteIds(now) {
   const t = now || Date.now();
   return ALLQ.filter(q => {
@@ -196,7 +199,7 @@ function record(qid, choice, ok) {
 }
 
 /* ── 라우팅 ─────────────────────────────────────────────── */
-const TITLES = { learn: '학습', quiz: '실전 60문항', review: '오답·복습', road: '8주·12주 로드맵', auth: '책 안내·정품 인증' };
+const TITLES = { learn: '학습', quiz: '실전 200문항', review: '오답·복습', road: '8주·12주 로드맵', auth: '책 안내·정품 인증' };
 let route = { name: 'home' };
 
 function parseHash() {
@@ -241,11 +244,15 @@ function unitRow(u) {
   const r = unitRead(u);
   const st = quizStat(u.id);
   const locked = !u.free && !isOpen();
+  const lk = lockCount(u);
+  const sub = locked ? '인증하면 개념·문항이 열립니다'
+    : (r.done ? `읽은 절 ${r.done}/${r.total} · 푼 문항 ${st.solved}/${st.total}`
+      : `절 ${r.total}개 · 문항 ${st.total}개`);
   return `<button class="unit${u.free ? ' free' : ''}" type="button" data-go="#/unit/${u.id}">
     <span class="no">${esc(u.label.replace('특강 ', '특강<br>'))}</span>
     <span class="bd">
       <span class="t">${esc(u.title)}</span>
-      <span class="s">${locked ? '인증하면 개념·문항이 열립니다' : (r.done ? `읽은 절 ${r.done}/${r.total} · 푼 문항 ${st.solved}/${st.total}` : `절 ${r.total}개 · 문항 ${st.total}개`)}</span>
+      <span class="s">${sub}${!locked && lk ? ` · 🔒 ${lk}문항 인증 후` : ''}</span>
       <span class="meta">${lockBadge(u)}<span class="tiny">${weekLabel(u)}</span></span>
     </span>
     <span class="arw" aria-hidden="true">${locked ? '🔒' : '›'}</span>
@@ -266,19 +273,19 @@ function viewHome() {
     <p style="font-weight:700;margin-bottom:.2rem">${esc(D.book.sub || '')}</p>
     <p>중2에서 배운 것이 중3에서 어떻게 이어지고, 고1에서 어떻게 다시 만나는지 — 책의 개념·함정 3가지·고1 직결을 손안에서.</p>
     <div class="st">
-      <span>1~8장 + 특강 A·B·C</span><span>실전 60문항</span><span>보기별 해설</span>
+      <span>1~8장 + 특강 A·B·C</span><span>실전 200문항</span><span>보기별 해설</span>
     </div>
   </div>
 
   <div class="card" style="margin-top:.7rem">
     <div class="row">
       <div class="sp">
-        <div class="h2" style="margin:0"><span class="n">내 진도</span>실전 60문항</div>
-        <div class="muted" style="margin-top:.2rem">푼 문항 ${solved} / 60 · 8주 완주 ${wp.done} / ${wp.total}장</div>
+        <div class="h2" style="margin:0"><span class="n">내 진도</span>실전 200문항</div>
+        <div class="muted" style="margin-top:.2rem">푼 문항 ${solved} / ${TOTALN} · 8주 완주 ${wp.done} / ${wp.total}장</div>
       </div>
       <button class="btn sm" type="button" data-go="#/quiz">문제 풀기</button>
     </div>
-    <div class="meter" style="margin-top:.55rem"><i style="width:${Math.round(solved / 60 * 100)}%"></i></div>
+    <div class="meter" style="margin-top:.55rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
     ${due ? `<p class="tiny" style="margin-top:.5rem;color:var(--no)">오늘 복습할 문항 ${due}개가 기다리고 있습니다.</p>` : ''}
     ${lastU ? `<button class="btn ghost sm" style="margin-top:.6rem" type="button" data-go="#/sec/${last.sec}">이어서 읽기 — ${esc(lastU.label)} ${esc((last.title || '').slice(0, 18))}</button>` : ''}
   </div>
@@ -287,7 +294,7 @@ function viewHome() {
     <div class="row">
       <div class="sp">
         <div class="h2" style="margin:0;color:var(--gold)"><span class="n" style="background:#fff8e4;color:var(--gold)">무료</span>1장 화학 반응의 규칙성</div>
-        <p class="tiny" style="margin-top:.25rem">로그인 없이 1장 개념 6개 절과 실전 5문항을 그대로 볼 수 있습니다. 8주·12주 로드맵도 무료입니다.</p>
+        <p class="tiny" style="margin-top:.25rem">로그인 없이 1장 개념 6개 절과 책의 실전 5문항을 그대로 볼 수 있습니다. <b>정품 인증을 하면 웹앱 전용 15문항까지 더해 195문항이 열립니다.</b> 8주·12주 로드맵도 무료입니다.</p>
       </div>
     </div>
     <div class="row" style="margin-top:.5rem">
@@ -366,6 +373,7 @@ function viewUnit(id) {
     <div class="row">
       <div class="sp">
         <div class="h2" style="margin:0"><span class="n">④</span>실전 ${u.quiz.length}문항</div>
+        <p class="tiny" style="margin-top:.2rem">책 수록 ${u.quiz.filter(q => q.src === 'book').length} · 웹앱 전용 ${u.quiz.filter(q => q.src === 'web').length}${lockCount(u) ? ` (${lockCount(u)}문항은 인증 후)` : ''}</p>
         <p class="tiny" style="margin-top:.2rem">푼 문항 ${st.solved}/${st.total} · 맞힌 문항 ${st.ok}${st.solved ? ` · 정답률 ${Math.round(st.ok / st.solved * 100)}%` : ''}</p>
       </div>
       <button class="btn sm" type="button" data-go="#/run/${u.id}">${st.solved ? '이어서 풀기' : '문제 풀기'}</button>
@@ -416,26 +424,27 @@ function viewSec(sid) {
 /* ── 화면: 문제 목록 ────────────────────────────────────── */
 function viewQuizList() {
   const solved = solvedCount();
-  const ok = ALLQ.filter(q => data.q[q.id] && data.q[q.id].ok === 1 && MAINIDS.has(q.id)).length;
+  const ok = ALLQ.filter(q => data.q[q.id] && data.q[q.id].ok === 1).length;
   const rows = UNITS.map(u => {
     const st = quizStat(u.id);
     const locked = !u.free && !isOpen();
-    const bonus = u.kind === 'special' && u.id !== 'spc';
+    const lk = lockCount(u);
     return `<button class="secitem" type="button" data-go="${locked ? '#/unit/' + u.id : '#/run/' + u.id}">
       <span class="bdg">${esc(u.label.replace('특강 ', ''))}</span>
-      <span class="t">${esc(u.title)}${bonus ? ' <span class="tiny">(보너스)</span>' : ''}</span>
-      <span class="tiny">${locked ? '🔒' : `${st.solved}/${st.total}${st.solved ? ` · ${st.ok}✓` : ''}`}</span>
+      <span class="t">${esc(u.title)}</span>
+      <span class="tiny">${locked ? '🔒' : `${st.solved}/${st.total}${st.solved ? ` · ${st.ok}✓` : ''}${lk ? ` · 🔒${lk}` : ''}`}</span>
     </button>`;
   }).join('');
   return `
   <div class="card">
-    <div class="h2"><span class="n">실전</span>60문항 — 장별 5 × 8 + 특강 C 20</div>
+    <div class="h2"><span class="n">실전</span>200문항 — 장별 20 × 8 + 특강 40</div>
+    <p class="tiny" style="margin-top:.3rem">책 수록 ${D.stats.bookQuestions}문항 + 웹앱 전용 ${D.stats.webQuestions}문항 · 모두 보기별 해설과 되돌아갈 곳이 있습니다.</p>
     <div class="stat" style="margin-top:.5rem">
-      <div><b>${solved}</b><span>푼 문항 / 60</span></div>
+      <div><b>${solved}</b><span>푼 문항 / ${TOTALN}</span></div>
       <div><b>${ok}</b><span>맞힌 문항</span></div>
       <div><b>${wrongCount()}</b><span>오답 노트</span></div>
     </div>
-    <div class="meter" style="margin-top:.7rem"><i style="width:${Math.round(solved / 60 * 100)}%"></i></div>
+    <div class="meter" style="margin-top:.7rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
     <div class="row" style="margin-top:.7rem">
       <button class="btn sm" type="button" id="btnQuick">3분 — 오늘의 3문항</button>
       <button class="btn sm ghost" type="button" data-go="#/review">오답 노트</button>
@@ -444,7 +453,7 @@ function viewQuizList() {
   <div class="card" style="margin-top:.7rem">
     <div class="h2"><span class="n">단원별</span>문항</div>
     ${rows}
-    <p class="tiny" style="margin-top:.6rem">특강 A·B의 확인 5문항은 본편 60문항에 넣지 않고 보너스로 두었습니다(진도율은 60문항 기준).</p>
+    <p class="tiny" style="margin-top:.6rem">1장은 책의 5문항이 무료이고, 웹앱 전용 15문항은 정품 인증 뒤에 열립니다. 나머지 장과 특강은 인증 후 모두 열립니다.</p>
   </div>`;
 }
 
@@ -453,23 +462,27 @@ let run = null;   // {ids:[], idx, unit, from}
 function viewRun(r) {
   if (!run || r.unit !== run.unit || (r.q && !run.ids.includes(r.q))) {
     if (r.q && Q[r.q]) {
+      if (lockedQ(Q[r.q])) return lockedCard(Q[r.q].unit, 1);
       run = { ids: [r.q], idx: 0, unit: Q[r.q].unit, single: true };
     } else if (U[r.unit]) {
       const u = U[r.unit];
-      if (!u.free && !isOpen()) {
-        return `<div class="card"><div class="h2"><span class="n">🔒</span>인증 후 풀 수 있습니다</div>
-          <p class="muted" style="font-size:.9rem">${esc(u.label)} ${esc(u.title)}의 문항은 책을 구입하고 인증한 독자에게 열립니다.</p>
-          <div class="row" style="margin-top:.7rem"><button class="btn" data-go="#/auth">정품 인증 안내</button>
-          <button class="btn ghost" data-go="#/run/ch1">1장 무료 체험</button></div></div>`;
-      }
-      const ids = u.quiz.map(q => q.id);
+      if (!u.free && !isOpen()) return lockedCard(u.id, u.quiz.length);
+      const ids = openIds(u);
       const resume = ids.filter(id => data.q[id]).length;
-      run = { ids, idx: resume < ids.length ? resume : 0, unit: u.id };
+      run = { ids, idx: resume < ids.length ? resume : 0, unit: u.id, locked: lockCount(u) };
     } else return `<div class="empty">문항을 찾을 수 없습니다.</div>`;
   }
   const cur = Q[run.ids[run.idx]];
   if (!cur) return resultCard();
   return questionCard(cur, run.idx, run.ids.length);
+}
+
+function lockedCard(unitId, n) {
+  const u = U[unitId] || {};
+  return `<div class="card"><div class="h2"><span class="n">🔒</span>인증 후 풀 수 있습니다</div>
+    <p class="muted" style="font-size:.9rem">${esc(u.label || '')} ${esc(u.title || '')}의 문항 ${n}개는 책을 구입하고 인증한 독자에게 열립니다.</p>
+    <div class="row" style="margin-top:.7rem"><button class="btn" data-go="#/auth">정품 인증 안내</button>
+    <button class="btn ghost" data-go="#/run/ch1">1장 무료 체험</button></div></div>`;
 }
 
 function questionCard(q, i, n) {
@@ -478,6 +491,9 @@ function questionCard(q, i, n) {
   const u = U[q.unit];
   const sel = answered ? s.a : 0;
   const show = answered;
+  const srcBadge = q.src === 'web'
+    ? '<span class="badge gold">웹앱 전용</span>'
+    : '<span class="badge">책 수록</span>';
   return `
   <div class="qbar">
     <span class="n">${esc(u.label)} ${i + 1}/${n}</span>
@@ -487,6 +503,7 @@ function questionCard(q, i, n) {
   <div class="card">
     <div class="qmeta">
       <span class="badge">${q.no}번</span>
+      ${srcBadge}
       ${q.target ? `<span class="tiny">${esc(q.target)}</span>` : ''}
     </div>
     <p class="qstem">${esc(q.stem)}</p>
@@ -532,6 +549,10 @@ function resultCard() {
     <p style="font-size:2rem;font-weight:800;color:var(--accent);line-height:1.2;margin:.4rem 0">${ok} / ${ids.length}</p>
     <p class="muted">${pct >= 80 ? '아주 좋습니다. 다음 장으로 넘어가세요.' : pct >= 60 ? '절반은 넘었습니다. 틀린 문항의 해설을 한 번 더 읽어 보세요.' : '틀린 문항의 ‘되돌아갈 곳’을 따라 개념으로 돌아가 보세요.'}</p>
     <div class="meter" style="margin:.8rem 0"><i style="width:${pct}%"></i></div>
+    ${run.locked ? `<div class="card" style="background:var(--gold-soft);border-color:transparent;text-align:left;margin:.2rem 0 .7rem">
+      <p class="tiny"><b>이 단원에는 인증 후 열리는 문항이 ${run.locked}개 더 있습니다.</b> 정품 인증을 하면 200문항 전체를 풀 수 있습니다.</p>
+      <button class="btn sm gold" style="margin-top:.45rem" type="button" data-go="#/auth">정품 인증 안내</button>
+    </div>` : ''}
     <div class="row" style="justify-content:center">
       <button class="btn sm" type="button" data-go="#/run/${run.unit}">다시 풀기</button>
       <button class="btn sm ghost" type="button" data-go="#/review">오답 복습</button>
@@ -544,7 +565,7 @@ function resultCard() {
 function viewReview() {
   const now = Date.now();
   const solved = solvedCount();
-  const ok = MAINQ.filter(q => data.q[q.id] && data.q[q.id].ok === 1).length;
+  const ok = ALLQ.filter(q => data.q[q.id] && data.q[q.id].ok === 1).length;
   const due = dueIds(now);
   const notes = noteIds(now);
   const wp = weekProgress('w8');
@@ -559,11 +580,11 @@ function viewReview() {
   <div class="card">
     <div class="h2"><span class="n">진도</span>8주 완주</div>
     <div class="stat" style="margin-top:.4rem">
-      <div><b>${solved}</b><span>푼 문항 / 60</span></div>
-      <div><b>${Math.round(ok / 60 * 100)}%</b><span>맞힌 문항 비율</span></div>
+      <div><b>${solved}</b><span>푼 문항 / ${TOTALN}</span></div>
+      <div><b>${Math.round(ok / TOTALN * 100)}%</b><span>맞힌 문항 비율</span></div>
       <div><b>${wp.done}</b><span>마친 장 / ${wp.total}</span></div>
     </div>
-    <div class="meter" style="margin-top:.7rem"><i style="width:${Math.round(solved / 60 * 100)}%"></i></div>
+    <div class="meter" style="margin-top:.7rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
     <p class="tiny" style="margin-top:.45rem">‘마친 장’은 그 장의 모든 절을 학습 완료로 표시한 장 수입니다.</p>
   </div>
 
@@ -664,11 +685,11 @@ function viewAuth() {
     <div class="h2"><span class="n">책</span>${esc(D.book.title)}</div>
     <p class="muted" style="font-size:.9rem">${esc(D.book.sub || '')} · ${D.book.pages}쪽 · ${esc(D.book.author)} 지음</p>
     <div class="hr"></div>
-    <div class="row"><span class="badge">1~8장</span><span class="badge">특강 A·B·C</span><span class="badge">실전 60문항</span></div>
+    <div class="row"><span class="badge">1~8장</span><span class="badge">특강 A·B·C</span><span class="badge">실전 200문항</span></div>
     <div class="hr"></div>
     <div class="row">
       <div class="sp"><b style="font-size:.92rem">지금 상태</b>
-        <p class="tiny" style="margin-top:.2rem">${open ? '개념·문항 전체가 열려 있습니다.' : '1장과 로드맵만 열려 있습니다.'}</p></div>
+        <p class="tiny" style="margin-top:.2rem">${open ? '개념·문항 200개가 모두 열려 있습니다.' : '1장 무료 5문항과 8주·12주 로드맵만 열려 있습니다.'}</p></div>
       <span class="badge ${open ? 'ok' : 'lock'}">${open ? (s.admin ? '관리자' : '정품 인증됨') : '미인증'}</span>
     </div>
   </div>
@@ -683,7 +704,7 @@ function viewAuth() {
     <div class="h2"><span class="n">2</span>Google 계정으로 인증 (1인 1계정)</div>
     ${!s.ready ? `<p class="muted" style="font-size:.9rem">${s.error ? esc(errText(s.error)) : '인증 서버에 연결하는 중입니다…'}</p>` :
       !s.user ? `
-      <p class="muted" style="font-size:.9rem">로그인한 그 계정에 인증이 붙습니다. 다른 사람은 쓸 수 없고, 폰·PC 어디서나 같은 기록으로 이어집니다.</p>
+      <p class="muted" style="font-size:.9rem">로그인한 그 계정에 인증이 붙습니다. 200문항 전체가 이 계정에만 붙고, 폰·PC 어디서나 같은 기록으로 이어집니다.</p>
       <button class="btn block" style="margin-top:.6rem" type="button" id="btnLogin">Google 계정으로 로그인</button>
       ${s.error ? `<p class="tiny" style="color:var(--no);margin-top:.4rem">${esc(errText(s.error))}</p>` : ''}` : `
       <p class="muted" style="font-size:.9rem"><b>${esc(s.user.email || '')}</b> 계정으로 로그인됨${s.admin ? ' (관리자)' : ''}</p>
@@ -753,7 +774,7 @@ function render() {
     html = viewSec(route.id);
     title = f ? f.u.label + ' ' + f.u.title : '본문';
   }
-  else if (route.name === 'quiz') { html = viewQuizList(); title = '실전 60문항'; }
+  else if (route.name === 'quiz') { html = viewQuizList(); title = '실전 200문항'; }
   else if (route.name === 'run') { html = viewRun(route); title = '문제 풀이'; }
   else if (route.name === 'review') { html = viewReview(); title = '오답·복습'; }
   else if (route.name === 'road') { html = viewRoad(); title = '8주·12주 로드맵'; }
@@ -828,9 +849,9 @@ app.addEventListener('click', e => {
 
 function startQuick() {
   const now = Date.now();
-  const due = dueIds(now);
-  const unsolved = MAINQ.filter(q => !data.q[q.id]).map(q => q.id);
-  const pool = due.length ? due.slice(0, 3) : (unsolved.length ? unsolved : MAINQ.map(q => q.id));
+  const due = dueIds(now).filter(id => !lockedQ(Q[id]));
+  const unsolved = ALLQ.filter(q => !data.q[q.id] && !lockedQ(q)).map(q => q.id);
+  const pool = due.length ? due.slice(0, 3) : (unsolved.length ? unsolved : ALLQ.filter(q => !lockedQ(q)).map(q => q.id));
   const pick = [];
   const src = pool.slice();
   while (pick.length < 3 && src.length) {
@@ -903,7 +924,7 @@ function afterAuth() {
     const r = await redeemCode(v);
     b.disabled = false; b.textContent = '코드 사용';
     msg.style.color = r.ok ? 'var(--ok)' : 'var(--no)';
-    msg.textContent = r.ok ? '인증되었습니다. 2~8장과 특강이 열렸습니다.' :
+    msg.textContent = r.ok ? '인증되었습니다. 200문항 전체가 열렸습니다.' :
       r.code === 'used' ? '이미 사용된 코드입니다.' :
       r.code === 'not-found' ? '없는 코드입니다. 다시 확인해 주세요.' :
       r.code === 'wrong-book' ? '이 책의 코드가 아닙니다.' : errText(r.code);

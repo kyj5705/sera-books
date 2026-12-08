@@ -8,7 +8,7 @@ service cloud.firestore {
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
     // 1회용 코드를 '같은 트랜잭션에서 소진'한 경우에만 권한이 부여됩니다.
-    // 코드가 주는 권한(vol1/vol2/both · popsong1/popsong2/popsong_both · island1/island2/island_both · billiards · science · social)과
+    // 코드가 주는 권한(vol1/vol2/both · popsong1/popsong2/popsong_both · island1/island2/island_both · billiards · science · social · history)과
     // 이번에 바뀌는 권한 필드가 정확히 맞아야 합니다. 서로 다른 책의 코드로 다른 책을 열 수 없습니다.
     function codeAfter() {
       return getAfter(/databases/$(database)/documents/codes/$(string(request.resource.data.lastCode)));
@@ -111,11 +111,24 @@ service cloud.firestore {
         && changed().hasOnly(['authSocial', 'lastCode', 'updatedAt']);
     }
 
+    // ── 중학 역사 브릿지 웹앱 (authHistory) — 전자책 1권 · Ⅰ~Ⅷ장 + 특강 A·B·C + 부록 A
+    function grantedByHistoryCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'history'
+        && request.resource.data.keys().hasAll(['authHistory', 'lastCode', 'updatedAt']);
+    }
+    function grantedByHistoryUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'history'
+        && request.resource.data.authHistory == true
+        && changed().hasOnly(['authHistory', 'lastCode', 'updatedAt']);
+    }
+
     match /users/{userId} {
       allow get: if isOwner(userId) || isAdmin();
       allow list: if isAdmin();
       allow create: if isOwner(userId) && (
-        request.resource.data.keys().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science', 'social'])
+        request.resource.data.keys().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science', 'social', 'history'])
         || (request.resource.data.keys().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
             && grantedByCodeCreate(userId))
         || (request.resource.data.keys().hasOnly(['authPopsong1', 'authPopsong2', 'lastCode', 'updatedAt'])
@@ -128,9 +141,11 @@ service cloud.firestore {
             && grantedByScienceCreate(userId))
         || (request.resource.data.keys().hasOnly(['authSocial', 'lastCode', 'updatedAt'])
             && grantedBySocialCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authHistory', 'lastCode', 'updatedAt'])
+            && grantedByHistoryCreate(userId))
       );
       allow update: if isAdmin() || (isOwner(userId) && (
-        changed().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science', 'social'])
+        changed().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science', 'social', 'history'])
         || (changed().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
             && grantedByCodeUpdate(userId))
         || (changed().hasOnly(['authPopsong1', 'authPopsong2', 'lastCode', 'updatedAt'])
@@ -143,6 +158,8 @@ service cloud.firestore {
             && grantedByScienceUpdate(userId))
         || (changed().hasOnly(['authSocial', 'lastCode', 'updatedAt'])
             && grantedBySocialUpdate(userId))
+        || (changed().hasOnly(['authHistory', 'lastCode', 'updatedAt'])
+            && grantedByHistoryUpdate(userId))
       ));
       allow delete: if isAdmin();
     }
@@ -166,7 +183,7 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'
-        && request.resource.data.book in ['vol1', 'vol2', 'both', 'popsong1', 'popsong2', 'popsong_both', 'island1', 'island2', 'island_both', 'billiards', 'science', 'social']
+        && request.resource.data.book in ['vol1', 'vol2', 'both', 'popsong1', 'popsong2', 'popsong_both', 'island1', 'island2', 'island_both', 'billiards', 'science', 'social', 'history']
         && request.resource.data.vendor in ['교보문고', '유페이퍼', '부크크', '기타']
         && request.resource.data.orderNo is string
         && request.resource.data.orderNo.size() >= 2

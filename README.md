@@ -11,6 +11,7 @@
 | `/popsong/` | 『추억의 팝송 300선』(Vol.04·05) 독자 전용 웹앱 — 상·하권 300곡 배경 이야기·오늘의 한 소절·영어 표현, 곡 탐색·팝송 퀴즈·시대별 감상, 유튜브 공식 음원 찾기, 무료 체험 20곡 + 상·하권 분리 정품 인증 | https://kyj5705.github.io/sera-books/popsong/ |
 | `/science/` | 『중학 과학 브릿지』(2022 개정 · 242쪽) 독자 전용 학습 웹앱 — 1~8장 개념·함정 3가지·고1 직결, 실전 200문항(책 70 + 웹앱 전용 130) 5지선다와 보기별 ‘왜 틀렸을까’, 오답 노트·3일·7일 복습, 8주·12주 로드맵, **1장 무료 5문항 + 나머지 195문항 1인 1계정 정품 인증** | https://kyj5705.github.io/sera-books/science/ |
 | `/social/` | 『중학 사회 브릿지』(2022 개정 24단원 · 198쪽) 독자 전용 학습 웹앱 — Ⅰ~Ⅷ장 개념·함정 3가지·고1 직결, 자체 제작 지도·도해 60종, 실전 104문항 5지선다와 보기 ①~⑤별 ○/× 판정·‘왜 틀렸을까’, 부록 C 팩트북·기준일 카드, 오답 노트·3일·7일 복습, 8주·12주 로드맵, **Ⅰ장 무료(개념 12절·14문항) + 나머지 90문항·팩트북 1인 1계정 정품 인증** | https://kyj5705.github.io/sera-books/social/ |
+| `/history/` | 『중학 역사 브릿지』(2022 개정 13단원 · 224쪽) 독자 전용 학습 웹앱 — Ⅰ~Ⅷ장 개념·함정 3가지·고1 직결, 자체 제작 연표·지도·도해·사료 카드 55종, 실전 132문항 5지선다와 **보기 ①~⑤별 판정(사실 ○·오류 ×·정답)**·근거 660줄, **연표 247행** 화면(장·세계사/한국사별), 부록 A 성취기준 원문 66개·13단원 대응표, 오답 노트·3일·7일 복습, 8주·12주 로드맵, **Ⅰ장 무료(개념 16절·14문항) + 나머지 118문항·부록 A 1인 1계정 정품 인증** | https://kyj5705.github.io/sera-books/history/ |
 
 - 각 페이지는 표지 이미지를 Base64로 내장한 단일 HTML 파일이라 별도 이미지 없이 그대로 열립니다.
 - 공유 미리보기(카카오톡·문자·SNS)용 자산: `og-cover.png`(1200×630), `favicon.png`(64×64), `apple-touch-icon.png`(180×180). `<head>`에 `og:title`·`og:description`·`og:image`·`og:url`·`twitter:card`·`meta description`·`canonical`을 넣어 두었습니다.
@@ -40,6 +41,12 @@
   - **문항 구성(104)**: Ⅰ~Ⅷ장 84(14·9·12·9·9·12·12·7) + 특강 C 자료 해석 20. 모든 문항에 보기 ①~⑤의 ○/× 판정 520개와 한 줄 해설, 해설의 쪽 표기로 되돌아갈 절이 붙습니다.
   - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래·당구·통합과학·중학사회 통합본). `social/firestore.rules`도 같은 내용입니다. `social` 분기는 기존 앱 규칙을 건드리지 않고 덧붙이기만 했습니다.
     콘솔 게시본은 **2026-12-08 오후 12:11** 리비전입니다. 콘솔 편집기에서 문구를 증분 입력해 게시했으므로 주석 위치·줄바꿈은 이 파일과 다르고(동작 동일), 규칙 내용(`grantedBySocialCreate/Update`, users 필드 목록 `social`, `authSocial` 분기, `requests.book` 값 `social`)은 게시본에서 그대로 확인했습니다.
+- `/history/`도 PWA 웹앱입니다. 책 본문·문항·보기별 해설·연표는 `data.js`(생성 스크립트 `work/history_webapp/build_data.py` — `work/history_bridge_book/book/*.md` 확정 원고와 부록 B 해설 660줄, `work/history_bridge_book/data/timeline.tsv` 247행, `work/history_bridge_book/figures/*.svg` 55종에서 그대로 추출, 보조 `work/history_webapp/mdlite.py`), 앱 본체는 `history/index.html`+`history/app.js`, 인증은 `history/sera-auth.js`(과학·사회 앱과 같은 모듈 구조)입니다. 접속 QR은 `work/history_bridge_book/qr_history_webapp.png`.
+  - **무료 체험**: Ⅰ장(역사를 읽는 법, 선사와 고대 문명) 개념 16절 + 실전 14문항 전체, 8주·12주 로드맵, 연표 247행은 로그인 없이 열립니다.
+  - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authHistory`가 실제 열쇠. 코드·신청의 `book` 값은 `history`, 코드의 `vol`도 `history`. 학습 기록은 `users/{uid}.history` 한 칸에만 씁니다(다른 앱 기록 보존).
+  - **문항 구성(132)**: Ⅰ~Ⅷ장 112(14·14·14·14·14·14·15·13) + 특강 C 자료 해석 20. 모든 문항에 보기 ①~⑤의 판정 660개(사실 120·오류 408·정답 132)와 근거가 붙고, 문항 배지는 책의 앱 과제 번호(`HIS-Ⅰ-01` 등)입니다. 정답 분포 ①29·②25·③27·④22·⑤29.
+  - **쪽 번호**: 원고의 쪽 참조는 조판된 본문 PDF(224쪽)의 실제 쪽으로 다시 계산해 넣었습니다(본문 안의 `Ⅰ장 ①-7(p.016)` 같은 참조 포함).
+  - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래·당구·통합과학·중학사회·중학역사 통합본). `history/firestore.rules`도 같은 내용입니다. `history` 분기는 기존 앱 규칙을 건드리지 않고 덧붙이기만 했습니다.
 - `/science/`도 PWA 웹앱입니다. 책 본문·퀴즈·해설은 `data.js`(생성 스크립트 `work/science_webapp/build_data.py` — `work/science_bridge_book/`의 장별 조판 HTML과 `quiz_chNN.json`·`data_chNN.py`의 보기별 해설·`special/spc.py`의 `GUIDE_C`에서 추출), 앱 본체는 `science/index.html`+`science/app.js`(해시 라우터·퀴즈·오답노트·동기화), 공통 인증은 `science/sera-auth.js`(당구 앱과 같은 모듈 구조)입니다. 접속 QR은 `work/science_bridge_book/qr_science_webapp.png`.
   - **무료 체험**: 1장(화학 반응의 규칙성) 개념 전체 + 책의 실전 5문항 + 8주·12주 로드맵은 로그인 없이 열립니다. 1장의 웹앱 전용 15문항은 인증 후 열립니다.
   - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authScience`가 실제 열쇠. 코드·신청의 `book` 값은 `science`, 코드의 `vol`도 `science`. 학습 기록은 `users/{uid}.science` 한 칸에만 씁니다(다른 앱 기록 보존).

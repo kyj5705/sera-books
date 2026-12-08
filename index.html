@@ -730,6 +730,49 @@
       </div>
     </section>
 
+    <section class="bridge-edu" id="bridgeEdu">
+      <style>
+        .bridge-edu { margin-top: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px 22px; }
+        .be-kicker { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--gold); }
+        .be-title { font-size: 22px; font-weight: 900; color: var(--white); margin: 6px 0 8px; }
+        .be-sub { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+        .be-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+        @media (max-width: 720px) { .be-grid { grid-template-columns: 1fr; } }
+        .be-card { display: block; text-decoration: none; color: inherit; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px 15px; transition: border-color .18s, transform .18s; }
+        .be-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+        .be-subject { display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: .06em; padding: 2px 9px; border-radius: 999px; }
+        .be-sci { background: rgba(79,157,217,.16); color: #7cc0ea; }
+        .be-soc { background: rgba(123,191,158,.16); color: #8fd4b4; }
+        .be-his { background: rgba(212,168,83,.18); color: var(--gold); }
+        .be-name { font-size: 16.5px; font-weight: 900; color: var(--white); margin: 9px 0 4px; }
+        .be-desc { font-size: 12.8px; color: var(--muted); line-height: 1.65; }
+        .be-foot { font-size: 12px; color: var(--gold); font-weight: 800; margin-top: 10px; }
+      </style>
+      <div class="be-kicker">브릿지 에듀 (BRIDGE EDU)</div>
+      <div class="be-title">중학 3과목 학습 웹앱</div>
+      <p class="be-sub">책으로 읽고 웹앱으로 확인합니다. 세 앱 모두 <strong style="color:var(--white)">Ⅰ장은 로그인 없이 무료</strong>이고, 나머지 장은 책을 구입한 독자의 Google 계정 <strong style="color:var(--white)">1인 1계정 인증</strong>으로 열립니다. 오답은 3일·7일 뒤 다시 냅니다.</p>
+      <div class="be-grid">
+        <a class="be-card" href="https://kyj5705.github.io/sera-books/science/">
+          <span class="be-subject be-sci">과학</span>
+          <div class="be-name">중학 과학 브릿지</div>
+          <div class="be-desc">중1·중2 기초부터 중3 핵심·고1 통합과학까지 · 242쪽<br>실전 200문항(책 70 + 웹앱 전용 130) · 보기별 해설</div>
+          <div class="be-foot">열기 → science/</div>
+        </a>
+        <a class="be-card" href="https://kyj5705.github.io/sera-books/social/">
+          <span class="be-subject be-soc">사회</span>
+          <div class="be-name">중학 사회 브릿지</div>
+          <div class="be-desc">중1·중2 24단원에서 중3 정리, 2028년 고1 통합사회까지 · 198쪽<br>실전 104문항 · 보기 ①~⑤별 ○/× 판정 520개 · 지도·도해 60종</div>
+          <div class="be-foot">열기 → social/</div>
+        </a>
+        <a class="be-card" href="https://kyj5705.github.io/sera-books/history/">
+          <span class="be-subject be-his">역사</span>
+          <div class="be-name">중학 역사 브릿지</div>
+          <div class="be-desc">중학교 역사 13단원에서 2028학년도 고1 한국사까지 · 224쪽<br>실전 132문항 · 보기별 판정·근거 660줄 · 연표 247행 · 부록 A 성취기준</div>
+          <div class="be-foot">열기 → history/</div>
+        </a>
+      </div>
+    </section>
+
     <footer>
       김용조의 북 스페이스 · 『시니어의 AI 활용 100일 도전』<br>
       <a href="https://bookk.co.kr/bookStore/6b056042de1ad1793129335a" target="_blank" rel="noopener">부크크 종이책 (ISBN 9791112375100)</a> ·

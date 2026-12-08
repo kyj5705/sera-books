@@ -47,6 +47,7 @@
   - **문항 구성(132)**: Ⅰ~Ⅷ장 112(14·14·14·14·14·14·15·13) + 특강 C 자료 해석 20. 모든 문항에 보기 ①~⑤의 판정 660개(사실 120·오류 408·정답 132)와 근거가 붙고, 문항 배지는 책의 앱 과제 번호(`HIS-Ⅰ-01` 등)입니다. 정답 분포 ①29·②25·③27·④22·⑤29.
   - **쪽 번호**: 원고의 쪽 참조는 조판된 본문 PDF(224쪽)의 실제 쪽으로 다시 계산해 넣었습니다(본문 안의 `Ⅰ장 ①-7(p.016)` 같은 참조 포함).
   - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래·당구·통합과학·중학사회·중학역사 통합본). `history/firestore.rules`도 같은 내용입니다. `history` 분기는 기존 앱 규칙을 건드리지 않고 덧붙이기만 했습니다.
+    콘솔 게시본은 **2026-12-08 오후 3:00** 리비전입니다(컴파일 통과, 미게시 변경 없음). 콘솔 편집기에서 증분 입력해 게시했으므로 주석 위치·줄바꿈은 이 파일과 다르고(동작 동일), 게시본에서 `grantedByHistoryCreate/Update`, users 필드 목록 `history`, `authHistory` 분기 2개, `requests.book` 값 `history`와 기존 앱 분기가 그대로 남아 있음을 직접 확인했습니다.
 - `/science/`도 PWA 웹앱입니다. 책 본문·퀴즈·해설은 `data.js`(생성 스크립트 `work/science_webapp/build_data.py` — `work/science_bridge_book/`의 장별 조판 HTML과 `quiz_chNN.json`·`data_chNN.py`의 보기별 해설·`special/spc.py`의 `GUIDE_C`에서 추출), 앱 본체는 `science/index.html`+`science/app.js`(해시 라우터·퀴즈·오답노트·동기화), 공통 인증은 `science/sera-auth.js`(당구 앱과 같은 모듈 구조)입니다. 접속 QR은 `work/science_bridge_book/qr_science_webapp.png`.
   - **무료 체험**: 1장(화학 반응의 규칙성) 개념 전체 + 책의 실전 5문항 + 8주·12주 로드맵은 로그인 없이 열립니다. 1장의 웹앱 전용 15문항은 인증 후 열립니다.
   - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authScience`가 실제 열쇠. 코드·신청의 `book` 값은 `science`, 코드의 `vol`도 `science`. 학습 기록은 `users/{uid}.science` 한 칸에만 씁니다(다른 앱 기록 보존).

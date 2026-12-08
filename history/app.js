@@ -311,8 +311,8 @@ function viewHome() {
   <div class="card" style="margin-top:.7rem">
     <div class="row">
       <div class="sp">
-        <div class="h2" style="margin:0"><span class="n">연표</span>${D.stats.timeline}행 — 세계사·한국사 한 축</div>
-        <p class="tiny" style="margin-top:.25rem">책의 연표를 장별로 모았습니다. 같은 시기 세계사와 한국사를 나란히 놓고 봅니다. <b>무료</b></p>
+        <div class="h2" style="margin:0"><span class="n">연표</span>연표 ${D.stats.timeline}행</div>
+        <p class="tiny" style="margin-top:.25rem">책의 연표를 장별로 모아 세계사와 한국사를 같은 축에 놓고 봅니다. <b>무료</b></p>
       </div>
       <button class="btn sm" type="button" data-go="#/timeline">연표 보기</button>
     </div>

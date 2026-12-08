@@ -460,7 +460,8 @@ function viewQuizList() {
 /* ── 화면: 문제 풀이 ────────────────────────────────────── */
 let run = null;   // {ids:[], idx, unit, from}
 function viewRun(r) {
-  if (!run || r.unit !== run.unit || (r.q && !run.ids.includes(r.q))) {
+  const target = (r.q && Q[r.q]) ? Q[r.q].unit : r.unit;   // '#/run/q/<qid>' 이면 그 문항의 단원
+  if (!run || target !== run.unit || (r.q && !run.ids.includes(r.q))) {
     if (r.q && Q[r.q]) {
       if (lockedQ(Q[r.q])) return lockedCard(Q[r.q].unit, 1);
       run = { ids: [r.q], idx: 0, unit: Q[r.q].unit, single: true };

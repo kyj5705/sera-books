@@ -268,44 +268,16 @@ function viewHome() {
   const lastU = last && U[last.unit] ? U[last.unit] : null;
   const due = dueIds().length;
   return `
-  <div class="hero">
-    <span class="k">${esc(D.book.edition || '')}</span>
-    <h2>${esc(D.book.title)}</h2>
-    <p style="font-weight:700;margin-bottom:.2rem">${esc(D.book.sub || '')}</p>
-    <p>중2에서 배운 것이 중3에서 어떻게 이어지고, 고1에서 어떻게 다시 만나는지 — 책의 개념·함정 3가지·고1 직결을 손안에서.</p>
-    <div class="st">
-      <span>1~8장 + 특강 A·B·C</span><span>실전 200문항</span><span>보기별 해설</span>
+  <div class="card" style="padding:.6rem .8rem">
+    <div class="row" style="gap:.4rem;flex-wrap:nowrap">
+      <span class="tiny" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">푼 문항 <b>${solved}</b>/${TOTALN} · 8주 ${wp.done}/${wp.total}장${due ? ` · 복습 ${due}` : ''}</span>
+      <span class="sp"></span>
+      ${lastU ? `<button class="btn sm ghost" type="button" style="flex:none" data-go="#/sec/${last.sec}">이어서 읽기 ›</button>` : ''}
     </div>
-  </div>
-  ${mockHomeCard()}
-
-  <div class="card" style="margin-top:.7rem">
-    <div class="row">
-      <div class="sp">
-        <div class="h2" style="margin:0"><span class="n">내 진도</span>실전 200문항</div>
-        <div class="muted" style="margin-top:.2rem">푼 문항 ${solved} / ${TOTALN} · 8주 완주 ${wp.done} / ${wp.total}장</div>
-      </div>
-      <button class="btn sm" type="button" data-go="#/quiz">문제 풀기</button>
-    </div>
-    <div class="meter" style="margin-top:.55rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
-    ${due ? `<p class="tiny" style="margin-top:.5rem;color:var(--no)">오늘 복습할 문항 ${due}개가 기다리고 있습니다.</p>` : ''}
-    ${lastU ? `<button class="btn ghost sm" style="margin-top:.6rem" type="button" data-go="#/sec/${last.sec}">이어서 읽기 — ${esc(lastU.label)} ${esc((last.title || '').slice(0, 18))}</button>` : ''}
+    <div class="meter" style="margin-top:.4rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
   </div>
 
-  <div class="card" style="margin-top:.7rem;background:var(--gold-soft);border-color:transparent">
-    <div class="row">
-      <div class="sp">
-        <div class="h2" style="margin:0;color:var(--gold)"><span class="n" style="background:#fff8e4;color:var(--gold)">무료</span>1장 화학 반응의 규칙성</div>
-        <p class="tiny" style="margin-top:.25rem">로그인 없이 1장 개념 6개 절과 책의 실전 5문항을 그대로 볼 수 있습니다. <b>정품 인증을 하면 웹앱 전용 15문항까지 더해 195문항이 열립니다.</b> 8주·12주 로드맵도 무료입니다.</p>
-      </div>
-    </div>
-    <div class="row" style="margin-top:.5rem">
-      <button class="btn sm gold" type="button" data-go="#/unit/ch1">1장 무료로 보기</button>
-      <button class="btn sm ghost" type="button" data-go="#/road">로드맵 보기</button>
-    </div>
-  </div>
-
-  <div class="h2" style="margin-top:1.1rem"><span class="n">1~8장</span>단원</div>
+  <div class="h2" style="margin-top:.9rem"><span class="n">1~8장</span>단원 — 눌러 바로 학습</div>
   ${UNITS.filter(u => u.kind === 'chapter').map(unitRow).join('')}
 
   <div class="h2" style="margin-top:1.1rem"><span class="n">브릿지</span>특강</div>
@@ -438,7 +410,7 @@ function viewQuizList() {
     </button>`;
   }).join('');
   return `
-  ${mockEntryCard()}
+  ${mockHomeCard(0)}
   <div class="card">
     <div class="h2"><span class="n">실전</span>200문항 — 장별 20 × 8 + 특강 40</div>
     <p class="tiny" style="margin-top:.3rem">책 수록 ${D.stats.bookQuestions}문항 + 웹앱 전용 ${D.stats.webQuestions}문항 · 모두 보기별 해설과 되돌아갈 곳이 있습니다.</p>
@@ -688,6 +660,8 @@ function viewAuth() {
   <div class="card">
     <div class="h2"><span class="n">책</span>${esc(D.book.title)}</div>
     <p class="muted" style="font-size:.9rem">${esc(D.book.sub || '')} · ${D.book.pages}쪽 · ${esc(D.book.author)} 지음</p>
+    <p style="font-size:.88rem;line-height:1.65;margin-top:.55rem">중2에서 배운 것이 중3에서 어떻게 이어지고, 고1에서 어떻게 다시 만나는지 — 책의 개념·함정 3가지·고1 직결을 손안에서.</p>
+    <p class="tiny" style="margin-top:.4rem">1~8장 + 특강 A·B·C · 실전 200문항 · 보기별 해설</p>
     <div class="hr"></div>
     <div class="row"><span class="badge">1~8장</span><span class="badge">특강 A·B·C</span><span class="badge">실전 200문항</span></div>
     <div class="hr"></div>
@@ -695,6 +669,15 @@ function viewAuth() {
       <div class="sp"><b style="font-size:.92rem">지금 상태</b>
         <p class="tiny" style="margin-top:.2rem">${open ? '개념·문항 200개가 모두 열려 있습니다.' : '1장 무료 5문항과 8주·12주 로드맵만 열려 있습니다.'}</p></div>
       <span class="badge ${open ? 'ok' : 'lock'}">${open ? (s.admin ? '관리자' : '정품 인증됨') : '미인증'}</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:.7rem;background:var(--gold-soft);border-color:transparent">
+    <div class="h2" style="margin-bottom:.35rem;color:var(--gold)"><span class="n" style="background:#fff8e4;color:var(--gold)">무료</span>1장 화학 반응의 규칙성</div>
+    <p class="tiny">로그인 없이 1장 개념 6개 절과 책의 실전 5문항을 그대로 볼 수 있습니다. <b>정품 인증을 하면 웹앱 전용 15문항까지 더해 195문항이 열립니다.</b> 8주·12주 로드맵도 무료입니다.</p>
+    <div class="row" style="margin-top:.55rem">
+      <button class="btn sm gold" type="button" data-go="#/unit/ch1">1장 무료로 보기</button>
+      <button class="btn sm ghost" type="button" data-go="#/road">로드맵 보기</button>
     </div>
   </div>
 
@@ -869,10 +852,10 @@ function mkRerender() {
 }
 
 /* 홈·실전 탭에서 쓰는 진입 카드 */
-function mockHomeCard() {
+function mockHomeCard(mt) {
   const last = mkLast();
   const open = isOpen();
-  return `<div class="card mk-banner" style="margin-top:.7rem">
+  return `<div class="card mk-banner" style="margin-top:${mt == null ? '.7rem' : mt}">
     <div class="row"><span class="badge gold">EBS 연계</span><span class="badge">${MK_ITEMS.length}문항 · ${MK_MIN}분</span>
       <span class="sp"></span><span class="tiny">수능형</span></div>
     <div class="h2" style="margin:.4rem 0 .2rem"><span class="n">실전</span>수능형 실전 모의고사</div>

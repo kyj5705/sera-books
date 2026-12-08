@@ -282,57 +282,16 @@ function viewHome() {
   const lastU = last && U[last.unit] ? U[last.unit] : null;
   const due = dueIds().length;
   return `
-  <div class="hero">
-    <span class="k">${esc(D.book.edition || '')}</span>
-    <h2>${esc(D.book.title)}</h2>
-    <p style="font-weight:700;margin-bottom:.2rem">${esc(D.book.sub || '')}</p>
-    <p>중학교 역사 13단원이 고1 한국사에서 어떻게 다시 쓰이는지 — 책의 개념·함정 3가지·고1 직결을 손안에서. 세계사와 한국사를 같은 연표 위에 놓고 읽습니다.</p>
-    <div class="st">
-      <span>Ⅰ~Ⅷ장 + 특강 A·B·C</span><span>실전 132문항</span><span>보기별 판정·근거</span>
+  <div class="card" style="padding:.6rem .8rem">
+    <div class="row" style="gap:.4rem;flex-wrap:nowrap">
+      <span class="tiny" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">푼 문항 <b>${solved}</b>/${TOTALN} · 8주 ${wp.done}/${wp.total}장${due ? ` · 복습 ${due}` : ''}</span>
+      <span class="sp"></span>
+      ${lastU ? `<button class="btn sm ghost" type="button" style="flex:none" data-go="#/sec/${last.sec}">이어서 읽기 ›</button>` : ''}
     </div>
-  </div>
-  ${mockHomeCard()}
-
-  <div class="card" style="margin-top:.7rem">
-    <div class="row">
-      <div class="sp">
-        <div class="h2" style="margin:0"><span class="n">내 진도</span>실전 132문항</div>
-        <div class="muted" style="margin-top:.2rem">푼 문항 ${solved} / ${TOTALN} · 8주 완주 ${wp.done} / ${wp.total}장</div>
-      </div>
-      <button class="btn sm" type="button" data-go="#/quiz">문제 풀기</button>
-    </div>
-    <div class="meter" style="margin-top:.55rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
-    ${due ? `<p class="tiny" style="margin-top:.5rem;color:var(--no)">오늘 복습할 문항 ${due}개가 기다리고 있습니다.</p>` : ''}
-    ${lastU ? `<button class="btn ghost sm" style="margin-top:.6rem" type="button" data-go="#/sec/${last.sec}">이어서 읽기 — ${esc(lastU.label)} ${esc((last.title || '').slice(0, 18))}</button>` : ''}
+    <div class="meter" style="margin-top:.4rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
   </div>
 
-  <div class="card" style="margin-top:.7rem;background:var(--gold-soft);border-color:transparent">
-    <div class="row">
-      <div class="sp">
-        <div class="h2" style="margin:0;color:var(--gold)"><span class="n" style="background:#fff8e4;color:var(--gold)">무료</span>Ⅰ장 역사를 읽는 법 — 개념·문항 전체</div>
-        <p class="tiny" style="margin-top:.25rem">로그인 없이 Ⅰ장 개념 16개 절과 실전 14문항, 8주·12주 로드맵, 연표 247행을 그대로 볼 수 있습니다. <b>정품 인증을 하면 Ⅱ~Ⅷ장·특강 A·B·C·부록 A까지 132문항 전체와 오답 노트가 열립니다.</b></p>
-      </div>
-    </div>
-    <div class="row" style="margin-top:.5rem">
-      <button class="btn sm gold" type="button" data-go="#/unit/ch1">Ⅰ장 무료로 보기</button>
-      <button class="btn sm ghost" type="button" data-go="#/road">로드맵 보기</button>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:.7rem">
-    <div class="row">
-      <div class="sp">
-        <div class="h2" style="margin:0"><span class="n">연표</span>연표 ${D.stats.timeline}행</div>
-        <p class="tiny" style="margin-top:.25rem">책의 연표를 장별로 모아 세계사와 한국사를 같은 축에 놓고 봅니다. <b>무료</b></p>
-      </div>
-      <button class="btn sm" type="button" data-go="#/timeline">연표 보기</button>
-    </div>
-    <div class="row" style="margin-top:.35rem">
-      ${['세계사', '한국사', '공통'].map(k => { const n = D.timeline.filter(r => r.kind === k).length; return n ? `<span class="badge">${k} ${n}</span>` : ''; }).join('')}
-    </div>
-  </div>
-
-  <div class="h2" style="margin-top:1.1rem"><span class="n">Ⅰ~Ⅷ장</span>단원</div>
+  <div class="h2" style="margin-top:.9rem"><span class="n">Ⅰ~Ⅷ장</span>단원 — 눌러 바로 학습</div>
   ${UNITS.filter(u => u.kind === 'chapter').map(unitRow).join('')}
 
   <div class="h2" style="margin-top:1.1rem"><span class="n">브릿지</span>특강</div>
@@ -340,6 +299,14 @@ function viewHome() {
 
   <div class="h2" style="margin-top:1.1rem"><span class="n">원문</span>부록</div>
   ${UNITS.filter(u => u.kind === 'appendix').map(unitRow).join('')}
+
+  <div class="card" style="padding:.6rem .8rem;margin-top:1.1rem">
+    <div class="row" style="gap:.4rem;flex-wrap:nowrap">
+      <span class="tiny" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>연표 ${D.stats.timeline}행</b> — 세계사·한국사를 같은 축에 (무료)</span>
+      <span class="sp"></span>
+      <button class="btn sm ghost" type="button" style="flex:none" data-go="#/timeline">연표 보기</button>
+    </div>
+  </div>
 
   <p class="foot">『${esc(D.book.title)}』 ${esc(D.book.author)} 지음 · ${D.book.pages}쪽 · 브릿지 에듀<br>
   이 앱의 본문·문항·해설·도해·연표는 책의 원고에서 그대로 옮겼습니다. 쪽 번호는 조판된 책(224쪽)의 실제 쪽입니다. 기준일 2026-12-08.<br>인터넷/서버 장애 시 서비스가 제한될 수 있습니다.<br>문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>`;
@@ -475,7 +442,7 @@ function viewQuizList() {
     </button>`;
   }).join('');
   return `
-  ${mockEntryCard()}
+  ${mockHomeCard(0)}
   <div class="card">
     <div class="h2"><span class="n">실전</span>132문항 — Ⅰ~Ⅷ장 112 + 특강 C 20</div>
     <p class="tiny" style="margin-top:.3rem">책 ④ QR 훈련 ${D.stats.questions}문항 · 보기 ①~⑤마다 판정(사실 ○·오류 ×·정답)과 근거, 되돌아갈 곳이 있습니다.</p>
@@ -818,6 +785,8 @@ function viewAuth() {
   <div class="card">
     <div class="h2"><span class="n">책</span>${esc(D.book.title)}</div>
     <p class="muted" style="font-size:.9rem">${esc(D.book.sub || '')} · ${D.book.pages}쪽 · ${esc(D.book.author)} 지음</p>
+    <p style="font-size:.88rem;line-height:1.65;margin-top:.55rem">중학교 역사 13단원이 고1 한국사에서 어떻게 다시 쓰이는지 — 책의 개념·함정 3가지·고1 직결을 손안에서. 세계사와 한국사를 같은 연표 위에 놓고 읽습니다.</p>
+    <p class="tiny" style="margin-top:.4rem">Ⅰ~Ⅷ장 + 특강 A·B·C · 부록 A · 실전 132문항 · 보기별 판정·근거</p>
     <div class="hr"></div>
     <div class="row"><span class="badge">Ⅰ~Ⅷ장</span><span class="badge">특강 A·B·C</span><span class="badge">부록 A</span><span class="badge">실전 132문항</span></div>
     <div class="hr"></div>
@@ -825,6 +794,15 @@ function viewAuth() {
       <div class="sp"><b style="font-size:.92rem">지금 상태</b>
         <p class="tiny" style="margin-top:.2rem">${open ? '개념·문항·연표가 모두 열려 있습니다.' : 'Ⅰ장 무료 14문항과 8주·12주 로드맵, 연표 247행이 열려 있습니다.'}</p></div>
       <span class="badge ${open ? 'ok' : 'lock'}">${open ? (s.admin ? '관리자' : '정품 인증됨') : '미인증'}</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:.7rem;background:var(--gold-soft);border-color:transparent">
+    <div class="h2" style="margin-bottom:.35rem;color:var(--gold)"><span class="n" style="background:#fff8e4;color:var(--gold)">무료</span>Ⅰ장 역사를 읽는 법 — 개념·문항 전체</div>
+    <p class="tiny">로그인 없이 Ⅰ장 개념 16개 절과 실전 14문항, 8주·12주 로드맵, 연표 247행을 그대로 볼 수 있습니다. <b>정품 인증을 하면 Ⅱ~Ⅷ장·특강 A·B·C·부록 A까지 132문항 전체와 오답 노트가 열립니다.</b></p>
+    <div class="row" style="margin-top:.55rem">
+      <button class="btn sm gold" type="button" data-go="#/unit/ch1">Ⅰ장 무료로 보기</button>
+      <button class="btn sm ghost" type="button" data-go="#/road">로드맵 보기</button>
     </div>
   </div>
 
@@ -1001,10 +979,10 @@ function mkRerender() {
 }
 
 /* 홈·실전 탭에서 쓰는 진입 카드 */
-function mockHomeCard() {
+function mockHomeCard(mt) {
   const last = mkLast();
   const open = isOpen();
-  return `<div class="card mk-banner" style="margin-top:.7rem">
+  return `<div class="card mk-banner" style="margin-top:${mt == null ? '.7rem' : mt}">
     <div class="row"><span class="badge gold">EBS 연계</span><span class="badge">${MK_ITEMS.length}문항 · ${MK_MIN}분</span>
       <span class="sp"></span><span class="tiny">수능형</span></div>
     <div class="h2" style="margin:.4rem 0 .2rem"><span class="n">실전</span>수능형 실전 모의고사</div>

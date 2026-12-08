@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261208h5';
+} from './sera-auth.js?v=20261208h6';
 
 const D = window.HISTORY_DATA;
 const UNITS = D.units;
@@ -357,7 +357,6 @@ function viewUnit(id) {
     <h2 style="font-size:1.22rem;margin:.5rem 0 .3rem;letter-spacing:-.02em">${esc(u.title)}</h2>
     ${u.lead ? `<p class="muted" style="font-size:.88rem">${esc(u.lead)}</p>` : ''}
     <p class="tiny" style="margin-top:.5rem">${esc(u.code || '')}</p>
-    ${u.study ? `<p class="tiny">공부 시간: ${esc(u.study)}</p>` : ''}
     ${u.goals && u.goals.length ? `<details style="margin-top:.6rem">
       <summary style="font-size:.84rem;font-weight:800;color:var(--accent);cursor:pointer">이 장에서 배우는 것 ${u.goals.length}가지</summary>
       <ol style="margin:.45rem 0 0 1.1rem;font-size:.86rem;line-height:1.7">${u.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ol>

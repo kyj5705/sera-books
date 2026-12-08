@@ -39,6 +39,7 @@
   - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authSocial`이 실제 열쇠. 코드·신청의 `book` 값은 `social`, 코드의 `vol`도 `social`. 학습 기록은 `users/{uid}.social` 한 칸에만 씁니다(다른 앱 기록 보존).
   - **문항 구성(104)**: Ⅰ~Ⅷ장 84(14·9·12·9·9·12·12·7) + 특강 C 자료 해석 20. 모든 문항에 보기 ①~⑤의 ○/× 판정 520개와 한 줄 해설, 해설의 쪽 표기로 되돌아갈 절이 붙습니다.
   - **보안 규칙**: 저장소 루트 `firestore.rules`(정본 — 고사성어·팝송·섬노래·당구·통합과학·중학사회 통합본). `social/firestore.rules`도 같은 내용입니다. `social` 분기는 기존 앱 규칙을 건드리지 않고 덧붙이기만 했습니다.
+    콘솔 게시본은 **2026-12-08 오후 12:11** 리비전입니다. 콘솔 편집기에서 문구를 증분 입력해 게시했으므로 주석 위치·줄바꿈은 이 파일과 다르고(동작 동일), 규칙 내용(`grantedBySocialCreate/Update`, users 필드 목록 `social`, `authSocial` 분기, `requests.book` 값 `social`)은 게시본에서 그대로 확인했습니다.
 - `/science/`도 PWA 웹앱입니다. 책 본문·퀴즈·해설은 `data.js`(생성 스크립트 `work/science_webapp/build_data.py` — `work/science_bridge_book/`의 장별 조판 HTML과 `quiz_chNN.json`·`data_chNN.py`의 보기별 해설·`special/spc.py`의 `GUIDE_C`에서 추출), 앱 본체는 `science/index.html`+`science/app.js`(해시 라우터·퀴즈·오답노트·동기화), 공통 인증은 `science/sera-auth.js`(당구 앱과 같은 모듈 구조)입니다. 접속 QR은 `work/science_bridge_book/qr_science_webapp.png`.
   - **무료 체험**: 1장(화학 반응의 규칙성) 개념 전체 + 책의 실전 5문항 + 8주·12주 로드맵은 로그인 없이 열립니다. 1장의 웹앱 전용 15문항은 인증 후 열립니다.
   - **1인 1계정 인증**: `sera-idioms-app` 프로젝트를 공유하고 `users/{uid}.authScience`가 실제 열쇠. 코드·신청의 `book` 값은 `science`, 코드의 `vol`도 `science`. 학습 기록은 `users/{uid}.science` 한 칸에만 씁니다(다른 앱 기록 보존).

@@ -85,3 +85,9 @@
 - 눈금·숫자는 책과 같은 좌표(장축 8칸·단축 4칸, 코너 50, 1쿠션 0~90)를 씁니다.
 - 샷 도해는 `work/billiards/book/shots_data.py`(책과 같은 데이터)에서 생성한 좌표를 씁니다.
 - 생성기: `work/billiards/viewer/build_viewer.py` → 이 폴더의 `billiards/` 로 출력 (공통 스크립트는 `work/billiards/viewer/assets/` 에서 함께 복사).
+
+## 홈페이지 문의 (`inquiries`) — 2026-12-08
+- 개인 포털 `https://kyj5705.github.io/`(저장소 `kyj5705/kyj5705.github.io`)의 **강연·쇼츠·도서 문의 폼**이 이 Firebase 프로젝트의 Firestore `inquiries` 컬렉션에 문서를 만듭니다(Firestore REST + 웹 API 키, 로그인 없이 전송).
+- 규칙(정본 `firestore.rules`): `inquiries`는 **누구나 create만** 가능하며 이름 1~40자·연락처 4~80자·내용 5~2000자·분류 4종·`status:'new'`·허용 필드(`name`·`contact`·`kind`·`message`·`page`·`status`·`createdAt`)만 통과합니다. 읽기·수정·삭제는 `kyj5705@gmail.com`만 됩니다.
+- 콘솔 게시: 2026-12-08 오후 3:20경. 게시 직후 확인 결과 `inquiries` create 성공(문서 생성), 비로그인 read 403, `users` 비로그인 write 403 — 기존 앱 분기(고사성어·팝송·섬노래·당구·과학·사회·역사)는 그대로입니다.
+- 스팸 방지: 폼 쪽 허니팟 필드·1분 재전송 제한·길이 제한에 더해 규칙에서도 같은 길이를 검사합니다.

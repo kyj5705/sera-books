@@ -4,9 +4,9 @@
    1장과 8주·12주 로드맵은 로그인 없이 무료. 나머지는 Google 로그인 + 주문번호 1인 1계정.
    ───────────────────────────────────────────────────────────────────────── */
 import {
-  state as AUTH, onChange as onAuth, isOpen, login, logout, refresh,
+  state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261208a';
+} from './sera-auth.js?v=20261208b';
 
 const D = window.SCIENCE_DATA;
 const UNITS = D.units;
@@ -849,17 +849,29 @@ function startDue() {
 }
 
 function resetLocal() {
+  const signed = !!AUTH.user;
   sheet('이 기기의 학습 기록을 지울까요?', `
-    <p class="muted" style="font-size:.9rem">이 기기에 저장된 읽은 절·푼 문항·오답·주차 체크가 지워집니다.
-    Google 계정에 저장된 기록은 지워지지 않으며, 다시 로그인하면 서버 기록이 내려옵니다.</p>
+    <p class="muted" style="font-size:.9rem">이 기기에 저장된 읽은 절·푼 문항·오답·주차 체크가 지워집니다.</p>
+    ${signed ? `<p class="tiny" style="margin-top:.35rem">Google 계정(${esc(AUTH.user.email || '')})에 저장된 기록은 그대로 남습니다. 그것도 지우려면 아래 두 번째 버튼을 누르세요.</p>` : ''}
     <div class="row" style="margin-top:.8rem">
       <button class="btn ghost" data-close="1" type="button">취소</button>
-      <button class="btn" type="button" id="doReset">지우기</button>
-    </div>`, root => {
+      <button class="btn" type="button" id="doReset">이 기기만 지우기</button>
+    </div>
+    ${signed ? `<button class="btn ghost block sm" style="margin-top:.5rem;color:var(--no);border-color:var(--no)" type="button" id="doResetAll">계정에 저장된 기록까지 지우기</button>` : ''}
+    `, root => {
     root.querySelector('#doReset').addEventListener('click', () => {
       data.read = {}; data.q = {}; data.weeks = {};
       store.set('data', data);
       closeSheet(); toast('이 기기 기록을 지웠습니다'); render();
+    });
+    const all = root.querySelector('#doResetAll');
+    if (all) all.addEventListener('click', async () => {
+      all.disabled = true; all.textContent = '지우는 중…';
+      const r = await clearCloud();
+      if (!r.ok) { all.disabled = false; all.textContent = '계정에 저장된 기록까지 지우기'; toast(errText(r.code)); return; }
+      data.read = {}; data.q = {}; data.weeks = {};
+      store.set('data', data);
+      closeSheet(); toast('이 기기와 계정의 기록을 지웠습니다'); render();
     });
   });
 }

@@ -130,6 +130,21 @@ const api = {
     return { ok: true };
   },
 
+  /* 계정 문서의 이 앱 기록(science)을 지운다 — 기기 기록 지우기의 '계정까지' 선택 */
+  async clearCloud() {
+    if (!A || !A.currentUser) return { ok: false, code: 'auth' };
+    state.busy = true; emit();
+    try {
+      await M.fsMod.setDoc(M.fsMod.doc(db, 'users', A.currentUser.uid),
+        { science: M.fsMod.deleteField(), updatedAt: M.fsMod.serverTimestamp() }, { merge: true });
+      state.busy = false; state.error = ''; emit();
+      return { ok: true };
+    } catch (e) {
+      state.busy = false; state.error = (e && e.code) || 'error'; emit();
+      return { ok: false, code: state.error };
+    }
+  },
+
   /* 경로 A — 구매 인증 신청 (주문번호) */
   async submitRequest(p) {
     if (!A || !A.currentUser) return { ok: false, code: 'auth' };
@@ -294,6 +309,7 @@ window.SeraAuth = api;
 export const login = api.login;
 export const logout = api.logout;
 export const refresh = api.refresh;
+export const clearCloud = api.clearCloud;
 export const submitRequest = api.submitRequest;
 export const loadMyRequests = api.loadMyRequests;
 export const redeemCode = api.redeemCode;

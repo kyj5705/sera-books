@@ -201,7 +201,7 @@ function record(qid, choice, ok) {
 }
 
 /* ── 라우팅 ─────────────────────────────────────────────── */
-const TITLES = { learn: '학습', quiz: '실전 200문항', review: '오답·복습', road: '8주·12주 로드맵', auth: '책 안내·정품 인증', mock: '모의고사', mockrun: '모의고사 응시', mockres: '모의고사 결과' };
+const TITLES = { learn: '학습', quiz: '실전 문제', timeline: '연표', review: '오답·복습', road: '로드맵', auth: '내 정보', mock: '모의고사', mockrun: '모의고사 응시', mockres: '모의고사 결과' };
 let route = { name: 'home' };
 
 function parseHash() {
@@ -224,9 +224,9 @@ function go(hash, replace) {
   if (replace) render();
 }
 function tabOf(r) {
-  if (r.name === 'home' || r.name === 'unit' || r.name === 'sec') return 'learn';
-  if (r.name === 'quiz' || r.name === 'run' || r.name === 'mock' || r.name === 'mockrun' || r.name === 'mockres') return 'quiz';
-  return r.name;
+  if (r.name === 'auth') return 'auth';
+  if (r.name === 'quiz' || r.name === 'run' || r.name === 'review' || r.name === 'mock' || r.name === 'mockrun' || r.name === 'mockres') return 'quiz';
+  return 'learn';
 }
 window.addEventListener('hashchange', () => render());
 
@@ -244,33 +244,40 @@ function weekLabel(u) {
   return parts.join(' · ');
 }
 function sectionGroups(u) {
-  if (u.kind === 'special') {
-    return [{ label: '③ 브릿지 특강 ' + u.label.replace('특강 ', '') + ' — 책 순서 그대로', items: u.sections }];
-  }
-  const groups = [
-    { kind: 'basic', label: '① 기초 다지기 — 중1·중2 개념 중 이 장에 필요한 만큼' },
-    { kind: 'core', label: '② 핵심 개념 완전 정복 — 개념 · 도해 · 탐구 · 예제 · 함정' },
-    { kind: 'summary', label: '한 장 정리' },
-    { kind: 'real', label: '④ 실전 문제편 — 책 뒤 주관식(웹앱은 ④ 탭에서 자동채점)' }
-  ];
-  return groups.map(g => ({ label: g.label, items: u.sections.filter(s => s.kind === g.kind) }))
-    .filter(g => g.items.length);
+  if (u.kind === 'special') return [{ label: '특강', items: u.sections }];
+  if (u.kind !== 'chapter') return [{ label: u.label || '부록', items: u.sections }];
+  return [
+    { kind: 'basic', label: '기초' },
+    { kind: 'core', label: '핵심 개념' },
+    { kind: 'summary', label: '정리' },
+    { kind: 'real', label: '문제' }
+  ].map(g => ({ label: g.label, items: u.sections.filter(s => s.kind === g.kind) })).filter(g => g.items.length);
+}
+
+function sectionsHTML(u) {
+  return sectionGroups(u).map(g => `
+    <p class="grouplab">${esc(g.label)}</p>
+    ${g.items.map(s => {
+      const done = !!data.read[s.id];
+      return `<button class="secitem${done ? ' read' : ''}" type="button" data-go="#/sec/${s.id}">
+        <span class="bdg">${esc(s.badge || '·')}</span>
+        <span class="t">${esc(s.title)}${s.page ? ` <span class="tiny" style="color:var(--ink-3)">p.${s.page}</span>` : ''}</span>
+        <span class="ck" aria-hidden="true">${done ? '✓' : ''}</span>
+      </button>`;
+    }).join('')}`).join('');
 }
 
 function unitRow(u) {
   const r = unitRead(u);
   const st = quizStat(u.id);
   const locked = !u.free && !isOpen();
-  const lk = lockCount(u);
-  const sub = locked ? '인증하면 개념·문항이 열립니다'
-    : (r.done ? `읽은 절 ${r.done}/${r.total} · 푼 문항 ${st.solved}/${st.total}`
-      : `절 ${r.total}개 · 문항 ${st.total}개`);
+  const sub = locked ? '인증 후'
+    : `${r.done}/${r.total}절 · ${st.solved}/${st.total}문항${st.solved ? ` · 정답률 ${Math.round(st.ok / st.solved * 100)}%` : ''}`;
   return `<button class="unit${u.free ? ' free' : ''}" type="button" data-go="#/unit/${u.id}">
-    <span class="no">${esc(u.label).replace('특강 ', '특강<br>')}</span>
+    <span class="no">${esc(u.label).replace('특강 ', '특강<br>').replace('부록 ', '부록<br>')}</span>
     <span class="bd">
       <span class="t">${esc(u.title)}</span>
-      <span class="s">${sub}${!locked && lk ? ` · 🔒 ${lk}문항 인증 후` : ''}</span>
-      <span class="meta">${lockBadge(u)}<span class="tiny">${weekLabel(u)}</span></span>
+      <span class="s">${sub}</span>
     </span>
     <span class="arw" aria-hidden="true">${locked ? '🔒' : '›'}</span>
   </button>`;
@@ -279,28 +286,25 @@ function unitRow(u) {
 /* ── 화면: 홈(학습) ─────────────────────────────────────── */
 function viewHome() {
   const solved = solvedCount();
-  const wp = weekProgress('w8');
   const last = store.get('last', null);
   const lastU = last && U[last.unit] ? U[last.unit] : null;
   const due = dueIds().length;
+  const chapters = UNITS.filter(u => u.kind === 'chapter');
+  const specials = UNITS.filter(u => u.kind === 'special');
+  const others = UNITS.filter(u => u.kind !== 'chapter' && u.kind !== 'special');
   return `
-  <div class="card" style="padding:.6rem .8rem">
-    <div class="row" style="gap:.4rem;flex-wrap:nowrap">
-      <span class="tiny" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">푼 문항 <b>${solved}</b>/${TOTALN} · 8주 ${wp.done}/${wp.total}장${due ? ` · 복습 ${due}` : ''}</span>
-      <span class="sp"></span>
-      ${lastU ? `<button class="btn sm ghost" type="button" style="flex:none" data-go="#/sec/${last.sec}">이어서 읽기 ›</button>` : ''}
-    </div>
-    <div class="meter" style="margin-top:.4rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
+  <div class="card homebar">
+    <span class="hstat">푼 문항 <b>${solved}</b>/${TOTALN}</span>
+    ${due ? `<span class="hstat due">복습 ${due}</span>` : ''}
+    <span class="sp"></span>
+    ${lastU ? `<button class="btn sm ghost" type="button" data-go="#/sec/${last.sec}">이어서 읽기 ›</button>` : ''}
   </div>
-
-  <div class="h2" style="margin-top:.9rem"><span class="n">1~8장</span>단원 — 눌러 바로 학습</div>
-  ${UNITS.filter(u => u.kind === 'chapter').map(unitRow).join('')}
-
-  <div class="h2" style="margin-top:1.1rem"><span class="n">브릿지</span>특강</div>
-  ${UNITS.filter(u => u.kind === 'special').map(unitRow).join('')}
-
-  <p class="foot">『${esc(D.book.title)}』 ${esc(D.book.author)} 지음 · ${D.book.pages}쪽<br>
-  본문·도해·지면 쪽수는 책의 원고 그대로이고, 5지선다 문항과 보기별 해설은 같은 단원을 웹앱용으로 엮었습니다.<br>인터넷/서버 장애 시 서비스가 제한될 수 있습니다.<br>문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>`;
+  <div class="h2">단원</div>
+  ${chapters.map(unitRow).join('')}
+  ${specials.length ? `<div class="h2" style="margin-top:1rem">특강</div>${specials.map(unitRow).join('')}` : ''}
+  ${others.length ? `<div class="h2" style="margin-top:1rem">부록</div>${others.map(unitRow).join('')}` : ''}
+  <button class="linkrow" type="button" data-go="#/road"><span>8주·12주 로드맵</span><span class="d">무료 ›</span></button>
+  <p class="foot">인터넷/서버 장애 시 서비스가 제한될 수 있습니다 · <a href="mailto:kyj5705@gmail.com">문의</a></p>`;
 }
 
 /* ── 화면: 단원 ─────────────────────────────────────────── */
@@ -312,63 +316,32 @@ function viewUnit(id) {
   const st = quizStat(u.id);
   const head = `
   <div class="card">
-    <div class="row"><span class="badge">${esc(u.label)}</span>${lockBadge(u)}<span class="sp"></span>
-      <span class="tiny">${esc(weekLabel(u))}</span></div>
-    <h2 style="font-size:1.22rem;margin:.5rem 0 .3rem;letter-spacing:-.02em">${esc(u.title)}</h2>
-    ${u.lead ? `<p class="muted" style="font-size:.88rem">${esc(u.lead)}</p>` : ''}
-    <p class="tiny" style="margin-top:.5rem">${esc(u.code || '')}</p>
-    ${u.study ? `<p class="tiny">공부 시간: ${esc(u.study)}</p>` : ''}
-    ${u.goals && u.goals.length ? `<details style="margin-top:.6rem">
-      <summary style="font-size:.84rem;font-weight:800;color:var(--accent);cursor:pointer">이 장을 끝내면 할 수 있어야 하는 것 ${u.goals.length}가지</summary>
-      <ol style="margin:.45rem 0 0 1.1rem;font-size:.86rem;line-height:1.7">${u.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ol>
+    <div class="row"><span class="badge">${esc(u.label)}</span><span class="sp"></span>
+      <span class="tiny">${locked ? '🔒 인증 후' : `읽은 절 ${r.done}/${r.total}`}</span></div>
+    <h2 style="font-size:1.18rem;margin:.4rem 0 0;letter-spacing:-.02em">${esc(u.title)}</h2>
+    ${u.goals && u.goals.length ? `<details style="margin-top:.4rem">
+      <summary style="font-size:.82rem;font-weight:700;color:var(--accent);cursor:pointer">이 장의 목표 ${u.goals.length}</summary>
+      <ol style="margin:.4rem 0 0 1.1rem;font-size:.86rem;line-height:1.7">${u.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ol>
     </details>` : ''}
   </div>`;
 
   if (locked) {
     return head + `
     <div class="card" style="margin-top:.7rem">
-      <div class="h2"><span class="n">🔒</span>책을 구입하신 독자에게 열립니다</div>
-      <p class="muted" style="font-size:.9rem">2장부터 8장, 특강 A·B·C는 <b>Google 계정 인증(1인 1계정)</b> 후 열립니다.
-      1장과 8주·12주 로드맵은 지금도 무료입니다.</p>
-      <div class="row" style="margin-top:.7rem">
-        <button class="btn block" type="button" data-go="#/auth">정품 인증 안내 보기</button>
-      </div>
-      <button class="btn ghost block sm" style="margin-top:.5rem" type="button" data-go="#/unit/ch1">1장 무료 체험으로 보기</button>
-      <p class="tiny" style="margin-top:.6rem">이미 인증하셨는데 잠겨 있다면 <a href="#/auth">책·인증</a>에서 <b>인증 상태 새로고침</b>을 눌러 주세요.</p>
-    </div>
-    <div class="card" style="margin-top:.7rem">
-      <div class="h2"><span class="n">미리보기</span>이 장의 구성</div>
-      <ul style="margin:.2rem 0 0 1.05rem;font-size:.88rem;line-height:1.75">
-        <li>① 기초 다지기 — 중1·중2 개념 중 이 장에 필요한 만큼</li>
-        <li>② 핵심 개념 ${u.sections.filter(s => s.kind === 'core').length || '여러'}개 절 — 개념 · 도해 · 탐구 · 예제 · 함정</li>
-        <li>③ 브릿지 특강 B — 이 장에서 이어지는 고1 통합과학</li>
-        <li>④ 실전 문제편 — 책은 주관식, 웹앱은 자동채점 ${u.quiz.length}문항</li>
-      </ul>
+      <p class="muted" style="font-size:.9rem">책을 구입한 독자에게 열립니다. 1장은 무료입니다.</p>
+      <button class="btn block" style="margin-top:.6rem" type="button" data-go="#/auth">정품 인증</button>
+      <button class="btn ghost block sm" style="margin-top:.4rem" type="button" data-go="#/unit/ch1">1장 무료로 보기</button>
     </div>`;
   }
 
   return head + `
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">읽기</span>${u.sections.length}개 절 — 책 순서 그대로</div>
-    ${sectionGroups(u).map(g => `
-      <p class="tiny" style="margin:.55rem 0 .15rem;font-weight:800;color:var(--accent)">${esc(g.label)}</p>
-      ${g.items.map(s => {
-        const done = !!data.read[s.id];
-        return `<button class="secitem${done ? ' read' : ''}" type="button" data-go="#/sec/${s.id}">
-          <span class="bdg">${esc(s.badge || '·')}</span>
-          <span class="t">${esc(s.title)}${s.page ? ` <span class="tiny" style="color:var(--ink-3)">p.${s.page}</span>` : ''}</span>
-          <span class="ck" aria-hidden="true">${done ? '✓' : ''}</span>
-        </button>`;
-      }).join('')}`).join('')}
+  <div class="card" style="margin-top:.7rem">${sectionsHTML(u)}
   </div>
   <div class="card" style="margin-top:.7rem">
     <div class="row">
-      <div class="sp">
-        <div class="h2" style="margin:0"><span class="n">④</span>실전 ${u.quiz.length}문항</div>
-        <p class="tiny" style="margin-top:.2rem">자동채점 ${u.quiz.length}문항${lockCount(u) ? ` (${lockCount(u)}문항은 인증 후)` : ''} · 보기별 ‘왜 틀렸을까’ 해설</p>
-        <p class="tiny" style="margin-top:.2rem">푼 문항 ${st.solved}/${st.total} · 맞힌 문항 ${st.ok}${st.solved ? ` · 정답률 ${Math.round(st.ok / st.solved * 100)}%` : ''}</p>
-      </div>
-      <button class="btn sm" type="button" data-go="#/run/${u.id}">${st.solved ? '이어서 풀기' : '문제 풀기'}</button>
+      <div class="sp"><b style="font-size:.92rem">실전 ${u.quiz.length}문항</b>
+        <p class="tiny" style="margin-top:.15rem">푼 문항 ${st.solved}/${st.total}${st.solved ? ` · 정답률 ${Math.round(st.ok / st.solved * 100)}%` : ''}${lockCount(u) ? ` · ${lockCount(u)}문항 인증 후` : ''}</p></div>
+      <button class="btn sm" type="button" data-go="#/run/${u.id}">${st.solved ? '이어서' : '시작'}</button>
     </div>
     <div class="meter" style="margin-top:.5rem"><i style="width:${Math.round(st.solved / st.total * 100)}%"></i></div>
   </div>`;
@@ -410,44 +383,40 @@ function viewSec(sid) {
     ${prev ? `<button class="btn ghost" type="button" data-go="#/sec/${prev.id}">‹ ${esc(prev.title.slice(0, 12))}</button>` : `<button class="btn ghost" type="button" data-go="#/unit/${u.id}">‹ 단원</button>`}
     ${next ? `<button class="btn" type="button" data-go="#/sec/${next.id}">${esc(next.title.slice(0, 12))} ›</button>` : `<button class="btn" type="button" data-go="#/run/${u.id}">실전 ${u.quiz.length}문항 ›</button>`}
   </div>
-  <p class="tiny" style="text-align:center;margin-top:.7rem">좌우로 밀면 다음 절로 넘어갑니다.</p>`;
+`;
 }
 
 /* ── 화면: 문제 목록 ────────────────────────────────────── */
 function viewQuizList() {
   const solved = solvedCount();
   const ok = ALLQ.filter(q => data.q[q.id] && data.q[q.id].ok === 1).length;
+  const wrong = wrongCount();
+  const due = dueIds().length;
   const rows = UNITS.map(u => {
     const st = quizStat(u.id);
     const locked = !u.free && !isOpen();
-    const lk = lockCount(u);
     return `<button class="secitem" type="button" data-go="${locked ? '#/unit/' + u.id : '#/run/' + u.id}">
-      <span class="bdg">${esc(u.label.replace('특강 ', ''))}</span>
+      <span class="bdg">${esc(u.label.replace('특강 ', '').replace('부록 ', ''))}</span>
       <span class="t">${esc(u.title)}</span>
-      <span class="tiny">${locked ? '🔒' : `${st.solved}/${st.total}${st.solved ? ` · ${st.ok}✓` : ''}${lk ? ` · 🔒${lk}` : ''}`}</span>
+      <span class="tiny">${locked ? '🔒' : `${st.solved}/${st.total}`}</span>
     </button>`;
   }).join('');
   return `
   ${mockHomeCard(0)}
-  <div class="card">
-    <div class="h2"><span class="n">실전</span>${TOTALN}문항 — 장별 20 × 8 + 특강 40</div>
-    <p class="tiny" style="margin-top:.3rem">같은 단원을 5지선다로 자동채점합니다. 책 뒤 실전 문제편이 <b>주관식 ${D.stats.subjective || 74}문항</b>이니, 책으로 서술을 쓰고 웹앱으로 빠르게 확인하세요. 모두 보기별 해설과 되돌아갈 곳이 있습니다.</p>
-    <div class="stat" style="margin-top:.5rem">
+  <div class="card" style="margin-top:.7rem">
+    <div class="stat">
       <div><b>${solved}</b><span>푼 문항 / ${TOTALN}</span></div>
       <div><b>${ok}</b><span>맞힌 문항</span></div>
-      <div><b>${wrongCount()}</b><span>오답 노트</span></div>
+      <div><b>${wrong}</b><span>오답</span></div>
     </div>
-    <div class="meter" style="margin-top:.7rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
-    <div class="row" style="margin-top:.7rem">
-      <button class="btn sm" type="button" id="btnQuick">3분 — 오늘의 3문항</button>
-      <button class="btn sm ghost" type="button" data-go="#/review">오답 노트</button>
+    <div class="meter" style="margin-top:.6rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
+    <div class="row" style="margin-top:.65rem">
+      <button class="btn sm" type="button" id="btnQuick">3문항 빠르게</button>
+      <button class="btn sm ghost" type="button" data-go="#/review">오답·복습${due ? ` ${due}` : ''}</button>
     </div>
   </div>
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">단원별</span>문항</div>
-    ${rows}
-    <p class="tiny" style="margin-top:.6rem">1장은 5문항이 무료이고 15문항은 정품 인증 뒤에 열립니다. 나머지 장과 특강은 인증 후 모두 열립니다.</p>
-  </div>`;
+  <div class="h2" style="margin-top:1rem">단원별 문제</div>
+  <div class="card">${rows}</div>`;
 }
 
 /* ── 화면: 문제 풀이 ────────────────────────────────────── */
@@ -560,47 +529,39 @@ function viewReview() {
   const ok = ALLQ.filter(q => data.q[q.id] && data.q[q.id].ok === 1).length;
   const due = dueIds(now);
   const notes = noteIds(now);
-  const wp = weekProgress('w8');
   const noteRows = notes.map(id => {
     const q = Q[id], s = data.q[id];
     const when = s.r7 && now < s.r7 ? `7일 복습 ${fmtDate(s.r7)}` : (s.r3 && now < s.r3 ? `3일 복습 ${fmtDate(s.r3)}` : '오늘 복습');
     return `<button class="list-row" type="button" data-go="#/run/q/${id}">
-      <span class="t">${esc(U[q.unit].label)} ${q.no}번 — ${esc(q.stem.slice(0, 32))}${q.stem.length > 32 ? '…' : ''}</span>
+      <span class="t">${esc(U[q.unit].label)} ${q.no}번 — ${esc(q.stem.slice(0, 30))}${q.stem.length > 30 ? '…' : ''}</span>
       <span class="d">${when}</span></button>`;
   }).join('');
   return `
   <div class="card">
-    <div class="h2"><span class="n">진도</span>8주 완주</div>
-    <div class="stat" style="margin-top:.4rem">
+    <div class="stat">
       <div><b>${solved}</b><span>푼 문항 / ${TOTALN}</span></div>
-      <div><b>${Math.round(ok / TOTALN * 100)}%</b><span>맞힌 문항 비율</span></div>
-      <div><b>${wp.done}</b><span>마친 장 / ${wp.total}</span></div>
+      <div><b>${Math.round(ok / TOTALN * 100)}%</b><span>맞힌 비율</span></div>
+      <div><b>${wrongCount()}</b><span>오답</span></div>
     </div>
-    <div class="meter" style="margin-top:.7rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
-    <p class="tiny" style="margin-top:.45rem">‘마친 장’은 그 장의 모든 절을 학습 완료로 표시한 장 수입니다.</p>
+    <div class="meter" style="margin-top:.6rem"><i style="width:${Math.round(solved / TOTALN * 100)}%"></i></div>
   </div>
 
   <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">오늘</span>복습할 문항 ${due.length}개</div>
-    ${due.length ? `<p class="muted" style="font-size:.88rem">3일 전·7일 전에 틀리거나 맞힌 문항 중 오늘이 복습일인 문항입니다.</p>
-      <button class="btn block" style="margin-top:.6rem" type="button" id="btnDue">오늘 복습 시작 (${due.length})</button>`
-      : `<p class="muted" style="font-size:.88rem">오늘 복습할 문항이 없습니다. 문제를 풀면 3일·7일 뒤 자동으로 다시 만납니다.</p>
-         <p class="tiny" style="margin-top:.4rem">3일 뒤 ${upcoming(3, now)}개 · 7일 뒤 ${upcoming(7, now)}개 예정</p>`}
+    <div class="row"><b>오늘 복습 ${due.length}개</b><span class="sp"></span>
+      <span class="tiny">3일 뒤 ${upcoming(3, now)} · 7일 뒤 ${upcoming(7, now)}</span></div>
+    ${due.length
+      ? `<button class="btn block" style="margin-top:.55rem" type="button" id="btnDue">오늘 복습 시작 (${due.length})</button>`
+      : `<p class="tiny" style="margin-top:.35rem">오늘 복습할 문항이 없습니다.</p>`}
   </div>
 
   <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">오답</span>오답 노트 ${wrongCount()}개</div>
-    ${noteRows || `<div class="empty">아직 오답이 없습니다. 문제를 풀면 틀린 문항이 여기에 모입니다.</div>`}
-    ${notes.length ? `<p class="tiny" style="margin-top:.6rem">3일 복습을 통과하면 7일 뒤에 한 번 더, 그것도 맞히면 오답 노트에서 졸업합니다.</p>` : ''}
+    <div class="h2">오답 노트</div>
+    ${noteRows || `<div class="empty">아직 오답이 없습니다.</div>`}
   </div>
 
   <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">기록</span>이 기기와 계정</div>
-    <p class="tiny">학습 기록은 이 기기에 저장되고, Google로 로그인하면 같은 계정의 기기끼리만 동기화됩니다(서버에는 본인 계정 문서 한 칸에만 저장).</p>
-    <div class="row" style="margin-top:.55rem">
-      <button class="btn sm ghost" type="button" id="btnReset">이 기기 기록 지우기</button>
-      <button class="btn sm ghost" type="button" data-go="#/auth">${AUTH.user ? '동기화 상태' : '로그인'}</button>
-    </div>
+    <div class="row"><span class="tiny">기록은 이 기기와 본인 Google 계정에만 저장됩니다.</span><span class="sp"></span>
+      <button class="btn sm ghost" type="button" id="btnReset">기록 지우기</button></div>
   </div>`;
 }
 
@@ -624,31 +585,17 @@ function viewRoad() {
   const doneN = core.filter(r => data.weeks[roadStep + '-' + r.week]).length;
   return `
   <div class="card">
-    <div class="h2"><span class="n">무료</span>${base} 완주 로드맵</div>
-    <p class="muted" style="font-size:.88rem">1~8장을 한 주에 한 장씩 도는 8주 코스와, 계산이 많은 장(2·4·6장)에 2주를 주는 12주 코스입니다. 하루 3분 앱 학습 + 주말 90분 두 번이면 ${base} 안에 한 바퀴 돕니다.</p>
-    <div class="row" style="margin-top:.6rem">
-      <button class="chip" type="button" data-step="w8" aria-pressed="${roadStep === 'w8'}">8주 코스</button>
-      <button class="chip" type="button" data-step="w12" aria-pressed="${roadStep === 'w12'}">12주 코스</button>
-      <span class="sp"></span>
-      <span class="tiny">완주 ${doneN}/${coreMax}주</span>
+    <div class="row"><b>${base} 코스</b><span class="sp"></span><span class="tiny">완주 ${doneN}/${coreMax}주</span></div>
+    <div class="row" style="margin-top:.5rem">
+      <button class="chip" type="button" data-step="w8" aria-pressed="${roadStep === 'w8'}">8주</button>
+      <button class="chip" type="button" data-step="w12" aria-pressed="${roadStep === 'w12'}">12주</button>
     </div>
     <div class="meter" style="margin-top:.5rem"><i style="width:${Math.round(doneN / coreMax * 100)}%"></i></div>
   </div>
   <div class="card" style="margin-top:.7rem">
     ${core.map(r => weekRow(r, base)).join('')}
-    ${extra.length ? `<p class="tiny" style="margin:.7rem 0 .2rem;font-weight:800;color:var(--accent)">${base} 코스 뒤 — 고1 맛보기(선택)</p>` + extra.map(r => weekRow(r, base)).join('') : ''}
-  </div>
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">자투리</span>3분을 이렇게 씁니다</div>
-    <div class="tw"><table style="width:100%;border-collapse:collapse;font-size:.86rem">
-      <tr><th style="background:var(--mint);text-align:left;padding:.4rem">때</th><th style="background:var(--mint);text-align:left;padding:.4rem">하는 일</th><th style="background:var(--mint);text-align:left;padding:.4rem">기억할 것</th></tr>
-      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">등굣길</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">개념 한 절 읽기</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">제목만 보고 설명해 보기</td></tr>
-      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)">쉬는 시간</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">5지선다 3문항</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">틀린 것은 그 자리에서 해설까지</td></tr>
-      <tr><td style="padding:.4rem">잠들기 전</td><td style="padding:.4rem">어제 틀린 문항 3개</td><td style="padding:.4rem">3회 연속 정답이면 오답 노트 졸업</td></tr>
-    </table></div>
-    <p class="tiny" style="margin-top:.5rem">중간에 닫아도 됩니다. 문항 하나 단위로 저장되고, 다음에 열면 지난 자리에서 이어집니다.</p>
-  </div>
-  <p class="foot">8주 코스는 1~8장을 한 주에 한 장씩, 9~10주는 특강 A·B(선택)입니다.<br>12주 코스는 계산이 많은 장(2·4·6장)에 2주를 쓰고, 마지막 주에 특강 A·B·C를 봅니다.</p>`;
+    ${extra.length ? `<p class="grouplab">${base} 뒤 선택</p>` + extra.map(r => weekRow(r, base)).join('') : ''}
+  </div>`;
 }
 
 /* ── 화면: 책·인증 ──────────────────────────────────────── */
@@ -672,110 +619,66 @@ function viewAuth() {
   const s = AUTH;
   const open = isOpen();
   const solved = solvedCount();
+  const account = !s.ready
+    ? `<p class="muted" style="font-size:.9rem">${s.error ? esc(errText(s.error)) : '인증 서버에 연결하는 중…'}</p>`
+    : !s.user
+      ? `<p class="muted" style="font-size:.88rem">Google 계정으로 로그인하면 인증과 학습 기록이 그 계정에 붙습니다.</p>
+        <button class="btn block" style="margin-top:.55rem" type="button" id="btnLogin">Google 계정으로 로그인</button>
+        ${s.error ? `<p class="tiny" style="color:var(--no);margin-top:.4rem">${esc(errText(s.error))}</p>` : ''}`
+      : `<p style="font-size:.9rem;font-weight:700">${esc(s.user.email || '')}${s.admin ? ' · 관리자' : ''}</p>
+        <div class="row" style="margin-top:.45rem">
+          <button class="chip" type="button" id="btnRefresh">상태 새로고침</button>
+          <button class="chip" type="button" id="btnLogout">로그아웃</button>
+        </div>
+        <p class="tiny" style="margin-top:.35rem">푼 문항 ${solved}개${s.lastSync ? ` · 마지막 동기화 ${new Date(s.lastSync).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : ''}</p>
+        ${s.error ? `<p class="tiny" style="color:var(--no);margin-top:.3rem">${esc(errText(s.error))}</p>` : ''}`;
+
   return `
   <div class="card">
-    <div class="h2"><span class="n">책</span>${esc(D.book.title)}</div>
-    <p class="muted" style="font-size:.9rem">${esc(D.book.sub || '')} · ${D.book.pages}쪽 · ${esc(D.book.author)} 지음</p>
-    <p style="font-size:.88rem;line-height:1.65;margin-top:.55rem">2022 개정 정본 1~8장(수권과 해수의 순환 포함)을 ① 기초 다지기 → ② 핵심 개념 → ③ 브릿지 특강 → ④ 실전 문제편 순서로. 중2에서 배운 것이 중3에서 어떻게 이어지고, 고1에서 어떻게 다시 만나는지가 한눈에 보입니다.</p>
-    <p class="tiny" style="margin-top:.4rem">1~8장 ${CH_SECS}개 절 · 도해 ${D.book.facts ? D.book.facts.figures : 89}종 · 특강 A·B·C · 책 주관식 ${D.book.facts ? D.book.facts.quizSubjective : 74}문항 · 웹앱 자동채점 ${TOTALN}문항</p>
+    <div class="row"><b style="font-size:1rem">${esc(D.book.title)}</b><span class="sp"></span>
+      <span class="badge ${open ? 'ok' : 'lock'}">${open ? (s.admin ? '관리자' : '인증됨') : '미인증'}</span></div>
+    <p class="tiny" style="margin-top:.2rem">${esc(D.book.author)} 지음 · 1장 무료 · 인증 시 ${TOTALN}문항 전체</p>
     <div class="hr"></div>
-    <div class="row"><span class="badge">1~8장</span><span class="badge">특강 A·B·C</span><span class="badge">도해 89종</span><span class="badge">주관식 74</span><span class="badge">자동채점 ${TOTALN}</span></div>
-    <div class="hr"></div>
-    <div class="row">
-      <div class="sp"><b style="font-size:.92rem">지금 상태</b>
-        <p class="tiny" style="margin-top:.2rem">${open ? '개념·문항 200개가 모두 열려 있습니다.' : '1장 무료 5문항과 8주·12주 로드맵만 열려 있습니다.'}</p></div>
-      <span class="badge ${open ? 'ok' : 'lock'}">${open ? (s.admin ? '관리자' : '정품 인증됨') : '미인증'}</span>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:.7rem;background:var(--gold-soft);border-color:transparent">
-    <div class="h2" style="margin-bottom:.35rem;color:var(--gold)"><span class="n" style="background:#fff8e4;color:var(--gold)">무료</span>1장 화학 반응의 규칙성</div>
-    <p class="tiny">로그인 없이 1장 ${U.ch1 ? U.ch1.sections.length : 13}개 절(① 기초 5 · ② 핵심 6 · 정리 2 · ④ 문제편 안내)과 실전 5문항을 그대로 볼 수 있습니다. <b>정품 인증을 하면 1장의 나머지 15문항까지 더해 ${TOTALN}문항이 열립니다.</b> 8주·12주 로드맵도 무료입니다.</p>
-    <div class="row" style="margin-top:.55rem">
-      <button class="btn sm gold" type="button" data-go="#/unit/ch1">1장 무료로 보기</button>
-      <button class="btn sm ghost" type="button" data-go="#/road">로드맵 보기</button>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">흐름</span>책과 웹앱을 이렇게 함께 씁니다</div>
-    <div class="tw"><table style="width:100%;border-collapse:collapse;font-size:.84rem">
-      <tr><th style="background:var(--mint);text-align:left;padding:.4rem">파트</th><th style="background:var(--mint);text-align:left;padding:.4rem">책</th><th style="background:var(--mint);text-align:left;padding:.4rem">웹앱</th></tr>
-      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)"><b>① 기초 다지기</b></td><td style="padding:.4rem;border-bottom:1px solid var(--line)">중1·중2 개념 중 이 장에 필요한 만큼</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">같은 절을 손안에서 (p. 표시)</td></tr>
-      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)"><b>② 핵심 개념</b></td><td style="padding:.4rem;border-bottom:1px solid var(--line)">개념 → 도해 → 탐구 → 예제 → 함정 → 정리</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">도해까지 그대로, 진도는 계정에 저장</td></tr>
-      <tr><td style="padding:.4rem;border-bottom:1px solid var(--line)"><b>③ 브릿지 특강</b></td><td style="padding:.4rem;border-bottom:1px solid var(--line)">A 중2 연결 · B 고1 미리보기 1~8장 · C 자료 해석 20문항</td><td style="padding:.4rem;border-bottom:1px solid var(--line)">특강 A·B·C 그대로 + 10문항</td></tr>
-      <tr><td style="padding:.4rem"><b>④ 실전 문제편</b></td><td style="padding:.4rem">주관식 74문항 · 정답표 · 핵심 풀이</td><td style="padding:.4rem">5지선다 자동채점 200문항 · 보기별 해설</td></tr>
-    </table></div>
-    <p class="tiny" style="margin-top:.5rem">서술형·계산 과정은 <b>종이책 주관식</b>으로, 빠른 확인과 오답 관리는 <b>웹앱 자동채점</b>으로 나눴습니다. 같은 단원을 두 방식으로 만나면 서술형과 객관식이 함께 잡힙니다.</p>
-  </div>
-
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">1</span>책 구입</div>
-    <p class="muted" style="font-size:.9rem">종이책은 <b>교보문고(퍼플)</b>에서 출간을 준비하고 있습니다. 판매가 열리면 이 자리에 구매 링크가 표시됩니다.</p>
-    <p class="tiny" style="margin-top:.4rem">전자책(유페이퍼)도 준비 중입니다. 그때까지는 강의·직접 구입 독자에게 <b>1회용 코드</b>로 열어 드립니다.</p>
-  </div>
-
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">2</span>Google 계정으로 인증 (1인 1계정)</div>
-    ${!s.ready ? `<p class="muted" style="font-size:.9rem">${s.error ? esc(errText(s.error)) : '인증 서버에 연결하는 중입니다…'}</p>` :
-      !s.user ? `
-      <p class="muted" style="font-size:.9rem">로그인한 그 계정에 인증이 붙습니다. 자동채점 ${TOTALN}문항 전체가 이 계정에만 붙고, 폰·PC 어디서나 같은 기록으로 이어집니다.</p>
-      <button class="btn block" style="margin-top:.6rem" type="button" id="btnLogin">Google 계정으로 로그인</button>
-      ${s.error ? `<p class="tiny" style="color:var(--no);margin-top:.4rem">${esc(errText(s.error))}</p>` : ''}` : `
-      <p class="muted" style="font-size:.9rem"><b>${esc(s.user.email || '')}</b> 계정으로 로그인됨${s.admin ? ' (관리자)' : ''}</p>
-      <div class="row" style="margin-top:.5rem">
-        <button class="chip" type="button" id="btnRefresh">인증 상태 새로고침</button>
-        <button class="chip" type="button" id="btnLogout">로그아웃</button>
-      </div>
-      <p class="tiny" style="margin-top:.5rem">이 계정 기록 — 푼 문항 ${solved}개${s.lastSync ? ` · 마지막 동기화 ${new Date(s.lastSync).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : ''}</p>
-      ${s.error ? `<p class="tiny" style="color:var(--no);margin-top:.3rem">${esc(errText(s.error))}</p>` : ''}`}
+    ${account}
   </div>
 
   ${s.user && !open ? `
   <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">3</span>1회용 코드가 있다면</div>
-    <p class="muted" style="font-size:.9rem">직접 구입·강의·증정으로 받은 코드를 넣으세요. 한 번 쓰면 이 계정에만 열립니다.</p>
+    <div class="h2">1회용 코드</div>
     <input id="codeInput" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false"
       placeholder="KYJ-XXXX-XXXX" aria-label="1회용 코드"
-      style="width:100%;margin-top:.5rem;padding:.7rem .8rem;border-radius:.7rem;border:1.5px solid var(--line-2);background:var(--bg);letter-spacing:.12em;font-weight:700;text-transform:uppercase" />
+      style="width:100%;margin-top:.4rem;padding:.7rem .8rem;border-radius:.7rem;border:1.5px solid var(--line-2);background:var(--bg);letter-spacing:.12em;font-weight:700;text-transform:uppercase" />
     <div id="codeMsg" class="tiny" style="margin-top:.35rem"></div>
-    <button class="btn block" style="margin-top:.5rem" type="button" id="btnCode">코드 사용</button>
+    <button class="btn block" style="margin-top:.45rem" type="button" id="btnCode">코드 사용</button>
   </div>
 
   <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">4</span>구매 인증 신청 — 주문번호로 열기</div>
-    <p class="muted" style="font-size:.9rem">구입한 책의 주문번호(또는 구매자명)를 보내 주세요. 확인 후 이 계정에 인증을 넣어 드립니다. 보통 하루 안에 처리됩니다.</p>
-    <label class="tiny" for="vendor" style="display:block;margin-top:.5rem">구매처</label>
+    <div class="h2">구매 인증 신청</div>
+    <p class="tiny">구입한 책의 주문번호나 구매자명을 보내 주세요. 확인 뒤 이 계정에 인증합니다.</p>
+    <label class="tiny" for="vendor" style="display:block;margin-top:.45rem">구매처</label>
     <select id="vendor" style="width:100%;padding:.6rem;border-radius:.6rem;border:1.5px solid var(--line-2);background:var(--bg);font-size:.9rem">
       <option>교보문고</option><option>유페이퍼</option><option>부크크</option><option>기타</option></select>
-    <label class="tiny" for="orderNo" style="display:block;margin-top:.5rem">주문번호 또는 구매자명</label>
+    <label class="tiny" for="orderNo" style="display:block;margin-top:.45rem">주문번호 또는 구매자명</label>
     <input id="orderNo" autocomplete="off" placeholder="예: 2026120812345678"
       style="width:100%;padding:.6rem .7rem;border-radius:.6rem;border:1.5px solid var(--line-2);background:var(--bg);font-size:.9rem" />
-    <label class="tiny" for="memo" style="display:block;margin-top:.5rem">메모 (선택)</label>
+    <label class="tiny" for="memo" style="display:block;margin-top:.45rem">메모 (선택)</label>
     <input id="memo" autocomplete="off" placeholder="예: 12월 8일 교보문고에서 구입"
       style="width:100%;padding:.6rem .7rem;border-radius:.6rem;border:1.5px solid var(--line-2);background:var(--bg);font-size:.9rem" />
     <div id="reqMsg" class="tiny" style="margin-top:.35rem"></div>
-    <button class="btn block" style="margin-top:.5rem" type="button" id="btnReq">인증 신청하기</button>
-    <div id="myReqList" style="margin-top:.6rem"></div>
-  </div>` : ''}
-
-  ${open && !s.user ? `
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">기록</span>기기를 바꿔도 이어지게</div>
-    <p class="muted" style="font-size:.9rem">같은 Google 계정으로 로그인하면 다른 폰·PC에서도 학습 기록이 그대로 이어집니다.</p>
-    <button class="btn block sm" style="margin-top:.5rem" type="button" id="btnLogin2">Google 계정으로 로그인</button>
+    <button class="btn block" style="margin-top:.45rem" type="button" id="btnReq">인증 신청</button>
+    <div id="myReqList" style="margin-top:.45rem"></div>
   </div>` : ''}
 
   ${s.admin ? `<div id="adminBox"><div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">관리자</span>구매 승인 · 1회용 코드 발급</div>
+    <div class="h2">관리자</div>
     <div class="row"><button class="btn sm" type="button" id="btnAdminLoad">신청·코드 불러오기</button>
       <button class="btn sm ghost" type="button" id="btnIssue">코드 5개 발급</button></div>
     <div id="adminList" style="margin-top:.6rem"></div>
   </div></div>` : ''}
 
-  <p class="foot">기록은 Google 계정 문서 한 칸(users/uid.science)에만 저장되고 다른 사람은 읽을 수 없습니다.<br>
-  인터넷/서버 장애 시 서비스가 제한될 수 있습니다.<br>
-  문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>`;
+  <p class="foot">종이책 교보문고(퍼플) · 전자책 유페이퍼 — 판매가 열리면 링크가 표시됩니다.<br>
+  기록은 본인 Google 계정에만 저장됩니다.<br>
+  인터넷/서버 장애 시 서비스가 제한될 수 있습니다 · <a href="mailto:kyj5705@gmail.com">문의</a></p>`;
 }
 
 /* ── 수능형 실전 모의고사(모듈) ─────────────────────────── */
@@ -883,15 +786,13 @@ function mkRerender() {
 function mockHomeCard(mt) {
   const last = mkLast();
   const open = isOpen();
-  return `<div class="card mk-banner" style="margin-top:${mt == null ? '.7rem' : mt}">
-    <div class="row"><span class="badge gold">EBS 연계</span><span class="badge">${MK_ITEMS.length}문항 · ${MK_MIN}분</span>
-      <span class="sp"></span><span class="tiny">수능형</span></div>
-    <div class="h2" style="margin:.4rem 0 .2rem"><span class="n">실전</span>수능형 실전 모의고사</div>
-    <p class="tiny">실험·그래프·표·사료 같은 <b>자료</b>를 읽고 <b>보기 ㄱ·ㄴ·ㄷ</b>을 조합해 고르는 수능·학평식 ${MK_ITEMS.length}문항. ${MK_MIN}분 타이머, 제출하면 바로 채점·등급·보기별 해설.</p>
-    ${last ? `<p class="tiny" style="margin-top:.35rem">지난 응시 — ${new Date(last.at).getMonth() + 1}/${new Date(last.at).getDate()} · ${last.score}/${last.total} (${Math.round(last.score / last.total * 100)}점)</p>` : ''}
+  return `<div class="card mk-banner" style="margin-top:${mt == null ? '0' : mt}">
+    <div class="row"><b style="font-size:.98rem">수능형 모의고사</b><span class="sp"></span>
+      <span class="tiny">${MK_ITEMS.length}문항 · ${MK_MIN}분</span></div>
+    ${last ? `<p class="tiny" style="margin-top:.2rem">지난 응시 ${last.score}/${last.total} (${Math.round(last.score / last.total * 100)}점)</p>` : ''}
     <div class="row" style="margin-top:.55rem">
-      <button class="btn sm gold" type="button" data-go="#/mock">${open ? '모의고사 보기' : '미리보기 1~4번'}</button>
-      ${last ? `<button class="btn sm ghost" type="button" data-go="#/mock/result">지난 결과 해설</button>` : ''}
+      <button class="btn gold" type="button" data-mk-start="${open ? 'full' : 'preview'}">${open ? '모의고사 시작' : `미리보기 ${MK_FREE}문항`}</button>
+      <button class="btn sm ghost" type="button" data-go="${last ? '#/mock/result' : '#/mock'}">${last ? '지난 결과' : '안내'}</button>
     </div>
   </div>`;
 }
@@ -915,44 +816,28 @@ function viewMock() {
   const rows = mkChList().map(g => `<tr><td>${esc(g.label)}</td><td>${g.n.join(', ')}번</td></tr>`).join('');
   return `
   <div class="card mk-banner">
-    <div class="row"><span class="badge gold">EBS 연계</span><span class="badge">자료·보기 조합형</span>
-      <span class="sp"></span><span class="tiny">${MK_ITEMS.length}문항 · ${MK_MIN}분</span></div>
-    <h2 style="font-size:1.24rem;margin:.5rem 0 .25rem;letter-spacing:-.02em">수능형 실전 모의고사</h2>
-    <p class="muted" style="font-size:.9rem">${esc(MK.note || '')}</p>
-    <div class="mk-st"><span>${MK_ITEMS.length}문항</span><span>${MK_MIN}분</span><span>보기별 해설</span><span>등급 산출</span></div>
+    <div class="row"><b style="font-size:1rem">수능형 실전 모의고사</b><span class="sp"></span>
+      <span class="tiny">${MK_ITEMS.length}문항 · ${MK_MIN}분</span></div>
+    <p class="tiny" style="margin-top:.25rem">${open ? '자료·보기 조합형 · 자동 채점과 보기별 해설' : `1~${MK_FREE}번 미리보기 (${MK_PMIN}분). 인증하면 전체 응시가 열립니다.`}</p>
+    <button class="btn block" style="margin-top:.6rem" type="button" data-mk-start="${open ? 'full' : 'preview'}">${open ? '모의고사 시작' : `미리보기 시작 (${MK_FREE}문항)`}</button>
+    ${live ? `<button class="btn ghost block sm" style="margin-top:.4rem" type="button" data-go="#/mock/run">응시 중인 시험 이어서 풀기</button>` : ''}
   </div>
 
   <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">응시</span>${open ? '20문항 전체 응시' : `1~${MK_FREE}번 미리보기`}</div>
-    ${open ? `<p class="muted" style="font-size:.9rem">제한시간 ${MK_MIN}분이 지나면 자동으로 제출됩니다. 답은 언제든 고칠 수 있고, OMR에서 번호를 눌러 바로 그 문항으로 갈 수 있습니다.</p>`
-      : `<p class="muted" style="font-size:.9rem">정품 인증 전에는 <b>1~${MK_FREE}번</b>만 풀 수 있습니다(제한시간 ${MK_PMIN}분). 인증하면 ${MK_ITEMS.length}문항 전체와 등급 산출이 열립니다.</p>`}
-    <div class="row" style="margin-top:.6rem">
-      ${open ? `<button class="btn" type="button" data-mk-start="full">모의고사 시작 (${MK_ITEMS.length}문항 · ${MK_MIN}분)</button>`
-        : `<button class="btn" type="button" data-mk-start="preview">미리보기 시작 (${MK_FREE}문항 · ${MK_PMIN}분)</button>`}
-    </div>
-    ${live ? `<button class="btn ghost block sm" style="margin-top:.45rem" type="button" data-go="#/mock/run">응시 중인 시험 이어서 풀기</button>` : ''}
-    ${!open ? `<button class="btn ghost block sm" style="margin-top:.45rem" type="button" data-go="#/auth">정품 인증 안내 보기</button>` : ''}
-    <p class="tiny" style="margin-top:.5rem">응시 기록은 이 기기에만 저장됩니다. 계정에는 올리지 않습니다.</p>
-  </div>
-
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">구성</span>단원별 문항</div>
-    <div class="tw"><table class="mtb" style="margin-top:.35rem"><tr><th>단원</th><th>문항</th></tr>${rows}</table></div>
-    <p class="tiny" style="margin-top:.4rem">${MK_ITEMS.filter(q => q.bogi).length}문항은 &lt;보기&gt; 조합형, ${MK_ITEMS.filter(q => !q.bogi).length}문항은 자료 해석형입니다.</p>
+    <div class="h2">단원별 문항</div>
+    <div class="tw"><table class="mtb" style="margin-top:.3rem"><tr><th>단원</th><th>문항</th></tr>${rows}</table></div>
   </div>
 
   ${last ? `<div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">기록</span>지난 응시</div>
+    <div class="row"><b>지난 응시</b><span class="sp"></span>
+      <span class="tiny">${new Date(last.at).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span></div>
     <div class="stat" style="margin-top:.45rem">
       <div><b>${last.score}/${last.total}</b><span>맞힌 문항</span></div>
       <div><b>${Math.round(last.score / last.total * 100)}</b><span>100점 환산</span></div>
       <div><b>${mkGrade(Math.round(last.score / last.total * 100))}</b><span>등급</span></div>
     </div>
-    <p class="tiny" style="margin-top:.4rem">${new Date(last.at).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })} 응시${last.auto ? ' · 시간 종료로 자동 제출' : ''}${last.mode === 'preview' ? ' · 미리보기' : ''}</p>
     <button class="btn sm ghost block" style="margin-top:.45rem" type="button" data-go="#/mock/result">결과와 해설 보기</button>
-  </div>` : ''}
-
-  <p class="foot">${esc(MK.sub || '')}<br>문항·해설은 『${esc(D.book.title)}』의 2022 개정 교육과정 범위에서 새로 출제했습니다.<br>인터넷/서버 장애 시 서비스가 제한될 수 있습니다.</p>`;
+  </div>` : ''}`;
 }
 
 /* 화면: 응시 */
@@ -996,7 +881,6 @@ function viewMockRun() {
     <div class="row"><span class="tiny">답한 문항 <b>${doneN}</b>/${r.ids.length}</span><span class="sp"></span>
       <span class="tiny">${r.mode === 'preview' ? `미리보기 ${MK_FREE}문항` : `${MK_ITEMS.length}문항·${MK_MIN}분`}</span></div>
     <div class="omr" style="margin-top:.4rem">${omr}</div>
-    <p class="tiny" style="margin-top:.35rem">번호를 누르면 그 문항으로 갑니다. <span class="omr-key done">답</span> <span class="omr-key flag">✓</span> 체크는 나중에 다시 볼 문항입니다.</p>
   </div>
   <div class="card" style="margin-top:.7rem">
     <div class="row"><span class="badge">${q.no}번</span><span class="tiny">${esc(q.chLabel)}</span><span class="sp"></span>
@@ -1012,7 +896,7 @@ function viewMockRun() {
       ? `<button class="btn" type="button" data-mk-move="1">다음 문항 ›</button>`
       : `<button class="btn" type="button" data-mk-submit="1">제출하고 채점</button>`}
   </div>
-  <p class="tiny" style="text-align:center;margin-top:.5rem">답을 고르면 OMR에 바로 표시됩니다. 채점은 제출할 때 한 번에 합니다.</p>`;
+`;
 }
 
 /* 채점·제출 */
@@ -1199,25 +1083,25 @@ function render() {
   route = parseHash();
   let html = '';
   let title = TITLES.learn;
-  if (route.name === 'home') { html = viewHome(); title = '학습'; }
+  if (route.name === 'home') { html = viewHome(); title = '과학 브릿지'; }
   else if (route.name === 'unit') { html = viewUnit(route.id); title = U[route.id] ? U[route.id].label + ' ' + U[route.id].title : '단원'; }
   else if (route.name === 'sec') {
     const f = findSec(route.id);
     html = viewSec(route.id);
     title = f ? f.u.label + ' ' + f.u.title : '본문';
   }
-  else if (route.name === 'quiz') { html = viewQuizList(); title = '실전 200문항'; }
+  else if (route.name === 'quiz') { html = viewQuizList(); title = '실전'; }
   else if (route.name === 'run') { html = viewRun(route); title = '문제 풀이'; }
   else if (route.name === 'review') { html = viewReview(); title = '오답·복습'; }
-  else if (route.name === 'road') { html = viewRoad(); title = '8주·12주 로드맵'; }
-  else if (route.name === 'auth') { html = viewAuth(); title = '책 안내·정품 인증'; }
+  else if (route.name === 'road') { html = viewRoad(); title = '로드맵'; }
+  else if (route.name === 'auth') { html = viewAuth(); title = '내 정보'; }
   else if (route.name === 'mock') { html = viewMock(); title = '모의고사'; }
   else if (route.name === 'mockrun') { html = viewMockRun(); title = '모의고사 응시'; }
   else if (route.name === 'mockres') { html = viewMockResult(); title = '모의고사 결과'; }
 
   app.innerHTML = html;
   $('#abTitle').textContent = title;
-  $('#btnBack').hidden = (route.name === 'home');
+  $('#btnBack').hidden = ['home', 'quiz', 'review', 'road', 'auth', 'mock', 'timeline'].includes(route.name);
   const tab = tabOf(route);
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
@@ -1235,7 +1119,7 @@ $('#btnBack')
 document.querySelectorAll('.tab').forEach(b => {
   b.addEventListener('click', () => {
     const t = b.dataset.tab;
-    go({ learn: '#/', quiz: '#/quiz', review: '#/review', road: '#/road', auth: '#/auth' }[t]);
+    go({ learn: '#/', quiz: '#/quiz', auth: '#/auth' }[t]);
   });
 });
 

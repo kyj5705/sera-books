@@ -1310,7 +1310,7 @@ function afterAuth() {
   const s = AUTH;
   const on = (id, ev, fn) => { const el = $('#' + id); if (el) el.addEventListener(ev, fn); };
   on('btnLogin', 'click', async e => {
-    const b = e.currentTarget; b.disabled = true; b.textContent = '로그인 창을 여는中…';
+    const b = e.currentTarget; b.disabled = true; b.textContent = '로그인 창을 여는 중…';
     const r = await login();
     if (!r.ok) { b.disabled = false; b.textContent = 'Google 계정으로 로그인'; }
   });

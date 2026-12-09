@@ -1,9 +1,9 @@
 /* 중학 영어 브릿지 학습 웹앱 — 오프라인 캐시 */
-const CACHE = 'english-v1-20261209ko3';
+const CACHE = 'english-v1-20261209en4';
 const SHELL = [
   './', './index.html', './data.js', './app.js', './sera-auth.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
-  './icon-180.png', './og-cover.png'
+  './icon-180.png', './favicon.png', './favicon-32.png', './icon-512-maskable.png', './og-cover.png'
 ];
 
 self.addEventListener('install', e => {

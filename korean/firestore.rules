@@ -1,0 +1,262 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── 홈페이지 문의·상담 (kyj5705.github.io) — 신청서는 누구나, 읽기·수정은 관리자만
+    match /inquiries/{docId} {
+      allow create: if request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.contact is string
+        && request.resource.data.contact.size() >= 4
+        && request.resource.data.contact.size() <= 80
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 5
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.kind in ['강연·교육', '쇼츠 제작', '도서·웹앱', '기타']
+        && request.resource.data.keys().hasOnly(['name', 'contact', 'kind', 'message', 'page', 'status', 'createdAt'])
+        && request.resource.data.status == 'new';
+      allow read, update, delete: if request.auth != null && request.auth.token.email == 'kyj5705@gmail.com';
+    }
+
+    function isSignedIn() { return request.auth != null; }
+    function isAdmin() { return isSignedIn() && request.auth.token.email == 'kyj5705@gmail.com'; }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // 1회용 코드를 '같은 트랜잭션에서 소진'한 경우에만 권한이 부여됩니다.
+    // 코드가 주는 권한(vol1/vol2/both · popsong1/popsong2/popsong_both · island1/island2/island_both · billiards · science · social · history · math · korean · english)과
+    // 이번에 바뀌는 권한 필드가 정확히 맞아야 합니다. 서로 다른 책의 코드로 다른 책을 열 수 없습니다.
+    function codeAfter() {
+      return getAfter(/databases/$(database)/documents/codes/$(string(request.resource.data.lastCode)));
+    }
+    function codeUsableBy(uid) {
+      let c = codeAfter();
+      return c != null && c.data.used == true && c.data.usedByUid == uid;
+    }
+
+    // ── 고사성어 1,000선 (authVol1 · authVol2)
+    function grantedByCodeCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'both' && request.resource.data.keys().hasAll(['authVol1', 'authVol2']))
+        || (c.data.vol == 'vol1' && request.resource.data.keys().hasAll(['authVol1']) && !request.resource.data.keys().hasAny(['authVol2']))
+        || (c.data.vol == 'vol2' && request.resource.data.keys().hasAll(['authVol2']) && !request.resource.data.keys().hasAny(['authVol1']))
+      );
+    }
+    function grantedByCodeUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'both' && request.resource.data.authVol1 == true && request.resource.data.authVol2 == true)
+        || (c.data.vol == 'vol1' && request.resource.data.authVol1 == true && !changed().hasAny(['authVol2']))
+        || (c.data.vol == 'vol2' && request.resource.data.authVol2 == true && !changed().hasAny(['authVol1']))
+      );
+    }
+
+    // ── 추억의 팝송 300선 상·하권 (authPopsong1 · authPopsong2)
+    function grantedByPopCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'popsong_both' && request.resource.data.keys().hasAll(['authPopsong1', 'authPopsong2']))
+        || (c.data.vol == 'popsong1' && request.resource.data.keys().hasAll(['authPopsong1']) && !request.resource.data.keys().hasAny(['authPopsong2']))
+        || (c.data.vol == 'popsong2' && request.resource.data.keys().hasAll(['authPopsong2']) && !request.resource.data.keys().hasAny(['authPopsong1']))
+      );
+    }
+    function grantedByPopUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'popsong_both' && request.resource.data.authPopsong1 == true && request.resource.data.authPopsong2 == true)
+        || (c.data.vol == 'popsong1' && request.resource.data.authPopsong1 == true && !changed().hasAny(['authPopsong2']))
+        || (c.data.vol == 'popsong2' && request.resource.data.authPopsong2 == true && !changed().hasAny(['authPopsong1']))
+      );
+    }
+
+    // ── 대한민국 섬노래 120 상·하권 (authIsland1 = Vol.13 · authIsland2 = Vol.14)
+    function grantedByIslandCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'island_both' && request.resource.data.keys().hasAll(['authIsland1', 'authIsland2']))
+        || (c.data.vol == 'island1' && request.resource.data.keys().hasAll(['authIsland1']) && !request.resource.data.keys().hasAny(['authIsland2']))
+        || (c.data.vol == 'island2' && request.resource.data.keys().hasAll(['authIsland2']) && !request.resource.data.keys().hasAny(['authIsland1']))
+      );
+    }
+    function grantedByIslandUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && (
+        (c.data.vol == 'island_both' && request.resource.data.authIsland1 == true && request.resource.data.authIsland2 == true)
+        || (c.data.vol == 'island1' && request.resource.data.authIsland1 == true && !changed().hasAny(['authIsland2']))
+        || (c.data.vol == 'island2' && request.resource.data.authIsland2 == true && !changed().hasAny(['authIsland1']))
+      );
+    }
+
+    // ── 3쿠션 시스템 스마트폰 뷰어 (authBilliards) — 전자책 1권 · 6개 장
+    function grantedByBilliardsCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'billiards'
+        && request.resource.data.keys().hasAll(['authBilliards', 'lastCode', 'updatedAt']);
+    }
+    function grantedByBilliardsUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'billiards'
+        && request.resource.data.authBilliards == true
+        && changed().hasOnly(['authBilliards', 'lastCode', 'updatedAt']);
+    }
+
+    // ── 중학 과학 브릿지 웹앱 (authScience) — 전자책 1권 · 1~8장 + 특강 A·B·C
+    function grantedByScienceCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'science'
+        && request.resource.data.keys().hasAll(['authScience', 'lastCode', 'updatedAt']);
+    }
+    function grantedByScienceUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'science'
+        && request.resource.data.authScience == true
+        && changed().hasOnly(['authScience', 'lastCode', 'updatedAt']);
+    }
+
+    // ── 중학 사회 브릿지 웹앱 (authSocial) — 전자책 1권 · Ⅰ~Ⅷ장 + 특강 A·B·C + 부록 C
+    function grantedBySocialCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'social'
+        && request.resource.data.keys().hasAll(['authSocial', 'lastCode', 'updatedAt']);
+    }
+    function grantedBySocialUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'social'
+        && request.resource.data.authSocial == true
+        && changed().hasOnly(['authSocial', 'lastCode', 'updatedAt']);
+    }
+
+    // ── 중학 수학 브릿지 웹앱 (authMath) — 전자책 1권 · 8장 38절 + 특강 A·B·C + 문제편 132
+    function grantedByMathCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'math'
+        && request.resource.data.keys().hasAll(['authMath', 'lastCode', 'updatedAt']);
+    }
+    function grantedByMathUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'math'
+        && request.resource.data.authMath == true
+        && changed().hasOnly(['authMath', 'lastCode', 'updatedAt']);
+    }
+
+    // ── 중학 국어 브릿지 웹앱 (authKorean) — 전자책 1권 · Ⅰ~Ⅷ장 + 특강 A·B·C·D
+    function grantedByKoreanCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'korean'
+        && request.resource.data.keys().hasAll(['authKorean', 'lastCode', 'updatedAt']);
+    }
+    function grantedByKoreanUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'korean'
+        && request.resource.data.authKorean == true
+        && changed().hasOnly(['authKorean', 'lastCode', 'updatedAt']);
+    }
+
+    // ── 중학 영어 브릿지 웹앱 (authEnglish) — 전자책 1권 · Ⅰ~Ⅷ장 + 특강 A·B·C
+    function grantedByEnglishCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'english'
+        && request.resource.data.keys().hasAll(['authEnglish', 'lastCode', 'updatedAt']);
+    }
+    function grantedByEnglishUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'english'
+        && request.resource.data.authEnglish == true
+        && changed().hasOnly(['authEnglish', 'lastCode', 'updatedAt']);
+    }
+
+    // ── 중학 역사 브릿지 웹앱 (authHistory) — 전자책 1권 · Ⅰ~Ⅷ장 + 특강 A·B·C + 부록 A
+    function grantedByHistoryCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'history'
+        && request.resource.data.keys().hasAll(['authHistory', 'lastCode', 'updatedAt']);
+    }
+    function grantedByHistoryUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'history'
+        && request.resource.data.authHistory == true
+        && changed().hasOnly(['authHistory', 'lastCode', 'updatedAt']);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId) && (
+        request.resource.data.keys().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science', 'social', 'history', 'math', 'korean', 'english'])
+        || (request.resource.data.keys().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
+            && grantedByCodeCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authPopsong1', 'authPopsong2', 'lastCode', 'updatedAt'])
+            && grantedByPopCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authIsland1', 'authIsland2', 'lastCode', 'updatedAt'])
+            && grantedByIslandCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authBilliards', 'lastCode', 'updatedAt'])
+            && grantedByBilliardsCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authScience', 'lastCode', 'updatedAt'])
+            && grantedByScienceCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authSocial', 'lastCode', 'updatedAt'])
+            && grantedBySocialCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authHistory', 'lastCode', 'updatedAt'])
+            && grantedByHistoryCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authMath', 'lastCode', 'updatedAt'])
+            && grantedByMathCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authKorean', 'lastCode', 'updatedAt'])
+            && grantedByKoreanCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authEnglish', 'lastCode', 'updatedAt'])
+            && grantedByEnglishCreate(userId))
+      );
+      allow update: if isAdmin() || (isOwner(userId) && (
+        changed().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science', 'social', 'history', 'math', 'korean', 'english'])
+        || (changed().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
+            && grantedByCodeUpdate(userId))
+        || (changed().hasOnly(['authPopsong1', 'authPopsong2', 'lastCode', 'updatedAt'])
+            && grantedByPopUpdate(userId))
+        || (changed().hasOnly(['authIsland1', 'authIsland2', 'lastCode', 'updatedAt'])
+            && grantedByIslandUpdate(userId))
+        || (changed().hasOnly(['authBilliards', 'lastCode', 'updatedAt'])
+            && grantedByBilliardsUpdate(userId))
+        || (changed().hasOnly(['authScience', 'lastCode', 'updatedAt'])
+            && grantedByScienceUpdate(userId))
+        || (changed().hasOnly(['authSocial', 'lastCode', 'updatedAt'])
+            && grantedBySocialUpdate(userId))
+        || (changed().hasOnly(['authHistory', 'lastCode', 'updatedAt'])
+            && grantedByHistoryUpdate(userId))
+        || (changed().hasOnly(['authMath', 'lastCode', 'updatedAt'])
+            && grantedByMathUpdate(userId))
+        || (changed().hasOnly(['authKorean', 'lastCode', 'updatedAt'])
+            && grantedByKoreanUpdate(userId))
+        || (changed().hasOnly(['authEnglish', 'lastCode', 'updatedAt'])
+            && grantedByEnglishUpdate(userId))
+      ));
+      allow delete: if isAdmin();
+    }
+
+    match /codes/{codeId} {
+      allow get: if isSignedIn();
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.used == false
+        && request.resource.data.used == true
+        && request.resource.data.usedByUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['used', 'usedByUid', 'usedByEmail', 'usedAt'])
+      );
+    }
+
+    match /requests/{reqId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.book in ['vol1', 'vol2', 'both', 'popsong1', 'popsong2', 'popsong_both', 'island1', 'island2', 'island_both', 'billiards', 'science', 'social', 'history', 'math', 'korean', 'english']
+        && request.resource.data.vendor in ['교보문고', '유페이퍼', '부크크', '기타']
+        && request.resource.data.orderNo is string
+        && request.resource.data.orderNo.size() >= 2
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'book', 'vendor', 'orderNo', 'memo', 'status', 'createdAt']);
+      allow update, delete: if isAdmin();
+    }
+  }
+}

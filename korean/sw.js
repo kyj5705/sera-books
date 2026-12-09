@@ -1,5 +1,5 @@
 /* 중학 국어 브릿지 학습 웹앱 — 오프라인 캐시 */
-const CACHE = 'korean-v1-20261209ko1';
+const CACHE = 'korean-v1-20261209ko2';
 const SHELL = [
   './', './index.html', './data.js', './app.js', './sera-auth.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',

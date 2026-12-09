@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js';
+} from './sera-auth.js?v=20261209m3';
 
 const D = window.MATH_DATA;
 const BOOK = D.book;

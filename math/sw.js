@@ -1,5 +1,5 @@
 /* 중학 수학 브릿지 학습 웹앱 — 오프라인 캐시 */
-const CACHE = 'math-v1-20261209m1';
+const CACHE = 'math-v1-20261209m3';
 const SHELL = [
   './', './index.html', './data.js', './app.js', './sera-auth.js',
   './katex/katex.min.css', './katex/katex.min.js', './katex/auto-render.min.js',

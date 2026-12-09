@@ -843,8 +843,7 @@ app.addEventListener('click', e => {
   }
   const nx = e.target.closest('[data-next]');
   if (nx && run) {
-    run.idx += 1;
-    if (run.idx >= run.ids.length) run.idx = 0;
+    run.idx += 1;            // 마지막 문항 뒤에는 결과 카드(viewRun 이 resultCard)
     render();
     return;
   }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340.16 127.56" style="width:496px;height:186px">
+<rect x="0" y="0" width="340.16" height="127.56" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">지문 Ⅰ-1의 구조 — 두 질문이 갈라지는 자리</text>
+<rect x="8.00" y="30.00" width="62.00" height="34.00" rx="2.40" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<rect x="8.00" y="30.00" width="62.00" height="34.00" rx="2.40" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="39.00" y="49.62" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.20" text-anchor="middle" fill="#1c1c1c" font-weight="700">두 질문</text>
+<line x1="72.00" y1="47.00" x2="100.00" y2="42.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="100.00,42.00 96.68,44.94 95.87,40.39" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<line x1="72.00" y1="47.00" x2="100.00" y2="70.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="100.00,70.00 95.61,69.39 98.55,65.82" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="102.00" y="28.00" width="74.00" height="26.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="139.00" y="43.56" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">막히는가 → 자음</text>
+<rect x="102.00" y="58.00" width="74.00" height="26.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="139.00" y="68.28" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">막히지 않는가 →</text>
+<text x="139.00" y="78.84" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">모음</text>
+<line x1="176.00" y1="41.00" x2="198.00" y2="41.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="198.00,41.00 194.22,43.31 194.22,38.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="200.00" y="28.00" width="74.00" height="26.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="237.00" y="43.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c">자리 / 방법</text>
+<text x="278.00" y="44.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#0b0b0b">2문단</text>
+<line x1="176.00" y1="71.00" x2="198.00" y2="71.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="198.00,71.00 194.22,73.31 194.22,68.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="200.00" y="58.00" width="74.00" height="26.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="237.00" y="73.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c">높이 / 앞뒤</text>
+<text x="278.00" y="74.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#0b0b0b">3문단</text>
+<text x="8.00" y="123.56" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#0b0b0b">4문단 = 이 구조가 쓸모 있다는 결론</text>
+</svg>

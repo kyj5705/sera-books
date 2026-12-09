@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 283.46" style="width:640px;height:492px">
+<rect x="0" y="0" width="368.50" height="283.46" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">홑문장과 겹문장 — 이어진 문장 / 안은 문장</text>
+<text x="368.50" y="12.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="end" fill="#0b0b0b">서술어가 몇 개인가</text>
+<rect x="120.00" y="26.00" width="128.00" height="24.00" rx="2.40" fill="#bcbcbc" stroke="#333333" stroke-width="1.3"/>
+<text x="184.00" y="42.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.20" text-anchor="middle" fill="#1c1c1c" font-weight="700">홑문장 — 서술어 1개</text>
+<text x="184.00" y="60.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#0b0b0b">철수가 밥을 먹었다</text>
+<line x1="140.00" y1="54.00" x2="96.00" y2="72.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="96.00,72.00 98.62,68.43 100.37,72.71" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<line x1="228.00" y1="54.00" x2="272.00" y2="72.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="272.00,72.00 267.63,72.71 269.38,68.43" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="10.00" y="74.00" width="160.00" height="26.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="90.00" y="91.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">이어진 문장</text>
+<rect x="198.00" y="74.00" width="160.00" height="26.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="278.00" y="91.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">안은 문장</text>
+<rect x="10.00" y="112.00" width="78.00" height="46.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="49.00" y="126.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">대등하게</text>
+<text x="49.00" y="139.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">비가 오고</text>
+<text x="49.00" y="150.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">바람이 분다</text>
+<rect x="92.00" y="112.00" width="78.00" height="46.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="131.00" y="126.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">종속적으로</text>
+<text x="131.00" y="139.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">비가 와서</text>
+<text x="131.00" y="150.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">길이 젖었다</text>
+<line x1="90.00" y1="100.00" x2="90.00" y2="106.00" stroke="#333333" stroke-width="1.3"/>
+<line x1="49.00" y1="106.00" x2="131.00" y2="106.00" stroke="#333333" stroke-width="1.3"/>
+<line x1="278.00" y1="100.00" x2="278.00" y2="110.00" stroke="#333333" stroke-width="1.3"/>
+<text x="198.00" y="120.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="start" fill="#0b0b0b">한 문장이 다른 문장 속에 절로 들어가</text>
+<text x="198.00" y="132.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="start" fill="#0b0b0b">성분 노릇을 한다 — 다섯 갈래:</text>
+<text x="198.00" y="146.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#1c1c1c" font-weight="700">명사절 · 관형절 · 부사절 · 서술절 · 인용절</text>
+<text x="10.00" y="180.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c" font-weight="700">안은 문장의 다섯 갈래 — 절이 어떤 성분 노릇을 하는가</text>
+<rect x="10.00" y="188.00" width="63.30" height="52.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="41.65" y="202.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c" font-weight="700">명사절</text>
+<text x="41.65" y="216.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">그가 왔음이</text>
+<text x="41.65" y="228.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">밝혀졌다</text>
+<rect x="81.30" y="188.00" width="63.30" height="52.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="112.95" y="202.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c" font-weight="700">관형절</text>
+<text x="112.95" y="216.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">내가 읽은</text>
+<text x="112.95" y="228.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">책</text>
+<rect x="152.60" y="188.00" width="63.30" height="52.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="184.25" y="202.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c" font-weight="700">부사절</text>
+<text x="184.25" y="216.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">비가 오면</text>
+<text x="184.25" y="228.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">가지 마라</text>
+<rect x="223.90" y="188.00" width="63.30" height="52.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="255.55" y="202.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c" font-weight="700">서술절</text>
+<text x="255.55" y="216.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">그는 키가</text>
+<text x="255.55" y="228.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">크다</text>
+<rect x="295.20" y="188.00" width="63.30" height="52.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="326.85" y="202.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c" font-weight="700">인용절</text>
+<text x="326.85" y="216.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">그는 좋다고</text>
+<text x="326.85" y="228.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1c1c1c">말했다</text>
+<text x="198.00" y="160.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.00" text-anchor="middle" fill="#1c1c1c"></text>
+<text x="0.80" y="278.46" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">겹문장을 가르는 기준은 서술어의 수이지 접속 어미의 유무가 아니다</text>
+</svg>

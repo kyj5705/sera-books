@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368.5" height="256.0" viewBox="0 0 368.5 256.0">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="184.3" y="12.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1b2b26" font-weight="bold">접두사는 품사를 바꾸지 않는다</text>
+<rect x="6.0" y="22.0" width="356.5" height="26.0" rx="2" fill="#cfcfcf" stroke="none" stroke-width="1.3"/>
+<text x="14.0" y="39.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="start" fill="#1b2b26" font-weight="bold">un-</text>
+<text x="92.0" y="39.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">kind</text>
+<line x1="150.0" y1="35.0" x2="178.0" y2="35.0" stroke="#2f4a41" stroke-width="1.3"/>
+<polygon points="178.0,35.0 173.8,36.9 173.8,33.1" fill="#2f4a41" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="272.0" y="39.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1b2b26" font-weight="bold">unkind</text>
+<text x="356.5" y="39.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">부정</text>
+<rect x="6.0" y="52.0" width="356.5" height="26.0" rx="2" fill="#cfcfcf" stroke="none" stroke-width="1.3"/>
+<text x="14.0" y="69.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="start" fill="#1b2b26" font-weight="bold">in-</text>
+<text x="92.0" y="69.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">correct</text>
+<line x1="150.0" y1="65.0" x2="178.0" y2="65.0" stroke="#2f4a41" stroke-width="1.3"/>
+<polygon points="178.0,65.0 173.8,66.9 173.8,63.1" fill="#2f4a41" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="272.0" y="69.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1b2b26" font-weight="bold">incorrect</text>
+<text x="356.5" y="69.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">부정</text>
+<rect x="6.0" y="82.0" width="356.5" height="26.0" rx="2" fill="none" stroke="none" stroke-width="1.3"/>
+<text x="14.0" y="99.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="start" fill="#1b2b26" font-weight="bold">en-</text>
+<text x="92.0" y="99.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">large</text>
+<line x1="150.0" y1="95.0" x2="178.0" y2="95.0" stroke="#2f4a41" stroke-width="1.3"/>
+<polygon points="178.0,95.0 173.8,96.9 173.8,93.1" fill="#2f4a41" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="272.0" y="99.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1b2b26" font-weight="bold">enlarge</text>
+<text x="356.5" y="99.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">~하게 하다★</text>
+<rect x="6.0" y="112.0" width="356.5" height="26.0" rx="2" fill="none" stroke="none" stroke-width="1.3"/>
+<text x="14.0" y="129.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="start" fill="#1b2b26" font-weight="bold">inter-</text>
+<text x="92.0" y="129.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">national</text>
+<line x1="150.0" y1="125.0" x2="178.0" y2="125.0" stroke="#2f4a41" stroke-width="1.3"/>
+<polygon points="178.0,125.0 173.8,126.9 173.8,123.1" fill="#2f4a41" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="272.0" y="129.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1b2b26" font-weight="bold">international</text>
+<text x="356.5" y="129.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">사이의</text>
+<rect x="6.0" y="142.0" width="356.5" height="26.0" rx="2" fill="none" stroke="none" stroke-width="1.3"/>
+<text x="14.0" y="159.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="start" fill="#1b2b26" font-weight="bold">mis-</text>
+<text x="92.0" y="159.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">understand</text>
+<line x1="150.0" y1="155.0" x2="178.0" y2="155.0" stroke="#2f4a41" stroke-width="1.3"/>
+<polygon points="178.0,155.0 173.8,156.9 173.8,153.1" fill="#2f4a41" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="272.0" y="159.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1b2b26" font-weight="bold">misunderstand</text>
+<text x="356.5" y="159.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">잘못</text>
+<rect x="6.0" y="172.0" width="356.5" height="26.0" rx="2" fill="none" stroke="none" stroke-width="1.3"/>
+<text x="14.0" y="189.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="start" fill="#1b2b26" font-weight="bold">re-</text>
+<text x="92.0" y="189.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">write</text>
+<line x1="150.0" y1="185.0" x2="178.0" y2="185.0" stroke="#2f4a41" stroke-width="1.3"/>
+<polygon points="178.0,185.0 173.8,186.9 173.8,183.1" fill="#2f4a41" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="272.0" y="189.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1b2b26" font-weight="bold">rewrite</text>
+<text x="356.5" y="189.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">다시</text>
+<rect x="6.0" y="202.0" width="356.5" height="26.0" rx="2" fill="#cfcfcf" stroke="none" stroke-width="1.3"/>
+<text x="14.0" y="219.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="start" fill="#1b2b26" font-weight="bold">dis-</text>
+<text x="92.0" y="219.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">agree</text>
+<line x1="150.0" y1="215.0" x2="178.0" y2="215.0" stroke="#2f4a41" stroke-width="1.3"/>
+<polygon points="178.0,215.0 173.8,216.9 173.8,213.1" fill="#2f4a41" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="272.0" y="219.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1b2b26" font-weight="bold">disagree</text>
+<text x="356.5" y="219.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">반대로</text>
+<text x="6.0" y="250.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="start" fill="#0a0c0b" font-weight="normal">★ en-만 예외 — 명사·형용사를 동사로 만든다(enlarge, encourage).</text>
+</svg>

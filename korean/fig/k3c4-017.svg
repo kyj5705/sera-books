@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 269.29" style="width:640px;height:468px">
+<rect x="0" y="0" width="368.50" height="269.29" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">피동과 사동 — 같은 사건이 두 방향으로</text>
+<text x="368.50" y="12.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="end" fill="#0b0b0b">경찰이 도둑을 잡았다</text>
+<rect x="104.25" y="28.00" width="160.00" height="26.00" rx="2.40" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="184.25" y="45.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">능동: 경찰이 도둑을 잡았다</text>
+<line x1="154.25" y1="54.00" x2="92.00" y2="86.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="92.00,86.00 94.31,82.22 96.42,86.33" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<line x1="214.25" y1="54.00" x2="276.50" y2="86.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="276.50,86.00 272.09,86.33 274.20,82.22" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="66.00" y="74.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#0b0b0b">당함</text>
+<text x="302.50" y="74.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#0b0b0b">시킴</text>
+<rect x="10.00" y="88.00" width="156.00" height="42.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="88.00" y="104.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c" font-weight="700">피동: 도둑이 경찰에게 잡혔다</text>
+<text x="88.00" y="120.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#0b0b0b">주어가 당하는 쪽으로 바뀐다</text>
+<rect x="202.50" y="88.00" width="156.00" height="42.00" rx="2.40" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="280.50" y="104.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c" font-weight="700">사동: 경찰이 형사에게 잡게 했다</text>
+<text x="280.50" y="120.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#0b0b0b">주어가 시키는 쪽에 선다</text>
+<text x="10.00" y="150.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c">파생적 피동 -이- -히- -리- -기-  ·  통사적 피동 '-어지다'(만들어지다)</text>
+<text x="10.00" y="165.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c">파생적 사동 -이- -히- -리- -기- -우- -구- -추-  ·  통사적 사동 '-게 하다'</text>
+<text x="10.00" y="186.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#0b0b0b">예: 보이다(피동) / 먹이다(사동) — 같은 접미사가 양쪽에 쓰인다</text>
+<text x="10.00" y="201.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="start" fill="#1c1c1c" font-weight="700">판별: 주어가 당하는가(피동), 시키는가(사동)</text>
+<text x="0.80" y="264.29" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">이중 피동('보여지다'·'쓰여지다')은 쓰지 않는 것이 원칙</text>
+</svg>

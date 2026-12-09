@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="209.8" height="174.0" viewBox="0 0 209.8 174.0">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="8.0" y="118.0" width="70.0" height="22.0" rx="2" fill="none" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="43.0" y="131.7" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1b2b26" font-weight="bold">could</text>
+<text x="84.0" y="128.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1b2b26" font-weight="normal">제안</text>
+<text x="84.0" y="139.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0a0c0b" font-weight="normal">You could see a doctor.</text>
+<rect x="8.0" y="90.0" width="70.0" height="22.0" rx="2" fill="none" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="43.0" y="103.7" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1b2b26" font-weight="bold">ought to</text>
+<text x="84.0" y="100.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1b2b26" font-weight="normal">격식 있는 충고</text>
+<text x="84.0" y="111.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0a0c0b" font-weight="normal">You ought to see a doctor.</text>
+<rect x="8.0" y="62.0" width="70.0" height="22.0" rx="2" fill="#f6f6f6" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="43.0" y="75.7" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1b2b26" font-weight="bold">should</text>
+<text x="84.0" y="72.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1b2b26" font-weight="normal">충고</text>
+<text x="84.0" y="83.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0a0c0b" font-weight="normal">You should see a doctor.</text>
+<rect x="8.0" y="34.0" width="70.0" height="22.0" rx="2" fill="#ececec" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="43.0" y="47.7" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1b2b26" font-weight="bold">had better</text>
+<text x="84.0" y="44.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1b2b26" font-weight="normal">경고</text>
+<text x="84.0" y="55.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0a0c0b" font-weight="normal">You had better see a doctor.</text>
+<line x1="4.0" y1="30.0" x2="4.0" y2="146.0" stroke="#1b2b26" stroke-width="1.8"/>
+<line x1="4.0" y1="30.0" x2="8.0" y2="30.0" stroke="#1b2b26" stroke-width="1.8"/>
+<line x1="4.0" y1="146.0" x2="8.0" y2="146.0" stroke="#1b2b26" stroke-width="1.8"/>
+<text x="0.0" y="88.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.00" text-anchor="middle" fill="#0a0c0b" font-weight="normal" transform="rotate(-90 0.0 88.0)">약함 → 강함</text>
+<text x="8.0" y="168.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0a0c0b" font-weight="normal">should와 ought to는 뜻이 거의 같고 «격식»만 다르다.</text>
+</svg>

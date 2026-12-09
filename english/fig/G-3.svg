@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368.0" height="265.0" viewBox="0 0 368.0 265.0">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="4" y="13" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="9.2" font-weight="bold" fill="#111111">제Ⅲ장 조동사·법·조건 — 기초 개념 지도</text>
+<line x1="4" y1="18" x2="364" y2="18" stroke="#111111" stroke-width="1.2"/>
+<rect x="4.0" y="24.0" width="176.0" height="41.0" rx="2.4" fill="#e2e2e2" stroke="#111111" stroke-width="1.2"/>
+<rect x="4.0" y="24.0" width="22" height="14" rx="2" fill="#111111"/>
+<text x="8.0" y="34.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.6" font-weight="bold" fill="#ffffff">1</text>
+<text x="31.0" y="34.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.0" font-weight="bold" fill="#111111">조동사</text>
+<text x="10.0" y="45.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.0" fill="#1a1a1a">can·must·should + 동사원형</text>
+<rect x="188.0" y="24.0" width="176.0" height="41.0" rx="2.4" fill="#f0f0f0" stroke="#111111" stroke-width="1.2"/>
+<rect x="188.0" y="24.0" width="22" height="14" rx="2" fill="#111111"/>
+<text x="192.0" y="34.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.6" font-weight="bold" fill="#ffffff">2</text>
+<text x="215.0" y="34.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.0" font-weight="bold" fill="#111111">can</text>
+<text x="194.0" y="45.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.0" fill="#1a1a1a">능력(~할 수 있다) · 허락</text>
+<rect x="4.0" y="71.0" width="176.0" height="41.0" rx="2.4" fill="#e2e2e2" stroke="#111111" stroke-width="1.2"/>
+<rect x="4.0" y="71.0" width="22" height="14" rx="2" fill="#111111"/>
+<text x="8.0" y="81.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.6" font-weight="bold" fill="#ffffff">3</text>
+<text x="31.0" y="81.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.0" font-weight="bold" fill="#111111">must</text>
+<text x="10.0" y="92.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.0" fill="#1a1a1a">의무(~해야 한다) · 강한 추측</text>
+<rect x="188.0" y="71.0" width="176.0" height="41.0" rx="2.4" fill="#f0f0f0" stroke="#111111" stroke-width="1.2"/>
+<rect x="188.0" y="71.0" width="22" height="14" rx="2" fill="#111111"/>
+<text x="192.0" y="81.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.6" font-weight="bold" fill="#ffffff">4</text>
+<text x="215.0" y="81.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.0" font-weight="bold" fill="#111111">have to</text>
+<text x="194.0" y="92.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.0" fill="#1a1a1a">외부 규칙에 따른 의무</text>
+<rect x="4.0" y="118.0" width="176.0" height="41.0" rx="2.4" fill="#e2e2e2" stroke="#111111" stroke-width="1.2"/>
+<rect x="4.0" y="118.0" width="22" height="14" rx="2" fill="#111111"/>
+<text x="8.0" y="128.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.6" font-weight="bold" fill="#ffffff">5</text>
+<text x="31.0" y="128.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.0" font-weight="bold" fill="#111111">should</text>
+<text x="10.0" y="139.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.0" fill="#1a1a1a">충고(~하는 게 좋다)</text>
+<rect x="188.0" y="118.0" width="176.0" height="41.0" rx="2.4" fill="#f0f0f0" stroke="#111111" stroke-width="1.2"/>
+<rect x="188.0" y="118.0" width="22" height="14" rx="2" fill="#111111"/>
+<text x="192.0" y="128.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.6" font-weight="bold" fill="#ffffff">6</text>
+<text x="215.0" y="128.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.0" font-weight="bold" fill="#111111">may</text>
+<text x="194.0" y="139.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.0" fill="#1a1a1a">허락 · 추측(~일지도)</text>
+<rect x="4.0" y="165.0" width="176.0" height="41.0" rx="2.4" fill="#e2e2e2" stroke="#111111" stroke-width="1.2"/>
+<rect x="4.0" y="165.0" width="22" height="14" rx="2" fill="#111111"/>
+<text x="8.0" y="175.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.6" font-weight="bold" fill="#ffffff">7</text>
+<text x="31.0" y="175.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.0" font-weight="bold" fill="#111111">if</text>
+<text x="10.0" y="186.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.0" fill="#1a1a1a">만약 ~하면. 조건을 붙인다</text>
+<rect x="188.0" y="165.0" width="176.0" height="41.0" rx="2.4" fill="#f0f0f0" stroke="#111111" stroke-width="1.2"/>
+<rect x="188.0" y="165.0" width="22" height="14" rx="2" fill="#111111"/>
+<text x="192.0" y="175.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.6" font-weight="bold" fill="#ffffff">8</text>
+<text x="215.0" y="175.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.0" font-weight="bold" fill="#111111">enough</text>
+<text x="194.0" y="186.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.0" fill="#1a1a1a">형용사 뒤. ~할 만큼 충분히</text>
+<rect x="4.0" y="212.0" width="176.0" height="41.0" rx="2.4" fill="#e2e2e2" stroke="#111111" stroke-width="1.2"/>
+<rect x="4.0" y="212.0" width="22" height="14" rx="2" fill="#111111"/>
+<text x="8.0" y="222.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.6" font-weight="bold" fill="#ffffff">9</text>
+<text x="31.0" y="222.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.0" font-weight="bold" fill="#111111">too</text>
+<text x="10.0" y="233.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.0" fill="#1a1a1a">형용사 앞. 너무 ~해서 못 한다</text>
+</svg>

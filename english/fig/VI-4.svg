@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368.5" height="238.0" viewBox="0 0 368.5 238.0">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="116.3" y="12.0" width="136.0" height="24.0" rx="2" fill="#a9a9a9" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="184.3" y="26.9" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.20" text-anchor="middle" fill="#ffffff" font-weight="bold">port = 나르다 (carry)</text>
+<line x1="44.0" y1="36.0" x2="44.0" y2="46.0" stroke="#1b2b26" stroke-width="1.6"/>
+<line x1="44.0" y1="46.0" x2="44.0" y2="214.0" stroke="#1b2b26" stroke-width="1.6"/>
+<line x1="44.0" y1="52.0" x2="56.0" y2="52.0" stroke="#1b2b26" stroke-width="1.3"/>
+<text x="62.0" y="56.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1b2b26" font-weight="bold">transport</text>
+<text x="150.0" y="56.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">trans(횡단) + port</text>
+<text x="360.5" y="56.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">가로질러 나르다</text>
+<line x1="44.0" y1="74.0" x2="56.0" y2="74.0" stroke="#1b2b26" stroke-width="1.3"/>
+<text x="62.0" y="78.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1b2b26" font-weight="bold">export</text>
+<text x="150.0" y="78.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">ex(밖) + port</text>
+<text x="360.5" y="78.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">밖으로 내보내다</text>
+<line x1="44.0" y1="96.0" x2="56.0" y2="96.0" stroke="#1b2b26" stroke-width="1.3"/>
+<text x="62.0" y="100.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1b2b26" font-weight="bold">import</text>
+<text x="150.0" y="100.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">im(안) + port</text>
+<text x="360.5" y="100.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">안으로 들여오다</text>
+<line x1="44.0" y1="118.0" x2="56.0" y2="118.0" stroke="#1b2b26" stroke-width="1.3"/>
+<text x="62.0" y="122.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1b2b26" font-weight="bold">portable</text>
+<text x="150.0" y="122.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">port + able(~될 수 있는)</text>
+<text x="360.5" y="122.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">들고 다닐 수 있는</text>
+<line x1="44.0" y1="140.0" x2="56.0" y2="140.0" stroke="#1b2b26" stroke-width="1.3"/>
+<text x="62.0" y="144.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1b2b26" font-weight="bold">porter</text>
+<text x="150.0" y="144.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">port + er(~하는 사람)</text>
+<text x="360.5" y="144.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">짐꾼</text>
+<line x1="44.0" y1="162.0" x2="56.0" y2="162.0" stroke="#1b2b26" stroke-width="1.3"/>
+<text x="62.0" y="166.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1b2b26" font-weight="bold">report</text>
+<text x="150.0" y="166.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">re(뒤로) + port</text>
+<text x="360.5" y="166.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">보고하다</text>
+<line x1="44.0" y1="184.0" x2="56.0" y2="184.0" stroke="#1b2b26" stroke-width="1.3"/>
+<text x="62.0" y="188.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1b2b26" font-weight="bold">support</text>
+<text x="150.0" y="188.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">sup(아래) + port</text>
+<text x="360.5" y="188.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">받쳐 주다</text>
+<line x1="44.0" y1="206.0" x2="56.0" y2="206.0" stroke="#1b2b26" stroke-width="1.3"/>
+<text x="62.0" y="210.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1b2b26" font-weight="bold">portfolio</text>
+<text x="150.0" y="210.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">port + folio(종이)</text>
+<text x="360.5" y="210.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="end" fill="#1b2b26" font-weight="normal">종이를 나르는 가방</text>
+<text x="8.0" y="232.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0a0c0b" font-weight="normal">report의 re-는 «다시»가 아니라 «뒤로» — 원래 뜻이 남아 있다.</text>
+</svg>

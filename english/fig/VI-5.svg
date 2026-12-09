@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="209.8" height="174.0" viewBox="0 0 209.8 174.0">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="14.0" y="10.0" width="181.8" height="96.0" rx="3" fill="#ffffff" stroke="#1b2b26" stroke-width="1.8"/>
+<text x="104.9" y="26.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#0a0c0b" font-weight="normal">내 어휘</text>
+<text x="24.0" y="50.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="start" fill="#0a0c0b" font-weight="normal">아는 표제어</text>
+<text x="185.8" y="50.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.60" text-anchor="end" fill="#1b2b26" font-weight="bold">1,000</text>
+<text x="24.0" y="70.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="start" fill="#0a0c0b" font-weight="normal">× 평균 변이형</text>
+<text x="185.8" y="70.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.60" text-anchor="end" fill="#1b2b26" font-weight="bold">2.6</text>
+<rect x="20.0" y="78.0" width="169.8" height="22.0" rx="2" fill="#dedede" stroke="none" stroke-width="1.3"/>
+<text x="24.0" y="93.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="start" fill="#1b2b26" font-weight="normal">변이형 포함</text>
+<text x="185.8" y="93.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="9.00" text-anchor="end" fill="#1b2b26" font-weight="bold">2,600</text>
+<rect x="14.0" y="114.0" width="181.8" height="44.0" rx="2" fill="#f6f6f6" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="104.9" y="130.3" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.00" text-anchor="middle" fill="#1b2b26" font-weight="normal">평균 변이형 = 동사 3.5 · 명사 1.6 · 형용사 1.8의 가중</text>
+<text x="104.9" y="138.1" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.00" text-anchor="middle" fill="#1b2b26" font-weight="normal">평균</text>
+<text x="104.9" y="145.9" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.00" text-anchor="middle" fill="#1b2b26" font-weight="normal">책마다 다르다 — 내 단어장의 기준을 먼저 확인한다</text>
+<text x="14.0" y="168.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.00" text-anchor="start" fill="#0a0c0b" font-weight="normal">단어장 숫자가 «표제어»인지 «변이형 포함»인지 확인</text>
+</svg>

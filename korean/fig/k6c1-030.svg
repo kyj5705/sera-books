@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 212.6" style="width:640px;height:369px">
+<rect x="0" y="0" width="368.50" height="212.60" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">운율 — 음보가 눈에 보이는 자리</text>
+<text x="368.50" y="12.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="end" fill="#0b0b0b">나 보기가 / 역겨워 / 가실 때에는</text>
+<rect x="10.00" y="40.00" width="65.86" height="26.00" rx="2.40" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="42.93" y="57.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="9.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">나 보기가</text>
+<circle cx="36.93" cy="72.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="42.93" cy="72.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="48.93" cy="72.00" r="1.5" fill="#1c1c1c"/>
+<rect x="79.86" y="40.00" width="52.60" height="26.00" rx="2.40" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="106.16" y="57.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="9.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">역겨워</text>
+<circle cx="100.16" cy="72.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="106.16" cy="72.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="112.16" cy="72.00" r="1.5" fill="#1c1c1c"/>
+<rect x="136.46" y="40.00" width="76.06" height="26.00" rx="2.40" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="174.49" y="57.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="9.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">가실 때에는</text>
+<circle cx="168.49" cy="72.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="174.49" cy="72.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="180.49" cy="72.00" r="1.5" fill="#1c1c1c"/>
+<text x="222.52" y="57.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="start" fill="#0b0b0b" font-weight="700">3음보</text>
+<rect x="10.00" y="80.00" width="52.60" height="26.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="36.30" y="97.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="9.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">영변에</text>
+<circle cx="30.30" cy="112.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="36.30" cy="112.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="42.30" cy="112.00" r="1.5" fill="#1c1c1c"/>
+<rect x="66.60" y="80.00" width="42.40" height="26.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="87.80" y="97.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="9.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">약산</text>
+<circle cx="81.80" cy="112.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="87.80" cy="112.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="93.80" cy="112.00" r="1.5" fill="#1c1c1c"/>
+<rect x="113.00" y="80.00" width="62.80" height="26.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="144.40" y="97.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="9.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">진달래꽃</text>
+<circle cx="138.40" cy="112.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="144.40" cy="112.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="150.40" cy="112.00" r="1.5" fill="#1c1c1c"/>
+<text x="185.80" y="97.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="start" fill="#0b0b0b" font-weight="700">3음보</text>
+<rect x="10.00" y="120.00" width="65.86" height="26.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="42.93" y="137.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="9.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">아름 따다</text>
+<circle cx="36.93" cy="152.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="42.93" cy="152.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="48.93" cy="152.00" r="1.5" fill="#1c1c1c"/>
+<rect x="79.86" y="120.00" width="65.86" height="26.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="112.79" y="137.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="9.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">가실 길에</text>
+<circle cx="106.79" cy="152.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="112.79" cy="152.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="118.79" cy="152.00" r="1.5" fill="#1c1c1c"/>
+<rect x="149.72" y="120.00" width="73.00" height="26.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="186.22" y="137.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="9.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">뿌리우리다</text>
+<circle cx="180.22" cy="152.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="186.22" cy="152.00" r="1.5" fill="#1c1c1c"/>
+<circle cx="192.22" cy="152.00" r="1.5" fill="#1c1c1c"/>
+<text x="232.72" y="137.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="start" fill="#0b0b0b" font-weight="700">3음보</text>
+<text x="10.00" y="168.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c">음보 = 끊어 읽는 단위. 뜻어리(의미 단위)와 일치하지 않을 수 있다</text>
+<text x="0.80" y="207.60" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">4·4조, 3·4조 같은 이름은 음보 수의 셈이다</text>
+</svg>

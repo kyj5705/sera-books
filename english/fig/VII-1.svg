@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368.5" height="298.0" viewBox="0 0 368.5 298.0">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="4.0" y="4.0" width="178.3" height="124.0" rx="2" fill="#ffffff" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="93.1" y="17.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.00" text-anchor="middle" fill="#1b2b26" font-weight="bold">주제 - 뒷받침 - 결론</text>
+<rect x="186.3" y="4.0" width="178.3" height="124.0" rx="2" fill="#ffffff" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="275.4" y="17.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.00" text-anchor="middle" fill="#1b2b26" font-weight="bold">비교 - 대조</text>
+<rect x="4.0" y="140.0" width="178.3" height="124.0" rx="2" fill="#ffffff" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="93.1" y="153.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.00" text-anchor="middle" fill="#1b2b26" font-weight="bold">원인 - 결과</text>
+<rect x="186.3" y="140.0" width="178.3" height="124.0" rx="2" fill="#ffffff" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="275.4" y="153.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.00" text-anchor="middle" fill="#1b2b26" font-weight="bold">문제 - 해결</text>
+<rect x="20.0" y="24.0" width="146.3" height="18.0" rx="2" fill="#a9a9a9" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="93.1" y="35.2" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.20" text-anchor="middle" fill="#ffffff" font-weight="normal">주제문</text>
+<rect x="20.0" y="48.0" width="146.3" height="14.0" rx="2" fill="#ececec" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="93.1" y="57.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="5.80" text-anchor="middle" fill="#1b2b26" font-weight="normal">뒷받침</text>
+<rect x="20.0" y="66.0" width="146.3" height="14.0" rx="2" fill="#ececec" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="93.1" y="75.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="5.80" text-anchor="middle" fill="#1b2b26" font-weight="normal">뒷받침</text>
+<rect x="20.0" y="84.0" width="146.3" height="14.0" rx="2" fill="#ececec" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="93.1" y="93.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="5.80" text-anchor="middle" fill="#1b2b26" font-weight="normal">뒷받침</text>
+<rect x="20.0" y="102.0" width="146.3" height="16.0" rx="2" fill="#cfcfcf" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="93.1" y="112.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="5.80" text-anchor="middle" fill="#1b2b26" font-weight="normal">결론</text>
+<text x="14.0" y="134.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="5.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">신호어 for example · such as</text>
+<rect x="206.3" y="26.0" width="44.0" height="84.0" rx="2" fill="#f6f6f6" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="228.3" y="70.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1b2b26" font-weight="normal">A</text>
+<rect x="296.3" y="26.0" width="44.0" height="84.0" rx="2" fill="#cfcfcf" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="318.3" y="70.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1b2b26" font-weight="normal">B</text>
+<text x="275.4" y="74.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1b2b26" font-weight="bold">vs</text>
+<text x="200.3" y="134.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="5.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">신호어 however · unlike</text>
+<rect x="22.0" y="160.0" width="74.0" height="26.0" rx="2" fill="#f6f6f6" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="59.0" y="175.2" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="middle" fill="#1b2b26" font-weight="normal">원인</text>
+<line x1="59.0" y1="188.0" x2="59.0" y2="202.0" stroke="#2f4a41" stroke-width="1.8"/>
+<polygon points="59.0,202.0 57.1,197.8 60.9,197.8" fill="#2f4a41" stroke="#2f4a41" stroke-width="1.3"/>
+<rect x="22.0" y="204.0" width="74.0" height="26.0" rx="2" fill="#cfcfcf" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="59.0" y="219.2" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="middle" fill="#1b2b26" font-weight="normal">결과</text>
+<text x="104.0" y="190.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="5.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">화살표 방향이 곧 논리</text>
+<text x="14.0" y="246.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="5.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">신호어 because · therefore</text>
+<rect x="206.3" y="158.0" width="134.3" height="22.0" rx="2" fill="#ececec" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="273.4" y="171.2" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="middle" fill="#1b2b26" font-weight="normal">문제</text>
+<text x="263.4" y="194.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1b2b26" font-weight="bold">?</text>
+<rect x="206.3" y="202.0" width="134.3" height="22.0" rx="2" fill="#cfcfcf" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="273.4" y="215.2" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="middle" fill="#1b2b26" font-weight="normal">해결</text>
+<text x="200.3" y="246.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="5.60" text-anchor="start" fill="#0a0c0b" font-weight="normal">신호어 problem · we should</text>
+<text x="4.0" y="292.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0a0c0b" font-weight="normal">한 문단이 두 구조를 겹칠 수 있다 — ①+③처럼 표시한다.</text>
+</svg>

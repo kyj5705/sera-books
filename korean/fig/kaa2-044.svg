@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 340.16" style="width:640px;height:591px">
+<rect x="0" y="0" width="368.50" height="340.16" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">브릿지만 용어 대응 지도 — 중학교 용어에서 고1 용어로</text>
+<rect x="10.00" y="30.00" width="86.00" height="30.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="53.00" y="49.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">중심 내용</text>
+<line x1="98.00" y1="45.00" x2="148.00" y2="45.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="148.00,45.00 144.22,47.31 144.22,42.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="123.00" y="40.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="middle" fill="#0b0b0b">이름이 바뀐다</text>
+<rect x="150.00" y="30.00" width="118.00" height="30.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="209.00" y="49.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">논지</text>
+<text x="272.00" y="49.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0b0b0b">주장을 한 문장으로</text>
+<rect x="10.00" y="72.00" width="86.00" height="30.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="53.00" y="91.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">설명 방법</text>
+<line x1="98.00" y1="87.00" x2="148.00" y2="87.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="148.00,87.00 144.22,89.31 144.22,84.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="123.00" y="82.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="middle" fill="#0b0b0b">이름이 바뀐다</text>
+<rect x="150.00" y="72.00" width="118.00" height="30.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="209.00" y="91.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">설명 방식과 효과</text>
+<text x="272.00" y="91.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0b0b0b">방법보다 효과를</text>
+<rect x="10.00" y="114.00" width="86.00" height="30.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="53.00" y="133.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">주장과 근거</text>
+<line x1="98.00" y1="129.00" x2="148.00" y2="129.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="148.00,129.00 144.22,131.31 144.22,126.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="123.00" y="124.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="middle" fill="#0b0b0b">이름이 바뀐다</text>
+<rect x="150.00" y="114.00" width="118.00" height="30.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="209.00" y="133.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">논증 요소(주장·근거·전제)</text>
+<text x="272.00" y="133.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0b0b0b">전제가 새로 온다</text>
+<rect x="10.00" y="156.00" width="86.00" height="30.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="53.00" y="175.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">갈등</text>
+<line x1="98.00" y1="171.00" x2="148.00" y2="171.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="148.00,171.00 144.22,173.31 144.22,168.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="123.00" y="166.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="middle" fill="#0b0b0b">이름이 바뀐다</text>
+<rect x="150.00" y="156.00" width="118.00" height="30.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="209.00" y="175.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">갈등의 국면과 해소</text>
+<text x="272.00" y="175.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0b0b0b">갈등의 종류를</text>
+<rect x="10.00" y="198.00" width="86.00" height="30.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="53.00" y="217.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">높임말</text>
+<line x1="98.00" y1="213.00" x2="148.00" y2="213.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="148.00,213.00 144.22,215.31 144.22,210.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="123.00" y="208.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="middle" fill="#0b0b0b">이름이 바뀐다</text>
+<rect x="150.00" y="198.00" width="118.00" height="30.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="209.00" y="217.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">문법 요소의 표현 효과</text>
+<text x="272.00" y="217.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0b0b0b">높임의 의도를</text>
+<rect x="10.00" y="240.00" width="86.00" height="30.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="53.00" y="259.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">매체 보기</text>
+<line x1="98.00" y1="255.00" x2="148.00" y2="255.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="148.00,255.00 144.22,257.31 144.22,252.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="123.00" y="250.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="middle" fill="#0b0b0b">이름이 바뀐다</text>
+<rect x="150.00" y="240.00" width="118.00" height="30.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="209.00" y="259.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">매체 재현과 공정성</text>
+<text x="272.00" y="259.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.20" text-anchor="start" fill="#0b0b0b">보여 주지 않은 것</text>
+<text x="10.00" y="290.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">화살표가 두 줄로 갈라지는 주제(설명 방법·갈등)는 "한 개념이 둘로 나뉜다"는 표시</text>
+<text x="0.80" y="335.16" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">가장 큰 변화는 3번(전제의 등장), 두 번째는 2번(방법의 이름보다 효과)</text>
+</svg>

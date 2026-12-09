@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 226.77" style="width:640px;height:394px">
+<rect x="0" y="0" width="368.50" height="226.77" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">문단 구조 4유형 — 처음·가운데·끝이 하는 일</text>
+<text x="49.81" y="28.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">두괄식</text>
+<rect x="10.00" y="36.00" width="79.63" height="19.00" rx="2.40" fill="#bcbcbc" stroke="#333333" stroke-width="1.8"/>
+<text x="49.81" y="49.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">처음</text>
+<rect x="10.00" y="58.00" width="79.63" height="19.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="49.81" y="71.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c">가운데</text>
+<rect x="10.00" y="80.00" width="79.63" height="19.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="49.81" y="93.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c">끝</text>
+<text x="49.81" y="112.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#0b0b0b">처음에 중심</text>
+<text x="139.44" y="28.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">미괄식</text>
+<rect x="99.63" y="36.00" width="79.63" height="19.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="139.44" y="49.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c">처음</text>
+<rect x="99.63" y="58.00" width="79.63" height="19.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="139.44" y="71.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c">가운데</text>
+<rect x="99.63" y="80.00" width="79.63" height="19.00" rx="2.40" fill="#bcbcbc" stroke="#333333" stroke-width="1.8"/>
+<text x="139.44" y="93.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">끝</text>
+<text x="139.44" y="112.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#0b0b0b">끝에 중심</text>
+<text x="229.06" y="28.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">양괄식</text>
+<rect x="189.25" y="36.00" width="79.63" height="19.00" rx="2.40" fill="#bcbcbc" stroke="#333333" stroke-width="1.8"/>
+<text x="229.06" y="49.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">처음</text>
+<rect x="189.25" y="58.00" width="79.63" height="19.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="229.06" y="71.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c">가운데</text>
+<rect x="189.25" y="80.00" width="79.63" height="19.00" rx="2.40" fill="#bcbcbc" stroke="#333333" stroke-width="1.8"/>
+<text x="229.06" y="93.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">끝</text>
+<text x="229.06" y="112.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#0b0b0b">처음과 끝</text>
+<text x="318.69" y="28.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">중괄식</text>
+<rect x="278.88" y="36.00" width="79.63" height="19.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="318.69" y="49.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c">처음</text>
+<rect x="278.88" y="58.00" width="79.63" height="19.00" rx="2.40" fill="#bcbcbc" stroke="#333333" stroke-width="1.8"/>
+<text x="318.69" y="71.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">가운데</text>
+<rect x="278.88" y="80.00" width="79.63" height="19.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="318.69" y="93.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#1c1c1c">끝</text>
+<text x="318.69" y="112.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#0b0b0b">가운데</text>
+<text x="10.00" y="136.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c">중심 문단(회색+굵은 테두리)은 대개 첫 문단이나 끝 문단에 있다 — 모든 문단에 있는 것은 아니다</text>
+<text x="10.00" y="152.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#0b0b0b">실제 글은 네 유형이 섞인다 · 중괄식은 앞이 문제, 뒤가 해결인 경우가 많다</text>
+<text x="0.80" y="221.77" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">읽는 요령: 두괄식은 첫 문단, 미괄식은 끝까지, 양괄식은 반복되는 문장, 중괄식은 가운데</text>
+</svg>

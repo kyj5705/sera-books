@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 170.08" style="width:640px;height:295px">
+<rect x="0" y="0" width="368.50" height="170.08" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">요약 3단계 — 중심 찾기에서 내 문장으로</text>
+<text x="368.50" y="12.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="end" fill="#0b0b0b">원문의 30~50%를 목표로</text>
+<rect x="10.00" y="30.00" width="108.17" height="58.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="64.08" y="45.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#0b0b0b" font-weight="700">1단계</text>
+<text x="64.08" y="62.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.20" text-anchor="middle" fill="#1c1c1c" font-weight="700">중심 문장 찾기</text>
+<text x="64.08" y="78.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">실패: 세부 내용을 중심으로 착각</text>
+<line x1="119.17" y1="59.00" x2="129.17" y2="59.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="129.17,59.00 125.39,61.31 125.39,56.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="130.17" y="30.00" width="108.17" height="58.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="184.25" y="45.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#0b0b0b" font-weight="700">2단계</text>
+<text x="184.25" y="62.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.20" text-anchor="middle" fill="#1c1c1c" font-weight="700">주변부 지우기</text>
+<text x="184.25" y="78.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">실패: 예시를 그대로 남김</text>
+<line x1="239.34" y1="59.00" x2="249.34" y2="59.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="249.34,59.00 245.56,61.31 245.56,56.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="250.34" y="30.00" width="108.17" height="58.00" rx="2.40" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="304.42" y="45.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="middle" fill="#0b0b0b" font-weight="700">3단계</text>
+<text x="304.42" y="62.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.20" text-anchor="middle" fill="#1c1c1c" font-weight="700">내 문장으로 다시 쓰기</text>
+<text x="304.42" y="78.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">실패: 원문 문장을 그대로 옮김</text>
+<text x="10.00" y="112.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="start" fill="#1c1c1c">1단계 문단마다 중심 문장에 표시 → 2단계 예시·반복·비유 삭제 → 3단계 내 문장으로 재구성</text>
+<text x="10.00" y="128.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#0b0b0b">요약문에는 필자의 의견을 넣지 않는다 · 발췌(그대로 뽑기)와 요약(다시 쓰기)은 다르다</text>
+<text x="0.80" y="165.08" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">너무 길면 축약(원문 70%), 너무 짧으면 표어 — 핵심 근거는 남긴다</text>
+</svg>

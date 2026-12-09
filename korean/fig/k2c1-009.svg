@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 240.94" style="width:640px;height:418px">
+<rect x="0" y="0" width="368.50" height="240.94" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">형태소 분석 나무 — '학교에 갔다'는 다섯 형태소</text>
+<text x="368.50" y="12.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="end" fill="#0b0b0b">자립성 × 실질성</text>
+<rect x="129.00" y="26.00" width="110.00" height="24.00" rx="2.40" fill="#bcbcbc" stroke="#333333" stroke-width="1.3"/>
+<text x="184.00" y="42.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="9.00" text-anchor="middle" fill="#1c1c1c" font-weight="700">학교에 갔다</text>
+<line x1="184.00" y1="50.00" x2="184.00" y2="60.00" stroke="#333333" stroke-width="1.3"/>
+<line x1="52.00" y1="60.00" x2="234.00" y2="60.00" stroke="#333333" stroke-width="1.3"/>
+<line x1="55.00" y1="60.00" x2="55.00" y2="74.00" stroke="#333333" stroke-width="1.3"/>
+<rect x="14.00" y="74.00" width="82.00" height="24.00" rx="12.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="55.00" y="90.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">학교</text>
+<text x="55.00" y="110.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">자립·실질</text>
+<line x1="138.00" y1="60.00" x2="138.00" y2="74.00" stroke="#333333" stroke-width="1.3"/>
+<rect x="104.00" y="74.00" width="68.00" height="24.00" rx="12.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="138.00" y="90.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">에</text>
+<text x="138.00" y="110.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">의존·형식</text>
+<line x1="234.00" y1="60.00" x2="234.00" y2="74.00" stroke="#333333" stroke-width="1.3"/>
+<rect x="186.00" y="74.00" width="96.00" height="24.00" rx="12.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="234.00" y="90.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">갔다</text>
+<line x1="234.00" y1="98.00" x2="234.00" y2="128.00" stroke="#333333" stroke-width="1.3"/>
+<line x1="160.00" y1="128.00" x2="320.00" y2="128.00" stroke="#333333" stroke-width="1.3"/>
+<line x1="178.00" y1="128.00" x2="178.00" y2="138.00" stroke="#333333" stroke-width="1.3"/>
+<rect x="150.00" y="138.00" width="56.00" height="24.00" rx="12.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="178.00" y="154.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.20" text-anchor="middle" fill="#1c1c1c" font-weight="700">가-</text>
+<text x="178.00" y="174.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">의존·실질</text>
+<line x1="250.00" y1="128.00" x2="250.00" y2="138.00" stroke="#333333" stroke-width="1.3"/>
+<rect x="222.00" y="138.00" width="56.00" height="24.00" rx="12.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="250.00" y="154.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.20" text-anchor="middle" fill="#1c1c1c" font-weight="700">-았-</text>
+<text x="250.00" y="174.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">의존·형식</text>
+<line x1="322.00" y1="128.00" x2="322.00" y2="138.00" stroke="#333333" stroke-width="1.3"/>
+<rect x="294.00" y="138.00" width="56.00" height="24.00" rx="12.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="322.00" y="154.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.20" text-anchor="middle" fill="#1c1c1c" font-weight="700">-다</text>
+<text x="322.00" y="174.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">의존·형식</text>
+<text x="10.00" y="200.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="start" fill="#1c1c1c">잎 5개 = 형태소 5개 · 실질 2(학교·가-) / 형식 3(에·았·다)</text>
+<text x="0.80" y="235.94" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">'학교'는 더 쪼개면 뜻이 사라진다(×) · 자립 형태소는 '학교' 하나</text>
+</svg>

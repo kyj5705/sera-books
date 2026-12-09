@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368.5" height="206.0" viewBox="0 0 368.5 206.0">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40.0" y="20.0" width="240.0" height="50.0" rx="2" fill="#cfcfcf" stroke="#1b2b26" stroke-width="1.8"/>
+<text x="160.0" y="40.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1b2b26" font-weight="bold">정리</text>
+<text x="160.0" y="56.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="middle" fill="#1b2b26" font-weight="normal">In short, Therefore</text>
+<text x="288.0" y="48.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1b2b26" font-weight="normal">4문단</text>
+<text x="36.0" y="48.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.00" text-anchor="end" fill="#0a0c0b" font-weight="normal"></text>
+<rect x="40.0" y="76.0" width="240.0" height="50.0" rx="2" fill="#ececec" stroke="#1b2b26" stroke-width="1.8"/>
+<text x="160.0" y="96.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1b2b26" font-weight="bold">전개</text>
+<text x="160.0" y="112.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="middle" fill="#1b2b26" font-weight="normal">For example, However</text>
+<text x="288.0" y="104.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1b2b26" font-weight="normal">2~3문단</text>
+<text x="36.0" y="104.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.00" text-anchor="end" fill="#0a0c0b" font-weight="normal"></text>
+<rect x="40.0" y="132.0" width="240.0" height="50.0" rx="2" fill="#f6f6f6" stroke="#1b2b26" stroke-width="1.8"/>
+<text x="160.0" y="152.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1b2b26" font-weight="bold">도입</text>
+<text x="160.0" y="168.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="middle" fill="#1b2b26" font-weight="normal">Recently, Many people think</text>
+<text x="288.0" y="160.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1b2b26" font-weight="normal">1문단</text>
+<text x="36.0" y="160.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.00" text-anchor="end" fill="#0a0c0b" font-weight="normal"></text>
+<text x="40.0" y="200.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="start" fill="#0a0c0b" font-weight="normal">모든 글이 세 층을 갖추지는 않는다(예: 광고문).</text>
+</svg>

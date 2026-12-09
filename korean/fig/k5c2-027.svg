@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 240.94" style="width:496px;height:324px">
+<rect x="0" y="0" width="368.50" height="240.94" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">예술 지문의 뼈대 — 역사 · 형식 · 감상</text>
+<text x="368.50" y="12.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="end" fill="#0b0b0b">맥락이 세 칸을 받친다</text>
+<rect x="10.00" y="34.00" width="108.17" height="62.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="64.08" y="51.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">역사</text>
+<text x="64.08" y="66.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">언제 어떻게 생겼나</text>
+<text x="64.08" y="84.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#1c1c1c">판소리 — 조선 후기 장터</text>
+<line x1="119.17" y1="65.00" x2="129.17" y2="65.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="129.17,65.00 125.39,67.31 125.39,62.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="130.17" y="34.00" width="108.17" height="62.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="184.25" y="51.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">형식</text>
+<text x="184.25" y="66.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">무엇으로 이루어졌나</text>
+<text x="184.25" y="84.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#1c1c1c">소리 · 아니리 · 발림</text>
+<line x1="239.34" y1="65.00" x2="249.34" y2="65.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="249.34,65.00 245.56,67.31 245.56,62.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="250.34" y="34.00" width="108.17" height="62.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="304.42" y="51.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">감상</text>
+<text x="304.42" y="66.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">어떻게 읽나</text>
+<text x="304.42" y="84.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#1c1c1c">서술자와 인물의 목소리</text>
+<rect x="10.00" y="112.00" width="348.50" height="30.00" rx="2.40" fill="#bcbcbc" stroke="#333333" stroke-width="1.3"/>
+<text x="184.25" y="125.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">사회 · 문화적 맥락</text>
+<text x="184.25" y="137.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#1c1c1c">시대 상황 · 언어와 관습이 세 칸을 모두 받친다</text>
+<line x1="64.08" y1="110.00" x2="64.08" y2="98.00" stroke="#393939" stroke-width="1.3" stroke-dasharray="2,2"/>
+<line x1="184.25" y1="110.00" x2="184.25" y2="98.00" stroke="#393939" stroke-width="1.3" stroke-dasharray="2,2"/>
+<line x1="304.42" y1="110.00" x2="304.42" y2="98.00" stroke="#393939" stroke-width="1.3" stroke-dasharray="2,2"/>
+<text x="10.00" y="168.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c">예술 지문은 평가어가 많다 — 필자의 감상과 일반적 사실을 구별해 표시한다</text>
+<text x="0.80" y="235.94" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">형식 요소의 효과를 물을 때는 '무엇이' 아니라 '왜 그렇게 만들었나'로 답한다</text>
+</svg>

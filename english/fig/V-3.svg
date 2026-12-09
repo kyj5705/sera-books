@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="368.5" height="174.0" viewBox="0 0 368.5 174.0">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="8.0" y="14.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.00" text-anchor="start" fill="#1b2b26" font-weight="bold">1층 등위접속사 — 두 문장을 같은 높이로</text>
+<rect x="60.0" y="20.0" width="120.0" height="22.0" rx="2" fill="none" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="120.0" y="33.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.00" text-anchor="middle" fill="#1b2b26" font-weight="normal">and · but · or · so</text>
+<rect x="190.0" y="20.0" width="120.0" height="22.0" rx="2" fill="none" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="250.0" y="33.3" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#1b2b26" font-weight="normal">I was tired, so I slept.</text>
+<line x1="186.0" y1="31.0" x2="186.0" y2="31.0" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="8.0" y="62.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.00" text-anchor="start" fill="#1b2b26" font-weight="bold">2층 종속접속사 — 한 문장을 부사절로 낮춘다</text>
+<rect x="60.0" y="68.0" width="250.0" height="34.0" rx="2" fill="#ececec" stroke="#2f4a41" stroke-width="1.3"/>
+<rect x="70.0" y="76.0" width="90.0" height="18.0" rx="2" fill="#ffffff" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="115.0" y="88.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="middle" fill="#1b2b26" font-weight="normal">because it rained</text>
+<text x="170.0" y="88.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="start" fill="#1b2b26" font-weight="normal">we stayed home</text>
+<text x="8.0" y="120.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.00" text-anchor="start" fill="#1b2b26" font-weight="bold">3층 접속부사 — 표지판만 세우고 잇지 않는다</text>
+<rect x="60.0" y="126.0" width="90.0" height="22.0" rx="2" fill="none" stroke="#2f4a41" stroke-width="1.3" stroke-dasharray="2,2"/>
+<text x="105.0" y="139.3" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#1b2b26" font-weight="normal">It rained.</text>
+<rect x="170.0" y="126.0" width="90.0" height="22.0" rx="2" fill="none" stroke="#2f4a41" stroke-width="1.3" stroke-dasharray="2,2"/>
+<text x="215.0" y="139.2" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.40" text-anchor="middle" fill="#1b2b26" font-weight="normal">However, we went out.</text>
+<text x="155.0" y="141.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.20" text-anchor="middle" fill="#0a0c0b" font-weight="normal">표지판</text>
+<line x1="152.0" y1="136.0" x2="168.0" y2="136.0" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="8.0" y="168.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1b2b26" font-weight="bold">접속사 아님 — however·therefore는 «마침표 + 접속부사 + 콤마» 형식이 필요하다.</text>
+</svg>

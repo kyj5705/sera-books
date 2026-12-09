@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 255.12" style="width:640px;height:443px">
+<rect x="0" y="0" width="368.50" height="255.12" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">복합양식 읽기 — 자료와 해석 사이</text>
+<text x="368.50" y="12.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="end" fill="#0b0b0b">단위·축·표본을 먼저 본다</text>
+<text x="38.00" y="30.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="start" fill="#1c1c1c" font-weight="700">막대그래프 — 연도별 값</text>
+<text x="10.00" y="113.00" font-family="Noto Sans KR" font-size="6.8" text-anchor="middle" fill="#0b0b0b" transform="rotate(-90 10.00 113.00)">값(%)</text>
+<rect x="42.00" y="135.00" width="18.00" height="33.00" rx="0.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="51.00" y="178.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#0b0b0b">2019</text>
+<rect x="68.00" y="126.20" width="18.00" height="41.80" rx="0.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="77.00" y="178.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#0b0b0b">2020</text>
+<rect x="94.00" y="118.50" width="18.00" height="49.50" rx="0.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="103.00" y="178.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#0b0b0b">2021</text>
+<rect x="120.00" y="110.80" width="18.00" height="57.20" rx="0.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="129.00" y="178.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#0b0b0b">2022</text>
+<rect x="146.00" y="104.20" width="18.00" height="63.80" rx="0.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="155.00" y="178.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#0b0b0b">2023</text>
+<rect x="172.00" y="95.40" width="18.00" height="72.60" rx="0.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="181.00" y="178.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#0b0b0b">2024</text>
+<rect x="198.00" y="86.60" width="18.00" height="81.40" rx="0.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="207.00" y="178.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#0b0b0b">2025</text>
+<rect x="224.00" y="77.80" width="18.00" height="90.20" rx="0.00" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="233.00" y="178.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#0b0b0b">2026</text>
+<line x1="34.00" y1="168.00" x2="246.00" y2="168.00" stroke="#333333" stroke-width="1.3"/>
+<line x1="34.00" y1="168.00" x2="34.00" y2="54.00" stroke="#333333" stroke-width="1.3"/>
+<line x1="31.00" y1="168.00" x2="34.00" y2="168.00" stroke="#333333" stroke-width="1.3"/>
+<text x="29.00" y="170.40" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.40" text-anchor="end" fill="#0b0b0b">0</text>
+<line x1="31.00" y1="146.00" x2="34.00" y2="146.00" stroke="#333333" stroke-width="1.3"/>
+<text x="29.00" y="148.40" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.40" text-anchor="end" fill="#0b0b0b">20</text>
+<line x1="31.00" y1="124.00" x2="34.00" y2="124.00" stroke="#333333" stroke-width="1.3"/>
+<text x="29.00" y="126.40" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.40" text-anchor="end" fill="#0b0b0b">40</text>
+<line x1="31.00" y1="102.00" x2="34.00" y2="102.00" stroke="#333333" stroke-width="1.3"/>
+<text x="29.00" y="104.40" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.40" text-anchor="end" fill="#0b0b0b">60</text>
+<line x1="31.00" y1="80.00" x2="34.00" y2="80.00" stroke="#333333" stroke-width="1.3"/>
+<text x="29.00" y="82.40" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.40" text-anchor="end" fill="#0b0b0b">80</text>
+<line x1="31.00" y1="58.00" x2="34.00" y2="58.00" stroke="#333333" stroke-width="1.3"/>
+<text x="29.00" y="60.40" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.40" text-anchor="end" fill="#0b0b0b">100</text>
+<text x="38.00" y="190.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="start" fill="#0b0b0b">연도 (2019~2026) · 세로축 0부터</text>
+<line x1="248.00" y1="85.80" x2="260.00" y2="77.80" stroke="#333333" stroke-width="1.3"/>
+<polygon points="260.00,77.80 258.14,81.82 255.57,77.97" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="262.00" y="40.00" width="96.00" height="96.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.8"/>
+<text x="310.00" y="58.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.60" text-anchor="middle" fill="#1c1c1c" font-weight="700">해석</text>
+<text x="310.00" y="74.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1c1c1c">"증가했다"</text>
+<text x="310.00" y="88.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#1c1c1c">"가파르다"</text>
+<text x="310.00" y="106.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#0b0b0b">단위가 없으면</text>
+<text x="310.00" y="117.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#0b0b0b">평가할 수 없다</text>
+<text x="310.00" y="130.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#0b0b0b">축을 0에서 시작</text>
+<text x="10.00" y="210.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#1c1c1c">① 타당성(결론을 받치는가) ② 신뢰성(누가·언제·어떻게, 표본) ③ 표현의 적절성(축·단위·과장)</text>
+<text x="0.80" y="250.12" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">세로축을 0에서 시작하지 않으면 작은 차이가 크게 보인다</text>
+</svg>

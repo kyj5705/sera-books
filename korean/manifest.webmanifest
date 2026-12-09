@@ -1,0 +1,35 @@
+{
+  "name": "중학 국어 브릿지 — 독자 전용 학습 웹앱",
+  "short_name": "국어 브릿지",
+  "description": "중1·중2 기초에서 중3 핵심, 고1 공통국어까지 — 책에 없는 추가 예제까지, Ⅰ장 무료",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f4ea",
+  "theme_color": "#123b2f",
+  "categories": [
+    "education",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 255.12" style="width:496px;height:343px">
+<rect x="0" y="0" width="368.50" height="255.12" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">높임 표현 — 누구를 높이는가, 세 자리</text>
+<text x="368.50" y="12.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="end" fill="#0b0b0b">주체 · 객체 · 상대</text>
+<circle cx="44.00" cy="120" r="22" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="44.00" y="124.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="11.00" text-anchor="middle" fill="#1c1c1c" font-weight="700">나</text>
+<line x1="68.00" y1="120.00" x2="102.00" y2="60.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="102.00,60.00 102.15,64.43 98.13,62.15" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="104.00" y="40.00" width="108.00" height="44.00" rx="2.40" fill="#f2f2f2" stroke="#333333" stroke-width="1.3"/>
+<text x="110.00" y="55.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.60" text-anchor="start" fill="#1c1c1c" font-weight="700">주체 높임</text>
+<text x="110.00" y="70.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1c1c1c">주어가 가리키는 사람</text>
+<text x="220.00" y="54.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#0b0b0b">선어말 어미 -시-</text>
+<text x="220.00" y="70.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c">할아버지께서 오신다</text>
+<line x1="68.00" y1="120.00" x2="102.00" y2="120.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="102.00,120.00 98.22,122.31 98.22,117.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="104.00" y="100.00" width="108.00" height="44.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="110.00" y="115.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.60" text-anchor="start" fill="#1c1c1c" font-weight="700">객체 높임</text>
+<text x="110.00" y="130.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1c1c1c">목적어·부사어의 사람</text>
+<text x="220.00" y="114.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#0b0b0b">특수 어휘 모시다·뵙다·드리다</text>
+<text x="220.00" y="130.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c">할아버지께 여쭙다</text>
+<line x1="68.00" y1="120.00" x2="102.00" y2="180.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="102.00,180.00 98.13,177.85 102.15,175.57" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="104.00" y="160.00" width="108.00" height="44.00" rx="2.40" fill="#d2d2d2" stroke="#333333" stroke-width="1.3"/>
+<text x="110.00" y="175.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.60" text-anchor="start" fill="#1c1c1c" font-weight="700">상대 높임</text>
+<text x="110.00" y="190.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.60" text-anchor="start" fill="#1c1c1c">듣는 사람</text>
+<text x="220.00" y="174.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#0b0b0b">종결 어미</text>
+<text x="220.00" y="190.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c">가십시오 / 가요 / 가</text>
+<rect x="10.00" y="214.00" width="348.50" height="24.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3" stroke-dasharray="3,2"/>
+<text x="184.25" y="230.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1c1c1c">"할아버지께서 선생님께 여쭈시었습니다" — 세 가지가 한 문장에 함께 온다</text>
+<text x="0.80" y="250.12" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">'주체'는 주어 자체가 아니라 주어가 가리키는 사람이다</text>
+</svg>

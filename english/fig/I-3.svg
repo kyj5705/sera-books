@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="209.8" height="194.0" viewBox="0 0 209.8 194.0">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="14.0" y="8.0" width="181.8" height="20.0" rx="2" fill="#dedede" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="104.9" y="20.9" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1b2b26" font-weight="bold">문장의 동사</text>
+<line x1="104.9" y1="28.0" x2="104.9" y2="40.0" stroke="#2f4a41" stroke-width="1.3"/>
+<line x1="104.9" y1="40.0" x2="60.0" y2="52.0" stroke="#2f4a41" stroke-width="1.3"/>
+<polygon points="60.0,52.0 63.6,49.1 64.5,52.8" fill="#2f4a41" stroke="#2f4a41" stroke-width="1.3"/>
+<line x1="104.9" y1="40.0" x2="149.8" y2="52.0" stroke="#2f4a41" stroke-width="1.3"/>
+<polygon points="149.8,52.0 145.2,52.8 146.2,49.1" fill="#2f4a41" stroke="#2f4a41" stroke-width="1.3"/>
+<rect x="10.0" y="52.0" width="82.9" height="30.0" rx="2" fill="#ececec" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="51.4" y="60.2" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">be동사</text>
+<text x="51.4" y="69.5" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">am·are·is</text>
+<text x="51.4" y="78.9" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">was·were</text>
+<rect x="116.9" y="52.0" width="82.9" height="30.0" rx="2" fill="none" stroke="#2f4a41" stroke-width="1.6"/>
+<text x="158.3" y="64.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">일반동사</text>
+<text x="158.3" y="74.2" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="7.20" text-anchor="middle" fill="#1b2b26" font-weight="normal">read·go·like</text>
+<text x="104.9" y="94.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1b2b26" font-weight="bold">«이다»인가, «하다»인가?</text>
+<rect x="10.0" y="110.0" width="82.9" height="26.0" rx="2" fill="none" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="51.4" y="121.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#1b2b26" font-weight="normal">의문문: Are you~?</text>
+<text x="51.4" y="129.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#1b2b26" font-weight="normal">부정문: is not</text>
+<rect x="116.9" y="110.0" width="82.9" height="26.0" rx="2" fill="none" stroke="#2f4a41" stroke-width="1.6"/>
+<text x="158.3" y="121.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#1b2b26" font-weight="normal">의문문: Do you~?</text>
+<text x="158.3" y="129.6" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.60" text-anchor="middle" fill="#1b2b26" font-weight="normal">부정문: do not</text>
+<rect x="122.9" y="142.0" width="34.8" height="9.6" rx="4.805000000000001" fill="#1b2b26" stroke="none" stroke-width="1.3"/>
+<text x="140.3" y="148.9" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.20" text-anchor="middle" fill="#ffffff" font-weight="normal">do가 필요</text>
+<rect x="10.0" y="158.0" width="189.8" height="30.0" rx="2" fill="#f6f6f6" stroke="#2f4a41" stroke-width="1.3"/>
+<text x="104.9" y="171.0" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1b2b26" font-weight="normal">be동사 갈래에는 do를 붙이지 않는다</text>
+<text x="104.9" y="179.8" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="6.80" text-anchor="middle" fill="#1b2b26" font-weight="normal">(② 함정 2의 원인)</text>
+</svg>

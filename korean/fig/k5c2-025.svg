@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 269.29" style="width:496px;height:362px">
+<rect x="0" y="0" width="368.50" height="269.29" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">과학 지문의 뼈대 — 개념 · 원리 · 예측 / 실험 · 결과 · 해석</text>
+<text x="368.50" y="12.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="end" fill="#0b0b0b">검증이 아래층</text>
+<rect x="10.00" y="32.00" width="109.50" height="44.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="64.75" y="50.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">개념</text>
+<text x="64.75" y="65.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">무엇인가</text>
+<line x1="120.50" y1="54.00" x2="128.50" y2="54.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="128.50,54.00 124.72,56.31 124.72,51.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="129.50" y="32.00" width="109.50" height="44.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="184.25" y="50.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">원리</text>
+<text x="184.25" y="65.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">어떻게 작동하는가</text>
+<line x1="240.00" y1="54.00" x2="248.00" y2="54.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="248.00,54.00 244.22,56.31 244.22,51.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="249.00" y="32.00" width="109.50" height="44.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="303.75" y="50.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">예측</text>
+<text x="303.75" y="65.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">그러면 어떻게 될 것인가</text>
+<rect x="10.00" y="140.00" width="109.50" height="44.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="64.75" y="158.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">실험 · 관찰</text>
+<text x="64.75" y="173.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">어떻게 확인했는가</text>
+<line x1="120.50" y1="162.00" x2="128.50" y2="162.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="128.50,162.00 124.72,164.31 124.72,159.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="129.50" y="140.00" width="109.50" height="44.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="184.25" y="158.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">결과</text>
+<text x="184.25" y="173.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">무엇이 관찰되었는가</text>
+<line x1="240.00" y1="162.00" x2="248.00" y2="162.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="248.00,162.00 244.22,164.31 244.22,159.69" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<rect x="249.00" y="140.00" width="109.50" height="44.00" rx="2.40" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="303.75" y="158.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.40" text-anchor="middle" fill="#1c1c1c" font-weight="700">해석</text>
+<text x="303.75" y="173.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="6.90" text-anchor="middle" fill="#0b0b0b">무엇을 뜻하는가</text>
+<rect x="10.00" y="92.00" width="348.50" height="26.00" rx="2.40" fill="#ffffff" stroke="#333333" stroke-width="1.3" stroke-dasharray="3,2"/>
+<text x="184.25" y="109.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.60" text-anchor="middle" fill="#0b0b0b">개념 정의 → 원리 설명 → 예측</text>
+<rect x="10.00" y="118.00" width="348.50" height="20.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="0"/>
+<line x1="184.25" y1="126.00" x2="184.25" y2="138.00" stroke="#333333" stroke-width="1.3"/>
+<polygon points="184.25,138.00 181.94,134.22 186.56,134.22" fill="#333333" stroke="#333333" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="190.25" y="134.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#1c1c1c" font-weight="700">검증</text>
+<text x="10.00" y="202.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c">위층은 개념의 세계, 아래층은 확인의 세계 — 두 층을 잇는 것이 '검증'이다</text>
+<text x="0.80" y="264.29" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">"~라고 추정된다"와 "~임이 밝혀졌다"를 구별해 표시한다</text>
+</svg>

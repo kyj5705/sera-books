@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="figsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.5 240.94" style="width:640px;height:418px">
+<rect x="0" y="0" width="368.50" height="240.94" fill="#ffffff"/>
+<text x="0.80" y="13.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="10.20" text-anchor="start" fill="#1c1c1c" font-weight="700">관점 대조표 — 같은 화제, 다른 주장</text>
+<text x="368.50" y="12.50" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="end" fill="#0b0b0b">갈라지는 지점은 대개 전제</text>
+<rect x="10.00" y="26.00" width="90.00" height="19.00" rx="0.00" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="55.00" y="37.92" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c" font-weight="700">비교 항목</text>
+<rect x="100.00" y="26.00" width="124.00" height="19.00" rx="0.00" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="162.00" y="37.92" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c" font-weight="700">글 A</text>
+<rect x="224.00" y="26.00" width="124.00" height="19.00" rx="0.00" fill="#e4e4e4" stroke="#333333" stroke-width="1.3"/>
+<text x="286.00" y="37.92" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.80" text-anchor="middle" fill="#1c1c1c" font-weight="700">글 B</text>
+<rect x="10.00" y="45.00" width="90.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="55.00" y="56.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">화제</text>
+<rect x="100.00" y="45.00" width="124.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="162.00" y="56.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">같은 대상</text>
+<rect x="224.00" y="45.00" width="124.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="286.00" y="56.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">같은 대상</text>
+<rect x="10.00" y="64.00" width="90.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="55.00" y="75.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">주장</text>
+<rect x="100.00" y="64.00" width="124.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="162.00" y="75.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">찬성</text>
+<rect x="224.00" y="64.00" width="124.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="286.00" y="75.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">반대</text>
+<rect x="10.00" y="83.00" width="90.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="55.00" y="94.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">근거</text>
+<rect x="100.00" y="83.00" width="124.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="162.00" y="94.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">비용 절감</text>
+<rect x="224.00" y="83.00" width="124.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="286.00" y="94.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">환경 부담</text>
+<rect x="10.00" y="102.00" width="90.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="55.00" y="113.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">전제</text>
+<rect x="100.00" y="102.00" width="124.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="162.00" y="113.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">효율이 우선이다</text>
+<rect x="224.00" y="102.00" width="124.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="286.00" y="113.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">지속 가능성이 우선이다</text>
+<rect x="10.00" y="121.00" width="90.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="55.00" y="132.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">자료</text>
+<rect x="100.00" y="121.00" width="124.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="162.00" y="132.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">통계</text>
+<rect x="224.00" y="121.00" width="124.00" height="19.00" rx="0.00" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+<text x="286.00" y="132.98" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="8.00" text-anchor="middle" fill="#1c1c1c">사례</text>
+<rect x="100.00" y="102.00" width="248.00" height="19.00" rx="0.00" fill="none" stroke="#333333" stroke-width="1.6"/>
+<line x1="358.50" y1="111.00" x2="358.50" y2="111.00" stroke="#1c1c1c" stroke-width="1.6"/>
+<text x="358.50" y="98.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="end" fill="#1c1c1c" font-weight="700">← 전제에서 갈라진다</text>
+<text x="10.00" y="168.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.40" text-anchor="start" fill="#1c1c1c">두 글이 갈라지는 것은 근거가 달라서가 아니라 무엇을 중요하게 여기는지(전제)가 달라서다</text>
+<text x="10.00" y="184.00" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.20" text-anchor="start" fill="#0b0b0b">공통점은 대개 화제와 사실 인식 — '공통점'을 묻는 문항은 이 두 칸을 본다</text>
+<text x="0.80" y="235.94" font-family="Noto Sans KR, Noto Sans CJK KR, sans-serif" font-size="7.00" text-anchor="start" fill="#0b0b0b">두 글이 같은 근거를 다르게 해석하는 경우는 별표로 표시한다</text>
+</svg>

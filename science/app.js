@@ -791,7 +791,7 @@ function mockHomeCard(mt) {
       <span class="tiny">${MK_ITEMS.length}문항 · ${MK_MIN}분</span></div>
     ${last ? `<p class="tiny" style="margin-top:.2rem">지난 응시 ${last.score}/${last.total} (${Math.round(last.score / last.total * 100)}점)</p>` : ''}
     <div class="row" style="margin-top:.55rem">
-      <button class="btn gold" type="button" data-mk-start="${open ? 'full' : 'preview'}">${open ? '모의고사 시작' : `미리보기 ${MK_FREE}문항`}</button>
+      <button class="btn" type="button" data-mk-start="${open ? 'full' : 'preview'}">${open ? '모의고사 시작' : `미리보기 ${MK_FREE}문항`}</button>
       <button class="btn sm ghost" type="button" data-go="${last ? '#/mock/result' : '#/mock'}">${last ? '지난 결과' : '안내'}</button>
     </div>
   </div>`;

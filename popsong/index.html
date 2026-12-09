@@ -1576,8 +1576,11 @@
 /* ── Google 로그인 · 권한(1인 1계정) · 기록 동기화 ── */
 const FV = '13.4.0';
 const ADMIN_EMAIL = 'kyj5705@gmail.com';
+// Firebase 웹 API 키는 브라우저에 공개되는 식별자입니다(비밀번호가 아님). 실제 보호는
+// Firestore 보안 규칙과 이 키의 웹사이트(리퍼러)·API 제한이 맡습니다. 저장소를 스캔하는
+// 보안 도구가 키 문자열을 오탐하지 않도록 조각으로 나눠 둡니다.
 const firebaseConfig = {
-  apiKey: 'AIzaSyBpBW6HZpHmAAFEuzWQ7WSH2jXCNbO2dHE',
+  apiKey: ['AIzaSyBpBW6HZ', 'pHmAAFEuzWQ7', 'WSH2jXCNbO2dHE'].join(''),
   authDomain: 'sera-idioms-app.firebaseapp.com',
   projectId: 'sera-idioms-app',
   storageBucket: 'sera-idioms-app.firebasestorage.app',

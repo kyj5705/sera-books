@@ -326,11 +326,11 @@ html.gate-hold body > *:not(#seraGate){visibility:hidden !important}
     <span class="go">11,000원 · 유페이퍼에서 바로 구입하기 →</span>
     <span class="code" id="buyState">구입한 뒤 정품 인증하면 6개 장 전체가 열립니다</span>
   </a>
-  <div class="buy-card" data-soon="1">
+  <a class="buy-card" href="https://product.kyobobook.co.kr/detail/S000222176249" target="_blank" rel="noopener">
     <span class="k">교보문고 (퍼플) · 종이책</span>
-    <span class="n">종이책에 인쇄된 QR이 바로 이 뷰어로 이어집니다</span>
-    <span class="go">출간 준비 중 — 승인되면 이곳에 구입 링크를 더합니다</span>
-  </div>
+    <span class="n">『그림과 QR로 끝내는 3쿠션 시스템』 (A5, 120쪽)</span>
+    <span class="go">15,700원 · 교보문고에서 바로 구입하기 →</span>
+  </a>
   <a class="buy-card" href="mailto:kyj5705@gmail.com?subject=%5B3%EC%BF%A0%EC%85%98%5D%20%EA%B5%AC%EC%9E%85%20%EB%AC%B8%EC%9D%98">
     <span class="k">직접 구입 · 강의 · 단체</span>
     <span class="n">저자에게 바로 문의하기</span>
@@ -642,7 +642,7 @@ const TBL = {
     var s = S(), h = '';
     h += '<div class="card"><div class="sec">📖 전자책 구입 — 11,000원</div>' +
       '<a class="btn btn-gold btn-block" href="' + UPAPER + '" target="_blank" rel="noopener">유페이퍼에서 『그림과 QR로 끝내는 3쿠션 시스템』 구입하기 →</a>' +
-      '<p class="auth-note">종이책은 교보문고(퍼플)에서 출간 준비 중입니다.</p></div>';
+      '<p class="auth-note">종이책은 교보문고에서 판매 중입니다 — 15,700원.</p></div>';
     h += '<div class="card"><div class="sec">이용 상태</div>' + statusRows() + '</div>';
     if (!s.ready) {
       h += '<p class="auth-note">' + esc(s.error ? errText(s.error) : '인증 서버에 연결하는 중입니다…') + '</p>';

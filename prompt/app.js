@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261213e';
+} from './sera-auth.js?v=20261213f';
 
 const D = window.SERA_PROMPT_DATA;
 const CASES = D.cases, PARTS = D.parts, PROMPTS = D.prompts, BOOK = D.book;
@@ -592,7 +592,7 @@ function viewAuth() {
         (s.error ? '<p class="tiny" style="color:var(--no);margin-top:.3rem">' + esc(errText(s.error)) + '</p>' : '');
 
   return '<div class="card">' +
-    '<div class="coverbox"><img src="./cover.jpg?v=20261213e" alt="책 표지" loading="lazy">' +
+    '<div class="coverbox"><img src="./cover.jpg?v=20261213f" alt="책 표지" loading="lazy">' +
     '<div class="bd"><div class="t">' + esc(BOOK.title) + '</div>' +
     '<div class="a">' + esc(BOOK.author) + ' 지음 · ' + esc(BOOK.subtitle) + '</div>' +
     '<div class="row" style="margin-top:.4rem"><span class="badge ' + (open ? 'ok' : 'lock') + '">' + (open ? (s.admin ? '관리자' : '인증됨') : '미인증') + '</span>' +

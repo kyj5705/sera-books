@@ -272,6 +272,15 @@
   .mock div { font-size: .84rem; line-height: 1.6; }
   .mock .btn, .mock .btnx { display: inline-block; background: var(--accent); color: #fff; padding: .25rem .7rem; border-radius: .5rem; font-size: .78rem; font-weight: 800; margin-top: .45rem; }
 
+  .figs { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); margin-top: .65rem; }
+  .figs figure { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; cursor: zoom-in; box-shadow: var(--shadow); }
+  .figs img { display: block; width: 100%; height: auto; }
+  .figs figcaption { font-size: .76rem; line-height: 1.55; color: var(--ink-2); padding: .45rem .55rem; }
+  .figs figcaption b { color: var(--accent); }
+  .chat { display: flex; align-items: center; gap: .45rem; background: var(--paper); border: 1.5px solid var(--line-2); border-radius: 2rem; padding: .45rem .6rem; margin-top: .6rem; }
+  .chat .plus { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--cream-2); color: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
+  .chat .tx { flex: 1; font-size: .84rem; font-weight: 700; line-height: 1.4; }
+  .chat .send { flex: none; background: var(--accent); color: #fff; border-radius: 1.2rem; padding: .3rem .8rem; font-size: .76rem; font-weight: 800; }
   .mgrid { display: grid; gap: .45rem; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
   .mbox { background: var(--paper); border: 1px solid var(--line); border-radius: .7rem; padding: .55rem .65rem; font-size: .82rem; line-height: 1.6; }
   .mbox:first-child { background: var(--cream); }
@@ -448,7 +457,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./data.js?v=20261213c"></script>
-<script type="module" src="./app.js?v=20261213c"></script>
+<script src="./data.js?v=20261213d"></script>
+<script type="module" src="./app.js?v=20261213d"></script>
 </body>
 </html>

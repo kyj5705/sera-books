@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261213c';
+} from './sera-auth.js?v=20261213d';
 
 const D = window.SERA_PROMPT_DATA;
 const CASES = D.cases, PARTS = D.parts, PROMPTS = D.prompts, BOOK = D.book;
@@ -328,6 +328,15 @@ function renderBlocks(c) {
           '<div class="it"><span class="n">' + (i + 1) + '</span><span><b>' + esc(it[0]) + '</b> ' + esc(it[1] || '') + '</span></div>').join('') + '</div>';
         break;
       case 'mock': out += '<div class="mock">' + b.h + '</div>'; break;
+      case 'figs':
+        out += '<div class="figs">' + b.items.map(it =>
+          '<figure data-zoom="' + esc(it.src) + '"><img src="' + esc(it.src) + '" alt="' + esc(it.alt || '') +
+          '" loading="lazy"><figcaption>' + nl2br(it.cap || '') + '</figcaption></figure>').join('') + '</div>';
+        break;
+      case 'chat':
+        out += '<div class="chat"><span class="plus" aria-hidden="true">＋</span>' +
+          '<span class="tx">' + esc(b.text) + '</span><span class="send">보내기</span></div>';
+        break;
       case 'table': out += tableHTML(b); break;
       default: break;
     }
@@ -583,7 +592,7 @@ function viewAuth() {
         (s.error ? '<p class="tiny" style="color:var(--no);margin-top:.3rem">' + esc(errText(s.error)) + '</p>' : '');
 
   return '<div class="card">' +
-    '<div class="coverbox"><img src="./cover.jpg?v=20261213c" alt="책 표지" loading="lazy">' +
+    '<div class="coverbox"><img src="./cover.jpg?v=20261213d" alt="책 표지" loading="lazy">' +
     '<div class="bd"><div class="t">' + esc(BOOK.title) + '</div>' +
     '<div class="a">' + esc(BOOK.author) + ' 지음 · ' + esc(BOOK.subtitle) + '</div>' +
     '<div class="row" style="margin-top:.4rem"><span class="badge ' + (open ? 'ok' : 'lock') + '">' + (open ? (s.admin ? '관리자' : '인증됨') : '미인증') + '</span>' +
@@ -841,6 +850,13 @@ document.addEventListener('click', e => {
     store.set('data', data); save({ fav: data.fav });
     toast(data.fav[id] ? '즐겨찾기에 담았습니다' : '즐겨찾기에서 뺐습니다');
     tf.textContent = '★ 즐겨찾기 ' + (data.fav[id] ? '해제' : '추가');
+    return;
+  }
+  const zm = t.closest('[data-zoom]');
+  if (zm) {
+    sheet('도판 크게 보기', '<figure style="text-align:center"><img src="' + esc(zm.dataset.zoom) +
+      '" alt="" style="max-width:100%;border-radius:.6rem"></figure>' +
+      '<p class="tiny" style="margin-top:.5rem;text-align:center">' + esc((zm.querySelector('figcaption') || {}).textContent || '') + '</p>');
     return;
   }
   const pf = t.closest('[data-pfilter]');

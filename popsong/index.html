@@ -526,14 +526,16 @@
       </div>
       <p class="book-quote">“노래는 언제나 그 자리에서 우리를 젊은 날로 데려다줍니다.”</p>
       <p class="back-text">라디오에서 흘러나오던 팝송 300곡을 곡마다의 사연과 함께 모았습니다. 이 앱에는 두 권의 300곡 이야기와 핵심 영어 표현이 그대로 들어 있고, 노래는 유튜브에서 찾아 들을 수 있습니다.</p>
-      <p class="back-text" style="border-top:1px dashed var(--line-strong);padding-top:.5rem">상권을 사면 <b>1–150번</b>, 하권을 사면 <b>151–300번</b>이 열립니다. 두 권을 모두 사면 <b>300곡 전체</b>가 열립니다. 구입한 뒤 <b>Google 계정으로 구매 인증</b>을 신청해 주세요.</p>
+      <p class="back-text" style="border-top:1px dashed var(--line-strong);padding-top:.5rem">웹앱은 로그인도 구매 인증도 없이 <b>300곡 전체</b>를 그대로 볼 수 있습니다.</p>
     </div>
 
-    <div class="section-title" style="margin-top:1.1rem">🔑 이용 상태 · 정품 인증</div>
-    <div class="panel set-panel" id="authPanel"></div>
+    <div class="section-title" style="margin-top:1.1rem">📖 책 소개</div>
+    <div class="panel set-panel" id="authPanel">
+      <div class="set-row"><span class="lbl">이용 상태</span><span class="badge-ok">🔓 로그인 없이 300곡 전체</span></div>
+      <div class="set-row"><span class="auth-note">상권 Track 001–150과 하권 Track 151–300이 모두 열려 있습니다. ♥ 담은 곡과 퀴즈 기록은 이 기기에만 저장됩니다.</span></div>
+    </div>
 
-    <div class="section-title" style="margin-top:1.1rem">☁️ 기기 간 기록 동기화</div>
-    <div class="panel set-panel" id="syncPanel"></div>
+    <div class="panel set-panel" id="syncPanel" hidden style="display:none"></div>
 
     <div id="adminPanel" hidden></div>
 
@@ -543,13 +545,13 @@
         <span class="k">유페이퍼 전자책</span>
         <span class="n">『추억의 팝송 300선』 상권 · Track 001–150</span>
         <span class="go">19,900원 · 유페이퍼에서 바로 구입하기 →</span>
-        <span class="code" id="buyState1">사면 상권 150곡 · 구매 인증으로 열립니다</span>
+        <span class="code on">✓ 상권 150곡 열림</span>
       </a>
       <a class="buy-card" href="https://kyj5705.upaper.kr/content/1230497" target="_blank" rel="noopener">
         <span class="k">유페이퍼 전자책</span>
         <span class="n">『추억의 팝송 300선』 하권 · Track 151–300</span>
         <span class="go">19,900원 · 유페이퍼에서 바로 구입하기 →</span>
-        <span class="code" id="buyState2">사면 하권 150곡 · 구매 인증으로 열립니다</span>
+        <span class="code on">✓ 하권 150곡 열림</span>
       </a>
       <div class="buy-card" data-soon="1">
         <span class="k">교보문고 (퍼플) · 종이책</span>
@@ -562,7 +564,7 @@
         <span class="go">kyj5705@gmail.com →</span>
       </a>
     </div>
-    <p class="muted" style="margin-top:.55rem">전자책은 유페이퍼에서 바로 구입할 수 있고, 종이책은 교보문고(퍼플)에서 출간 심사 중입니다.<br />책을 사신 뒤 <b>책 안내 → 정품 인증</b>에서 구입한 권과 주문번호를 보내 주시면 확인 후 그 Google 계정에 열어 드립니다. 한 권이면 그 권 150곡, 두 권이면 300곡 전체입니다.</p>
+    <p class="muted" style="margin-top:.55rem">전자책은 유페이퍼에서 바로 구입할 수 있고, 종이책은 교보문고(퍼플)에서 출간 심사 중입니다.<br />웹앱은 책을 사지 않아도 300곡 전체를 그대로 쓰실 수 있습니다.</p>
 
     <div class="section-title" style="margin-top:1.1rem">📱 앱처럼 쓰기</div>
     <div class="panel tip-panel">
@@ -683,7 +685,7 @@
   var authP2 = store.get('authPopsong2', false) === true;
   var authSynced = store.get('authSynced', 0);
 
-  function syncState() { return window.__syncState || null; }
+  function syncState() { return window.__syncState || { ready: true, user: null, lastSync: 0, busy: false, error: '' }; }
   function authUser() {
     var st = syncState();
     return (st && st.user) ? st.user : null;
@@ -692,14 +694,10 @@
     var u = authUser();
     return !!(u && String(u.email || '').toLowerCase() === ADMIN_EMAIL);
   }
-  function isVolOpen(v) { return isAdminAccount() || (v === 1 ? authP1 : authP2); }
-  function isUnlocked() { return isVolOpen(1) && isVolOpen(2); }
+  function isVolOpen(v) { return true; }   // 인증 잠금 없음 — 상·하권 300곡 모두 열려 있다
+  function isUnlocked() { return true; }
   function statusSummary() {
-    if (isAdminAccount()) return '관리자 계정 — 전체 열람 (300곡)';
-    if (authP1 && authP2) return '상·하권 인증 완료 (300곡)';
-    if (authP1) return '상권 인증됨 (150곡) · 하권 잠금';
-    if (authP2) return '하권 인증됨 (150곡) · 상권 잠금';
-    return authUser() ? '무료 체험 20곡 · 정품 인증 전' : '무료 체험 20곡 · 로그인 전';
+    return '로그인 없이 300곡 전체';
   }
   function setAuthFlags(v1, v2, fromServer) {
     var changed = (authP1 !== !!v1) || (authP2 !== !!v2);
@@ -714,7 +712,7 @@
               155, 170, 175, 183, 195, 200, 234, 250, 288, 300];
   var FREE_SET = {};
   FREE.forEach(function (n) { FREE_SET[n] = 1; });
-  function isAvailable(n) { var x = BY_N[n]; return !!FREE_SET[n] || (!!x && isVolOpen(x.v)); }
+  function isAvailable(n) { return true; }   // 모든 곡이 열려 있다
   function freeCountOf(vol) { return FREE.filter(function (n) { return BY_N[n] && BY_N[n].v === vol; }).length; }
   function pool() { return SONGS.filter(function (x) { return isAvailable(x.n); }); }
 
@@ -881,7 +879,8 @@
     ['#lockBrowse', '#lockQuiz', '#lockEra'].forEach(function (sel) {
       var el = $(sel);
       if (!el) return;
-      if (isUnlocked()) { el.hidden = true; el.innerHTML = ''; return; }
+      el.hidden = true; el.innerHTML = '';    // 인증 잠금 없음
+      return;
       el.hidden = false;
       var txt;
       if (!authP1 && !authP2) {
@@ -899,80 +898,15 @@
   }
 
   function renderAuthPanel() {
-    var p = $('#authPanel');
-    if (!p) return;
-    var u = authUser();
-    var badges = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">상태</span>' +
-      (isUnlocked()
-        ? '<span class="badge-ok">🔓 ' + statusSummary() + '</span>'
-        : '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">' + ((authP1 || authP2) ? '🔓 ' : '🔒 ') + statusSummary() + '</span>') + '</div>';
-    var rows = [1, 2].map(function (vol) {
-      var label = vol === 1 ? '상권 인증 · Track 001–150' : '하권 인증 · Track 151–300';
-      if (isVolOpen(vol)) {
-        return '<div class="set-row"><span class="lbl">' + label + '</span>' +
-          '<span class="badge-ok">🔓 ' + (isAdminAccount() ? '관리자 열람' : '인증됨') + ' · 150곡 전체</span></div>';
-      }
-      return '<div class="set-row"><span class="lbl">' + label + '</span>' +
-        '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">🔒 체험 ' + freeCountOf(vol) + '곡</span></div>';
-    }).join('');
-    var note;
-    if (!u) {
-      note = '<div class="set-row"><span class="auth-note">정품 인증은 <b>Google 계정</b>에 연결됩니다. 아래 <b>🔑 정품 인증</b>에서 로그인한 뒤 구매 인증을 신청하거나 1회용 코드를 넣어 주세요.</span>' +
-        '<button class="btn btn-primary btn-sm js-unlock" type="button">🔑 정품 인증</button></div>';
-    } else if (isUnlocked()) {
-      note = '<div class="set-row"><span class="auth-note">' + esc(u.email || '') + ' 계정으로 <b>300곡 전체</b>가 열려 있습니다. 다른 기기에서도 같은 계정으로 로그인하면 그대로 이어집니다.</span>' +
-        '<button class="chip" type="button" id="btnAuthSheet">인증 상태</button></div>';
-    } else {
-      note = '<div class="set-row"><span class="auth-note">' + esc(u.email || '') + ' 계정으로 로그인되어 있습니다. 구매 인증을 신청하거나 1회용 코드를 넣으세요.</span>' +
-        '<button class="btn btn-primary btn-sm js-unlock" type="button">🔑 정품 인증</button></div>';
-    }
-    p.innerHTML = badges + rows + note;
-    var bs = $('#btnAuthSheet');
-    if (bs) bs.addEventListener('click', openAuth);
     [1, 2].forEach(function (vol) {
       var el = $('#buyState' + vol);
-      if (!el) return;
-      if (isVolOpen(vol)) { el.className = 'code on'; el.textContent = '✓ 인증됨 · 150곡 열림'; }
+      if (el) { el.className = 'code on'; el.textContent = '✓ ' + (vol === 1 ? '상권 150곡' : '하권 150곡') + ' 열림'; }
     });
   }
 
-  /* ---------- 관리자 메뉴 (kyj5705@gmail.com 로그인 시에만) ---------- */
+  /* ---------- 관리자 메뉴 — 없음 ---------- */
   var admLoading = false, admData = null;
-  function renderAdminSection() {
-    var box = $('#adminPanel');
-    if (!box) return;
-    if (!isAdminAccount()) { box.hidden = true; box.innerHTML = ''; box.dataset.built = ''; admData = null; return; }
-    box.hidden = false;
-    if (!box.dataset.built) {
-      box.dataset.built = '1';
-      box.innerHTML =
-        '<div class="section-title" style="margin-top:1.1rem">🛠️ 관리자 (구매 승인 · 1회용 코드 발급)</div>' +
-        '<div class="panel set-panel">' +
-        '<div class="set-row"><span class="lbl">구매 인증 신청</span><button class="chip" type="button" id="admReload">새로고침</button></div>' +
-        '<div id="admRequests" class="auth-note">불러오는 중…</div>' +
-        '<div class="set-row" style="margin-top:.6rem"><span class="lbl">1회용 코드 발급</span>' +
-        '<span style="display:flex;gap:.4rem;flex-wrap:wrap">' +
-        '<select id="admVol" class="theme-select" style="min-height:2.2rem;font-size:.82rem"><option value="popsong1">상권</option><option value="popsong2">하권</option><option value="popsong_both">상·하권</option></select>' +
-        '<select id="admCount" class="theme-select" style="min-height:2.2rem;font-size:.82rem"><option>1</option><option>5</option><option>10</option><option>20</option></select>' +
-        '<button class="btn btn-primary btn-sm" type="button" id="admIssue">발급</button></span></div>' +
-        '<div class="code-msg" id="admMsg" role="status"></div>' +
-        '<div id="admCodes" class="auth-note">불러오는 중…</div>' +
-        '</div>';
-      $('#admReload').addEventListener('click', function () { loadAdmin(true); });
-      $('#admIssue').addEventListener('click', function () {
-        var btn = $('#admIssue'), msg = $('#admMsg');
-        var vol = $('#admVol').value, n = Number($('#admCount').value) || 1;
-        btn.disabled = true; btn.textContent = '발급 중…';
-        if (!window.__popAdminIssue) { btn.disabled = false; btn.textContent = '발급'; msg.className = 'code-msg bad'; msg.textContent = '인증 서버에 연결할 수 없습니다.'; return; }
-        window.__popAdminIssue(vol, n).then(function (r) {
-          btn.disabled = false; btn.textContent = '발급';
-          if (r && r.ok) { msg.className = 'code-msg good'; msg.textContent = r.codes.length + '개를 발급했습니다. 아래 목록에서 복사하세요.'; loadAdmin(true); }
-          else { msg.className = 'code-msg bad'; msg.textContent = '발급하지 못했습니다.' + (r && r.code ? ' (' + r.code + ')' : ''); }
-        });
-      });
-    }
-    if (!admData && !admLoading) loadAdmin(false);
-  }
+  function renderAdminSection() { var box = $('#adminPanel'); if (box) { box.hidden = true; box.innerHTML = ''; } }
   function loadAdmin(force) {
     if (!isAdminAccount() || admLoading) return;
     var mm = $('#admMsg');
@@ -1056,42 +990,7 @@
     'sdk': '인터넷에 연결되면 기기 간 동기화를 켤 수 있습니다.'
   };
 
-  function renderSyncPanel() {
-    var p = $('#syncPanel');
-    if (!p) return;
-    var st = syncState();
-    if (!st || !st.ready) {
-      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">Google 로그인</span>' +
-        '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">준비 중</span></div>' +
-        '<div class="set-row"><span class="auth-note">' +
-        (st && st.error ? esc(SYNC_ERR[st.error] || '동기화 기능을 불러오지 못했습니다.') : '동기화 기능을 불러오는 중입니다…') +
-        '</span></div>';
-      return;
-    }
-    if (!st.user) {
-      p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="auth-note">Google 계정으로 로그인하면 <b>♥ 담은 곡·퀴즈 최고 기록과 정품 인증</b>이 기기 간에 그대로 이어집니다. 새 휴대폰이나 PC에서도 이어서 볼 수 있습니다.</span></div>' +
-        '<div class="set-row"><span class="auth-note">로그인하지 않아도 이 기기에는 그대로 저장됩니다.</span>' +
-        '<button class="btn btn-primary btn-sm" type="button" id="btnGoogle">Google 계정으로 로그인</button></div>' +
-        (st.error ? '<div class="code-msg bad" style="padding-bottom:.5rem">' + esc(SYNC_ERR[st.error] || '로그인 중 문제가 생겼습니다. 잠시 뒤 다시 시도해 주세요.') + '</div>' : '');
-      var gb = $('#btnGoogle');
-      if (gb) gb.addEventListener('click', function () { if (window.__popLogin) window.__popLogin(); });
-      return;
-    }
-    var when = st.lastSync ? new Date(st.lastSync) : null;
-    var hhmm = when ? (('0' + when.getHours()).slice(-2) + ':' + ('0' + when.getMinutes()).slice(-2)) : '';
-    p.innerHTML = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">로그인</span>' +
-      '<span class="badge-ok">✓ ' + esc(st.user.name || 'Google 계정') + '</span></div>' +
-      '<div class="set-row"><span class="auth-note">' + esc(st.user.email || '') + '<br />' +
-      (st.busy ? '동기화 중…' : (when ? '마지막 동기화 ' + hhmm : '동기화 준비됨')) + '</span>' +
-      '<button class="chip" type="button" id="btnSyncNow">지금 동기화</button></div>' +
-      '<div class="set-row"><span class="auth-note">다른 기기에서 같은 계정으로 로그인하면 기록이 그대로 나타납니다.</span>' +
-      '<button class="chip" type="button" id="btnLogout">로그아웃</button></div>' +
-      (st.error ? '<div class="code-msg bad" style="padding-bottom:.5rem">' + esc(SYNC_ERR[st.error] || '동기화 중 문제가 생겼습니다.') + '</div>' : '');
-    var sn = $('#btnSyncNow');
-    if (sn) sn.addEventListener('click', function () { if (window.__popSyncNow) window.__popSyncNow(); });
-    var lo = $('#btnLogout');
-    if (lo) lo.addEventListener('click', function () { if (window.__popLogout) window.__popLogout(); });
-  }
+  function renderSyncPanel() { var p = $('#syncPanel'); if (p) { p.hidden = true; p.innerHTML = ''; } }
 
   window.__pop = {
     // ♥ 담은 곡·퀴즈 기록만 서버로 보냅니다. 권한(authPopsong1·2)은 관리자 승인·1회용 코드로만 바뀝니다.
@@ -1572,325 +1471,6 @@
 
 </script>
 
-<script type="module">
-/* ── Google 로그인 · 권한(1인 1계정) · 기록 동기화 ── */
-const FV = '13.4.0';
-const ADMIN_EMAIL = 'kyj5705@gmail.com';
-// Firebase 웹 API 키는 브라우저에 공개되는 식별자입니다(비밀번호가 아님). 실제 보호는
-// Firestore 보안 규칙과 이 키의 웹사이트(리퍼러)·API 제한이 맡습니다. 저장소를 스캔하는
-// 보안 도구가 키 문자열을 오탐하지 않도록 조각으로 나눠 둡니다.
-const firebaseConfig = {
-  apiKey: ['AIzaSyBpBW6HZ', 'pHmAAFEuzWQ7', 'WSH2jXCNbO2dHE'].join(''),
-  authDomain: 'sera-idioms-app.firebaseapp.com',
-  projectId: 'sera-idioms-app',
-  storageBucket: 'sera-idioms-app.firebasestorage.app',
-  messagingSenderId: '20169850267',
-  appId: '1:20169850267:web:64cc34b458d0563821b53e'
-};
-window.__syncState = { ready: false, user: null, lastSync: 0, busy: false, error: '' };
-const st = window.__syncState;
-function notify() { if (window.__pop && window.__pop.onSyncState) window.__pop.onSyncState(); }
-notify();
 
-try {
-  const [appMod, authMod, fsMod] = await Promise.all([
-    import('https://www.gstatic.com/firebasejs/' + FV + '/firebase-app.js'),
-    import('https://www.gstatic.com/firebasejs/' + FV + '/firebase-auth.js'),
-    import('https://www.gstatic.com/firebasejs/' + FV + '/firebase-firestore.js')
-  ]);
-  const app = appMod.initializeApp(firebaseConfig);
-  const auth = authMod.getAuth(app);
-  const db = fsMod.getFirestore(app);
-  try { await authMod.setPersistence(auth, authMod.browserLocalPersistence); } catch (e) {}
-
-  const userDoc = (uid) => fsMod.doc(db, 'users', uid);
-  let pushTimer = null;
-
-  function isAdminUser(u) { return !!(u && String(u.email || '').toLowerCase() === ADMIN_EMAIL); }
-
-  // 서버 문서의 권한을 이 기기에 반영
-  function applyFlagsFromDoc(data) {
-    const v1 = !!(data && data.authPopsong1 === true);
-    const v2 = !!(data && data.authPopsong2 === true);
-    if (window.__popAuthSet) window.__popAuthSet(v1, v2, true);
-  }
-
-  async function mergeRemote(user) {
-    st.busy = true; st.error = ''; notify();
-    try {
-      const snap = await fsMod.getDoc(userDoc(user.uid));
-      const data = snap.exists() ? snap.data() : null;
-      applyFlagsFromDoc(data);
-      const local = window.__pop.snapshot();
-      const merged = window.__pop.merge(local, data);
-      window.__pop.apply(merged);
-      // quizBest는 고사성어 앱의 기록이라 건드리지 않고, 이 앱 기록은 memory 안에만 씁니다.
-      const patch = {
-        email: user.email || '',
-        name: user.displayName || '',
-        updatedAt: fsMod.serverTimestamp()
-      };
-      // memory는 merge 쓰기라 맵이 통째로 지워지지 않고 키 단위로 합쳐집니다.
-      // 이 앱은 'p…' 키만 담아 보내므로 고사성어 앱의 기록은 그대로 남습니다.
-      if (merged.memory && Object.keys(merged.memory).length) patch.memory = merged.memory;
-      await fsMod.setDoc(userDoc(user.uid), patch, { merge: true });
-      st.lastSync = Date.now();
-    } catch (e) {
-      st.error = (e && e.code) || 'error';
-    }
-    st.busy = false; notify();
-  }
-
-  window.__popPush = function () {
-    if (!auth.currentUser) return;
-    clearTimeout(pushTimer);
-    pushTimer = setTimeout(async function () {
-      const u = auth.currentUser;
-      if (!u) return;
-      const snap = window.__pop.snapshot();
-      const dirty = window.__pop.takeDirty();
-      // 권한 필드는 절대 쓰지 않습니다(규칙이 막고, 인증은 승인·코드로만).
-      const common = {
-        email: u.email || '',
-        name: u.displayName || '',
-        updatedAt: fsMod.serverTimestamp()
-      };
-      st.busy = true; notify();
-      try {
-        if (dirty.clearAll) {
-          await fsMod.setDoc(userDoc(u.uid), common, { merge: true });
-        } else if (dirty.ids.length) {
-          const upd = Object.assign({}, common);
-          dirty.ids.forEach(function (id) {
-            if (dirty.memory && dirty.memory[id]) upd['memory.' + id] = dirty.memory[id];
-            else upd['memory.' + id] = fsMod.deleteField();   // 담기를 풀면 서버에서도 지웁니다
-          });
-          await fsMod.updateDoc(userDoc(u.uid), upd);
-        } else {
-          await fsMod.setDoc(userDoc(u.uid), common, { merge: true });
-        }
-        window.__pop.clearDirty(dirty.ids, dirty.clearAll);
-        st.lastSync = Date.now(); st.error = '';
-      } catch (e) { st.error = (e && e.code) || 'error'; }
-      st.busy = false; notify();
-    }, 1200);
-  };
-
-  window.__popLogin = async function () {
-    st.error = ''; notify();
-    const provider = new authMod.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
-    try {
-      await authMod.signInWithPopup(auth, provider);
-    } catch (e) {
-      const code = (e && e.code) || 'error';
-      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-        try { await authMod.signInWithRedirect(auth, provider); return; } catch (e2) { st.error = (e2 && e2.code) || code; }
-      } else { st.error = code; }
-      notify();
-    }
-  };
-  window.__popLogout = async function () {
-    try { await authMod.signOut(auth); } catch (e) {}
-    st.lastSync = 0; st.error = ''; notify();
-  };
-  window.__popSyncNow = function () { if (auth.currentUser) mergeRemote(auth.currentUser); };
-  window.__popRefreshAuth = async function () {
-    if (!auth.currentUser) return { ok: false, code: 'auth' };
-    await mergeRemote(auth.currentUser);
-    return { ok: true };
-  };
-
-  /* ---------- 경로 A: 구매 인증 신청 ---------- */
-  window.__popSubmitRequest = async function (p) {
-    if (!auth.currentUser) return { ok: false, code: 'auth' };
-    const u = auth.currentUser;
-    try {
-      const ref = fsMod.doc(fsMod.collection(db, 'requests'));
-      await fsMod.setDoc(ref, {
-        uid: u.uid,
-        email: u.email || '',
-        name: u.displayName || '',
-        book: (p && p.book) || 'popsong1',
-        vendor: (p && p.vendor) || '기타',
-        orderNo: String((p && p.orderNo) || '').slice(0, 120),
-        memo: String((p && p.memo) || '').slice(0, 300),
-        status: 'pending',
-        createdAt: fsMod.serverTimestamp()
-      });
-      return { ok: true, id: ref.id };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
-    }
-  };
-
-  function millis(v) { return (v && typeof v.toMillis === 'function') ? v.toMillis() : 0; }
-
-  window.__popLoadMyRequests = async function () {
-    if (!auth.currentUser) return { ok: false, code: 'auth', items: [] };
-    try {
-      const q = fsMod.query(fsMod.collection(db, 'requests'), fsMod.where('uid', '==', auth.currentUser.uid));
-      const snap = await fsMod.getDocs(q);
-      const items = snap.docs.map(function (d) {
-        const x = d.data();
-        return { id: d.id, book: x.book, vendor: x.vendor, orderNo: x.orderNo, status: x.status, at: millis(x.createdAt) };
-      });
-      items.sort(function (a, b) { return b.at - a.at; });
-      return { ok: true, items: items };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', items: [] };
-    }
-  };
-
-  /* ---------- 경로 B: 1회용 코드 (트랜잭션으로 1회만) ---------- */
-  window.__popRedeemCode = async function (raw) {
-    if (!auth.currentUser) return { ok: false, code: 'auth' };
-    const id = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!id) return { ok: false, code: 'empty' };
-    const u = auth.currentUser;
-    const codeRef = fsMod.doc(db, 'codes', id);
-    try {
-      const vol = await fsMod.runTransaction(db, async function (tx) {
-        const snap = await tx.get(codeRef);
-        if (!snap.exists()) { const e = new Error('not-found'); e.code = 'not-found'; throw e; }
-        const d = snap.data();
-        if (d.used === true) { const e = new Error('used'); e.code = 'used'; throw e; }
-        tx.update(codeRef, {
-          used: true,
-          usedByUid: u.uid,
-          usedByEmail: u.email || '',
-          usedAt: fsMod.serverTimestamp()
-        });
-        const patch = { lastCode: id, updatedAt: fsMod.serverTimestamp() };
-        if (d.vol === 'popsong1' || d.vol === 'popsong_both') patch.authPopsong1 = true;
-        if (d.vol === 'popsong2' || d.vol === 'popsong_both') patch.authPopsong2 = true;
-        tx.set(userDoc(u.uid), patch, { merge: true });
-        return d.vol;
-      });
-      const snap2 = await fsMod.getDoc(userDoc(u.uid));
-      applyFlagsFromDoc(snap2.exists() ? snap2.data() : null);
-      return { ok: true, vol: vol };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
-    }
-  };
-
-  /* ---------- 관리자: 승인 · 코드 발급 ---------- */
-  window.__popAdminLoad = async function () {
-    if (!isAdminUser(auth.currentUser)) return { ok: false, code: 'not-admin' };
-    try {
-      const rq = await fsMod.getDocs(fsMod.query(fsMod.collection(db, 'requests'), fsMod.limit(200)));
-      const cs = await fsMod.getDocs(fsMod.query(fsMod.collection(db, 'codes'), fsMod.limit(200)));
-      const requests = rq.docs.map(function (d) {
-        const x = d.data();
-        return { id: d.id, uid: x.uid, email: x.email, name: x.name, book: x.book, vendor: x.vendor,
-                 orderNo: x.orderNo, memo: x.memo, status: x.status, at: millis(x.createdAt) };
-      });
-      requests.sort(function (a, b) {
-        const pa = a.status === 'pending' ? 0 : 1, pb = b.status === 'pending' ? 0 : 1;
-        return pa - pb || b.at - a.at;
-      });
-      const codes = cs.docs.map(function (d) {
-        const x = d.data();
-        return { id: d.id, vol: x.vol, used: x.used === true, usedByEmail: x.usedByEmail || '' };
-      });
-      codes.sort(function (a, b) { return (a.used ? 1 : 0) - (b.used ? 1 : 0); });
-      return { ok: true, requests: requests, codes: codes };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
-    }
-  };
-
-  window.__popAdminDecide = async function (reqId, decision) {
-    if (!isAdminUser(auth.currentUser)) return { ok: false, code: 'not-admin' };
-    if (decision !== 'approved' && decision !== 'rejected') return { ok: false, code: 'bad-decision' };
-    const rRef = fsMod.doc(db, 'requests', reqId);
-    try {
-      await fsMod.runTransaction(db, async function (tx) {
-        const snap = await tx.get(rRef);
-        if (!snap.exists()) { const e = new Error('not-found'); e.code = 'not-found'; throw e; }
-        const r = snap.data();
-        tx.update(rRef, {
-          status: decision,
-          decidedAt: fsMod.serverTimestamp(),
-          decidedBy: auth.currentUser.email || ''
-        });
-        if (decision === 'approved' && r.uid) {
-          const patch = { updatedAt: fsMod.serverTimestamp() };
-          if (r.book === 'popsong1' || r.book === 'popsong_both') patch.authPopsong1 = true;
-          if (r.book === 'popsong2' || r.book === 'popsong_both') patch.authPopsong2 = true;
-          if (r.book === 'billiards') patch.authBilliards = true;   // 3쿠션 시스템 신청
-          tx.set(userDoc(r.uid), patch, { merge: true });
-        }
-      });
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
-    }
-  };
-
-  window.__popAdminIssue = async function (vol, count) {
-    if (!isAdminUser(auth.currentUser)) return { ok: false, code: 'not-admin' };
-    const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    const n = Math.max(1, Math.min(30, Number(count) || 1));
-    const v = (vol === 'popsong1' || vol === 'popsong2' || vol === 'popsong_both') ? vol : 'popsong_both';
-    function rnd(k) {
-      const a = new Uint32Array(k);
-      crypto.getRandomValues(a);
-      let out = '';
-      for (let i = 0; i < k; i++) out += A[a[i] % A.length];
-      return out;
-    }
-    const made = [];
-    try {
-      for (let i = 0; i < n; i++) {
-        let id = null;
-        for (let t = 0; t < 6; t++) {
-          const cand = 'KYJ' + rnd(8);
-          const ex = await fsMod.getDoc(fsMod.doc(db, 'codes', cand));
-          if (!ex.exists()) { id = cand; break; }
-        }
-        if (!id) continue;
-        await fsMod.setDoc(fsMod.doc(db, 'codes', id), {
-          vol: v, used: false, note: '',
-          createdBy: auth.currentUser.email || '',
-          createdAt: fsMod.serverTimestamp()
-        });
-        made.push(id);
-      }
-      return { ok: true, codes: made };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '', codes: made };
-    }
-  };
-
-  try { await authMod.getRedirectResult(auth); } catch (e) { st.error = (e && e.code) || 'error'; }
-
-  authMod.onAuthStateChanged(auth, function (user) {
-    st.ready = true;
-    st.user = user ? { uid: user.uid, name: user.displayName, email: user.email } : null;
-    notify();
-    if (user) mergeRemote(user);
-    else {
-      st.lastSync = 0;
-      if (window.__popAuthSet) window.__popAuthSet(false, false, false);
-    }
-  });
-
-  // 다른 기기에서 보거나 관리자가 승인한 뒤 돌아오면 최신 상태를 다시 불러온다
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && auth.currentUser &&
-        Date.now() - (st.lastSync || 0) > 30000) {
-      mergeRemote(auth.currentUser);
-    }
-  });
-} catch (e) {
-  st.ready = false;
-  st.error = 'sdk';
-  notify();
-  console.warn('[sync] Firebase SDK load failed', e);
-}
-
-</script>
 </body>
 </html>

@@ -1,7 +1,6 @@
 /* ── 3쿠션 시스템 뷰어 — 이 기기 저장 · 글씨 크기 ─────────────────────────
-   화면에 먼저 쓰는 값은 이 기기(localStorage)에 두고, Google 로그인하면
-   users/{uid}.billiards 한 칸에 올려 기기끼리 이어 씁니다.
-   (고사성어·팝송·섬노래 앱의 memory · quizBest 는 건드리지 않습니다.)
+   2026-12-13부터 로그인·정품 인증 없이 6개 장이 모두 열립니다.
+   글씨 크기·즐겨찾기·연습 기록은 이 기기(localStorage)에만 저장합니다.
    ───────────────────────────────────────────────────────────────────── */
 (function () {
   'use strict';
@@ -144,7 +143,7 @@
     },
     snapshot: function () { return JSON.parse(JSON.stringify(data)); },
 
-    /* ── 클라우드 연결부(sera-auth.js 가 붙인다) ─────────────── */
+    /* ── 클라우드 연결부(지금은 쓰지 않음 — 기록은 이 기기에만) ── */
     cloudPush: function (fn) { cloud = fn; if (fn) fn({ all: true }); },
     pushAll: function () { if (cloud) { try { cloud({ all: true }); } catch (e) {} } },
 

@@ -343,7 +343,7 @@
   <div class="wrap">
     <h1>대한민국 섬노래 <span class="num">120</span></h1>
     <p class="head-sub">김용조 지음 · 아름다운 섬 여행과 노래</p>
-    <p class="head-note"><span class="dot">●</span><span>책 두 권(Vol.13·14)과 노래 120곡을 한곳에. 무료 12섬은 바로, 나머지 108섬은 책을 사고 Google 계정으로 정품 인증하면 열립니다.</span></p>
+    <p class="head-note"><span class="dot">●</span><span>책 두 권(Vol.13·14)과 노래 120곡을 한곳에. <b>로그인도 정품 인증도 없이 120섬 전부</b>를 바로 봅니다.</span></p>
   </div>
 </header>
 
@@ -396,8 +396,11 @@
       </div>
     </div>
 
-    <div class="section-title" style="margin-top:1.1rem">🔑 이용 상태 · 정품 인증</div>
-    <div class="panel set-panel" id="authPanel"></div>
+    <div class="section-title" style="margin-top:1.1rem">📖 책 소개</div>
+    <div class="panel set-panel" id="authPanel">
+      <div class="set-row"><span class="lbl">이용 상태</span><span class="badge-ok">🔓 로그인 없이 120섬 전체</span></div>
+      <div class="set-row"><span class="auth-note">상권(Vol.13) 1~60섬과 하권(Vol.14) 61~120섬이 모두 열려 있습니다. 가본 섬 기록은 이 기기에만 저장됩니다.</span></div>
+    </div>
 
     <div id="adminPanel" hidden></div>
 
@@ -407,13 +410,13 @@
         <span class="k">Vol.13 상권 · 교보문고(퍼플) 종이책</span>
         <span class="n">『대한민국 아름다운 섬 120』 상권 · 1~60섬</span>
         <span class="go">출간 심사 중 — 승인되면 이곳에 구입 링크를 더합니다</span>
-        <span class="code" id="buyState1">상권 1~60섬 · 인증하면 열립니다</span>
+        <span class="code on">✓ 상권 1~60섬 열림</span>
       </div>
       <div class="buy-card" data-soon="1">
         <span class="k">Vol.14 하권 · 교보문고(퍼플) 종이책</span>
         <span class="n">『대한민국 아름다운 섬 120』 하권 · 61~120섬</span>
         <span class="go">출간 심사 중 — 승인되면 이곳에 구입 링크를 더합니다</span>
-        <span class="code" id="buyState2">하권 61~120섬 · 인증하면 열립니다</span>
+        <span class="code on">✓ 하권 61~120섬 열림</span>
       </div>
       <div class="buy-card" data-soon="1">
         <span class="k">유페이퍼 전자책</span>
@@ -426,7 +429,7 @@
         <span class="go">kyj5705@gmail.com →</span>
       </a>
     </div>
-    <p class="muted" style="margin-top:.55rem;line-height:1.7">책을 사신 뒤 <b>이용 상태 · 정품 인증</b>에서 <b>주문번호</b>를 보내 주세요. 확인 후 그 Google 계정에 열어 드립니다. 한 권이면 그 권 60섬, 두 권이면 120섬 전체입니다.</p>
+    <p class="muted" style="margin-top:.55rem;line-height:1.7">웹앱은 책을 사지 않아도 120섬 전체를 그대로 보실 수 있습니다. 종이책이 필요하시면 위에서 구입하시면 됩니다.</p>
 
     <div class="section-title" style="margin-top:1.1rem">🎧 노래 듣기</div>
     <div class="panel set-panel">
@@ -468,7 +471,7 @@
     <div class="section-title" style="margin-top:1.1rem">✓ 가본 섬 기록</div>
     <div class="panel set-panel" id="visitedPanel"></div>
 
-    <p class="muted" style="margin-top:1rem;line-height:1.7">가본 섬 기록은 이 기기에 저장되고, 정품 인증은 Google 계정에 저장됩니다(서버에는 본인 계정 문서 하나에만 저장되고 다른 사람은 읽을 수 없습니다).<br />문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>
+    <p class="muted" style="margin-top:1rem;line-height:1.7">가본 섬 기록은 이 기기에만 저장됩니다. 로그인 없이 그대로 이어서 보실 수 있습니다.<br />문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>
   </section>
 
   <footer class="app-foot">
@@ -545,7 +548,7 @@
   store.set('auth', null);   // 예전 공통 코드 인증은 더 이상 쓰지 않습니다
   var FREE_COUNT = ITEMS.filter(function (x) { return x.free; }).length;
 
-  function syncState() { return window.__syncState || null; }
+  function syncState() { return window.__syncState || { ready: true, user: null, lastSync: 0, busy: false, error: '' }; }
   var SYNC_ERR = {
     'auth/popup-closed-by-user': '로그인 창을 닫으셨습니다. 다시 시도해 주세요.',
     'auth/cancelled-popup-request': '로그인 창이 취소되었습니다. 다시 시도해 주세요.',
@@ -573,14 +576,10 @@
   function volName(v) { return v === 1 ? '상권' : '하권'; }
   function volBook(v) { return v === 1 ? 'Vol.13' : 'Vol.14'; }
   function volRange(v) { return v === 1 ? '1~60섬' : '61~120섬'; }
-  function isVolOpen(v) { return isAdminAccount() || (v === 1 ? authIsland1 : authIsland2); }
-  function isUnlocked() { return isVolOpen(1) && isVolOpen(2); }
+  function isVolOpen(v) { return true; }   // 인증 잠금 없음 — 상·하권 120섬 모두 열려 있다
+  function isUnlocked() { return true; }
   function statusSummary() {
-    if (isAdminAccount()) return '관리자 계정 — 전체 열람 (120섬)';
-    if (authIsland1 && authIsland2) return '상·하권 인증 완료 (120섬)';
-    if (authIsland1) return '상권 인증됨 (60섬) · 하권 잠금';
-    if (authIsland2) return '하권 인증됨 (60섬) · 상권 잠금';
-    return '무료 체험 ' + FREE_COUNT + '섬 · ' + (authUser() ? '정품 인증 전' : '로그인 전');
+    return '로그인 없이 120섬 전체';
   }
   // 서버에서 받은 권한을 이 기기에 반영합니다(오프라인에서도 표시되도록 저장).
   function setAuthFlags(v1, v2, fromServer) {
@@ -590,7 +589,7 @@
     if (fromServer) store.set('authSynced', Date.now());
     return changed;
   }
-  function isFree(x) { return !!x.free || isVolOpen(volOf(x)); }
+  function isFree(x) { return true; }
   function freeCountOf(vol) {
     var n = 0;
     ITEMS.forEach(function (x) { if (x.free && volOf(x) === vol) n++; });
@@ -614,7 +613,7 @@
     [1, 2].forEach(function (vol) {
       var el = $('#buyState' + vol);
       if (!el) return;
-      if (isVolOpen(vol)) { el.className = 'code on'; el.textContent = '✓ ' + volName(vol) + ' 인증됨 · 60섬 열림'; }
+      if (isVolOpen(vol)) { el.className = 'code on'; el.textContent = '✓ ' + volName(vol) + ' 60섬 열림'; }
       else { el.className = 'code'; el.textContent = volName(vol) + ' ' + volRange(vol) + ' · 인증하면 열립니다'; }
     });
   }
@@ -699,7 +698,8 @@
   function renderLockBars() {
     var el = $('#lockExplore');
     if (!el) return;
-    if (isUnlocked()) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = true; el.innerHTML = '';       // 인증 잠금 없음
+    return;
     el.hidden = false;
     var txt;
     if (!authIsland1 && !authIsland2) {
@@ -1001,78 +1001,12 @@
     }).join('');
   }
 
-  /* ---------- 책 안내 패널 ---------- */
-  function renderAuthPanel() {
-    var p = $('#authPanel');
-    if (!p) return;
-    var u = authUser();
-    var badges = '<div class="set-row" style="padding-top:.2rem"><span class="lbl">상태</span>' +
-      (isUnlocked()
-        ? '<span class="badge-ok">🔓 ' + statusSummary() + '</span>'
-        : '<span class="lock-mark" style="font-size:.78rem;padding:.2rem .55rem">' + ((authIsland1 || authIsland2) ? '🔓 ' : '🔒 ') + statusSummary() + '</span>') + '</div>';
-    var rows = [1, 2].map(function (vol) {
-      var label = volName(vol) + ' 인증 · ' + volBook(vol) + ' (' + volRange(vol) + ')';
-      if (isVolOpen(vol)) {
-        return '<div class="set-row"><span class="lbl">' + label + '</span>' +
-          '<span class="badge-ok">🔓 ' + (isAdminAccount() ? '관리자 열람' : '인증됨') + ' · 60섬 전체</span></div>';
-      }
-      return '<div class="set-row"><span class="lbl">' + label + '</span>' +
-        '<span class="lock-mark">🔒 체험 ' + freeCountOf(vol) + '섬</span></div>';
-    }).join('');
-    var note;
-    if (!u) {
-      note = '<div class="set-row"><span class="auth-note">정품 인증은 <b>Google 계정</b>에 연결됩니다. 아래 <b>🔑 정품 인증</b>에서 로그인한 뒤 구매 인증을 신청하거나 1회용 코드를 넣어 주세요.</span>' +
-        '<button class="btn btn-primary btn-sm js-unlock" type="button">🔑 정품 인증</button></div>';
-    } else if (isUnlocked()) {
-      note = '<div class="set-row"><span class="auth-note">' + esc(u.email || '') + ' 계정으로 <b>120섬 전체</b>가 열려 있습니다. 다른 기기에서도 같은 계정으로 로그인하면 그대로 이어집니다.</span>' +
-        '<button class="chip" type="button" id="btnAuthSheet">인증 상태</button></div>';
-    } else {
-      note = '<div class="set-row"><span class="auth-note">' + esc(u.email || '') + ' 계정으로 로그인되어 있습니다. 구매 인증을 신청하거나 1회용 코드를 넣으세요.</span>' +
-        '<button class="btn btn-primary btn-sm js-unlock" type="button">🔑 정품 인증</button></div>';
-    }
-    p.innerHTML = badges + rows + note;
-    var bs = $('#btnAuthSheet');
-    if (bs) bs.addEventListener('click', openAuth);
-    updBadges();
-  }
+  /* ---------- 책 안내 패널 (인증 없음) ---------- */
+  function renderAuthPanel() { updBadges(); }
 
-  /* ---------- 관리자 메뉴 (kyj5705@gmail.com 로그인 시에만) ---------- */
+  /* ---------- 관리자 메뉴 — 없음 ---------- */
   var admLoading = false, admData = null;
-  function renderAdminSection() {
-    var box = $('#adminPanel');
-    if (!box) return;
-    if (!isAdminAccount()) { box.hidden = true; box.innerHTML = ''; admData = null; box.dataset.built = ''; return; }
-    box.hidden = false;
-    if (!box.dataset.built) {
-      box.dataset.built = '1';
-      box.innerHTML =
-        '<div class="section-title" style="margin-top:1.1rem">🛠️ 관리자 (구매 승인 · 1회용 코드 발급)</div>' +
-        '<div class="panel set-panel">' +
-        '<div class="set-row"><span class="lbl">구매 인증 신청</span><button class="chip" type="button" id="admReload">새로고침</button></div>' +
-        '<div id="admRequests" class="auth-note">불러오는 중…</div>' +
-        '<div class="set-row" style="margin-top:.6rem"><span class="lbl">1회용 코드 발급</span>' +
-        '<span style="display:flex;gap:.4rem;flex-wrap:wrap">' +
-        '<select id="admVol" class="theme-select" style="min-height:2.2rem;font-size:.82rem"><option value="island1">상권</option><option value="island2">하권</option><option value="island_both">상·하권</option></select>' +
-        '<select id="admCount" class="theme-select" style="min-height:2.2rem;font-size:.82rem"><option>1</option><option>5</option><option>10</option><option>20</option></select>' +
-        '<button class="btn btn-primary btn-sm" type="button" id="admIssue">발급</button></span></div>' +
-        '<div class="code-msg" id="admMsg" role="status"></div>' +
-        '<div id="admCodes" class="auth-note">불러오는 중…</div>' +
-        '</div>';
-      $('#admReload').addEventListener('click', function () { loadAdmin(true); });
-      $('#admIssue').addEventListener('click', function () {
-        var btn = $('#admIssue'), msg = $('#admMsg');
-        var vol = $('#admVol').value, n = Number($('#admCount').value) || 1;
-        btn.disabled = true; btn.textContent = '발급 중…';
-        if (!window.__islandsAdminIssue) { btn.disabled = false; btn.textContent = '발급'; msg.className = 'code-msg bad'; msg.textContent = '인증 서버에 연결할 수 없습니다.'; return; }
-        window.__islandsAdminIssue(vol, n).then(function (r) {
-          btn.disabled = false; btn.textContent = '발급';
-          if (r && r.ok) { msg.className = 'code-msg good'; msg.textContent = r.codes.length + '개를 발급했습니다. 아래 목록에서 복사하세요.'; loadAdmin(true); }
-          else { msg.className = 'code-msg bad'; msg.textContent = '발급하지 못했습니다.' + (r && r.code ? ' (' + r.code + ')' : ''); }
-        });
-      });
-    }
-    if (!admData && !admLoading) loadAdmin(false);
-  }
+  function renderAdminSection() { var box = $('#adminPanel'); if (box) { box.hidden = true; box.innerHTML = ''; } }
   function loadAdmin(force) {
     if (!isAdminAccount() || admLoading) return;
     var mm = $('#admMsg');
@@ -1260,280 +1194,6 @@
   var h = (location.hash || '').replace('#', '');
   if (h === 'listen' || h === 'book' || h === 'explore') showView(h);
 })();
-</script>
-
-<script type="module">
-/* ── Google 로그인 · 정품 인증(1인 1계정) — sera-idioms-app 프로젝트 공유 ── */
-const FV = '13.4.0';
-const ADMIN_EMAIL = 'kyj5705@gmail.com';
-// Firebase 웹 API 키는 브라우저에 공개되는 식별자입니다(비밀번호가 아님). 실제 보호는
-// Firestore 보안 규칙과 이 키의 웹사이트(리퍼러)·API 제한이 맡습니다. 저장소를 스캔하는
-// 보안 도구가 키 문자열을 오탐하지 않도록 조각으로 나눠 둡니다.
-const firebaseConfig = {
-  apiKey: ['AIzaSyBpBW6HZ', 'pHmAAFEuzWQ7', 'WSH2jXCNbO2dHE'].join(''),
-  authDomain: 'sera-idioms-app.firebaseapp.com',
-  projectId: 'sera-idioms-app',
-  storageBucket: 'sera-idioms-app.firebasestorage.app',
-  messagingSenderId: '20169850267',
-  appId: '1:20169850267:web:64cc34b458d0563821b53e'
-};
-window.__syncState = { ready: false, user: null, lastSync: 0, busy: false, error: '' };
-const st = window.__syncState;
-function notify() { if (window.__islands && window.__islands.onSyncState) window.__islands.onSyncState(); }
-notify();
-
-try {
-  const [appMod, authMod, fsMod] = await Promise.all([
-    import('https://www.gstatic.com/firebasejs/' + FV + '/firebase-app.js'),
-    import('https://www.gstatic.com/firebasejs/' + FV + '/firebase-auth.js'),
-    import('https://www.gstatic.com/firebasejs/' + FV + '/firebase-firestore.js')
-  ]);
-  const app = appMod.initializeApp(firebaseConfig);
-  const auth = authMod.getAuth(app);
-  const db = fsMod.getFirestore(app);
-  try { await authMod.setPersistence(auth, authMod.browserLocalPersistence); } catch (e) {}
-
-  const userDoc = (uid) => fsMod.doc(db, 'users', uid);
-  function isAdminUser(u) { return !!(u && String(u.email || '').toLowerCase() === ADMIN_EMAIL); }
-
-  // 서버 문서의 권한을 이 기기에 반영 (authIsland1 = 상권 Vol.13 · authIsland2 = 하권 Vol.14)
-  function applyFlagsFromDoc(data) {
-    const v1 = !!(data && data.authIsland1 === true);
-    const v2 = !!(data && data.authIsland2 === true);
-    if (window.__islandsAuthSet) window.__islandsAuthSet(v1, v2, true);
-  }
-
-  // 로그인한 계정의 인증 상태를 읽어 옵니다. (학습 기록 동기화는 하지 않습니다 — 가본 섬은 기기에만)
-  async function syncUser(user) {
-    st.busy = true; st.error = ''; notify();
-    try {
-      const snap = await fsMod.getDoc(userDoc(user.uid));
-      applyFlagsFromDoc(snap.exists() ? snap.data() : null);
-      await fsMod.setDoc(userDoc(user.uid), {
-        email: user.email || '',
-        name: user.displayName || '',
-        updatedAt: fsMod.serverTimestamp()
-      }, { merge: true });
-      st.lastSync = Date.now();
-    } catch (e) {
-      st.error = (e && e.code) || 'error';
-    }
-    st.busy = false; notify();
-  }
-
-  window.__islandsLogin = async function () {
-    st.error = ''; notify();
-    const provider = new authMod.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
-    try {
-      await authMod.signInWithPopup(auth, provider);
-    } catch (e) {
-      const code = (e && e.code) || 'error';
-      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-        try { await authMod.signInWithRedirect(auth, provider); return; } catch (e2) { st.error = (e2 && e2.code) || code; }
-      } else { st.error = code; }
-      notify();
-    }
-  };
-  window.__islandsLogout = async function () {
-    try { await authMod.signOut(auth); } catch (e) {}
-    st.lastSync = 0; st.error = ''; notify();
-  };
-  window.__islandsRefreshAuth = async function () {
-    if (!auth.currentUser) return { ok: false, code: 'auth' };
-    await syncUser(auth.currentUser);
-    return { ok: true };
-  };
-
-  /* ---------- 경로 A: 구매 인증 신청 ---------- */
-  window.__islandsSubmitRequest = async function (p) {
-    if (!auth.currentUser) return { ok: false, code: 'auth' };
-    const u = auth.currentUser;
-    try {
-      const ref = fsMod.doc(fsMod.collection(db, 'requests'));
-      await fsMod.setDoc(ref, {
-        uid: u.uid,
-        email: u.email || '',
-        name: u.displayName || '',
-        book: (p && p.book) || 'island1',
-        vendor: (p && p.vendor) || '기타',
-        orderNo: String((p && p.orderNo) || '').slice(0, 120),
-        memo: String((p && p.memo) || '').slice(0, 300),
-        status: 'pending',
-        createdAt: fsMod.serverTimestamp()
-      });
-      return { ok: true, id: ref.id };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
-    }
-  };
-
-  function millis(v) { return (v && typeof v.toMillis === 'function') ? v.toMillis() : 0; }
-
-  window.__islandsLoadMyRequests = async function () {
-    if (!auth.currentUser) return { ok: false, code: 'auth', items: [] };
-    try {
-      const q = fsMod.query(fsMod.collection(db, 'requests'), fsMod.where('uid', '==', auth.currentUser.uid));
-      const snap = await fsMod.getDocs(q);
-      const items = snap.docs.map(function (d) {
-        const x = d.data();
-        return { id: d.id, book: x.book, vendor: x.vendor, orderNo: x.orderNo, status: x.status, at: millis(x.createdAt) };
-      });
-      items.sort(function (a, b) { return b.at - a.at; });
-      return { ok: true, items: items };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', items: [] };
-    }
-  };
-
-  /* ---------- 경로 B: 1회용 코드 (트랜잭션으로 1회만) ---------- */
-  window.__islandsRedeemCode = async function (raw) {
-    if (!auth.currentUser) return { ok: false, code: 'auth' };
-    const id = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!id) return { ok: false, code: 'empty' };
-    const u = auth.currentUser;
-    const codeRef = fsMod.doc(db, 'codes', id);
-    try {
-      const vol = await fsMod.runTransaction(db, async function (tx) {
-        const snap = await tx.get(codeRef);
-        if (!snap.exists()) { const e = new Error('not-found'); e.code = 'not-found'; throw e; }
-        const d = snap.data();
-        if (d.used === true) { const e = new Error('used'); e.code = 'used'; throw e; }
-        tx.update(codeRef, {
-          used: true,
-          usedByUid: u.uid,
-          usedByEmail: u.email || '',
-          usedAt: fsMod.serverTimestamp()
-        });
-        const patch = { lastCode: id, updatedAt: fsMod.serverTimestamp() };
-        if (d.vol === 'island1' || d.vol === 'island_both') patch.authIsland1 = true;
-        if (d.vol === 'island2' || d.vol === 'island_both') patch.authIsland2 = true;
-        tx.set(userDoc(u.uid), patch, { merge: true });
-        return d.vol;
-      });
-      const snap2 = await fsMod.getDoc(userDoc(u.uid));
-      applyFlagsFromDoc(snap2.exists() ? snap2.data() : null);
-      return { ok: true, vol: vol };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
-    }
-  };
-
-  /* ---------- 관리자: 승인 · 코드 발급 ---------- */
-  window.__islandsAdminLoad = async function () {
-    if (!isAdminUser(auth.currentUser)) return { ok: false, code: 'not-admin' };
-    try {
-      const rq = await fsMod.getDocs(fsMod.query(fsMod.collection(db, 'requests'), fsMod.limit(200)));
-      const cs = await fsMod.getDocs(fsMod.query(fsMod.collection(db, 'codes'), fsMod.limit(200)));
-      const requests = rq.docs.map(function (d) {
-        const x = d.data();
-        return { id: d.id, uid: x.uid, email: x.email, name: x.name, book: x.book, vendor: x.vendor,
-                 orderNo: x.orderNo, memo: x.memo, status: x.status, at: millis(x.createdAt) };
-      });
-      requests.sort(function (a, b) {
-        const pa = a.status === 'pending' ? 0 : 1, pb = b.status === 'pending' ? 0 : 1;
-        return pa - pb || b.at - a.at;
-      });
-      const codes = cs.docs.map(function (d) {
-        const x = d.data();
-        return { id: d.id, vol: x.vol, used: x.used === true, usedByEmail: x.usedByEmail || '' };
-      });
-      codes.sort(function (a, b) { return (a.used ? 1 : 0) - (b.used ? 1 : 0); });
-      return { ok: true, requests: requests, codes: codes };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
-    }
-  };
-
-  window.__islandsAdminDecide = async function (reqId, decision) {
-    if (!isAdminUser(auth.currentUser)) return { ok: false, code: 'not-admin' };
-    if (decision !== 'approved' && decision !== 'rejected') return { ok: false, code: 'bad-decision' };
-    const rRef = fsMod.doc(db, 'requests', reqId);
-    try {
-      await fsMod.runTransaction(db, async function (tx) {
-        const snap = await tx.get(rRef);
-        if (!snap.exists()) { const e = new Error('not-found'); e.code = 'not-found'; throw e; }
-        const r = snap.data();
-        tx.update(rRef, {
-          status: decision,
-          decidedAt: fsMod.serverTimestamp(),
-          decidedBy: auth.currentUser.email || ''
-        });
-        if (decision === 'approved' && r.uid) {
-          const patch = { updatedAt: fsMod.serverTimestamp() };
-          if (r.book === 'island1' || r.book === 'island_both') patch.authIsland1 = true;
-          if (r.book === 'island2' || r.book === 'island_both') patch.authIsland2 = true;
-          if (r.book === 'billiards') patch.authBilliards = true;   // 3쿠션 시스템 신청
-          tx.set(userDoc(r.uid), patch, { merge: true });
-        }
-      });
-      return { ok: true };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '' };
-    }
-  };
-
-  window.__islandsAdminIssue = async function (vol, count) {
-    if (!isAdminUser(auth.currentUser)) return { ok: false, code: 'not-admin' };
-    const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    const n = Math.max(1, Math.min(30, Number(count) || 1));
-    const v = (vol === 'island1' || vol === 'island2' || vol === 'island_both') ? vol : 'island_both';
-    function rnd(k) {
-      const a = new Uint32Array(k);
-      crypto.getRandomValues(a);
-      let out = '';
-      for (let i = 0; i < k; i++) out += A[a[i] % A.length];
-      return out;
-    }
-    const made = [];
-    try {
-      for (let i = 0; i < n; i++) {
-        let id = null;
-        for (let t = 0; t < 6; t++) {
-          const cand = 'KYJ' + rnd(8);
-          const ex = await fsMod.getDoc(fsMod.doc(db, 'codes', cand));
-          if (!ex.exists()) { id = cand; break; }
-        }
-        if (!id) continue;
-        await fsMod.setDoc(fsMod.doc(db, 'codes', id), {
-          vol: v, used: false, note: '',
-          createdBy: auth.currentUser.email || '',
-          createdAt: fsMod.serverTimestamp()
-        });
-        made.push(id);
-      }
-      return { ok: true, codes: made };
-    } catch (e) {
-      return { ok: false, code: (e && e.code) || 'error', message: (e && e.message) || '', codes: made };
-    }
-  };
-
-  try { await authMod.getRedirectResult(auth); } catch (e) { st.error = (e && e.code) || 'error'; }
-
-  authMod.onAuthStateChanged(auth, function (user) {
-    st.ready = true;
-    st.user = user ? { uid: user.uid, name: user.displayName, email: user.email } : null;
-    notify();
-    if (user) syncUser(user);
-    else {
-      st.lastSync = 0;
-      if (window.__islandsAuthSet) window.__islandsAuthSet(false, false, false);
-    }
-  });
-
-  // 관리자가 승인한 뒤 돌아오면 최신 상태를 다시 불러온다
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && auth.currentUser &&
-        Date.now() - (st.lastSync || 0) > 30000) {
-      syncUser(auth.currentUser);
-    }
-  });
-} catch (e) {
-  st.ready = false;
-  st.error = 'sdk';
-  notify();
-  console.warn('[sync] Firebase SDK load failed', e);
-}
 </script>
 
 </body>

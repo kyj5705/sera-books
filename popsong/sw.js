@@ -1,7 +1,7 @@
 /* 추억의 팝송 300선 웹앱 — 오프라인 캐시 (홈 화면에 추가 후에도 열림)
    같은 사이트 파일은 '네트워크 우선'으로 받아 늘 최신을 보여 주고,
    인터넷이 없을 때만 캐시로 대신합니다. */
-var CACHE = 'popsong-v4';
+var CACHE = 'popsong-v5-20261213open';
 var ASSETS = ['./', './index.html', './data.js', './manifest.webmanifest',
               './icon-192.png', './icon-512.png', './cover-vol4.jpg'];
 

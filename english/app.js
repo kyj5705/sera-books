@@ -1,13 +1,13 @@
 /* ── 브릿지 에듀 독자 학습 웹앱 (중학 국어·영어 공용 템플릿) ─────────────────
    책 본문 절을 그대로 읽고, 웹앱 전용 5지선다(책에 없는 추가 예제)를 풀며
    보기별 '왜 틀렸을까'를 확인한다. 오답은 3일·7일 복습으로 다시 만난다.
-   Ⅰ장(제1장)은 무료, 나머지는 1인 1계정 정품 인증 후.
+   2026-12-13부터 로그인·정품 인증 없이 전 단원이 열린다.
    생성: work/bridge_korean_webapp/make_app.py — 직접 고치지 말고 템플릿을 고친다.
    ───────────────────────────────────────────────────────────────────────── */
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261209ko3';
+} from './sera-auth.js?v=20261213open';
 
 const D = window[CFG.data];
 const UNITS = D.units;
@@ -220,10 +220,7 @@ function tabOf(r) {
 window.addEventListener('hashchange', () => render());
 
 /* ── 공통 조각 ──────────────────────────────────────────── */
-function lockBadge(u) {
-  if (u.free) return '<span class="badge gold">무료 체험</span>';
-  return isOpen() ? '<span class="badge ok">열림</span>' : '<span class="badge lock">🔒 인증 후</span>';
-}
+function lockBadge(u) { return ''; }
 function sectionGroups(u) {
   if (u.kind !== 'chapter') return [{ label: '', items: u.sections }];
   return [
@@ -281,7 +278,7 @@ function viewHome() {
   <div class="h2">단원</div>
   ${chapters.map(unitRow).join('')}
   ${specials.length ? `<div class="h2" style="margin-top:1rem">특강</div>${specials.map(unitRow).join('')}` : ''}
-  <button class="linkrow" type="button" data-go="#/road"><span>8주·12주 로드맵</span><span class="d">무료 ›</span></button>
+  <button class="linkrow" type="button" data-go="#/road"><span>8주·12주 로드맵</span><span class="d">›</span></button>
   <p class="foot">인터넷/서버 장애 시 서비스가 제한될 수 있습니다 · <a href="mailto:kyj5705@gmail.com">문의</a></p>`;
 }
 
@@ -540,10 +537,10 @@ function viewReview() {
 
   <div class="card" style="margin-top:.7rem">
     <div class="h2"><span class="n">기록</span>이 기기와 계정</div>
-    <p class="tiny">학습 기록은 이 기기에 저장되고, Google로 로그인하면 같은 계정의 기기끼리만 동기화됩니다(서버에는 본인 계정 문서 한 칸에만 저장).</p>
+    <p class="tiny">학습 기록은 이 기기에만 저장됩니다. 로그인 없이 그대로 이어서 씁니다.</p>
     <div class="row" style="margin-top:.55rem">
       <button class="btn sm ghost" type="button" id="btnReset">이 기기 기록 지우기</button>
-      <button class="btn sm ghost" type="button" data-go="#/auth">${AUTH.user ? '동기화 상태' : '로그인'}</button>
+      <button class="btn sm ghost" type="button" data-go="#/auth">책 소개</button>
     </div>
   </div>`;
 }
@@ -555,7 +552,7 @@ function weekRow(r, base) {
   const done = !!data.weeks[key];
   return `<div class="week">
     <div class="w">${r.week}주<small>${base}</small></div>
-    <div class="bd"><ul>${r.units.map(x => `<li><button type="button" data-go="#/unit/${x.id}">${esc(x.label)} ${esc(x.title)}${x.free ? ' <span class="tiny">무료</span>' : (isOpen() ? '' : ' <span class="lk">🔒</span>')}</button></li>`).join('')}</ul></div>
+    <div class="bd"><ul>${r.units.map(x => `<li><button type="button" data-go="#/unit/${x.id}">${esc(x.label)} ${esc(x.title)}${''}</button></li>`).join('')}</ul></div>
     <div class="ck"><button type="button" data-week="${key}" aria-pressed="${done}" aria-label="${r.week}주 완료">✓</button></div>
   </div>`;
 }
@@ -568,7 +565,7 @@ function viewRoad() {
   const doneN = core.filter(r => data.weeks[roadStep + '-' + r.week]).length;
   return `
   <div class="card">
-    <div class="h2"><span class="n">무료</span>${base} 완주 로드맵</div>
+    <div class="h2"><span class="n">로드맵</span>${base} 완주 로드맵</div>
     <p class="muted" style="font-size:.88rem">책의 주차 계획을 그대로 모았습니다. 한 주에 한 장이면 ${roadStep === 'w8' ? '8주' : '12주'}에 본문 한 바퀴입니다.</p>
     <div class="row" style="margin-top:.6rem">
       <button class="chip" type="button" data-step="w8" aria-pressed="${roadStep === 'w8'}">8주 코스</button>
@@ -592,7 +589,7 @@ function viewRoad() {
     </table></div>
     <p class="tiny" style="margin-top:.5rem">중간에 닫아도 됩니다. 문항 하나 단위로 저장되고, 다음에 열면 지난 자리에서 이어집니다.</p>
   </div>
-  <p class="foot">특강은 책의 특강 순서를 따릅니다. 로드맵은 무료이고, 본문·문항은 ${esc(U[freeId()].label)} 무료 · 나머지 인증 후입니다.</p>`;
+  <p class="foot">특강은 책의 특강 순서를 따릅니다. 본문·문항·로드맵 모두 로그인 없이 열려 있습니다.</p>`;
 }
 
 /* ── 화면: 책·인증(내 정보) ─────────────────────────────── */
@@ -612,101 +609,35 @@ const errText = c => ERR[c] || '문제가 생겼습니다. 잠시 후 다시 시
 
 let myReqs = null, adminData = null;
 
+/* ── 화면: 책 소개 — 로그인·인증 없이 모든 단원이 열려 있다 ────────── */
 function viewAuth() {
-  const s = AUTH;
-  const open = isOpen();
-  const solved = solvedCount();
-  const free = U[freeId()];
+  const bk = D.book || {};
+  const st = D.stats || {};
+  const questions = typeof TOTALN === 'number' ? TOTALN : (st.questions || st.quiz || 0);
+  const chips = [
+    st.sections ? `절 ${st.sections}` : '',
+    questions ? `문항 ${questions}` : '',
+    st.figures ? `도해 ${st.figures}` : ''
+  ].filter(Boolean).map(t => `<span class="badge">${esc(t)}</span>`).join(' ');
   return `
   <div class="card">
-    <div class="h2"><span class="n">책</span>${esc(D.book.title)}</div>
-    <p class="muted" style="font-size:.9rem">${esc(D.book.sub || '')} · ${D.book.pages}쪽 · ${esc(D.book.author)} 지음</p>
-    <div class="hr"></div>
-    <div class="row"><span class="badge">${D.book.facts.chapters}개 장</span><span class="badge">특강 ${D.book.facts.specials}개</span><span class="badge">추가 예제 ${D.stats.questions}문항</span></div>
-    <div class="hr"></div>
-    <div class="row">
-      <div class="sp"><b style="font-size:.92rem">지금 상태</b>
-        <p class="tiny" style="margin-top:.2rem">${open ? `개념 절 ${D.stats.sections}개와 문항 ${D.stats.questions}개가 모두 열려 있습니다.` : `${esc(free.label)} 무료 — 개념 ${free.sections.length}절과 문항 ${free.quiz.length}개.`}</p></div>
-      <span class="badge ${open ? 'ok' : 'lock'}">${open ? (s.admin ? '관리자' : '정품 인증됨') : '미인증'}</span>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:.7rem;background:var(--gold-soft);border-color:transparent">
-    <div class="h2" style="margin-bottom:.35rem;color:var(--gold)"><span class="n" style="background:#fff8e4;color:var(--gold)">무료</span>${esc(free.label)} ${esc(free.title)}</div>
-    <p class="tiny">로그인 없이 ${esc(free.label)}의 개념 ${free.sections.length}절과 실전 ${free.quiz.length}문항을 그대로 볼 수 있습니다. 나머지 장과 특강은 정품 인증 후 열립니다.</p>
-    <div class="row" style="margin-top:.55rem">
-      <button class="btn sm gold" type="button" data-go="#/unit/${free.id}">${esc(free.label)} 무료로 보기</button>
-      <button class="btn sm ghost" type="button" data-go="#/road">로드맵 보기</button>
-    </div>
+    <div class="row"><b style="font-size:1rem">${esc(bk.title || '')}</b><span class="sp"></span>
+      <span class="badge ok">전체 공개</span></div>
+    ${bk.sub ? `<p class="tiny" style="margin-top:.2rem">${esc(bk.sub)}</p>` : ''}
+    ${chips ? `<div class="row" style="margin-top:.45rem">${chips}</div>` : ''}
+    <div style="height:1px;background:var(--line-2);margin:.7rem 0"></div>
+    <p style="font-size:.9rem;line-height:1.65">QR만 찍으면 <b>로그인도 인증도 없이</b> 모든 단원의 본문·문항·해설·오답 노트를 그대로 씁니다. 학습 기록(읽은 절·푼 문항·즐겨찾기)은 이 기기에만 저장됩니다.</p>
   </div>
 
   <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">1</span>책 구입</div>
-    <p class="muted" style="font-size:.9rem">종이책은 <b>교보문고(퍼플)</b>, 전자책은 <b>유페이퍼</b>에서 출간을 준비하고 있습니다. 판매가 열리면 이 자리에 구매 링크가 표시됩니다.</p>
-    <p class="tiny" style="margin-top:.4rem">그때까지는 강의·직접 구입 독자에게 <b>1회용 코드</b>로 열어 드립니다.</p>
+    <div class="h2">책으로 보기</div>
+    <p class="tiny">${esc(bk.author || '김용조')} 지음${bk.edition ? ' · ' + esc(bk.edition) : ''}${bk.pages ? ' · ' + bk.pages + '쪽' : ''}</p>
+    <p style="font-size:.88rem;margin-top:.4rem;line-height:1.65">같은 내용을 종이책·전자책으로도 볼 수 있습니다. 판매처와 출간 소식은 세라북스 책 안내 페이지에 모아 두었습니다.</p>
+    <a class="btn block" style="margin-top:.6rem" href="https://kyj5705.github.io/sera-books/" target="_blank" rel="noopener">세라북스 책 안내 페이지</a>
+    <p class="tiny" style="margin-top:.5rem">문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>
   </div>
 
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">2</span>Google 계정으로 인증 (1인 1계정)</div>
-    ${!s.ready ? `<p class="muted" style="font-size:.9rem">${s.error ? esc(errText(s.error)) : '인증 서버에 연결하는 중입니다…'}</p>` :
-      !s.user ? `
-      <p class="muted" style="font-size:.9rem">로그인한 그 계정에 인증이 붙습니다. 전체 ${D.stats.questions}문항이 이 계정에만 열리고, 폰·PC 어디서나 같은 기록으로 이어집니다.</p>
-      <button class="btn block" style="margin-top:.6rem" type="button" id="btnLogin">Google 계정으로 로그인</button>
-      ${s.error ? `<p class="tiny" style="color:var(--no);margin-top:.4rem">${esc(errText(s.error))}</p>` : ''}` : `
-      <p class="muted" style="font-size:.9rem"><b>${esc(s.user.email || '')}</b> 계정으로 로그인됨${s.admin ? ' (관리자)' : ''}</p>
-      <div class="row" style="margin-top:.5rem">
-        <button class="chip" type="button" id="btnRefresh">인증 상태 새로고침</button>
-        <button class="chip" type="button" id="btnLogout">로그아웃</button>
-      </div>
-      <p class="tiny" style="margin-top:.5rem">이 계정 기록 — 푼 문항 ${solved}개${s.lastSync ? ` · 마지막 동기화 ${new Date(s.lastSync).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : ''}</p>
-      ${s.error ? `<p class="tiny" style="color:var(--no);margin-top:.3rem">${esc(errText(s.error))}</p>` : ''}`}
-  </div>
-
-  ${s.user && !open ? `
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">3</span>1회용 코드가 있다면</div>
-    <p class="muted" style="font-size:.9rem">직접 구입·강의·증정으로 받은 코드를 넣으세요. 한 번 쓰면 이 계정에만 열립니다.</p>
-    <input id="codeInput" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false"
-      placeholder="KYJ-XXXX-XXXX" aria-label="1회용 코드"
-      style="width:100%;margin-top:.5rem;padding:.7rem .8rem;border-radius:.7rem;border:1.5px solid var(--line-2);background:var(--bg);letter-spacing:.12em;font-weight:700;text-transform:uppercase" />
-    <div id="codeMsg" class="tiny" style="margin-top:.35rem"></div>
-    <button class="btn block" style="margin-top:.5rem" type="button" id="btnCode">코드 사용</button>
-  </div>
-
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">4</span>구매 인증 신청 — 주문번호로 열기</div>
-    <p class="muted" style="font-size:.9rem">구입한 책의 주문번호(또는 구매자명)를 보내 주세요. 확인 후 이 계정에 인증을 넣어 드립니다. 보통 하루 안에 처리됩니다.</p>
-    <label class="tiny" for="vendor" style="display:block;margin-top:.5rem">구매처</label>
-    <select id="vendor" style="width:100%;padding:.6rem;border-radius:.6rem;border:1.5px solid var(--line-2);background:var(--bg);font-size:.9rem">
-      <option>교보문고</option><option>유페이퍼</option><option>부크크</option><option>기타</option></select>
-    <label class="tiny" for="orderNo" style="display:block;margin-top:.5rem">주문번호 또는 구매자명</label>
-    <input id="orderNo" autocomplete="off" placeholder="예: 2026120912345678"
-      style="width:100%;padding:.6rem .7rem;border-radius:.6rem;border:1.5px solid var(--line-2);background:var(--bg);font-size:.9rem" />
-    <label class="tiny" for="memo" style="display:block;margin-top:.5rem">메모 (선택)</label>
-    <input id="memo" autocomplete="off" placeholder="예: 12월 9일 교보문고에서 구입"
-      style="width:100%;padding:.6rem .7rem;border-radius:.6rem;border:1.5px solid var(--line-2);background:var(--bg);font-size:.9rem" />
-    <div id="reqMsg" class="tiny" style="margin-top:.35rem"></div>
-    <button class="btn block" style="margin-top:.5rem" type="button" id="btnReq">인증 신청하기</button>
-    <div id="myReqList" style="margin-top:.6rem"></div>
-  </div>` : ''}
-
-  ${open && !s.user ? `
-  <div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">기록</span>기기를 바꿔도 이어지게</div>
-    <p class="muted" style="font-size:.9rem">같은 Google 계정으로 로그인하면 다른 폰·PC에서도 학습 기록이 그대로 이어집니다.</p>
-    <button class="btn block sm" style="margin-top:.5rem" type="button" id="btnLogin2">Google 계정으로 로그인</button>
-  </div>` : ''}
-
-  ${s.admin ? `<div id="adminBox"><div class="card" style="margin-top:.7rem">
-    <div class="h2"><span class="n">관리자</span>구매 승인 · 1회용 코드 발급</div>
-    <div class="row"><button class="btn sm" type="button" id="btnAdminLoad">신청·코드 불러오기</button>
-      <button class="btn sm ghost" type="button" id="btnIssue">코드 5개 발급</button></div>
-    <div id="adminList" style="margin-top:.6rem"></div>
-  </div></div>` : ''}
-
-  <p class="foot">기록은 Google 계정 문서 한 칸(users/uid.${CFG.field})에만 저장되고 다른 사람은 읽을 수 없습니다.<br>
-  인터넷/서버 장애 시 서비스가 제한될 수 있습니다.<br>
-  문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>`;
+  <p class="foot">기록은 이 기기(localStorage)에만 저장됩니다. 브라우저 기록을 지우면 학습 기록도 함께 지워집니다.</p>`;
 }
 
 /* ── 그리기 ─────────────────────────────────────────────── */

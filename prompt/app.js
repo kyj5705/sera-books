@@ -1,12 +1,12 @@
 /* ── 『프롬프트는 한 번에 끝나지 않는다』(김용조) 독자 전용 학습 웹앱 ──────────────
    8파트 65가지 사례의 네 칸(활용 방법 · 실제 프롬프트 · 결과 · 응용)을 그대로 담고,
-   책에 실린 프롬프트마다 복사 단추를 붙였습니다. PART 1은 무료, PART 2~8은 책 구입
-   인증(Google 1인 1계정 · 주문번호 승인 또는 1회용 코드) 뒤에 열립니다.
+   책에 실린 프롬프트마다 복사 단추를 붙였습니다. 2026-12-13부터 로그인·정품 인증
+   없이 8파트 65가지 전체가 열립니다(학습 진도·즐겨찾기는 이 기기에만 저장).
    ───────────────────────────────────────────────────────────────────────── */
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261213g';
+} from './sera-auth.js?v=20261213open';
 
 const D = window.SERA_PROMPT_DATA;
 const CASES = D.cases, PARTS = D.parts, PROMPTS = D.prompts, BOOK = D.book;
@@ -114,8 +114,8 @@ $('#btnMode').addEventListener('click', () => {
 });
 
 /* ── 잠금·진도 ───────────────────────────────────────────── */
-const lockedCase = c => c.part > 1 && !isOpen();
-const lockedPrompt = p => p.part > 1 && !isOpen();
+const lockedCase = () => false;      // 인증 잠금 없음 — 8파트 전체가 열려 있다
+const lockedPrompt = () => false;
 const isDone = no => !!data.done[no];
 /* 사례 65가지 = 최종 프롬프트가 있는 사례. 화면 안내 쪽(4-1·5-1·6-1)은 진도에서 뺀다. */
 const LEARNABLE = new Set(PROMPTS.filter(p => p.kind === 'main').map(p => p.no));
@@ -358,13 +358,13 @@ function viewHome() {
   const done = doneCount(), total = BOOK.caseCount;
   const lc = lastCase();
   const partCards = PARTS.map(p => {
-    const free = p.no === 1, lock = p.no > 1 && !isOpen();
+    const free = false, lock = false;
     const dn = partDone(p.no);
-    return '<button class="partcard ' + (free ? 'free' : (lock ? 'lock' : '')) + '" type="button" data-go="#/part/' + p.no + '">' +
-      '<span class="no">' + (free ? '무료' : 'P' + p.no) + '</span>' +
+    return '<button class="partcard" type="button" data-go="#/part/' + p.no + '">' +
+      '<span class="no">' + 'P' + p.no + '</span>' +
       '<span class="bd"><span class="t">PART ' + p.no + ' · ' + esc(p.name) + '</span>' +
       '<span class="s">' + esc(p.blurb) + '</span>' +
-      '<span class="meta">' + (lock ? '<span class="badge lock">' + LOCK_ICON + ' 인증 후</span>' : '<span class="badge ' + (free ? 'gold' : 'ok') + '">' + (free ? '무료 공개' : '열림') + '</span>') +
+      '<span class="meta">' + '<span class="badge ok">열림</span>' +
       '<span class="badge">' + p.count + '사례</span><span class="badge">프롬프트 ' + p.prompts + '</span>' +
       '</span>' +
       '<span class="meta">' + progressBar(dn, partLearn(p.no)) + '<span class="tiny">' + dn + '/' + partLearn(p.no) + '</span></span>' +
@@ -375,7 +375,7 @@ function viewHome() {
     '<div class="k">김용조 지음 · 8파트 ' + BOOK.caseCount + '가지</div>' +
     '<h2>프롬프트는<br>한 번에 끝나지 않는다</h2>' +
     '<p>' + esc(BOOK.subtitle) + '</p>' +
-    '<div class="st"><span>PART 1 무료</span><span>프롬프트 ' + BOOK.promptCount + '개 복사</span><span>다시 물은 한 줄 ' + BOOK.queryCount + '개</span></div>' +
+    '<div class="st"><span>8파트 전체 공개</span><span>프롬프트 ' + BOOK.promptCount + '개 복사</span><span>다시 물은 한 줄 ' + BOOK.queryCount + '개</span></div>' +
     '<div class="prog"><div class="pl"><span>학습 완료</span><span>' + done + ' / ' + total + '</span></div>' +
     progressBar(done, total) + '</div>' +
     '</section>' +
@@ -384,10 +384,9 @@ function viewHome() {
     '<div class="row" style="margin-top:.6rem">' +
     '<button class="btn sm" type="button" data-go="#/case/' + lc.no + '">' + (isDone(lc.no) ? '다시 보기' : '이어 학습') + ' · ' + lc.no + '</button>' +
     '<button class="btn sm ghost" type="button" data-go="#/prompts">프롬프트집 열기</button></div>' +
-    '<div class="grouplab">파트 — PART 1은 로그인 없이 무료</div>' + partCards +
+    '<div class="grouplab">파트 — 로그인 없이 8파트 전체</div>' + partCards +
     '<p class="foot">책 『' + esc(BOOK.title) + '』의 사례를 그대로 담았습니다.<br>' +
-    '학습 표시와 즐겨찾기는 이 기기와 본인 Google 계정에만 저장됩니다.<br>' +
-    '인터넷/서버 장애 시 서비스가 제한될 수 있습니다.</p>';
+    '학습 표시와 즐겨찾기는 이 기기에만 저장됩니다.</p>';
 }
 
 /* ── 화면: 파트 ──────────────────────────────────────────── */
@@ -395,7 +394,7 @@ function viewPart(no) {
   const p = PART[no];
   if (!p) return viewHome();
   const cs = PARTCASES[no] || [];
-  const lock = no > 1 && !isOpen();
+  const lock = false;
   const rows = cs.map(c => {
     const done = isDone(c.no);
     const lk = lockedCase(c);
@@ -509,7 +508,7 @@ function viewPrompts() {
   return '<div class="casehead"><div class="kick">프롬프트집</div>' +
     '<h2>책의 프롬프트 ' + BOOK.promptCount + '개, 한자리에서</h2>' +
     '<p class="muted" style="font-size:.86rem">상황으로 찾고, 빈칸을 채우고, 한 번에 복사합니다. ' +
-    (openAll ? '인증된 계정 — 전체가 열려 있습니다.' : '지금은 PART 1의 ' + freeCount + '개가 열려 있습니다.') + '</p></div>' +
+    '8파트 전체가 열려 있습니다.' + '</p></div>' +
     '<div class="searchwrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
     '<input id="qPrompt" type="search" placeholder="프롬프트 검색 — 반값, 견적, 사과, 일정" value="' + esc(q) + '" aria-label="프롬프트 검색"></div>' +
     '<div class="pfilter">' + chips + '</div>' +
@@ -573,71 +572,25 @@ const errText = c => ERR[c] || '문제가 생겼습니다. 잠시 뒤 다시 시
 
 let myReqs = null, adminData = null;
 
+/* ── 화면: 책 소개 — 로그인·인증 없이 8파트 65가지가 열려 있다 ───────── */
 function viewAuth() {
-  const s = AUTH;
-  const open = isOpen();
-  const done = doneCount();
-  const account = !s.ready
-    ? '<p class="muted" style="font-size:.9rem">' + (s.error ? esc(errText(s.error)) : '인증 서버에 연결하는 중…') + '</p>'
-    : !s.user
-      ? '<p class="muted" style="font-size:.88rem">Google 계정으로 로그인하면 인증과 학습 기록이 그 계정에 붙습니다.</p>' +
-        '<button class="btn block" style="margin-top:.55rem" type="button" id="btnLogin">Google 계정으로 로그인</button>' +
-        (s.error ? '<p class="tiny" style="color:var(--no);margin-top:.4rem">' + esc(errText(s.error)) + '</p>' : '')
-      : '<p style="font-size:.9rem;font-weight:800">' + esc(s.user.email || '') + (s.admin ? ' · 관리자' : '') + '</p>' +
-        '<div class="row" style="margin-top:.45rem">' +
-        '<button class="chip" type="button" id="btnRefresh">상태 새로고침</button>' +
-        '<button class="chip" type="button" id="btnLogout">로그아웃</button></div>' +
-        '<p class="tiny" style="margin-top:.35rem">학습 완료 ' + done + '개' +
-        (s.lastSync ? ' · 마지막 동기화 ' + new Date(s.lastSync).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : '') + '</p>' +
-        (s.error ? '<p class="tiny" style="color:var(--no);margin-top:.3rem">' + esc(errText(s.error)) + '</p>' : '');
-
+  const bk = BOOK || {};
   return '<div class="card">' +
-    '<div class="coverbox"><img src="./cover.jpg?v=20261213g" alt="책 표지" loading="lazy">' +
-    '<div class="bd"><div class="t">' + esc(BOOK.title) + '</div>' +
-    '<div class="a">' + esc(BOOK.author) + ' 지음 · ' + esc(BOOK.subtitle) + '</div>' +
-    '<div class="row" style="margin-top:.4rem"><span class="badge ' + (open ? 'ok' : 'lock') + '">' + (open ? (s.admin ? '관리자' : '인증됨') : '미인증') + '</span>' +
-    '<span class="badge gold">PART 1 무료</span></div></div></div>' +
-    '<p class="muted" style="font-size:.86rem;margin-top:.7rem">' + esc(BOOK.lead) + '</p>' +
-    '<div class="stat3"><div><b>' + BOOK.caseCount + '</b><span>사례</span></div>' +
-    '<div><b>' + BOOK.promptCount + '</b><span>프롬프트 복사</span></div>' +
-    '<div><b>8</b><span>파트</span></div></div>' +
-    '<div class="hr"></div>' + account + '</div>' +
-
-    '<div class="card"><div class="h2">출간 안내</div>' +
-    '<p class="muted" style="font-size:.88rem">교보문고 퍼플 출간 심사 중입니다 — 승인되면 구매 링크가 이 자리에 연결됩니다.</p>' +
-    '<div class="listbox" style="margin-top:.5rem"><div class="h">책 정보</div>' +
-    '<p>· 제목: ' + esc(BOOK.title) + ' — ' + esc(BOOK.subtitle) + '</p>' +
-    '<p>· 지은이: ' + esc(BOOK.author) + ' · 신국판 · 교보 퍼플</p>' +
-    '<p>· 심사 접수번호: ' + esc(BOOK.kyoboNo) + ' · 정가 ' + esc(BOOK.price) + '</p>' +
-    '<p>· 구입 인증: 주문번호 제출 → 관리자 승인 또는 1회용 코드(KYJ-XXXX-XXXX)</p></div></div>' +
-
-    (s.user && !open ? '<div class="card" style="margin-top:.7rem">' +
-      '<div class="h2">1회용 코드</div>' +
-      '<p class="tiny">책과 함께 받은 코드를 넣으면 바로 열립니다. 한 번만 쓸 수 있습니다.</p>' +
-      '<input id="codeInput" class="txt" style="margin-top:.45rem" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="KYJ-XXXX-XXXX" aria-label="1회용 코드">' +
-      '<div id="codeMsg" class="tiny" style="margin-top:.35rem"></div>' +
-      '<button class="btn block" style="margin-top:.45rem" type="button" id="btnCode">코드 사용</button></div>' +
-
-      '<div class="card" style="margin-top:.7rem"><div class="h2">구매 인증 신청</div>' +
-      '<p class="tiny">구입한 책의 주문번호나 구매자명을 보내 주세요. 확인 뒤 이 계정에 인증합니다.</p>' +
-      '<label class="fieldlabel" for="vendor">구매처</label>' +
-      '<select id="vendor" class="txt"><option>교보문고</option><option>유페이퍼</option><option>부크크</option><option>기타</option></select>' +
-      '<label class="fieldlabel" for="orderNo">주문번호 또는 구매자명</label>' +
-      '<input id="orderNo" class="txt" autocomplete="off" placeholder="예: 2026121312345678">' +
-      '<label class="fieldlabel" for="memo">메모 (선택)</label>' +
-      '<input id="memo" class="txt" autocomplete="off" placeholder="예: 12월 13일 교보문고에서 구입">' +
-      '<div id="reqMsg" class="tiny" style="margin-top:.35rem"></div>' +
-      '<button class="btn block" style="margin-top:.45rem" type="button" id="btnReq">인증 신청</button>' +
-      '<div id="myReqList" style="margin-top:.45rem"></div></div>' : '') +
-
-    (s.admin ? '<div id="adminBox" class="card" style="margin-top:.7rem"><div class="h2">관리자</div>' +
-      '<div class="row"><button class="btn sm" type="button" id="btnAdminLoad">신청·코드 불러오기</button>' +
-      '<button class="btn sm ghost" type="button" id="btnIssue">코드 5개 발급</button></div>' +
-      '<div id="adminList" style="margin-top:.6rem"></div></div>' : '') +
-
-    '<p class="foot">종이책 교보문고(퍼플) · 전자책 유페이퍼 — 판매가 열리면 링크가 표시됩니다.<br>' +
-    '기록은 본인 Google 계정에만 저장됩니다.<br>' +
-    '인터넷/서버 장애 시 서비스가 제한될 수 있습니다 · <a href="mailto:kyj5705@gmail.com">문의</a></p>';
+    '<div class="row"><b style="font-size:1rem">' + esc(bk.title || '') + '</b><span class="sp"></span>' +
+      '<span class="badge ok">전체 공개</span></div>' +
+    (bk.subtitle ? '<p class="tiny" style="margin-top:.2rem">' + esc(bk.subtitle) + '</p>' : '') +
+    '<div class="row" style="margin-top:.45rem"><span class="badge">사례 ' + bk.caseCount + '</span>' +
+      '<span class="badge">프롬프트 ' + bk.promptCount + '</span>' +
+      '<span class="badge">다시 물은 한 줄 ' + bk.queryCount + '</span></div>' +
+    '<div style="height:1px;background:var(--line-2);margin:.7rem 0"></div>' +
+    '<p style="font-size:.9rem;line-height:1.65">QR만 찍으면 <b>로그인도 인증도 없이</b> 8파트 65가지 사례와 프롬프트 65개를 모두 읽고 그대로 복사합니다. 학습 진도와 즐겨찾기는 이 기기에만 저장됩니다.</p>' +
+    '</div>' +
+    '<div class="card" style="margin-top:.7rem"><div class="h2">책으로 보기</div>' +
+    '<p class="tiny">' + esc(bk.author || '김용조') + ' 지음' + (bk.price ? ' · ' + esc(bk.price) : '') + (bk.pageCount ? ' · ' + bk.pageCount + '쪽' : '') + '</p>' +
+    '<p style="font-size:.88rem;margin-top:.4rem;line-height:1.65">종이책은 교보문고(퍼플)에서, 전자책은 유페이퍼에서 볼 수 있습니다. 판매처는 세라북스 책 안내 페이지에 모아 두었습니다.</p>' +
+    '<a class="btn block" style="margin-top:.6rem" href="https://kyj5705.github.io/sera-books/" target="_blank" rel="noopener">세라북스 책 안내 페이지</a>' +
+    '<p class="tiny" style="margin-top:.5rem">문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p></div>' +
+    '<p class="foot">기록은 이 기기(localStorage)에만 저장됩니다. 브라우저 기록을 지우면 학습 기록도 함께 지워집니다.</p>';
 }
 
 /* ── 인증 화면 조작 ─────────────────────────────────────── */

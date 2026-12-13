@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261213f';
+} from './sera-auth.js?v=20261213g';
 
 const D = window.SERA_PROMPT_DATA;
 const CASES = D.cases, PARTS = D.parts, PROMPTS = D.prompts, BOOK = D.book;
@@ -282,11 +282,11 @@ function queryLine(qid) {
   const p = PBY[qid];
   if (!p) return '';
   if (lockedPrompt(p)) {
-    return '<div class="qline"><span class="tx">' + LOCK_ICON + ' 나은 질문 — 인증 후 복사할 수 있습니다</span>' +
+    return '<div class="qline"><span class="tx">' + LOCK_ICON + ' 다시 물은 한 줄 — 인증 후 복사할 수 있습니다</span>' +
       '<button class="chip cp" type="button" data-go="#/auth">인증</button></div>';
   }
   return '<div class="qline"><span class="tx">위 질문을 그대로 써도 됩니다 — <b>' +
-    esc(p.label.replace(/^나은 질문 — /, '')) + '</b></span>' +
+    esc(p.label.replace(/^다시 물은 한 줄 — /, '')) + '</b></span>' +
     '<button class="copybtn small cp" type="button" data-copy="' + qid + '">' + CP_ICON + '<span>질문 복사</span></button></div>';
 }
 
@@ -375,7 +375,7 @@ function viewHome() {
     '<div class="k">김용조 지음 · 8파트 ' + BOOK.caseCount + '가지</div>' +
     '<h2>프롬프트는<br>한 번에 끝나지 않는다</h2>' +
     '<p>' + esc(BOOK.subtitle) + '</p>' +
-    '<div class="st"><span>PART 1 무료</span><span>프롬프트 ' + BOOK.promptCount + '개 복사</span><span>나은 질문 ' + BOOK.queryCount + '개</span></div>' +
+    '<div class="st"><span>PART 1 무료</span><span>프롬프트 ' + BOOK.promptCount + '개 복사</span><span>다시 물은 한 줄 ' + BOOK.queryCount + '개</span></div>' +
     '<div class="prog"><div class="pl"><span>학습 완료</span><span>' + done + ' / ' + total + '</span></div>' +
     progressBar(done, total) + '</div>' +
     '</section>' +
@@ -496,7 +496,7 @@ function viewPrompts() {
     return '<div class="prow' + (lk ? ' lockedrow' : '') + '" data-pid="' + p.id + '">' +
       '<button class="bd" type="button" data-popen="' + p.id + '" style="background:none;text-align:left">' +
       '<span class="top"><span class="no">' + esc(p.no) + '</span>' +
-      '<span class="lab">' + (p.kind === 'question' ? '나은 질문' : esc(p.label || '프롬프트')) + '</span>' +
+      '<span class="lab">' + (p.kind === 'question' ? '다시 물은 한 줄' : esc(p.label || '프롬프트')) + '</span>' +
       (lk ? '<span class="badge lock">' + LOCK_ICON + '</span>' : '') + '</span>' +
       '<span class="tx">' + esc(prev) + '</span>' +
       '<span class="ct">' + esc(p.caseTitle) + ' · 빈칸 ' + p.slots.length + '</span></button>' +
@@ -516,7 +516,7 @@ function viewPrompts() {
     '<div class="card" style="margin-top:.5rem">' +
     (list.length ? rows : '<div class="empty">조건에 맞는 프롬프트가 없습니다.<br>다른 낱말로 찾아보세요.</div>') +
     '</div>' +
-    '<p class="tiny" style="text-align:center;margin-top:.5rem">' + list.length + '개 보기 · 전체 ' + PROMPTS.length + '개 (최종 프롬프트 ' + BOOK.promptCount + ' · 나은 질문 ' + BOOK.queryCount + (BOOK.extraCount ? ' · 한 줄 프롬프트 ' + BOOK.extraCount : '') + ')</p>' +
+    '<p class="tiny" style="text-align:center;margin-top:.5rem">' + list.length + '개 보기 · 전체 ' + PROMPTS.length + '개 (최종 프롬프트 ' + BOOK.promptCount + ' · 다시 물은 한 줄 ' + BOOK.queryCount + (BOOK.extraCount ? ' · 한 줄 프롬프트 ' + BOOK.extraCount : '') + ')</p>' +
     '<p class="foot">인터넷/서버 장애 시 서비스가 제한될 수 있습니다.</p>';
 }
 
@@ -592,7 +592,7 @@ function viewAuth() {
         (s.error ? '<p class="tiny" style="color:var(--no);margin-top:.3rem">' + esc(errText(s.error)) + '</p>' : '');
 
   return '<div class="card">' +
-    '<div class="coverbox"><img src="./cover.jpg?v=20261213f" alt="책 표지" loading="lazy">' +
+    '<div class="coverbox"><img src="./cover.jpg?v=20261213g" alt="책 표지" loading="lazy">' +
     '<div class="bd"><div class="t">' + esc(BOOK.title) + '</div>' +
     '<div class="a">' + esc(BOOK.author) + ' 지음 · ' + esc(BOOK.subtitle) + '</div>' +
     '<div class="row" style="margin-top:.4rem"><span class="badge ' + (open ? 'ok' : 'lock') + '">' + (open ? (s.admin ? '관리자' : '인증됨') : '미인증') + '</span>' +

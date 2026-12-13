@@ -191,7 +191,7 @@ function record(qid, choice, ok) {
 }
 
 /* ── 라우팅 ─────────────────────────────────────────────── */
-const TITLES = { learn: '학습', quiz: '실전 문제', review: '오답·복습', road: '로드맵', auth: '내 정보' };
+const TITLES = { learn: '학습', quiz: '실전 문제', review: '오답·복습', road: '로드맵', auth: '책 소개' };
 let route = { name: 'home' };
 
 function parseHash() {
@@ -592,7 +592,7 @@ function viewRoad() {
   <p class="foot">특강은 책의 특강 순서를 따릅니다. 본문·문항·로드맵 모두 로그인 없이 열려 있습니다.</p>`;
 }
 
-/* ── 화면: 책·인증(내 정보) ─────────────────────────────── */
+/* ── 화면: 책 소개 ──────────────────────────────────────── */
 const ERR = {
   'auth/popup-closed-by-user': '로그인 창을 닫으셨습니다. 다시 시도해 주세요.',
   'auth/cancelled-popup-request': '로그인 창이 취소되었습니다. 다시 시도해 주세요.',
@@ -631,7 +631,7 @@ function viewAuth() {
 
   <div class="card" style="margin-top:.7rem">
     <div class="h2">책으로 보기</div>
-    <p class="tiny">${esc(bk.author || '김용조')} 지음${bk.edition ? ' · ' + esc(bk.edition) : ''}${bk.pages ? ' · ' + bk.pages + '쪽' : ''}</p>
+    <p class="tiny">${esc(bk.author || '김용조')} 지음${bk.edition ? ' · ' + esc(bk.edition) : ''}${bk.pages && !String(bk.edition || '').includes('쪽') ? ' · ' + bk.pages + '쪽' : ''}</p>
     <p style="font-size:.88rem;margin-top:.4rem;line-height:1.65">같은 내용을 종이책·전자책으로도 볼 수 있습니다. 판매처와 출간 소식은 세라북스 책 안내 페이지에 모아 두었습니다.</p>
     <a class="btn block" style="margin-top:.6rem" href="https://kyj5705.github.io/sera-books/" target="_blank" rel="noopener">세라북스 책 안내 페이지</a>
     <p class="tiny" style="margin-top:.5rem">문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>
@@ -656,7 +656,7 @@ function render() {
   else if (route.name === 'run') { html = viewRun(route); title = '문제 풀이'; }
   else if (route.name === 'review') { html = viewReview(); title = '오답·복습'; }
   else if (route.name === 'road') { html = viewRoad(); title = '8주·12주 로드맵'; }
-  else if (route.name === 'auth') { html = viewAuth(); title = '내 정보'; }
+  else if (route.name === 'auth') { html = viewAuth(); title = '책 소개'; }
 
   app.innerHTML = html;
   $('#abTitle').textContent = title;

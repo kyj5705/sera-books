@@ -555,7 +555,7 @@ function openLockSheet(p) {
     '<button class="btn block ghost" style="margin-top:.45rem" type="button" data-go="#/part/1">무료 PART 1 보기</button>');
 }
 
-/* ── 화면: 책·인증 ──────────────────────────────────────── */
+/* ── 화면: 책 소개 ──────────────────────────────────────── */
 const ERR = {
   'auth/popup-closed-by-user': '로그인 창을 닫으셨습니다. 다시 시도해 주세요.',
   'auth/cancelled-popup-request': '로그인 창이 취소되었습니다. 다시 시도해 주세요.',
@@ -733,7 +733,7 @@ function render() {
   } else if (tab === 'prompts') {
     html = viewPrompts(); title = '프롬프트집';
   } else {
-    html = viewAuth(); title = '책·인증';
+    html = viewAuth(); title = '책 소개';
   }
 
   app.innerHTML = html;

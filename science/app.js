@@ -557,7 +557,7 @@ function viewReview() {
   </div>
 
   <div class="card" style="margin-top:.7rem">
-    <div class="row"><span class="tiny">기록은 이 기기와 본인 Google 계정에만 저장됩니다.</span><span class="sp"></span>
+    <div class="row"><span class="tiny">기록은 이 기기에만 저장됩니다.</span><span class="sp"></span>
       <button class="btn sm ghost" type="button" id="btnReset">기록 지우기</button></div>
   </div>`;
 }

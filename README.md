@@ -15,10 +15,15 @@
 | `/science/` | 『중학 과학 브릿지』(2022 개정 정본 · 280쪽) 독자 전용 학습 웹앱 — 1~8장(3장 수권과 해수의 순환 포함) ① 기초 다지기 → ② 핵심 개념 → ③ 브릿지 특강 A·B·C, 도해 89종, 책 뒤 주관식 74문항 + 웹앱 5지선다 자동채점 200문항과 보기별 ‘왜 틀렸을까’, 오답 노트·3일·7일 복습, 8주·12주 로드맵, **1장 무료 5문항 + 나머지 195문항 1인 1계정 정품 인증** | https://kyj5705.github.io/sera-books/science/ |
 | `/social/` | 『중학 사회 브릿지』(2022 개정 24단원) 독자 전용 학습 웹앱 — Ⅰ~Ⅷ장 개념·함정 3가지·고1 직결, 자체 제작 지도·도해 60종, 실전 104문항 5지선다와 보기 ①~⑤별 ○/× 판정·‘왜 틀렸을까’, 부록 C 팩트북·기준일 카드, 오답 노트·3일·7일 복습, 8주·12주 로드맵, **Ⅰ장 무료(개념 12절·14문항) + 나머지 90문항·팩트북 1인 1계정 정품 인증** | https://kyj5705.github.io/sera-books/social/ |
 | `/history/` | 『중학 역사 브릿지』(2022 개정 13단원 · 274쪽) 독자 전용 학습 웹앱 — Ⅰ~Ⅷ장 개념·함정 3가지·고1 직결, 자체 제작 연표·지도·도해·사료 카드 55종, 실전 132문항 5지선다와 **보기 ①~⑤별 판정(사실 ○·오류 ×·정답)**·근거 660줄, **연표 247행** 화면(장·세계사/한국사별), 부록 A 성취기준 원문 66개·13단원 대응표, 오답 노트·3일·7일 복습, 8주·12주 로드맵, **Ⅰ장 무료(개념 16절·14문항) + 나머지 118문항·부록 A 1인 1계정 정품 인증** | https://kyj5705.github.io/sera-books/history/ |
+| `/prompt/` | 『프롬프트는 한 번에 끝나지 않는다』(8파트 65가지 · 김용조) 독자 전용 웹앱 — 학습 · 프롬프트집 · 책·인증 3탭, 사례마다 활용 방법·실제 프롬프트·결과·응용, **책의 최종 프롬프트 65개 + 나은 질문 65개 복사 단추**(빈칸 [대괄호] 채워 복사·원문 그대로 복사·토스트), 도판 37장 눌러 크게 보기, 글씨 4단계·다크 모드·학습 진도·즐겨찾기, **PART 1 무료 + PART 2~8 1인 1계정 정품 인증** | https://kyj5705.github.io/sera-books/prompt/ |
 
 - 각 페이지는 표지 이미지를 Base64로 내장한 단일 HTML 파일이라 별도 이미지 없이 그대로 열립니다.
 - 공유 미리보기(카카오톡·문자·SNS)용 자산: `og-cover.png`(1200×630), `favicon.png`(64×64), `apple-touch-icon.png`(180×180). `<head>`에 `og:title`·`og:description`·`og:image`·`og:url`·`twitter:card`·`meta description`·`canonical`을 넣어 두었습니다.
 - `/book2/`는 같은 내용의 중복 페이지라 `canonical`을 루트(`/`)로 지정해 검색 중복을 막습니다.
+- `/prompt/`도 PWA 웹앱입니다. 사례 데이터는 `data.js`(생성 스크립트 `work/prompt_webapp/extract.py` → `work/prompt_webapp/build_data.py` — 책 원고 `work/book_prompt_cases/part1~part8`의 CASES를 그대로 추출), 앱 본체는 `prompt/index.html`·`prompt/app.js`·`prompt/sw.js`·`prompt/manifest.webmanifest`, 인증은 다른 앱과 같은 `prompt/sera-auth.js`입니다. 도판은 `work/book_prompt_cases/part3·5·6/img`에서 900px JPEG로 줄여 `prompt/img/`에 담았습니다.
+  - **무료**: PART 1 「묻는 일」 15가지(프롬프트 15 · 나은 질문 15)는 로그인 없이 열립니다.
+  - **정품 인증**: Firebase 프로젝트 `sera-idioms-app` 공유. 권한 필드는 `users/{uid}.authPrompt`, 코드·신청의 `book` 값은 `prompt` 입니다. 학습 기록(완료 표시·즐겨찾기)은 `users/{uid}.prompt` 한 칸에만 씁니다.
+  - **보안 규칙**: 저장소 루트 `firestore.rules`에 `authPrompt`·`book: 'prompt'` 를 추가했습니다(콘솔 게시 필요). `prompt/firestore.rules`도 같은 내용입니다.
 - `/idioms/`는 PWA(홈 화면 추가) 지원 웹앱입니다. 원고 1,000선은 `data.js`(생성 스크립트 `work/idioms_webapp/build_data.py`), 앱 본체는 `idioms/index.html`·`idioms/sw.js`·`idioms/manifest.webmanifest` 입니다.
   - **정품 인증은 1인 1계정**: 공통 코드는 두지 않습니다. 인증은 Google 계정(uid)에 귀속되고 Firestore `users/{uid}.authVol1`·`authVol2` 가 실제 열쇠입니다(로컬 `localStorage` 값은 오프라인 표시용 사본). 무료 체험은 12개 주제별 각 5선 = 60선.
   - **경로 A — 구매 인증 신청**: 독자가 Google 로그인 후 구입한 책(vol1/vol2/both)·구매처(교보문고/유페이퍼/기타)·주문번호를 보내면 `requests` 컬렉션에 `status:'pending'`으로 저장되고, 관리자가 승인하면 `users/{uid}` 에 권한이 기록됩니다.

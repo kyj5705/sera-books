@@ -1,0 +1,19 @@
+{
+  "name": "프롬프트는 한 번에 끝나지 않는다 — 독자 웹앱",
+  "short_name": "프롬프트",
+  "description": "『프롬프트는 한 번에 끝나지 않는다』(김용조) 독자 전용 웹앱 — 8파트 65가지 사례, 프롬프트 65개 한 번에 복사, PART 1 무료",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf4e6",
+  "theme_color": "#1e3557",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

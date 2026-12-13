@@ -25,7 +25,7 @@ service cloud.firestore {
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
     // 1회용 코드를 '같은 트랜잭션에서 소진'한 경우에만 권한이 부여됩니다.
-    // 코드가 주는 권한(vol1/vol2/both · popsong1/popsong2/popsong_both · island1/island2/island_both · billiards · science · social · history · math · korean · english)과
+    // 코드가 주는 권한(vol1/vol2/both · popsong1/popsong2/popsong_both · island1/island2/island_both · billiards · science · social · history · math · korean · english · prompt)과
     // 이번에 바뀌는 권한 필드가 정확히 맞아야 합니다. 서로 다른 책의 코드로 다른 책을 열 수 없습니다.
     function codeAfter() {
       return getAfter(/databases/$(database)/documents/codes/$(string(request.resource.data.lastCode)));
@@ -167,6 +167,19 @@ service cloud.firestore {
         && changed().hasOnly(['authEnglish', 'lastCode', 'updatedAt']);
     }
 
+    // ── 『프롬프트는 한 번에 끝나지 않는다』 독자 웹앱 (authPrompt) — 종이책 1권 · 8파트 65가지
+    function grantedByPromptCreate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'prompt'
+        && request.resource.data.keys().hasAll(['authPrompt', 'lastCode', 'updatedAt']);
+    }
+    function grantedByPromptUpdate(uid) {
+      let c = codeAfter();
+      return codeUsableBy(uid) && c.data.vol == 'prompt'
+        && request.resource.data.authPrompt == true
+        && changed().hasOnly(['authPrompt', 'lastCode', 'updatedAt']);
+    }
+
     // ── 중학 역사 브릿지 웹앱 (authHistory) — 전자책 1권 · Ⅰ~Ⅷ장 + 특강 A·B·C + 부록 A
     function grantedByHistoryCreate(uid) {
       let c = codeAfter();
@@ -184,7 +197,7 @@ service cloud.firestore {
       allow get: if isOwner(userId) || isAdmin();
       allow list: if isAdmin();
       allow create: if isOwner(userId) && (
-        request.resource.data.keys().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science', 'social', 'history', 'math', 'korean', 'english'])
+        request.resource.data.keys().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science', 'social', 'history', 'math', 'korean', 'english', 'prompt'])
         || (request.resource.data.keys().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
             && grantedByCodeCreate(userId))
         || (request.resource.data.keys().hasOnly(['authPopsong1', 'authPopsong2', 'lastCode', 'updatedAt'])
@@ -205,9 +218,11 @@ service cloud.firestore {
             && grantedByKoreanCreate(userId))
         || (request.resource.data.keys().hasOnly(['authEnglish', 'lastCode', 'updatedAt'])
             && grantedByEnglishCreate(userId))
+        || (request.resource.data.keys().hasOnly(['authPrompt', 'lastCode', 'updatedAt'])
+            && grantedByPromptCreate(userId))
       );
       allow update: if isAdmin() || (isOwner(userId) && (
-        changed().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science', 'social', 'history', 'math', 'korean', 'english'])
+        changed().hasOnly(['memory', 'quizBest', 'email', 'name', 'updatedAt', 'billiards', 'science', 'social', 'history', 'math', 'korean', 'english', 'prompt'])
         || (changed().hasOnly(['authVol1', 'authVol2', 'lastCode', 'updatedAt'])
             && grantedByCodeUpdate(userId))
         || (changed().hasOnly(['authPopsong1', 'authPopsong2', 'lastCode', 'updatedAt'])
@@ -228,6 +243,8 @@ service cloud.firestore {
             && grantedByKoreanUpdate(userId))
         || (changed().hasOnly(['authEnglish', 'lastCode', 'updatedAt'])
             && grantedByEnglishUpdate(userId))
+        || (changed().hasOnly(['authPrompt', 'lastCode', 'updatedAt'])
+            && grantedByPromptUpdate(userId))
       ));
       allow delete: if isAdmin();
     }
@@ -251,7 +268,7 @@ service cloud.firestore {
       allow create: if isSignedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'
-        && request.resource.data.book in ['vol1', 'vol2', 'both', 'popsong1', 'popsong2', 'popsong_both', 'island1', 'island2', 'island_both', 'billiards', 'science', 'social', 'history', 'math', 'korean', 'english']
+        && request.resource.data.book in ['vol1', 'vol2', 'both', 'popsong1', 'popsong2', 'popsong_both', 'island1', 'island2', 'island_both', 'billiards', 'science', 'social', 'history', 'math', 'korean', 'english', 'prompt']
         && request.resource.data.vendor in ['교보문고', '유페이퍼', '부크크', '기타']
         && request.resource.data.orderNo is string
         && request.resource.data.orderNo.size() >= 2

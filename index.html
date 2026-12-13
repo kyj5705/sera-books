@@ -794,6 +794,42 @@
       </div>
     </section>
 
+    <section class="reader-apps" id="readerApps">
+      <style>
+        .reader-apps { margin-top: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px 22px; }
+        .ra-kicker { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--gold); }
+        .ra-title { font-size: 22px; font-weight: 900; color: var(--white); margin: 6px 0 8px; }
+        .ra-sub { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+        .ra-card { display: block; text-decoration: none; color: inherit; margin-top: 16px; border-radius: 14px; overflow: hidden;
+          background: linear-gradient(158deg, #16294a 0%, #1e3557 58%, #2b4770 100%); border: 1px solid #33507c;
+          transition: border-color .18s, transform .18s; }
+        .ra-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+        .ra-in { display: flex; gap: 16px; padding: 18px 18px; align-items: center; flex-wrap: wrap; }
+        .ra-cover { width: 92px; border-radius: 6px; box-shadow: 0 8px 20px rgba(0,0,0,.35); flex: none; }
+        .ra-bd { flex: 1; min-width: 190px; }
+        .ra-tag { display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: .05em; padding: 2px 9px; border-radius: 999px;
+          background: rgba(224,187,116,.18); color: #e6c88b; }
+        .ra-name { font-size: 17.5px; font-weight: 900; color: #fff; margin: 8px 0 4px; line-height: 1.35; }
+        .ra-desc { font-size: 12.8px; color: #c9d4e6; line-height: 1.65; }
+        .ra-foot { font-size: 12px; color: #e6c88b; font-weight: 800; margin-top: 9px; }
+      </style>
+      <div class="ra-kicker">독자 웹앱 (READER WEB APPS)</div>
+      <div class="ra-title">책으로 읽고, 웹앱으로 복사합니다</div>
+      <p class="ra-sub">책에 실린 프롬프트를 눈앞에서 한 번에 복사하고, 다시 물은 자리를 그대로 따라 학습하는 독자 전용 웹앱입니다.
+        <strong style="color:var(--white)">PART 1(15가지)은 로그인 없이 무료</strong>이고, PART 2~8은 책을 구입한 독자의 Google 계정 <strong style="color:var(--white)">1인 1계정 인증</strong>으로 열립니다.</p>
+      <a class="ra-card" href="https://kyj5705.github.io/sera-books/prompt/">
+        <div class="ra-in">
+          <img class="ra-cover" src="https://kyj5705.github.io/sera-books/prompt/cover.jpg" alt="프롬프트는 한 번에 끝나지 않는다 표지" loading="lazy">
+          <div class="ra-bd">
+            <span class="ra-tag">프롬프트 · 8파트 65가지</span>
+            <div class="ra-name">프롬프트는 한 번에 끝나지 않는다</div>
+            <div class="ra-desc">결과물이 나올 때까지 다시 물은 65가지 · 김용조 지음<br>프롬프트 65개 한 번에 복사 + 나은 질문 65개 · 빈칸([대괄호]) 채워 붙여넣기 · 학습 진도 저장</div>
+            <div class="ra-foot">열기 → prompt/</div>
+          </div>
+        </div>
+      </a>
+    </section>
+
     <footer>
       김용조의 북 스페이스 · 『시니어의 AI 활용 100일 도전』<br>
       <a href="https://bookk.co.kr/bookStore/6b056042de1ad1793129335a" target="_blank" rel="noopener">부크크 종이책 (ISBN 9791112375100)</a> ·

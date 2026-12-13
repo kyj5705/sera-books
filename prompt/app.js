@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261213b';
+} from './sera-auth.js?v=20261213c';
 
 const D = window.SERA_PROMPT_DATA;
 const CASES = D.cases, PARTS = D.parts, PROMPTS = D.prompts, BOOK = D.book;
@@ -583,7 +583,7 @@ function viewAuth() {
         (s.error ? '<p class="tiny" style="color:var(--no);margin-top:.3rem">' + esc(errText(s.error)) + '</p>' : '');
 
   return '<div class="card">' +
-    '<div class="coverbox"><img src="./cover.jpg?v=20261213b" alt="책 표지" loading="lazy">' +
+    '<div class="coverbox"><img src="./cover.jpg?v=20261213c" alt="책 표지" loading="lazy">' +
     '<div class="bd"><div class="t">' + esc(BOOK.title) + '</div>' +
     '<div class="a">' + esc(BOOK.author) + ' 지음 · ' + esc(BOOK.subtitle) + '</div>' +
     '<div class="row" style="margin-top:.4rem"><span class="badge ' + (open ? 'ok' : 'lock') + '">' + (open ? (s.admin ? '관리자' : '인증됨') : '미인증') + '</span>' +
@@ -870,9 +870,13 @@ window.addEventListener('hashchange', render);
 
 /* ── 시작 ───────────────────────────────────────────────── */
 applyTheme();
+let lastOpenState = null;
 onAuth(() => {
   applyTheme();
-  if (tabOf(parseHash().seg) === 'auth') render();
+  const now = isOpen();
+  const changedOpen = lastOpenState !== null && lastOpenState !== now;
+  lastOpenState = now;
+  if (changedOpen || tabOf(parseHash().seg) === 'auth') render();
 });
 render();
 if ('serviceWorker' in navigator) {

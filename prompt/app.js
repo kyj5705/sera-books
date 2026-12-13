@@ -6,7 +6,7 @@
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
   submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261213a';
+} from './sera-auth.js?v=20261213b';
 
 const D = window.SERA_PROMPT_DATA;
 const CASES = D.cases, PARTS = D.parts, PROMPTS = D.prompts, BOOK = D.book;
@@ -117,8 +117,12 @@ $('#btnMode').addEventListener('click', () => {
 const lockedCase = c => c.part > 1 && !isOpen();
 const lockedPrompt = p => p.part > 1 && !isOpen();
 const isDone = no => !!data.done[no];
-const doneCount = () => CASES.filter(c => data.done[c.no]).length;
-function partDone(no) { return (PARTCASES[no] || []).filter(c => data.done[c.no]).length; }
+/* 사례 65가지 = 최종 프롬프트가 있는 사례. 화면 안내 쪽(4-1·5-1·6-1)은 진도에서 뺀다. */
+const LEARNABLE = new Set(PROMPTS.filter(p => p.kind === 'main').map(p => p.no));
+const isLearn = no => LEARNABLE.has(no);
+const doneCount = () => CASES.filter(c => isLearn(c.no) && data.done[c.no]).length;
+function partDone(no) { return (PARTCASES[no] || []).filter(c => isLearn(c.no) && data.done[c.no]).length; }
+function partLearn(no) { return (PARTCASES[no] || []).filter(c => isLearn(c.no)).length; }
 
 /* ── 경로 ───────────────────────────────────────────────── */
 function parseHash() {
@@ -210,7 +214,11 @@ function tableHTML(b) {
     const boxes = [];
     rows.forEach(r => r.forEach(cell => {
       if (!cell) return;
-      boxes.push('<div class="mbox">' + nl2br(cell) + '</div>');
+      const parts = cell.split('\n');
+      const head = parts.shift() || '';
+      const rest = parts.filter(Boolean).map(esc).join('<br>');
+      boxes.push('<div class="mbox">' + (parts.length ? '<b>' + esc(head) + '</b>' : '') +
+        (parts.length ? '<br>' + rest : esc(head)) + '</div>');
     }));
     return '<div class="mgrid">' + boxes.join('') + '</div>';
   }
@@ -277,8 +285,8 @@ function queryLine(qid) {
     return '<div class="qline"><span class="tx">' + LOCK_ICON + ' 나은 질문 — 인증 후 복사할 수 있습니다</span>' +
       '<button class="chip cp" type="button" data-go="#/auth">인증</button></div>';
   }
-  return '<div class="qline"><span class="tx"><b>' + esc(p.label.replace(/^나은 질문 — /, '')) + '</b> “' +
-    esc(p.text.length > 90 ? p.text.slice(0, 90) + '…' : p.text) + '”</span>' +
+  return '<div class="qline"><span class="tx">위 질문을 그대로 써도 됩니다 — <b>' +
+    esc(p.label.replace(/^나은 질문 — /, '')) + '</b></span>' +
     '<button class="copybtn small cp" type="button" data-copy="' + qid + '">' + CP_ICON + '<span>질문 복사</span></button></div>';
 }
 
@@ -338,7 +346,7 @@ function lastCase() {
   return CASES[0];
 }
 function viewHome() {
-  const done = doneCount(), total = CASES.length;
+  const done = doneCount(), total = BOOK.caseCount;
   const lc = lastCase();
   const partCards = PARTS.map(p => {
     const free = p.no === 1, lock = p.no > 1 && !isOpen();
@@ -350,7 +358,7 @@ function viewHome() {
       '<span class="meta">' + (lock ? '<span class="badge lock">' + LOCK_ICON + ' 인증 후</span>' : '<span class="badge ' + (free ? 'gold' : 'ok') + '">' + (free ? '무료 공개' : '열림') + '</span>') +
       '<span class="badge">' + p.count + '사례</span><span class="badge">프롬프트 ' + p.prompts + '</span>' +
       '</span>' +
-      '<span class="meta">' + progressBar(dn, p.count) + '<span class="tiny">' + dn + '/' + p.count + '</span></span>' +
+      '<span class="meta">' + progressBar(dn, partLearn(p.no)) + '<span class="tiny">' + dn + '/' + partLearn(p.no) + '</span></span>' +
       '</span><span class="arw">›</span></button>';
   }).join('');
 
@@ -395,8 +403,8 @@ function viewPart(no) {
     '<p class="muted" style="font-size:.86rem">' + esc(p.blurb) + '</p>' +
     '<div class="row" style="margin-top:.6rem">' + (lock ? '<span class="badge lock">' + LOCK_ICON + ' 인증 후 열립니다</span>' : '<span class="badge ok">학습 가능</span>') +
     '<span class="badge">' + p.count + '사례</span><span class="badge">프롬프트 ' + p.prompts + '</span>' +
-    '<span class="sp"></span><span class="tiny">' + partDone(p.no) + '/' + p.count + ' 완료</span></div>' +
-    (lock ? '<div style="margin-top:.7rem">' + progressBar(0, 1) + '</div>' : '') +
+    '<span class="sp"></span><span class="tiny">' + partDone(p.no) + '/' + partLearn(p.no) + ' 완료</span></div>' +
+    '<div style="margin-top:.7rem">' + progressBar(partDone(p.no), partLearn(p.no)) + '</div>' +
     '</div>' +
     (lock ? '<div class="card" style="margin-top:.7rem"><div class="h2">이 파트는 인증 후 열립니다</div>' +
       '<p class="muted" style="font-size:.88rem">PART 1(15가지)은 무료입니다. PART 2~8의 학습 내용과 프롬프트 복사는 책을 구입한 독자의 Google 계정 인증으로 열립니다.</p>' +
@@ -446,7 +454,7 @@ function viewCase(no) {
     '<div class="card" style="margin-top:1rem">' +
     '<button class="btn block' + (done ? ' ghost' : '') + '" type="button" data-done="' + c.no + '">' +
     (done ? '✓ 학습 완료 — 누르면 해제' : '이 사례 학습 완료로 표시') + '</button>' +
-    '<div class="tiny" style="text-align:center;margin-top:.4rem">' + doneCount() + ' / ' + CASES.length + ' 사례 완료</div></div>' +
+    '<div class="tiny" style="text-align:center;margin-top:.4rem">' + doneCount() + ' / ' + BOOK.caseCount + ' 사례 완료</div></div>' +
     '<div class="navrow"><button class="btn ghost" type="button" data-go="#/case/' + prev.no + '">‹ ' + prev.no + '</button>' +
     '<button class="btn ghost" type="button" data-go="#/part/' + c.part + '">목록</button>' +
     '<button class="btn ghost" type="button" data-go="#/case/' + next.no + '">' + next.no + ' ›</button></div>' +
@@ -575,7 +583,7 @@ function viewAuth() {
         (s.error ? '<p class="tiny" style="color:var(--no);margin-top:.3rem">' + esc(errText(s.error)) + '</p>' : '');
 
   return '<div class="card">' +
-    '<div class="coverbox"><img src="./cover.jpg?v=20261213a" alt="책 표지" loading="lazy">' +
+    '<div class="coverbox"><img src="./cover.jpg?v=20261213b" alt="책 표지" loading="lazy">' +
     '<div class="bd"><div class="t">' + esc(BOOK.title) + '</div>' +
     '<div class="a">' + esc(BOOK.author) + ' 지음 · ' + esc(BOOK.subtitle) + '</div>' +
     '<div class="row" style="margin-top:.4rem"><span class="badge ' + (open ? 'ok' : 'lock') + '">' + (open ? (s.admin ? '관리자' : '인증됨') : '미인증') + '</span>' +

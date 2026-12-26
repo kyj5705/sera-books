@@ -1,0 +1,18 @@
+{
+  "lang": "ko",
+  "name": "전국 파크골프 명품 100선 — 지도 웹앱",
+  "short_name": "파크골프 100선",
+  "description": "세라북스 『전국 파크골프 명품 100선』(김용조 지음) 지도 앱. 전국 100곳 파크골프장을 권역별 지도에서 찾고, 외지인 이용 가능·36홀 이상·내 주변 거리순으로 골라 원터치 길찾기와 완주 도장·스코어 메모를 남겨 보세요. 무료·로그인 없음.",
+  "id": "/sera-books/parkgolf/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2EFE4",
+  "theme_color": "#1B5E3C",
+  "categories": ["sports", "travel", "books"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

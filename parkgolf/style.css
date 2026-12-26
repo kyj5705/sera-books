@@ -87,6 +87,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .brand-text { min-width: 0; }
 .brand-kicker { margin: 0; font-size: .76rem; font-weight: 700; color: #F1DCA0; letter-spacing: .02em; }
 .top h1 { margin: 0; font-size: 1.3rem; line-height: 1.25; font-weight: 900; letter-spacing: -.01em; }
+.top h1 .h1-count { font-size: .86em; font-weight: 800; color: #F6E3AC; white-space: nowrap; }
 .brand-sub { margin: .05rem 0 0; font-size: .84rem; color: #E3ECDC; }
 .brand-sub .bs { display: inline-block; white-space: nowrap; }
 .brand-sub .sep { margin: 0 .3rem; color: #F1DCA0; }
@@ -102,6 +103,22 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   background: rgba(248, 237, 208, .14); border: 1px solid rgba(243, 223, 168, .5);
   color: #FBF3D9; font-size: .86rem; line-height: 1.45; font-weight: 600;
 }
+
+/* ---------- 보기 범위 토글(협회 전체 / 명품 100선) ---------- */
+.mode-toggle {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-bottom: .55rem;
+}
+.mode-btn {
+  min-height: 50px; padding: 0 .5rem; border-radius: 13px; border: 2px solid var(--line2);
+  background: #fff; color: var(--ink2); font-weight: 900; font-size: 1rem; line-height: 1.25;
+  display: flex; align-items: center; justify-content: center; gap: .25rem; text-align: center;
+}
+.mode-btn b { font-size: 1.05em; font-weight: 900; color: var(--green); }
+.mode-btn[aria-pressed="true"] {
+  background: var(--green); border-color: var(--green-d); color: #fff;
+  box-shadow: 0 3px 10px rgba(27, 94, 60, .30);
+}
+.mode-btn[aria-pressed="true"] b { color: #F6E3AC; }
 
 /* ---------- 검색·필터 ---------- */
 .controls {
@@ -198,38 +215,43 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 }
 .map-legend span { display: inline-flex; align-items: center; gap: .22rem; white-space: nowrap; }
 .map-legend i { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--c); }
+.map-legend .lg-feat i { background: var(--green); box-shadow: 0 0 0 1.5px #F1C84B; }
+.map-legend .lg-norm i { background: #fff; border: 1.5px solid var(--green); }
 
-/* ---------- 구장 마커(권역 색 + 번호) ---------- */
-.pg-marker-icon { background: transparent; border: 0; }
-.pg-marker { position: relative; width: 36px; height: 42px; }
-.pg-marker .pin {
-  position: absolute; left: 2px; top: 0; width: 32px; height: 32px; border-radius: 50%;
+/* ---------- 구장 마커(번호 핀 직접 표시 — 클러스터 없음) ----------
+   명품 100선(feat) = 권역 색 진한 핀 + 금색 링 / 협회 전체(norm) = 흰 바탕 + 권역 색 테두리의 작은 핀 */
+.pg-icon { background: transparent; border: 0; }
+.pg-pin { position: relative; width: 34px; height: 40px; cursor: pointer; }
+.pg-pin .num {
+  position: absolute; left: 1px; top: 0; width: 32px; height: 32px; border-radius: 50%;
   background: var(--c, #1B5E3C); color: #fff; font-weight: 900; font-size: 11px;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
   border: 2.5px solid #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, .35); letter-spacing: .01em;
   font-family: "Noto Sans KR", Arial, sans-serif;
 }
-.pg-marker::after {
+.pg-pin::after {
   content: ""; position: absolute; left: 50%; top: 30px; transform: translateX(-50%);
   border-left: 6px solid transparent; border-right: 6px solid transparent;
   border-top: 9px solid var(--c, #1B5E3C);
 }
-.pg-marker .check {
-  position: absolute; right: -3px; top: -4px; width: 17px; height: 17px; border-radius: 50%;
+/* 명품 100선: 살짝 도드라지는 금색 링 */
+.pg-pin.feat .num { box-shadow: 0 0 0 2.5px #F1C84B, 0 2px 5px rgba(0, 0, 0, .35); }
+/* 협회 전체(일반): 아담하고 깔끔한 흰 핀 */
+.pg-pin.norm { width: 26px; height: 32px; }
+.pg-pin.norm .num {
+  width: 24px; height: 24px; font-size: 9.5px; font-weight: 800;
+  background: #FFFFFF; color: var(--c, #1B5E3C); border: 2px solid var(--c, #1B5E3C);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .30);
+}
+.pg-pin.norm::after { top: 22px; border-left-width: 5px; border-right-width: 5px; border-top: 7px solid var(--c, #1B5E3C); }
+.pg-pin .check {
+  position: absolute; right: -4px; top: -4px; width: 16px; height: 16px; border-radius: 50%;
   background: #F4C13F; color: #3B2B00; font-size: 10px; font-weight: 900; line-height: 1;
   display: grid; place-items: center; border: 1.5px solid #fff;
 }
-.pg-marker.sel .pin { box-shadow: 0 0 0 3px #F4C13F, 0 3px 8px rgba(0, 0, 0, .4); transform: scale(1.14); }
-
-/* 클러스터(묶음) 배지 */
-.marker-cluster, .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
-  background-color: rgba(27, 94, 60, .22) !important;
-}
-.marker-cluster div {
-  background-color: #1B5E3C !important; color: #fff !important;
-  font: 900 13px/30px "Noto Sans KR", Arial, sans-serif !important;
-  border: 2px solid #FBF7EA; box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
-}
+/* 선택 핀: 최상단 + 금색 테두리 */
+.pg-pin.sel .num { box-shadow: 0 0 0 3.5px #F1C84B, 0 4px 10px rgba(0, 0, 0, .45); transform: scale(1.18); }
+.pg-pin.sel::after { border-top-color: var(--c, #1B5E3C); }
 
 /* 내 위치 점 */
 .me-dot {
@@ -259,6 +281,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   flex: 0 0 auto; width: 46px; height: 46px; border-radius: 12px; background: var(--c, #1B5E3C);
   color: #fff; font-weight: 900; font-size: .96rem; display: grid; place-items: center; letter-spacing: .02em;
 }
+.card-num.norm { background: #fff; color: var(--c, #1B5E3C); border: 2px solid var(--c, #1B5E3C); font-size: .88rem; }
+.tag.feat { background: var(--gold-soft); color: #6B4C05; border-color: var(--gold); }
 .card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .12rem; }
 .card-name { font-weight: 800; font-size: 1.02rem; line-height: 1.32; color: var(--ink); }
 .card-vis {
@@ -281,6 +305,12 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   padding: 1.4rem 1rem; text-align: center; background: var(--paper);
   border: 1.5px dashed var(--line2); border-radius: var(--r); color: var(--ink2); font-size: .95rem;
 }
+.list li.more-wrap { list-style: none; }
+.more-btn {
+  width: 100%; min-height: 54px; border-radius: 13px; border: 2px solid var(--green);
+  background: var(--green-soft); color: var(--green-d); font-weight: 900; font-size: .98rem;
+}
+.more-btn:active { filter: brightness(.96); }
 .empty strong { display: block; font-size: 1.06rem; color: var(--ink); margin-bottom: .25rem; }
 .empty button {
   margin-top: .7rem; min-height: var(--tap); padding: 0 1rem; border-radius: 11px;
@@ -316,6 +346,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   background: var(--c, #1B5E3C); color: #fff; font-weight: 900; font-size: .98rem;
   display: grid; place-items: center; letter-spacing: .02em;
 }
+.sheet-num.norm { background: #fff; color: var(--c, #1B5E3C); border: 2px solid var(--c, #1B5E3C); font-size: .9rem; }
 #sheet-title { margin: 0; font-size: 1.32rem; line-height: 1.3; font-weight: 900; }
 .sheet-sub { margin: .12rem 0 0; color: var(--ink2); font-size: .92rem; font-weight: 700; }
 
@@ -330,6 +361,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .badge.access.no { background: var(--no-soft); border-color: #E3A9A3; color: var(--no); }
 .badge.access.check { background: var(--chk-soft); border-color: #AAC8E2; color: var(--chk); }
 .badge.visited { background: var(--gold-soft); border-color: var(--gold); color: #6B4C05; }
+.badge.feat { background: var(--gold); border-color: var(--gold-d); color: #2C1F00; }
+.badge.cert { background: #E4F0FB; border-color: #9CC1E8; color: #1B4D7E; }
 .badge[hidden] { display: none; }
 
 .alert { border-radius: 12px; padding: .6rem .75rem; margin: 0 0 .65rem; font-size: .95rem; line-height: 1.55; border: 1.5px solid; font-weight: 600; }

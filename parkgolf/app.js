@@ -1,17 +1,21 @@
 /* ============================================================
-   전국 파크골프 명품 100선 — 지도 웹앱 (app.js)
-   - 데이터: ./data/parkgolf_100.json (검증 완료 100곳, 19개 필드, 확인일 2026-12-26)
+   전국 파크골프 지도 — 지도 웹앱 (app.js)
+   - 데이터: ./data/parkgolf_all.json
+       · 001~100 : 명품 100선(featured:true, 책 QR 딥링크 #001~#100 보호)
+       · 101~    : 대한파크골프협회 홈페이지 전국 파크골프장 전체(방문전확인)
    - 지도: Leaflet + OpenStreetMap 타일(실패 시 CARTO 대체 타일) — API 키 없음
+   - 마커: 클러스터 없이 모든 구장을 번호 핀으로 직접 표시(명품 = 진한 핀, 일반 = 작은 핀)
    - 저장: localStorage만 사용(방문 도장·방문일·타수·메모·글씨 크기)
-   - 딥링크: #001 ~ #100, #parkgolf-001 호환
+   - 딥링크: #001 ~ #N, #parkgolf-001 호환
    ============================================================ */
 (function () {
   'use strict';
 
-  var DATA_URL = './data/parkgolf_100.json';
+  var DATA_URL = './data/parkgolf_all.json';
   var VISITS_KEY = 'parkgolf100_visits_v1';
   var SCALE_KEY = 'parkgolf100_scale_v1';
-  var BASE_TITLE = '전국 파크골프 명품 100선 — 지도 웹앱';
+  var PAGE_SIZE = 60;
+  var BASE_TITLE = '전국 파크골프 지도 — 세라북스';
 
   var REGION_ORDER = ['수도권', '강원권', '충청권', '경상권', '전라권', '제주권'];
   var REGION_SHORT = { '수도권': '수도권', '강원권': '강원', '충청권': '충청', '경상권': '경상', '전라권': '전라', '제주권': '제주' };
@@ -36,6 +40,7 @@
     all: [],
     byId: new Map(),
     filtered: [],
+    mode: 'all',           // 'all'(협회 전체) | 'featured'(명품 100선)
     region: '전체',
     q: '',
     outsiderOnly: false,
@@ -44,13 +49,14 @@
     sort: 'id',            // 'id' | 'distance'
     userPos: null,
     distances: null,
-    selectedId: null
+    selectedId: null,
+    listLimit: PAGE_SIZE
   };
 
   var visits = {};         // { '011': { visited, date, score, memo } }
 
   var map = null;
-  var clusterGroup = null;
+  var markerGroup = null;
   var markerById = new Map();
   var meMarker = null;
   var tileState = { cur: 'osm', osmErr: 0, osmOk: 0, cartoErr: 0, cartoOk: 0, done: false };
@@ -58,8 +64,8 @@
 
   // DOM shortcuts (init에서 채움)
   var $ = function (id) { return document.getElementById(id); };
-  var qEl, qClear, regionTabs, btnOutsider, btnHoles, btnVisited, btnGeo, btnReset, geoNote;
-  var listEl, listCount, progN, progFill, progBar, sheet, sheetBody, sheetClose, backdrop, toastEl, mapBanner, mapLegend;
+  var qEl, qClear, regionTabs, modeToggle, modeAllN, modeFeatN, h1Count, btnOutsider, btnHoles, btnVisited, btnGeo, btnReset, geoNote;
+  var listEl, listCount, progN, progTotal, progFill, progBar, sheet, sheetBody, sheetClose, backdrop, toastEl, mapBanner, mapLegend;
   var toastTimer = null, saveStateTimer = null;
 
   /* ---------------- 유틸 ---------------- */
@@ -90,6 +96,7 @@
     return ACCESS[it.outsider_access] || { short: it.outsider_access, long: it.outsider_access, cls: 'check' };
   }
   function regionColor(r) { return REGION_COLORS[r] || '#1B5E3C'; }
+  function hasCoord(it) { return it && it.lat != null && it.lng != null && !isNaN(it.lat) && !isNaN(it.lng); }
 
   function toast(msg) {
     if (!toastEl) return;
@@ -144,19 +151,23 @@
     applyScale(s);
   }
 
-  /* ---------------- 필터·정렬 ---------------- */
+  /* ---------------- 모드 · 필터 · 정렬 ---------------- */
+  function baseItems() {
+    return state.mode === 'featured' ? state.all.filter(function (it) { return it.featured; }) : state.all;
+  }
   function anyFilterActive() {
     return state.region !== '전체' || !!state.q.trim() || state.outsiderOnly || state.holes36 || state.visitedOnly;
   }
   function getFiltered() {
     var tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    var arr = state.all.filter(function (it) {
+    var base = baseItems();
+    var arr = base.filter(function (it) {
       if (state.region !== '전체' && it.region !== state.region) return false;
       if (state.outsiderOnly && it.outsider_access !== '가능') return false;
       if (state.holes36 && !(Number(it.holes) >= 36)) return false;
       if (state.visitedOnly && !isVisited(it.id)) return false;
       if (tokens.length) {
-        var hay = [it.name, it.region, it.sido, it.sigungu, it.address, it.nearby, it.feature].join(' ').toLowerCase();
+        var hay = [it.name, it.region, it.sido, it.sigungu, it.address, it.nearby, it.feature, it.kpga_name].join(' ').toLowerCase();
         for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) === -1) return false;
       }
       return true;
@@ -175,28 +186,49 @@
 
   function applyFilters(opts) {
     opts = opts || {};
+    if (!opts.keepLimit) state.listLimit = PAGE_SIZE;
     state.filtered = getFiltered();
     renderList(state.filtered);
     renderMarkers(state.filtered);
     updateControls();
+    updateProgress();
     if (opts.fit) fitToItems(state.filtered);
   }
 
   function fitToItems(items) {
     if (!map || !items.length) return;
-    if (items.length === 1) {
-      map.setView([items[0].lat, items[0].lng], 12, { animate: true });
+    var pts = items.filter(hasCoord);
+    if (!pts.length) return;
+    if (pts.length === 1) {
+      map.setView([pts[0].lat, pts[0].lng], 12, { animate: true });
       return;
     }
-    var b = L.latLngBounds(items.map(function (it) { return [it.lat, it.lng]; }));
+    var b = L.latLngBounds(pts.map(function (it) { return [it.lat, it.lng]; }));
     map.fitBounds(b, { padding: [34, 34], maxZoom: 10, animate: true });
   }
 
-  /* ---------------- 렌더: 권역 탭·범례·필터 상태 ---------------- */
+  /* ---------------- 렌더: 모드 · 권역 탭 · 범례 · 필터 상태 ---------------- */
+  function featuredCount() {
+    var n = 0;
+    for (var i = 0; i < state.all.length; i++) if (state.all[i].featured) n++;
+    return n;
+  }
+
+  function renderModeUI() {
+    if (modeAllN) modeAllN.textContent = String(state.all.length);
+    if (modeFeatN) modeFeatN.textContent = String(featuredCount());
+    if (modeToggle) {
+      Array.prototype.forEach.call(modeToggle.querySelectorAll('.mode-btn'), function (b) {
+        b.setAttribute('aria-pressed', b.dataset.mode === state.mode ? 'true' : 'false');
+      });
+    }
+  }
+
   function renderRegionTabs() {
+    var base = baseItems();
     var counts = {};
-    state.all.forEach(function (it) { counts[it.region] = (counts[it.region] || 0) + 1; });
-    var tabs = [{ key: '전체', label: '전체', n: state.all.length, color: '#1B5E3C' }];
+    base.forEach(function (it) { counts[it.region] = (counts[it.region] || 0) + 1; });
+    var tabs = [{ key: '전체', label: '전체', n: base.length, color: '#1B5E3C' }];
     REGION_ORDER.forEach(function (r) {
       tabs.push({ key: r, label: REGION_SHORT[r] || r, n: counts[r] || 0, color: regionColor(r) });
     });
@@ -208,14 +240,17 @@
 
   function renderLegend() {
     if (!mapLegend) return;
-    mapLegend.innerHTML = '<span style="color:var(--ink3)">마커 색 = 권역</span>' + REGION_ORDER.map(function (r) {
-      return '<span style="--c:' + regionColor(r) + '"><i aria-hidden="true"></i>' + esc(REGION_SHORT[r] || r) + '</span>';
-    }).join('');
+    mapLegend.innerHTML = '<span class="lg-feat"><i aria-hidden="true"></i>명품 100선(진한 핀)</span>' +
+      '<span class="lg-norm"><i aria-hidden="true"></i>협회 전체(작은 핀)</span>' +
+      REGION_ORDER.map(function (r) {
+        return '<span style="--c:' + regionColor(r) + '"><i aria-hidden="true"></i>' + esc(REGION_SHORT[r] || r) + '</span>';
+      }).join('');
   }
 
   function updateToggles() {
-    var nOutsider = state.all.filter(function (it) { return it.outsider_access === '가능'; }).length;
-    var nHoles = state.all.filter(function (it) { return Number(it.holes) >= 36; }).length;
+    var base = baseItems();
+    var nOutsider = base.filter(function (it) { return it.outsider_access === '가능'; }).length;
+    var nHoles = base.filter(function (it) { return Number(it.holes) >= 36; }).length;
     if (btnOutsider) {
       btnOutsider.setAttribute('aria-pressed', state.outsiderOnly ? 'true' : 'false');
       btnOutsider.innerHTML = '외지인 가능만 <b>' + nOutsider + '</b>';
@@ -235,6 +270,7 @@
       b.setAttribute('aria-pressed', b.dataset.region === state.region ? 'true' : 'false');
     });
     updateToggles();
+    renderModeUI();
     if (qClear) qClear.hidden = !state.q;
     if (btnReset) btnReset.hidden = !anyFilterActive();
     if (btnGeo) {
@@ -246,12 +282,17 @@
 
   function updateProgress() {
     var n = visitedCount();
+    var total = baseItems().length || 0;
     if (progN) progN.textContent = String(n);
-    if (progFill) progFill.style.width = Math.min(100, n) + '%';
-    if (progBar) progBar.setAttribute('aria-valuenow', String(n));
+    if (progTotal) progTotal.textContent = String(total);
+    if (progFill) progFill.style.width = (total ? Math.min(100, n / total * 100) : 0) + '%';
+    if (progBar) {
+      progBar.setAttribute('aria-valuemax', String(total || 100));
+      progBar.setAttribute('aria-valuenow', String(n));
+    }
   }
 
-  /* ---------------- 렌더: 목록 ---------------- */
+  /* ---------------- 렌더: 목록(페이지네이션) ---------------- */
   function cardHTML(it) {
     var a = accessOf(it);
     var sel = state.selectedId === it.id ? ' sel' : '';
@@ -260,14 +301,15 @@
     if (state.sort === 'distance' && state.distances && state.distances.has(it.id)) {
       dist = '<span class="tag dist">📍 ' + esc(fmtDist(state.distances.get(it.id))) + '</span>';
     }
+    var feat = it.featured ? '<span class="tag feat">★ 명품</span>' : '';
     return '<li><button type="button" class="card' + sel + '" data-id="' + esc(it.id) + '" aria-label="No. ' + esc(it.id) + ' ' + esc(it.name) + ' 상세 보기">' +
-      '<span class="card-num" style="--c:' + regionColor(it.region) + '">' + esc(it.id) + '</span>' +
+      '<span class="card-num' + (it.featured ? ' feat' : ' norm') + '" style="--c:' + regionColor(it.region) + '">' + esc(it.id) + '</span>' +
       '<span class="card-main">' +
         '<span class="card-name">' + esc(it.name) + vis + '</span>' +
         '<span class="card-meta">' + esc(REGION_SHORT[it.region] || it.region) + '권 · ' + esc(it.sido) + ' ' + esc(it.sigungu) + '</span>' +
         '<span class="card-tags">' +
           '<span class="tag holes">⛳ ' + esc(it.holes) + '홀</span>' +
-          '<span class="tag access ' + a.cls + '">' + esc(a.short) + '</span>' + dist +
+          '<span class="tag access ' + a.cls + '">' + esc(a.short) + '</span>' + feat + dist +
         '</span>' +
       '</span>' +
       '<span class="card-arrow" aria-hidden="true">›</span>' +
@@ -276,53 +318,81 @@
 
   function renderList(items) {
     if (!listEl) return;
-    if (state.sort === 'distance' && state.userPos) {
-      // 거리순일 때는 먼 거리부터가 아니라 가까운 순(오름차순)임을 안내
-    }
     if (!items.length) {
       listCount.textContent = '조건에 맞는 구장 0곳';
       listEl.innerHTML = '<li class="empty"><strong>조건에 맞는 구장이 없습니다</strong>검색어나 필터를 바꿔 다시 찾아보세요.' +
         '<button type="button" id="empty-reset">조건 모두 풀기</button></li>';
       return;
     }
-    listCount.textContent = '구장 ' + items.length + '곳' + (items.length < state.all.length ? ' / 전체 ' + state.all.length + '곳' : ' · 전체');
-    listEl.innerHTML = items.map(cardHTML).join('');
+    listCount.textContent = '구장 ' + items.length + '곳' + (items.length < baseItems().length ? ' / 전체 ' + baseItems().length + '곳' : ' · 전체');
+    var shown = Math.min(items.length, state.listLimit);
+    var html = items.slice(0, shown).map(cardHTML).join('');
+    if (shown < items.length) {
+      html += '<li class="more-wrap"><button type="button" class="more-btn" id="load-more">더 보기 (' + shown + ' / ' + items.length + '곳) — 남은 ' + (items.length - shown) + '곳</button></li>';
+    }
+    listEl.innerHTML = html;
   }
 
-  /* ---------------- 렌더: 지도 마커 ---------------- */
+  /* ---------------- 렌더: 지도 마커(번호 핀 직접 표시, 클러스터 없음) ---------------- */
   function createIcon(it) {
     var sel = state.selectedId === it.id;
     var vis = isVisited(it.id);
+    var feat = !!it.featured;
     return L.divIcon({
-      className: 'pg-marker-icon',
-      html: '<div class="pg-marker' + (sel ? ' sel' : '') + '" style="--c:' + regionColor(it.region) + '">' +
-        '<div class="pin">' + esc(it.id) + '</div>' +
+      className: 'pg-icon',
+      html: '<div class="pg-pin ' + (feat ? 'feat' : 'norm') + (sel ? ' sel' : '') + '" style="--c:' + regionColor(it.region) + '">' +
+        '<div class="num">' + esc(it.id) + '</div>' +
         (vis ? '<span class="check" aria-hidden="true">✓</span>' : '') +
         '</div>',
-      iconSize: [36, 42],
-      iconAnchor: [18, 40],
-      tooltipAnchor: [0, -34]
+      iconSize: feat ? [34, 40] : [26, 32],
+      iconAnchor: feat ? [17, 39] : [13, 31],
+      tooltipAnchor: [0, feat ? -34 : -26]
     });
   }
 
-  function addMarker(it) {
-    var m = L.marker([it.lat, it.lng], {
+  function addMarker(it, lat, lng) {
+    var feat = !!it.featured;
+    var m = L.marker([lat, lng], {
       icon: createIcon(it),
       title: it.id + ' ' + it.name,
       riseOnHover: true,
-      zIndexOffset: state.selectedId === it.id ? 1000 : 0
+      zIndexOffset: state.selectedId === it.id ? 5000 : (feat ? 200 : 0)
     });
     m.on('click', function () { openDetail(it.id, { source: 'map', scrollList: true }); });
-    m.bindTooltip(it.id + ' · ' + it.name, { direction: 'top', offset: [0, -30], opacity: 0.95 });
-    clusterGroup.addLayer(m);
+    m.bindTooltip(it.id + ' · ' + it.name, { direction: 'top', offset: [0, feat ? -30 : -22], opacity: 0.95 });
+    markerGroup.addLayer(m);
     markerById.set(it.id, m);
   }
 
+  /**
+   * 같은 좌표(5자리 반올림 기준)에 겹쳐 등록된 구장은 화면에서만 작은 원형으로 흩어 놓아
+   * 각각 눌러 선택할 수 있게 합니다. (데이터의 lat/lng는 그대로)
+   */
   function renderMarkers(items) {
-    if (!map || !clusterGroup) return;
-    clusterGroup.clearLayers();
+    if (!map || !markerGroup) return;
+    markerGroup.clearLayers();
     markerById.clear();
-    items.forEach(addMarker);
+
+    var pts = items.filter(hasCoord);
+    var groups = {};
+    var order = [];
+    pts.forEach(function (it) {
+      var k = Number(it.lat).toFixed(5) + ',' + Number(it.lng).toFixed(5);
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(it);
+    });
+    order.forEach(function (k) {
+      var g = groups[k];
+      if (g.length === 1) { addMarker(g[0], g[0].lat, g[0].lng); return; }
+      var n = g.length;
+      var r = 0.00028 + 0.00006 * Math.min(n, 6); // 약 30~45m
+      g.forEach(function (it, i) {
+        var ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+        var dLat = r * Math.sin(ang);
+        var dLng = r * Math.cos(ang) / Math.cos(Number(it.lat) * Math.PI / 180);
+        addMarker(it, Number(it.lat) + dLat, Number(it.lng) + dLng);
+      });
+    });
   }
 
   function updateMarker(id) {
@@ -330,8 +400,14 @@
     var m = markerById.get(id);
     var it = state.byId.get(id);
     if (!m || !it) return;
+    var sel = state.selectedId === id;
+    try { m.setZIndexOffset(sel ? 5000 : (it.featured ? 200 : 0)); } catch (e) {}
+    var el = (m.getElement && m.getElement()) || null;
+    if (el) {
+      var pin = el.querySelector('.pg-pin');
+      if (pin) { if (sel) pin.classList.add('sel'); else pin.classList.remove('sel'); return; }
+    }
     m.setIcon(createIcon(it));
-    m.setZIndexOffset(state.selectedId === id ? 1000 : 0);
   }
 
   function refreshMarkerSelection(prevId, nextId) {
@@ -392,14 +468,8 @@
     osmLayer.on('tileload', function () { tileState.osmOk++; });
     osmLayer.addTo(map);
 
-    clusterGroup = L.markerClusterGroup({
-      maxClusterRadius: 48,
-      showCoverageOnHover: false,
-      spiderfyOnMaxZoom: true,
-      disableClusteringAtZoom: 12,
-      animate: true
-    });
-    clusterGroup.addTo(map);
+    // 클러스터 없이 모든 구장을 개별 번호 핀으로 표시
+    markerGroup = L.layerGroup().addTo(map);
 
     window.addEventListener('resize', function () {
       if (map) map.invalidateSize();
@@ -407,7 +477,7 @@
   }
 
   function focusMapOn(it) {
-    if (!map) return;
+    if (!map || !hasCoord(it)) return;
     var z = Math.max(map.getZoom(), 12);
     var desktop = window.matchMedia('(min-width: 900px)').matches;
     var px = 0, py = 0;
@@ -424,10 +494,10 @@
   function parseHash() {
     var h = (location.hash || '').replace(/^#/, '');
     if (!h) return null;
-    var m = /^(?:parkgolf-)?0*(\d{1,3})$/i.exec(h);
+    var m = /^(?:parkgolf-)?0*(\d{1,4})$/i.exec(h);
     if (!m) return null;
     var n = parseInt(m[1], 10);
-    if (n < 1 || n > 100) return null;
+    if (n < 1 || n > state.all.length) return null;
     var id = pad3(n);
     return state.byId.has(id) ? id : null;
   }
@@ -450,6 +520,12 @@
     }
     var id = parseHash();
     if (!id) return; // 없는 번호·형식이 맞지 않는 해시는 무시하고 현재 화면을 유지
+    var it = state.byId.get(id);
+    if (it && state.mode === 'featured' && !it.featured) {
+      // 명품 100선 보기 중 일반 구장 딥링크 → 협회 전체 보기로 전환
+      state.mode = 'all';
+      applyFilters({ fit: false });
+    }
     if (state.selectedId !== id) openDetail(id, { source: opts.source || 'hash', scrollList: !!opts.initial, focus: false });
   }
 
@@ -476,7 +552,7 @@
       return '<div class="alert cond" role="note"><strong>이용 조건이 제한적입니다</strong>외지인 이용이 조건부로 가능한 구장입니다. 아래 ‘외지인 이용 안내’를 꼭 확인하세요.</div>';
     }
     if (acc === '방문전확인') {
-      return '<div class="alert chk" role="note"><strong>방문 전 확인이 필요한 구장입니다</strong>외지인 이용 조건이 공식 자료로 확인되지 않았습니다. 방문 전에 해당 지자체에 확인하세요.</div>';
+      return '<div class="alert chk" role="note"><strong>방문 전 확인이 필요한 구장입니다</strong>외지인 이용 조건이 공식 자료로 확인되지 않았습니다. 방문 전에 해당 지자체(운영 기관)에 확인하세요.</div>';
     }
     return '';
   }
@@ -488,11 +564,26 @@
     var official = it.official_url
       ? '<a class="btn-official" href="' + esc(it.official_url) + '" target="_blank" rel="noopener noreferrer">공식 안내·예약 페이지 열기 ↗</a>' +
         '<p class="tiny">지자체·공단·협회 공식 페이지입니다. 운영시간·휴장일·요금·예약 방법을 확인하세요.</p>'
-      : '<p class="no-official">공식 안내·예약 링크가 확인되지 않은 구장입니다. 방문 전에 해당 지자체(시·군) 담당 부서에 운영 여부·외지인 이용 조건을 확인하세요.</p>';
+      : (it.featured
+          ? '<p class="no-official">공식 안내·예약 링크가 확인되지 않은 구장입니다. 방문 전에 해당 지자체(시·군) 담당 부서에 운영 여부·외지인 이용 조건을 확인하세요.</p>'
+          : '<p class="no-official">협회 전국 파크골프장 목록에 등재된 구장입니다. 공식 안내·예약 페이지는 확인되지 않았으니 방문 전 운영 기관(시·군 체육 부서)에 확인하세요.</p>');
+
+    var featBadge = it.featured ? '<span class="badge feat">★ 명품 100선</span>' : '';
+    var certBadge = it.certified ? '<span class="badge cert">협회 공인 구장</span>' : '';
+    var noteBlk = it.note ? '<section class="blk"><h3>등재 메모</h3><p>' + esc(it.note) + '</p></section>' : '';
+
+    var featureBlk = it.feature ? '<section class="blk"><h3>핵심 매력</h3><p>' + esc(it.feature) + '</p></section>' : '';
+    var mini = '';
+    var mins = [];
+    if (it.terrain) mins.push('<div class="mini"><h4>지형</h4><p>' + esc(it.terrain) + '</p></div>');
+    mins.push('<div class="mini"><h4>주차</h4><p>' + esc(it.parking || '방문전확인') + '</p></div>');
+    mins.push('<div class="mini"><h4>화장실</h4><p>' + esc(it.restroom || '방문전확인') + '</p></div>');
+    if (it.nearby) mins.push('<div class="mini"><h4>주변 명소</h4><p>' + esc(it.nearby) + '</p></div>');
+    if (mins.length) mini = '<div class="mini-grid">' + mins.join('') + '</div>';
 
     return '' +
       '<div class="sheet-head">' +
-        '<div class="sheet-num" style="--c:' + regionColor(it.region) + '">No. ' + esc(it.id) + '</div>' +
+        '<div class="sheet-num' + (it.featured ? ' feat' : ' norm') + '" style="--c:' + regionColor(it.region) + '">No. ' + esc(it.id) + '</div>' +
         '<div>' +
           '<h2 id="sheet-title">' + esc(it.name) + '</h2>' +
           '<p class="sheet-sub">' + esc(it.region) + ' · ' + esc(it.sido) + ' ' + esc(it.sigungu) + '</p>' +
@@ -501,21 +592,18 @@
       '<div class="badges">' +
         '<span class="badge holes">⛳ ' + esc(it.holes) + '홀</span>' +
         '<span class="badge access ' + a.cls + '">' + esc(a.long) + '</span>' +
+        featBadge + certBadge +
         '<span class="badge visited" id="stamp-badge"' + (visited ? '' : ' hidden') + '>✓ 방문 도장 완료' + (rec.date ? ' · ' + esc(rec.date) : '') + '</span>' +
       '</div>' +
       alertHTML(it) +
+      noteBlk +
       '<section class="blk"><h3>외지인 이용 안내</h3><p>' + esc(it.outsider_note) + '</p></section>' +
-      '<section class="blk"><h3>핵심 매력</h3><p>' + esc(it.feature) + '</p></section>' +
+      featureBlk +
       '<section class="blk"><h3>주소</h3><p class="addr">' + esc(it.address) + '</p>' +
         '<button type="button" class="btn-soft" id="copy-addr">📋 주소 복사</button></section>' +
-      '<div class="mini-grid">' +
-        '<div class="mini"><h4>지형</h4><p>' + esc(it.terrain) + '</p></div>' +
-        '<div class="mini"><h4>주차</h4><p>' + esc(it.parking) + '</p></div>' +
-        '<div class="mini"><h4>화장실</h4><p>' + esc(it.restroom) + '</p></div>' +
-        '<div class="mini"><h4>주변 명소</h4><p>' + esc(it.nearby) + '</p></div>' +
-      '</div>' +
+      mini +
       '<section class="blk"><h3>공식 안내·예약</h3>' + official + '</section>' +
-      '<section class="blk"><h3>원터치 길찾기</h3>' +
+      (hasCoord(it) ? '<section class="blk"><h3>원터치 길찾기</h3>' +
         '<div class="nav-grid">' +
           '<a class="navbtn kakao" href="' + esc(kakaoUrl(it)) + '" target="_blank" rel="noopener noreferrer">카카오맵 길찾기</a>' +
           '<a class="navbtn naver" href="' + esc(naverUrl(it)) + '" target="_blank" rel="noopener noreferrer">네이버지도 길찾기</a>' +
@@ -523,7 +611,7 @@
           '<a class="navbtn google" href="' + esc(googleUrl(it)) + '" target="_blank" rel="noopener noreferrer">구글지도 길찾기</a>' +
         '</div>' +
         '<p class="tiny">버튼을 누르면 목적지가 ‘' + esc(it.name) + '’으로 채워진 지도가 열립니다. 티맵 버튼은 스마트폰에 티맵 앱이 설치되어 있을 때 앱으로 열립니다.</p>' +
-      '</section>' +
+      '</section>' : '') +
       '<section class="blk"><h3>나만의 완주 도장 &amp; 스코어 메모</h3>' +
         '<button type="button" class="stamp-btn" id="stamp-btn" aria-pressed="' + (visited ? 'true' : 'false') + '">' +
           (visited ? '✓ 방문 도장 완료 · 누르면 취소' : '○ 방문 도장 찍기') + '</button>' +
@@ -602,7 +690,7 @@
     if (opts.source !== 'hash' && opts.source !== 'pop' && opts.source !== 'init') {
       setHash(id, opts.source === 'click' || opts.source === 'map');
     }
-    document.title = 'No. ' + it.id + ' ' + it.name + ' — 전국 파크골프 명품 100선 지도';
+    document.title = 'No. ' + it.id + ' ' + it.name + ' — 전국 파크골프 지도';
     if (opts.focus && sheetClose) {
       try { sheetClose.focus({ preventScroll: true }); } catch (e) { sheetClose.focus(); }
     }
@@ -638,9 +726,6 @@
     updateToggles();
     state.filtered = getFiltered();
     renderList(state.filtered);
-    if (state.visitedOnly && !isVisited(id) && state.selectedId === id) {
-      // 방문 도장을 취소하면 '방문 도장 완료만' 필터의 목록에서는 빠지지만 시트는 열어 둔 채 둡니다.
-    }
     updateMarker(id);
     updateCardSelection(null, id, false);
   }
@@ -761,7 +846,7 @@
     var lat = pos.coords.latitude, lng = pos.coords.longitude;
     state.userPos = { lat: lat, lng: lng };
     state.distances = new Map();
-    state.all.forEach(function (it) { state.distances.set(it.id, haversine(lat, lng, it.lat, it.lng)); });
+    state.all.forEach(function (it) { if (hasCoord(it)) state.distances.set(it.id, haversine(lat, lng, it.lat, it.lng)); });
     state.sort = 'distance';
     updateControls();
     setGeoNote('현재 위치(위도 ' + lat.toFixed(3) + ', 경도 ' + lng.toFixed(3) + ')에서 가까운 순으로 정렬했습니다. 구장 카드의 파란 거리 표시를 보세요.', 'ok', true);
@@ -797,7 +882,7 @@
     applyFilters({ fit: false });
   }
 
-  /* ---------------- 필터 초기화 ---------------- */
+  /* ---------------- 필터 초기화 / 모드 전환 ---------------- */
   function resetFilters() {
     state.region = '전체';
     state.q = '';
@@ -808,8 +893,25 @@
     applyFilters({ fit: true });
   }
 
+  function setMode(mode) {
+    if (mode !== 'all' && mode !== 'featured') return;
+    if (state.mode === mode) return;
+    state.mode = mode;
+    renderRegionTabs();
+    applyFilters({ fit: true });
+  }
+
   /* ---------------- 이벤트 연결 ---------------- */
   function bindEvents() {
+    // 보기 범위 토글(협회 전체 / 명품 100선)
+    if (modeToggle) {
+      modeToggle.addEventListener('click', function (e) {
+        var b = e.target.closest('.mode-btn');
+        if (!b) return;
+        setMode(b.dataset.mode);
+      });
+    }
+
     // 검색
     qEl.addEventListener('input', function () {
       state.q = qEl.value;
@@ -845,8 +947,13 @@
       if (e.target.closest('#geo-reset')) resetSortToId();
     });
 
-    // 목록(카드 클릭·빈 결과 버튼)
+    // 목록(카드 클릭·더 보기·빈 결과 버튼)
     listEl.addEventListener('click', function (e) {
+      if (e.target.closest('#load-more')) {
+        state.listLimit += PAGE_SIZE;
+        renderList(state.filtered);
+        return;
+      }
       if (e.target.closest('#empty-reset')) { resetFilters(); return; }
       if (e.target.closest('#empty-reload')) { location.reload(); return; }
       var card = e.target.closest('.card');
@@ -908,10 +1015,11 @@
 
   function initApp() {
     qEl = $('q'); qClear = $('q-clear'); regionTabs = $('region-tabs');
+    modeToggle = $('mode-toggle'); modeAllN = $('mode-all-n'); modeFeatN = $('mode-feat-n'); h1Count = $('h1-count');
     btnOutsider = $('f-outsider'); btnHoles = $('f-holes'); btnVisited = $('f-visited');
     btnGeo = $('btn-geo'); btnReset = $('btn-reset'); geoNote = $('geo-note');
     listEl = $('list'); listCount = $('list-count');
-    progN = $('prog-n'); progFill = $('prog-fill'); progBar = $('prog-bar');
+    progN = $('prog-n'); progTotal = $('prog-total'); progFill = $('prog-fill'); progBar = $('prog-bar');
     sheet = $('sheet'); sheetBody = $('sheet-body'); sheetClose = $('sheet-close');
     backdrop = $('backdrop'); toastEl = $('toast'); mapBanner = $('map-banner'); mapLegend = $('map-legend');
 
@@ -930,9 +1038,17 @@
         state.byId = new Map();
         state.all.forEach(function (it) { state.byId.set(it.id, it); });
 
+        var total = state.all.length;
+        BASE_TITLE = '전국 파크골프 지도 (협회 전체 ' + total + '곳) — 세라북스';
+        document.title = BASE_TITLE;
+        if (h1Count) h1Count.textContent = '(협회 전체 ' + total + '곳)';
+        var mapEl = $('map');
+        if (mapEl) mapEl.setAttribute('aria-label', '전국 파크골프장 ' + total + '곳 지도');
+
         initMap();
-        renderRegionTabs();
         renderLegend();
+        renderModeUI();
+        renderRegionTabs();
         updateProgress();
         applyFilters({ fit: true });
         applyHashFromLocation({ source: 'init', initial: true });

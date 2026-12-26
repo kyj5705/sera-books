@@ -3,28 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>전국 파크골프 명품 100선 — 지도 웹앱</title>
-<meta name="description" content="세라북스 『전국 파크골프 명품 100선』(김용조 지음) 독자 지도 앱. 전국 100곳의 파크골프장을 권역별 지도에서 찾고, 외지인 이용 가능·36홀 이상·내 주변 거리순으로 골라 원터치 길찾기(카카오맵·네이버지도·티맵·구글지도)와 나만의 완주 도장·스코어 메모를 남겨 보세요. 로그인·결제 없이 무료." />
+<title>전국 파크골프 지도 (협회 전체) — 세라북스 지도 웹앱</title>
+<meta name="description" content="세라북스 『전국 파크골프』 지도 앱. 대한파크골프협회 홈페이지 전국 파크골프장 전체(575곳)와 명품 100선을 번호 핀으로 한눈에 보고, 권역·외지인 이용 가능·36홀 이상·내 주변 거리순으로 골라 원터치 길찾기와 나만의 완주 도장·스코어 메모를 남겨 보세요. 로그인·결제 없이 무료." />
 <meta name="theme-color" content="#1B5E3C" />
 <link rel="canonical" href="https://kyj5705.github.io/sera-books/parkgolf/" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
 <link rel="apple-touch-icon" href="./icon-180.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="파크골프 100선" />
+<meta name="apple-mobile-web-app-title" content="전국 파크골프 지도" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="세라북스 SERA Books" />
 <meta property="og:locale" content="ko_KR" />
-<meta property="og:title" content="전국 파크골프 명품 100선 — 지도 웹앱" />
-<meta property="og:description" content="전국 100곳 파크골프장을 지도에서 찾고, 외지인 이용 가능·36홀 이상·내 주변 거리순으로 골라 원터치 길찾기와 완주 도장까지. 로그인 없이 무료." />
+<meta property="og:title" content="전국 파크골프 지도 (협회 전체) — 세라북스" />
+<meta property="og:description" content="대한파크골프협회 전국 파크골프장 전체 575곳을 번호 핀으로. 권역별 찾기·외지인 가능·36홀 이상·내 주변 거리순·원터치 길찾기·완주 도장까지. 로그인 없이 무료." />
 <meta property="og:url" content="https://kyj5705.github.io/sera-books/parkgolf/" />
 <meta property="og:image" content="https://kyj5705.github.io/sera-books/parkgolf/og-cover.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
-<link rel="stylesheet" href="./vendor/leaflet-markercluster/MarkerCluster.css" />
-<link rel="stylesheet" href="./vendor/leaflet-markercluster/MarkerCluster.Default.css" />
 <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -37,8 +35,8 @@
         <div class="brand-flag" aria-hidden="true">⛳</div>
         <div class="brand-text">
           <p class="brand-kicker">세라북스 · 지도 웹앱</p>
-          <h1>전국 파크골프 명품 100선</h1>
-          <p class="brand-sub"><span class="bs">저자 김용조</span><span class="sep">·</span><span class="bs">데이터 기준일 2026-12-26</span></p>
+          <h1>전국 파크골프 지도 <span class="h1-count" id="h1-count">(협회 전체 …곳)</span></h1>
+          <p class="brand-sub"><span class="bs">세라북스</span><span class="sep">·</span><span class="bs">저자 김용조</span><span class="sep">·</span><span class="bs">명품 100선 포함</span><span class="sep">·</span><span class="bs">데이터 기준일 2026-12-26</span></p>
         </div>
       </div>
       <div class="scale" role="group" aria-label="글씨 크기 조절">
@@ -50,6 +48,11 @@
   </header>
 
   <section class="controls" aria-label="검색과 조건 선택">
+    <div class="mode-toggle" id="mode-toggle" role="group" aria-label="보기 범위 선택">
+      <button type="button" class="mode-btn" data-mode="all" aria-pressed="true">협회 전체 <b id="mode-all-n">…</b>곳</button>
+      <button type="button" class="mode-btn" data-mode="featured" aria-pressed="false">명품 100선 <b id="mode-feat-n">100</b>곳</button>
+    </div>
+
     <div class="searchbox">
       <span class="search-ico" aria-hidden="true">🔍</span>
       <input id="q" type="search" placeholder="구장명·지역·주소·주변 명소 검색 (예: 김포)" autocomplete="off" enterkeyhint="search" aria-label="구장 검색" />
@@ -69,13 +72,13 @@
     <div class="geo-note" id="geo-note" role="status" hidden></div>
 
     <div class="progress-row">
-      <div class="progress-label">완주 <strong id="prog-n">0</strong> / 100</div>
+      <div class="progress-label">완주 <strong id="prog-n">0</strong> / <span id="prog-total">100</span></div>
       <div class="bar" id="prog-bar" role="progressbar" aria-label="완주 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="prog-fill"></span></div>
     </div>
   </section>
 
   <main class="map-pane" aria-label="전국 파크골프장 지도">
-    <div id="map" role="application" aria-label="전국 파크골프장 100곳 지도"></div>
+    <div id="map" role="application" aria-label="전국 파크골프장 지도"></div>
     <div class="map-banner" id="map-banner" role="status" hidden></div>
     <div class="map-legend" id="map-legend" aria-hidden="true"></div>
   </main>
@@ -88,7 +91,7 @@
     <ol class="list" id="list"></ol>
     <p class="foot">
       이 지도는 로그인·결제 없이 무료이며, 방문 도장·스코어 메모는 <strong>이 기기(브라우저)에만</strong> 저장됩니다.
-      자료 출처: 대한파크골프협회 2026년 상반기 전국 파크골프장 현황, 지자체·공단 공식 안내, 피지씨(pgc.kr) 구장 안내(확인일 2026-12-26).
+      자료 출처: 대한파크골프협회 홈페이지 「전국 파크골프장」 목록(2026-12-26 확인) · 협회 「2026년 전국 파크골프장 현황(2026-01-31 기준)」 · 지자체·공단 공식 안내 · 피지씨(pgc.kr) 구장 안내(명품 100선 확인일 2026-12-26).
       휴장일·요금·외지인 규정은 바뀔 수 있으니 방문 전 공식 안내를 꼭 확인하세요.
     </p>
   </section>
@@ -111,7 +114,6 @@
 </noscript>
 
 <script src="./vendor/leaflet/leaflet.js" defer></script>
-<script src="./vendor/leaflet-markercluster/leaflet.markercluster.js" defer></script>
 <script src="./app.js" defer></script>
 </body>
 </html>

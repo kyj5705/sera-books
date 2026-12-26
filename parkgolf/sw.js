@@ -1,13 +1,10 @@
-/* 전국 파크골프 명품 100선 지도 웹앱 — 오프라인 캐시
+/* 전국 파크골프 지도 지도 웹앱 — 오프라인 캐시
    앱 껍데기·데이터를 이 기기에 캐시합니다. 데이터를 바꾼 뒤에는 CACHE 이름의 v 번호를 올려 주세요. */
-var CACHE = 'parkgolf-v1-20261226';
+var CACHE = 'parkgolf-v2-20261226';
 var ASSETS = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
-  './data/parkgolf_100.json',
+  './data/parkgolf_all.json', './data/parkgolf_100.json',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css',
-  './vendor/leaflet-markercluster/leaflet.markercluster.js',
-  './vendor/leaflet-markercluster/MarkerCluster.css',
-  './vendor/leaflet-markercluster/MarkerCluster.Default.css',
   './vendor/leaflet/images/marker-icon.png', './vendor/leaflet/images/marker-icon-2x.png',
   './vendor/leaflet/images/marker-shadow.png', './vendor/leaflet/images/layers.png', './vendor/leaflet/images/layers-2x.png',
   './icon-192.png', './icon-512.png', './favicon.png'
@@ -33,7 +30,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return; // 지도 타일 등 외부 요청은 건드리지 않음
 
-  var isData = url.pathname.indexOf('/data/parkgolf_100.json') !== -1;
+  var isData = url.pathname.indexOf('/data/parkgolf_') !== -1;
 
   if (req.mode === 'navigate') {
     e.respondWith(

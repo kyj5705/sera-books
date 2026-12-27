@@ -2,7 +2,7 @@
 
 - 주소: https://kyj5705.github.io/sera-books/parkgolf/
 - 책: 세라북스 『전국 파크골프 명품 100선』(저자 김용조) · 지도 앱 A안(GitHub Pages 정적 웹앱)
-- 무료·로그인 없음. 방문 도장·방문일·타수·메모·글씨 크기는 브라우저 `localStorage`에만 저장됩니다.
+- 방문 도장·방문일·타수·메모·글씨 크기는 브라우저 `localStorage`에만 저장됩니다. 상세 안내·길찾기·방문 기록은 연동 지도 앱(PWA)에서 — 정식 지도 앱은 **Google Play 스토어 등록 예정(인앱결제 포함)**입니다. 앱 화면·설명에는 요금 관련 문구를 넣지 않습니다.
 
 ## 파일
 
@@ -14,7 +14,7 @@
 | `data/parkgolf_all.json` | **전체 575곳** — `001`~`100` 명품 100선(featured:true, 기존 `parkgolf_100.json` 그대로) + `101`~`575` 대한파크골프협회 홈페이지 전국 파크골프장(2026-12-26 기준) |
 | `data/parkgolf_100.json` | 기존 명품 100선 데이터(그대로 보존, 책 QR `#001`~`#100` 호환) |
 | `vendor/leaflet/` | Leaflet 1.9.4(BSD-2-Clause) — CDN 대신 저장소에 포함 |
-| `sw.js`, `manifest.webmanifest`, `icon-*.png`, `favicon.png`, `og-cover.png` | 오프라인 캐시(`parkgolf-v2-20261226`)·홈 화면 설치·공유 미리보기 |
+| `sw.js`, `manifest.webmanifest`, `icon-*.png`, `favicon.png`, `og-cover.png` | 오프라인 캐시(`parkgolf-v3-20261227`)·홈 화면 설치·공유 미리보기 |
 
 ## 동작 메모
 
@@ -29,5 +29,5 @@
 ## 데이터를 고칠 때
 
 1. `work/parkgolf/data/build_all.py`로 `work/parkgolf/data/parkgolf_all.json`을 만들고 이 폴더의 `data/parkgolf_all.json`에 복사합니다.
-2. `sw.js`의 `CACHE` 이름 끝 `v2` 숫자를 올립니다(예: `parkgolf-v3-20270101`).
+2. `sw.js`의 `CACHE` 이름 끝 `v3` 숫자를 올립니다(예: `parkgolf-v4-20270101`).
 3. 커밋·푸시하면 GitHub Pages(main 브랜치 `/`)에 자동 반영됩니다(보통 1~2분).

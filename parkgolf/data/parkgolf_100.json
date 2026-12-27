@@ -18,7 +18,17 @@
     "nearby": "월드컵공원 노을공원·하늘공원, 망원한강공원",
     "official_url": "https://yeyak.seoul.go.kr/web/search/selectPageListDetailSearchImg.do?code=T100&dCode=T115",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "02-304-3212",
+    "phone_label": "구장 문의",
+    "alt_phones": [
+      {
+        "phone": "02-300-5576",
+        "label": "월드컵공원 제2구장"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "002",
@@ -39,7 +49,12 @@
     "nearby": "선유도공원, 안양천 목동 수변 산책로",
     "official_url": "https://parkgolf.y-sisul.or.kr/page/rent/s07.od.list.php?sch_sym=2027-01",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "010-7389-2988",
+    "phone_label": "양평누리체육공원 관리사무소",
+    "alt_phones": [],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "003",
@@ -60,7 +75,17 @@
     "nearby": "송도 달빛축제공원, 송도센트럴파크",
     "official_url": "https://www.insiseol.or.kr/park/songdo/bbs/bbsMsgDetail.do?bcd=notice&msg_seq=37174",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "032-456-5501",
+    "phone_label": "송도파크골프장 문의",
+    "alt_phones": [
+      {
+        "phone": "032-456-2350",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "004",
@@ -81,7 +106,17 @@
     "nearby": "인천아시아드주경기장, 드림파크야생화단지",
     "official_url": "https://res.insiseol.or.kr/see/parkGolfList?up_id=13",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "032-456-2132",
+    "phone_label": "아시아드파크골프장(인천시설공단)",
+    "alt_phones": [
+      {
+        "phone": "032-456-2133",
+        "label": "아시아드파크골프장"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "005",
@@ -102,7 +137,21 @@
     "nearby": "두물머리, 양평 용문산",
     "official_url": "https://pf.kakao.com/_GUUfn",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-770-2947",
+    "phone_label": "양평군 문화체육과 예약문의(관외)",
+    "alt_phones": [
+      {
+        "phone": "031-773-3052",
+        "label": "매표소"
+      },
+      {
+        "phone": "031-770-2946",
+        "label": "시설 운영·관리"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "006",
@@ -123,7 +172,17 @@
     "nearby": "자라섬, 청평호반",
     "official_url": "https://pf.kakao.com/_ifjcG",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-8078-8075",
+    "phone_label": "가평파크골프장 문의",
+    "alt_phones": [
+      {
+        "phone": "031-8078-8055",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "007",
@@ -144,7 +203,17 @@
     "nearby": "여주 신륵사, 남한강 자전거길",
     "official_url": "https://yeojuuc.or.kr/reservation/yjpg/parkGolf/G35739285?v=1",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-880-4027",
+    "phone_label": "오학파크골프장 문의",
+    "alt_phones": [
+      {
+        "phone": "031-880-4050",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "008",
@@ -165,7 +234,12 @@
     "nearby": "포천 한탄강 주상절리길, 비둘기낭 폭포",
     "official_url": "https://www.pocheon.go.kr/DATA/popup/20261123051711791_Edad.jpg",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-536-2727",
+    "phone_label": "포천한여울파크골프장 문의",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "009",
@@ -186,7 +260,17 @@
     "nearby": "연천 재인폭포, 전곡리 선사유적지",
     "official_url": "https://booking.kakao.com/detail/ticketStore/26224",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-833-7337",
+    "phone_label": "연천파크골프장 문의",
+    "alt_phones": [
+      {
+        "phone": "031-839-2920",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "010",
@@ -207,7 +291,12 @@
     "nearby": "김포 한강 야생조류 생태공원, 문수산성",
     "official_url": "https://www.gimposports.or.kr/bbs/orderFoot.php",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-996-7761",
+    "phone_label": "양촌파크골프장 문의",
+    "alt_phones": [],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "011",
@@ -228,7 +317,12 @@
     "nearby": "김포한강중앙공원, 김포한강변 둘레길",
     "official_url": "https://yeyak.guc.or.kr/fmcs/127?action=read&action-value=f38c894aed1c8326328710c9388ee1f1",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 지자체·공단 공식 공지/보도자료; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-989-7697",
+    "phone_label": "관리사무소 · 이용 문의",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "012",
@@ -249,7 +343,21 @@
     "nearby": "일산호수공원, 고양아람누리",
     "official_url": "https://yeyak.gys.or.kr/fmcs/102",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-919-8408",
+    "phone_label": "성저파크골프장 문의",
+    "alt_phones": [
+      {
+        "phone": "031-929-4800",
+        "label": "고양도시관리공사 대표"
+      },
+      {
+        "phone": "031-929-4868",
+        "label": "예약 문의(보도자료 기준)"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "013",
@@ -270,7 +378,17 @@
     "nearby": "정발산공원, 일산동구청",
     "official_url": "https://daehwa.gys.or.kr:451/info/jbs_parkgolf_guiderule.php",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-970-2175",
+    "phone_label": "정발산파크골프장 문의",
+    "alt_phones": [
+      {
+        "phone": "031-929-4800",
+        "label": "고양도시관리공사 대표"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "014",
@@ -291,7 +409,21 @@
     "nearby": "심학산 둘레길, 운정호수공원",
     "official_url": "https://www.paju.go.kr/www/paticipation/paticipation_04/paticipation_04_04/paticipation_04_04_01.jsp",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-941-6010",
+    "phone_label": "심학산파크골프장 관외 예약전화",
+    "alt_phones": [
+      {
+        "phone": "031-949-3215",
+        "label": "심학산파크골프장 이용문의"
+      },
+      {
+        "phone": "031-940-5241",
+        "label": "파주시 체육과 시설운영팀"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "015",
@@ -312,7 +444,21 @@
     "nearby": "미사경정공원, 미사한강공원",
     "official_url": "https://hanamsport.or.kr/wwwroot/ps/adm2024/upload_ex/hanam_202612081359055957.png",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-730-4803",
+    "phone_label": "당정근린공원 파크골프장(하남도시공사)",
+    "alt_phones": [
+      {
+        "phone": "031-790-4803",
+        "label": "하남도시공사(031-790-4803~4)"
+      },
+      {
+        "phone": "031-790-9500",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "016",
@@ -333,7 +479,17 @@
     "nearby": "복하천 생태공원, 이천 설봉공원",
     "official_url": "https://www.icheon.go.kr/depart/contents.do?mid=0700000000",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-637-0977",
+    "phone_label": "복하천 파크골프장",
+    "alt_phones": [
+      {
+        "phone": "031-644-4316",
+        "label": "이천시 체육진흥과"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "017",
@@ -354,7 +510,12 @@
     "nearby": "동탄여울공원, 동탄호수공원",
     "official_url": "https://www.hu.or.kr/www/M040000/M040500/M0405001.jsp",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-378-0194",
+    "phone_label": "화성 동탄2 파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "018",
@@ -375,7 +536,12 @@
     "nearby": "평택호 관광단지(평택호예술관), 통복시장",
     "official_url": "https://app.ncuc.or.kr/nyj/2096",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-655-1635",
+    "phone_label": "평택시파크골프장 대표전화",
+    "alt_phones": [],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "019",
@@ -396,7 +562,12 @@
     "nearby": "신길공원, 안산 화랑유원지",
     "official_url": "https://service.ansanuc.net/lotto/lottoMain.do",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-481-4998",
+    "phone_label": "신길공원파크골프장(안산도시공사)",
+    "alt_phones": [],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "020",
@@ -417,7 +588,17 @@
     "nearby": "기흥호수공원(기흥레스피아), 백남준아트센터",
     "official_url": "https://publicsports.yongin.go.kr/publicsports/sports/selectFcltyRceptResveViewU.do?key=4292&pageUnit=8&pageIndex=1&checkSearchMonthNow=false&searchResveType=GNRLRESVE&searchFcltyFieldNm=ITEM_11&resveId=15452",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-6193-6047",
+    "phone_label": "기흥호수공원 파크골프장 예약문의",
+    "alt_phones": [
+      {
+        "phone": "031-6193-6051",
+        "label": "시설관리(기흥구청 문화체육팀)"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "021",
@@ -438,7 +619,12 @@
     "nearby": "양주 나리공원, 회암사지",
     "official_url": "https://www.yangju.go.kr/www/contents.do?key=608",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-8082-5647",
+    "phone_label": "양주시 청년체육과(나리공원 파크골프장)",
+    "alt_phones": [],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "022",
@@ -459,7 +645,12 @@
     "nearby": "연천 재인폭포, 임진강 유람선",
     "official_url": "https://booking.kakao.com/detail/ticketStore/72866",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "031-834-7270",
+    "phone_label": "재인폭포 파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "023",
@@ -480,7 +671,12 @@
     "nearby": "화천 산소100리길, 화천문화의거리",
     "official_url": "https://hspg.ihc.go.kr/parkgolf/reservation",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-441-0797",
+    "phone_label": "화천 산천어파크골프장 1구장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "024",
@@ -501,7 +697,17 @@
     "nearby": "화천 거례수목공원, 비수구미길",
     "official_url": "https://hspg.ihc.go.kr/parkgolf/reservation",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "070-8672-0796",
+    "phone_label": "화천 산천어파크골프장 2구장",
+    "alt_phones": [
+      {
+        "phone": "033-441-0797",
+        "label": "화천 산천어파크골프장 1구장"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "025",
@@ -522,7 +728,17 @@
     "nearby": "소양강 스카이워크, 소양강처녀상",
     "official_url": "https://rev.cuc.or.kr/www/58",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-240-7150",
+    "phone_label": "소양강파크골프장 문의",
+    "alt_phones": [
+      {
+        "phone": "033-240-1535",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "026",
@@ -543,7 +759,12 @@
     "nearby": "김유정문학촌, 춘천 소양강댐",
     "official_url": "https://rev.cuc.or.kr/www/57",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-240-1760",
+    "phone_label": "서면 춘천파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "027",
@@ -564,7 +785,21 @@
     "nearby": "양양 남대천 둔치·송이조각공원, 낙산사",
     "official_url": "https://www.yangyang.go.kr/gw/mobile/news_notice?articleSeq=267018&boardCode=BDAABB01&curPage=1&mode=readForm",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-672-0796",
+    "phone_label": "남대천파크골프장 매표소",
+    "alt_phones": [
+      {
+        "phone": "033-670-2602",
+        "label": "양양군 교육체육과 문의"
+      },
+      {
+        "phone": "033-670-2606",
+        "label": "체육시설팀"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "028",
@@ -585,7 +820,17 @@
     "nearby": "강릉 남대천 둔치, 안목해변 커피거리",
     "official_url": "https://www.gn.go.kr/gaf/contents.do?key=6283",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-646-4177",
+    "phone_label": "강릉파크골프장",
+    "alt_phones": [
+      {
+        "phone": "033-652-5007",
+        "label": "구글맵 강릉파크골프장"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "029",
@@ -606,7 +851,12 @@
     "nearby": "동해 무릉별유천지, 추암촛대바위",
     "official_url": "https://www.dhsisul.org/pages/sub.htm?mv_data=aWR4PTEz%7C%7C&nav_code=new1701823163",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-539-3770",
+    "phone_label": "동해무릉파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "030",
@@ -627,7 +877,17 @@
     "nearby": "동해 망상해변, 망상오토캠핑리조트",
     "official_url": "",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-530-2692",
+    "phone_label": "동해 망상파크골프장(망상컨벤션센터)",
+    "alt_phones": [
+      {
+        "phone": "033-539-3600",
+        "label": "망상오토캠핑리조트"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "031",
@@ -648,7 +908,21 @@
     "nearby": "속초 청초호·영랑호, 속초관광수산시장",
     "official_url": "https://www.sokcho.go.kr/sc/portal",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-637-8948",
+    "phone_label": "속초시파크골프협회(관외 예약 문의)",
+    "alt_phones": [
+      {
+        "phone": "033-639-1565",
+        "label": "속초시 문화체육과"
+      },
+      {
+        "phone": "033-639-2365",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "032",
@@ -669,7 +943,21 @@
     "nearby": "인제 살구미마을, 내린천",
     "official_url": "https://www.inje.go.kr/egf/bp/board/article/download?fileSeq=87105",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-460-4357",
+    "phone_label": "인제군파크골프장(살구미) 문의",
+    "alt_phones": [
+      {
+        "phone": "033-460-2092",
+        "label": "예약맵 안내 번호"
+      },
+      {
+        "phone": "033-461-2122",
+        "label": "피지씨 구장 안내 번호"
+      }
+    ],
+    "phone_source_type": "구장안내",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "033",
@@ -690,7 +978,17 @@
     "nearby": "영월 동강 둔치, 청령포·한반도지형",
     "official_url": "https://www.yw.go.kr/mayor/contents.do?key=1420",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-370-2978",
+    "phone_label": "영월군 교육체육과 체육시설(예약문의)",
+    "alt_phones": [
+      {
+        "phone": "033-370-2977",
+        "label": "영월군 체육시설관리팀장"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "034",
@@ -711,7 +1009,21 @@
     "nearby": "원주 간현 소금산 출렁다리, 문막 시장",
     "official_url": "",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "033-737-2874",
+    "phone_label": "원주시 체육과(문막 파크골프장)",
+    "alt_phones": [
+      {
+        "phone": "033-737-5568",
+        "label": "문막읍사무소(운영 문의)"
+      },
+      {
+        "phone": "033-737-3728",
+        "label": "원주시 서부체육시설팀"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "035",
@@ -732,7 +1044,17 @@
     "nearby": "탄금대, 충주호 유람선",
     "official_url": "https://www.chungju.go.kr/rev/reserve/321?category_3=%EC%B2%B4%EC%9C%A1%EC%8B%9C%EC%84%A4&action=list_multi&rent_place_srl=116&rent_center_srl=27",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "043-853-6733",
+    "phone_label": "충주호파크골프장",
+    "alt_phones": [
+      {
+        "phone": "043-850-6635",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "036",
@@ -753,7 +1075,12 @@
     "nearby": "청풍호반케이블카, 청풍문화재단지",
     "official_url": "https://jcfmc.jecheon.go.kr/sport-item.php?code=38",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 지자체·공단 공식 공지/보도자료; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "043-641-3797",
+    "phone_label": "제천 청풍호파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "037",
@@ -774,7 +1101,12 @@
     "nearby": "청주 미호강 생태공원, 청주고인쇄박물관",
     "official_url": "https://cjparkgolf.co.kr/theme/home/page_html/sub5_1.html",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "043-268-9988",
+    "phone_label": "청주 미호강 파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "038",
@@ -795,7 +1127,12 @@
     "nearby": "오송호수공원, 오송생명과학단지",
     "official_url": "https://www.cheongju.go.kr/www/contents.do?key=22864",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "043-268-9988",
+    "phone_label": "청주 오송 파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "039",
@@ -816,7 +1153,12 @@
     "nearby": "청주 상당산성, 내수시장",
     "official_url": "https://www.chungbuk.go.kr/parkgolf/reservation/reservation.do",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "043-213-2573",
+    "phone_label": "충청북도 도립파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "040",
@@ -837,7 +1179,17 @@
     "nearby": "단양강 잔도, 도담삼봉",
     "official_url": "https://danyang.go.kr/dy21/781?dept=44801170000",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "043-420-2565",
+    "phone_label": "단양군 문화체육과(단양파크골프장)",
+    "alt_phones": [
+      {
+        "phone": "043-420-2582",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "041",
@@ -858,7 +1210,21 @@
     "nearby": "현충사, 곡교천 은행나무길",
     "official_url": "https://www.asan.go.kr/sports/athletic/?m_mode=view&pds_no=2023120515415683026",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "041-540-2396",
+    "phone_label": "아산시 체육진흥과(이순신파크골프장)",
+    "alt_phones": [
+      {
+        "phone": "041-540-2812",
+        "label": "피지씨 구장 안내 번호"
+      },
+      {
+        "phone": "041-536-8534",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "042",
@@ -879,7 +1245,25 @@
     "nearby": "부소산성·낙화암, 궁남지",
     "official_url": "",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "010-5035-2228",
+    "phone_label": "백마강 파크골프장",
+    "alt_phones": [
+      {
+        "phone": "041-830-2228",
+        "label": "부여군 체육진흥팀"
+      },
+      {
+        "phone": "070-4134-3975",
+        "label": "카카오맵·예약맵 등록번호"
+      },
+      {
+        "phone": "041-830-3975",
+        "label": "피지씨 구장 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "043",
@@ -900,7 +1284,21 @@
     "nearby": "천안 백석호수공원, 천안종합운동장",
     "official_url": "https://parkgolf.cauc.or.kr/reservation/capg/parkGolf",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "041-559-3645",
+    "phone_label": "유관순파크골프장(천안도시공사)",
+    "alt_phones": [
+      {
+        "phone": "041-559-3652",
+        "label": "풍서천파크골프장"
+      },
+      {
+        "phone": "041-559-3653",
+        "label": "김시민파크골프장"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "044",
@@ -921,7 +1319,12 @@
     "nearby": "예당호 출렁다리, 예산 시장",
     "official_url": "https://www.eshare.go.kr/UserPortal/Upv/UprResrcGym/index.do?rsrc_no=CD02N004777",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "041-339-8269",
+    "phone_label": "예산 무한천파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "045",
@@ -942,7 +1345,17 @@
     "nearby": "공산성, 곰나루공원",
     "official_url": "https://sportsclub.sports.or.kr/club/aa12122121/fpod0096c",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "041-840-8674",
+    "phone_label": "공주시 교육체육과 체육시설조성팀(곰나루 파크골프장)",
+    "alt_phones": [
+      {
+        "phone": "041-840-8653",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "046",
@@ -963,7 +1376,12 @@
     "nearby": "청양 칠갑산 장곡사, 왕진나루",
     "official_url": "https://parkcall.kr/r/wangjinnaru",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "041-940-4880",
+    "phone_label": "청양 왕진나루파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "047",
@@ -984,7 +1402,17 @@
     "nearby": "대전 엑스포과학공원, 갑천 누리길",
     "official_url": "https://www.djsiseol.or.kr/res/www/121?center=DJSISEOL05",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "042-724-3236",
+    "phone_label": "갑천파크골프장 1·2구장(유성구)",
+    "alt_phones": [
+      {
+        "phone": "042-724-3251",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "048",
@@ -1005,7 +1433,12 @@
     "nearby": "한밭수목원, 유등천 산책로",
     "official_url": "https://www.djsiseol.or.kr/res/www/121?center=DJSISEOL05",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "070-8822-0130",
+    "phone_label": "유등천파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "049",
@@ -1026,7 +1459,21 @@
     "nearby": "세종호수공원, 국립세종수목원",
     "official_url": "https://www.sjfmc.or.kr/kor/sub02_01/cop/bbs/BBSMStr_000000000013/selectBoardArticle.do?mno=sitemap_02&nttId=12411",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "044-850-4277",
+    "phone_label": "금강파크골프장(세종시설공단 생활체육팀)",
+    "alt_phones": [
+      {
+        "phone": "044-850-4250",
+        "label": "피지씨 구장 안내 번호"
+      },
+      {
+        "phone": "044-850-4388",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "050",
@@ -1047,7 +1494,21 @@
     "nearby": "세종호수공원, 세종중앙공원",
     "official_url": "https://www.sjfmc.or.kr/sjpark/sub03_04.do",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "044-850-4367",
+    "phone_label": "중앙공원 파크골프장(세종시설공단)",
+    "alt_phones": [
+      {
+        "phone": "044-850-4368",
+        "label": "중앙공원 파크골프장"
+      },
+      {
+        "phone": "044-850-4370",
+        "label": "세종호수·중앙공원 대표전화"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "051",
@@ -1068,7 +1529,21 @@
     "nearby": "구미 동락공원, 금오산",
     "official_url": "https://www.gumi.go.kr/reservation/www/viewTnAlsfcU.do?alsfcKey=2023&guid=37ad8bb2-48f4-47cf-8b28-3d0714275794&key=62&sc1=GOLF",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-480-4924",
+    "phone_label": "구미시 체육진흥과 체육시설2팀(동락)",
+    "alt_phones": [
+      {
+        "phone": "054-480-4925",
+        "label": "체육시설2팀"
+      },
+      {
+        "phone": "054-480-4960",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "052",
@@ -1089,7 +1564,21 @@
     "nearby": "선산 낙동강 둔치, 해평습지",
     "official_url": "https://www.gumi.go.kr/reservation/www/viewTnAlsfcU.do?alsfcKey=2026&guid=2ddc2c46-891d-4695-97b3-efcc9090df29&key=62&sc1=GOLF",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-480-4925",
+    "phone_label": "구미시 체육진흥과 체육시설2팀(선산)",
+    "alt_phones": [
+      {
+        "phone": "054-480-4924",
+        "label": "체육시설2팀"
+      },
+      {
+        "phone": "054-480-4962",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "053",
@@ -1110,7 +1599,17 @@
     "nearby": "안동 월영교, 하회마을",
     "official_url": "https://www.andong.go.kr/adsports/reservation/info/usage.do",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-858-9005",
+    "phone_label": "안동강남파크골프장",
+    "alt_phones": [
+      {
+        "phone": "054-840-3873",
+        "label": "안동시 체육진흥과(행정 문의)"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "054",
@@ -1131,7 +1630,17 @@
     "nearby": "곡강생태공원, 포항 운하",
     "official_url": "https://www.phsisul.org/sisul_5/sub/info_1.do",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-280-9515",
+    "phone_label": "곡강파크골프장(포항시시설관리공단)",
+    "alt_phones": [
+      {
+        "phone": "054-280-9540",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "055",
@@ -1152,7 +1661,17 @@
     "nearby": "첨성대, 안압지",
     "official_url": "https://www.gyeongju.go.kr/reserve/exp_facilities/facility_view.jsp?item_id=E0000011&mem_id=B0000042",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-750-8590",
+    "phone_label": "알천파크골프장",
+    "alt_phones": [
+      {
+        "phone": "054-779-6120",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "056",
@@ -1173,7 +1692,12 @@
     "nearby": "영천 은해사, 금호강 둔치",
     "official_url": "https://www.yc.go.kr/yeyak/facility/rent/golfCalList.do?searchGubun=10&mId=0204040000",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-332-7506",
+    "phone_label": "영천 조교 파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "057",
@@ -1194,7 +1718,12 @@
     "nearby": "경천섬, 상주자전거박물관",
     "official_url": "https://www.sangju.go.kr/dong/page/15910/11235.tc?boardMngNo=422&boardNo=2000137120&importUrl=/board/view.tc&pageDtlOrdrNo=1",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-537-7651",
+    "phone_label": "상주시 새마을체육과(병성천 파크골프장)",
+    "alt_phones": [],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "058",
@@ -1215,7 +1744,17 @@
     "nearby": "성주 성밖숲, 낙동강 둔치",
     "official_url": "https://www.sj.go.kr/sjparkgolf/page.do?mnu_uid=4791&fac_uid=2",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-930-8365",
+    "phone_label": "선남파크골프장",
+    "alt_phones": [
+      {
+        "phone": "054-930-6080",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "지도등록",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "059",
@@ -1236,7 +1775,21 @@
     "nearby": "문경새재, 문경 온천",
     "official_url": "https://www.gbmg.go.kr/reservation/parkGolf/list.do?facIdx=2&mId=0503010000",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-550-6918",
+    "phone_label": "문경 파크골프장(영강천변)",
+    "alt_phones": [
+      {
+        "phone": "054-550-6917",
+        "label": "국민체육진흥공단 체육시설 등록번호"
+      },
+      {
+        "phone": "054-550-6095",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "060",
@@ -1257,7 +1810,21 @@
     "nearby": "회룡포, 예천천문우주센터",
     "official_url": "https://onestop.ycg.kr/resve/facilList.do?alsfcCd=COM014-03",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-650-6428",
+    "phone_label": "한천 파크골프장",
+    "alt_phones": [
+      {
+        "phone": "054-650-6424",
+        "label": "카카오맵 한천파크골프장"
+      },
+      {
+        "phone": "054-650-6093",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "061",
@@ -1278,7 +1845,17 @@
     "nearby": "울진 왕피천공원, 망양정",
     "official_url": "https://www.uljin.go.kr/reserve/index.uljin?commonCode3=SF09&menuCd=DOM_000000411002000000&startPage=1",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-781-0131",
+    "phone_label": "울진파크골프장",
+    "alt_phones": [
+      {
+        "phone": "054-789-5872",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "062",
@@ -1299,7 +1876,21 @@
     "nearby": "의성 조문국사적지, 위천변",
     "official_url": "",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "054-861-1110",
+    "phone_label": "비안파크골프장(관외 전화 예약)",
+    "alt_phones": [
+      {
+        "phone": "054-830-6298",
+        "label": "구장 안내 번호"
+      },
+      {
+        "phone": "054-830-6094",
+        "label": "의성군 청년정책과"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "063",
@@ -1320,7 +1911,21 @@
     "nearby": "금호강변 산책로, 경북대학교",
     "official_url": "",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "053-803-8324",
+    "phone_label": "강변파크골프장(대구시 도시관리본부 체육시설관리부)",
+    "alt_phones": [
+      {
+        "phone": "053-803-8322",
+        "label": "공유누리 등록번호"
+      },
+      {
+        "phone": "053-803-8323",
+        "label": "피지씨 구장 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "064",
@@ -1341,7 +1946,17 @@
     "nearby": "금호강 둔치, 매천시장",
     "official_url": "https://www.buk.daegu.kr/tour/index.do?menu_id=00004261",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "053-325-7720",
+    "phone_label": "금호파크골프장(대구 북구청 체육진흥과)",
+    "alt_phones": [
+      {
+        "phone": "053-665-3933",
+        "label": "북구청 체육진흥과(053-665-3933~4)"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "065",
@@ -1362,7 +1977,21 @@
     "nearby": "금호강변 다사읍, 대구 달성습지",
     "official_url": "https://www.dssiseol.or.kr/pages/sisul/page.html?mc=1391",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "053-659-4141",
+    "phone_label": "다사 세천 파크골프장(달성군시설관리공단)",
+    "alt_phones": [
+      {
+        "phone": "053-659-4107",
+        "label": "파크골프장관리팀"
+      },
+      {
+        "phone": "053-659-4136",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "066",
@@ -1383,7 +2012,17 @@
     "nearby": "달성보, 낙동강 자전거길",
     "official_url": "",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "053-659-4108",
+    "phone_label": "논공 위천 파크골프장(달성군시설관리공단 파크골프장관리팀)",
+    "alt_phones": [
+      {
+        "phone": "053-659-4141",
+        "label": "달성군시설관리공단 파크골프장관리팀"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "067",
@@ -1404,7 +2043,21 @@
     "nearby": "대저생태공원, 김해국제공항",
     "official_url": "https://www.busan.go.kr/parkgolf/parkgolf03",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "051-310-6052",
+    "phone_label": "대저생태공원 파크골프장(부산시 낙동강관리본부)",
+    "alt_phones": [
+      {
+        "phone": "051-310-6028",
+        "label": "낙동강관리본부"
+      },
+      {
+        "phone": "051-310-6061",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "068",
@@ -1425,7 +2078,12 @@
     "nearby": "삼락생태공원, 낙동강하구둑",
     "official_url": "https://www.busan.go.kr/parkgolf/parkgolf01",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "051-310-6052",
+    "phone_label": "삼락생태공원 파크골프장(부산시 낙동강관리본부)",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "069",
@@ -1446,7 +2104,21 @@
     "nearby": "화명생태공원, 금정산",
     "official_url": "https://www.busan.go.kr/parkgolf/parkgolf02",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "051-310-6052",
+    "phone_label": "화명생태공원 파크골프장(부산시 낙동강관리본부)",
+    "alt_phones": [
+      {
+        "phone": "051-310-6064",
+        "label": "이용방법 변경 공지 문의"
+      },
+      {
+        "phone": "051-310-6082",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "070",
@@ -1467,7 +2139,17 @@
     "nearby": "외고산 옹기마을, 남창역",
     "official_url": "https://crs.uljusiseol.or.kr/parkgolf_facilities/parkgolf_facility_view?ITEM_TYPE=E&PARKGOLF_ID=P0000006&mem_id=B0000204&selItemKind=",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; 지자체·공단 공식 공지/보도자료; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "052-229-9050",
+    "phone_label": "울주파크골프장 예약 문의(울주군시설관리공단)",
+    "alt_phones": [
+      {
+        "phone": "052-229-9875",
+        "label": "시설 이용 문의"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "071",
@@ -1488,7 +2170,12 @@
     "nearby": "양산 황산공원, 양산 물금 낙동강변",
     "official_url": "https://www.yssisul.or.kr/parkgolf/html/sub03reg.jsp",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "055-379-8698",
+    "phone_label": "황산공원 파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "072",
@@ -1509,7 +2196,21 @@
     "nearby": "가산수변공원, 양산 법기수원지",
     "official_url": "https://www.yssisul.or.kr/parkgolf/html/sub0102.jsp",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "055-379-8699",
+    "phone_label": "가산수변공원 파크골프장(가산공원)",
+    "alt_phones": [
+      {
+        "phone": "055-379-8695",
+        "label": "예약맵 안내 번호"
+      },
+      {
+        "phone": "055-379-8697",
+        "label": "양산시시설관리공단 대표"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "073",
@@ -1530,7 +2231,21 @@
     "nearby": "주남저수지, 창원 대산 낙동강변",
     "official_url": "https://sisulreserve.cwsisul.or.kr/sisulr/rental/3c28e368-21bf-437a-b51a-77a42fc9fbc3/facility/list/aae39ad8-3288-4dfa-87e5-4bcfd2affa98",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "055-712-0231",
+    "phone_label": "대산면 파크골프장(창원시설공단)",
+    "alt_phones": [
+      {
+        "phone": "055-712-0233",
+        "label": "대산면 파크골프장"
+      },
+      {
+        "phone": "055-712-0114",
+        "label": "고객센터"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "074",
@@ -1551,7 +2266,12 @@
     "nearby": "화포천습지생태공원, 낙동강 둔치",
     "official_url": "https://www.gimhae.go.kr/yes/05561/05633/05688.web",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 지자체·공단 공식 공지/보도자료; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "055-344-5689",
+    "phone_label": "김해도시개발공사 · 이용 문의",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "075",
@@ -1572,7 +2292,12 @@
     "nearby": "조만강 생태공원, 김해 장유",
     "official_url": "https://www.gimhae.go.kr/yes/05561/05633/05687.web",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "055-312-0503",
+    "phone_label": "조만강파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "076",
@@ -1593,7 +2318,17 @@
     "nearby": "영남루, 밀양강 둔치",
     "official_url": "https://yeyak.miryang.go.kr/yeyak/00001/00044/00063.web",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "055-359-4638",
+    "phone_label": "밀양파크골프장",
+    "alt_phones": [
+      {
+        "phone": "055-359-4570",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "077",
@@ -1614,7 +2349,12 @@
     "nearby": "진주성, 남강변 산책로",
     "official_url": "https://www.jinju.go.kr/yeyak/08871/10294/10295.web",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "055-749-8612",
+    "phone_label": "송백지구 파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "078",
@@ -1635,7 +2375,12 @@
     "nearby": "함안 군북 시장, 함안 향교",
     "official_url": "https://www.haman.go.kr/02698/02714/02877.web?amode=view&idx=103",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "010-5194-2309",
+    "phone_label": "함안 군북파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "079",
@@ -1656,7 +2401,12 @@
     "nearby": "봉동 생강골공원, 완주 삼례 비비정",
     "official_url": "https://www.wanju.go.kr/index.9is?contentUid=ff8080818c0aecd1018c1de82b25273a&keyword=3968",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "063-290-3813",
+    "phone_label": "봉동 생강골공원 파크골프장 예약 문의(완주군)",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "080",
@@ -1677,7 +2427,12 @@
     "nearby": "신태인 시장, 동진강변",
     "official_url": "https://spt.jeongeup.go.kr/fmcs/101?center=JEONGEUP03",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "063-571-3575",
+    "phone_label": "신태인파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "081",
@@ -1698,7 +2453,17 @@
     "nearby": "익산 만경강변, 왕궁리유적",
     "official_url": "https://www.iksan.go.kr/reserve/index.do?menuUid=ff8080819a383753019a3923e1b501a2",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "063-859-4615",
+    "phone_label": "목천지구 이리로 파크골프장",
+    "alt_phones": [
+      {
+        "phone": "063-859-4612",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "082",
@@ -1719,7 +2484,17 @@
     "nearby": "전주 한옥마을, 만경강변",
     "official_url": "https://www.jeonju.go.kr/planweb/board/view.9is?boardUid=ff8080818990c349018b1dbaa78e4b41&contentUid=ff8080818990c349018b041a87373953&dataUid=9be517a89b212afa019d93bc592a51de",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 지자체·공단 공식 공지/보도자료; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "063-281-2923",
+    "phone_label": "온고을파크골프장",
+    "alt_phones": [
+      {
+        "phone": "063-281-2476",
+        "label": "피지씨 구장 안내 번호"
+      }
+    ],
+    "phone_source_type": "구장안내",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "083",
@@ -1740,7 +2515,17 @@
     "nearby": "고창읍성, 고창 고인돌유적지",
     "official_url": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000062&dataSid=839231&menuCd=DOM_000000107005000000",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 지자체·공단 공식 공지/보도자료; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "063-560-8917",
+    "phone_label": "고창스포츠타운 파크골프장 관리사무소",
+    "alt_phones": [
+      {
+        "phone": "063-560-8920",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "084",
@@ -1761,7 +2546,21 @@
     "nearby": "황룡강 친수공원, 광주호호수생태원",
     "official_url": "https://sports.gwangsan.go.kr/html/03020100",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "062-960-9927",
+    "phone_label": "서봉파크골프장(광산구 직영)",
+    "alt_phones": [
+      {
+        "phone": "062-960-8833",
+        "label": "광산구 체육진흥과"
+      },
+      {
+        "phone": "062-960-8889",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "085",
@@ -1782,7 +2581,17 @@
     "nearby": "승촌보 수변공원, 영산강 자전거길",
     "official_url": "https://www.namgu.gwangju.kr/sports/menu.es?mid=a10105000000",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "062-655-0283",
+    "phone_label": "승촌파크골프장",
+    "alt_phones": [
+      {
+        "phone": "062-607-2451",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "086",
@@ -1803,7 +2612,17 @@
     "nearby": "영산강 대상공원, 풍암호수공원",
     "official_url": "https://www.eshare.go.kr/UserPortal/Upv/UprResrcFacl/index.do?rsrc_no=EE18O5350504",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "062-531-0999",
+    "phone_label": "덕흥동 파크골프장",
+    "alt_phones": [
+      {
+        "phone": "062-360-7597",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "087",
@@ -1824,7 +2643,12 @@
     "nearby": "화순 홍수조절지, 화순 도곡온천",
     "official_url": "https://www.hwasun.go.kr/hanium/hpgSport.do?S=S02&M=0200000000",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "061-375-8947",
+    "phone_label": "화순파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "088",
@@ -1845,7 +2669,21 @@
     "nearby": "부주산 근린공원, 목포 갓바위",
     "official_url": "https://biz.mokpo.go.kr/tour/theme/sports/golf",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 지자체·공단 공식 공지/보도자료; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "061-283-0277",
+    "phone_label": "목포국제파크골프장(부주산)",
+    "alt_phones": [
+      {
+        "phone": "061-270-8540",
+        "label": "예약맵 안내 번호"
+      },
+      {
+        "phone": "061-281-6961",
+        "label": "구글맵 목포국제파크골프장"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "089",
@@ -1866,7 +2704,25 @@
     "nearby": "해남 땅끝마을, 삼산 스포츠파크",
     "official_url": "",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "061-530-5516",
+    "phone_label": "해남군 스포츠사업단 체육시설팀(삼산파크골프장)",
+    "alt_phones": [
+      {
+        "phone": "061-530-5121",
+        "label": "구장 등록번호"
+      },
+      {
+        "phone": "010-2880-8104",
+        "label": "현장 안내 번호"
+      },
+      {
+        "phone": "061-530-5918",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "090",
@@ -1887,7 +2743,21 @@
     "nearby": "광양 동천 수변, 백운산",
     "official_url": "https://gwangyang.go.kr/boardDownload.es?bid=0164&list_no=197992&seq=1",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "010-4736-4627",
+    "phone_label": "동천파크골프장(전화 예약)",
+    "alt_phones": [
+      {
+        "phone": "061-797-2114",
+        "label": "광양시 운영 문의"
+      },
+      {
+        "phone": "061-797-2480",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "구장안내",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "091",
@@ -1908,7 +2778,12 @@
     "nearby": "함평엑스포공원, 함평 나비축제장",
     "official_url": "https://m.ticketlink.co.kr/product/55885",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "061-322-1887",
+    "phone_label": "함평군파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "092",
@@ -1929,7 +2804,17 @@
     "nearby": "영암 왕인박사유적지, 삼호 종합공원",
     "official_url": "https://www.yeongam.go.kr/home/ok/facilities/facilities01/show/281",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Kakao Map 장소검색·주소 지오코딩; Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "061-463-6892",
+    "phone_label": "삼호대불파크골프장(예약·접수)",
+    "alt_phones": [
+      {
+        "phone": "061-470-6891",
+        "label": "영암군 행정 문의"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "093",
@@ -1950,7 +2835,21 @@
     "nearby": "담양 죽녹원·메타세쿼이아길, 관방제림",
     "official_url": "https://www.damyang.go.kr/menu/goToContentsPage?contentsSid=792&domainId=DOM_0000001&menuCd=DOM_000000190006001004",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "061-380-3114",
+    "phone_label": "담양제1파크골프장 문의",
+    "alt_phones": [
+      {
+        "phone": "010-9234-4534",
+        "label": "예약 문자·전화"
+      },
+      {
+        "phone": "061-380-3242",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "094",
@@ -1971,7 +2870,21 @@
     "nearby": "여수 율촌 장도공원, 여수 세계박람회장",
     "official_url": "https://www.yeosu.go.kr/www/govt/news/release/press?category_1=%EA%B4%80%EA%B4%91&idx=577113&mode=view",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 지자체·공단 공식 공지/보도자료; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "061-659-5657",
+    "phone_label": "율촌장도 파크골프장",
+    "alt_phones": [
+      {
+        "phone": "061-659-4672",
+        "label": "피지씨 구장 안내 번호"
+      },
+      {
+        "phone": "061-659-3250",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "구장안내",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "095",
@@ -1992,7 +2905,12 @@
     "nearby": "제주시 생활체육공원, 함덕해변",
     "official_url": "https://www.psf.kr/sports/bview/138",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "064-759-8375",
+    "phone_label": "제주시체육회 · 이용 문의",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "096",
@@ -2013,7 +2931,12 @@
     "nearby": "강창학공원, 서귀포 올레시장",
     "official_url": "https://www.psf.kr/sports/bview/139",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 전국 파크골프 예약맵(parkgolf.welfareforyou.com) 구장 안내; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "064-733-9614",
+    "phone_label": "강창학 파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "097",
@@ -2034,7 +2957,12 @@
     "nearby": "남원 큰엉해안경승지, 표선해비치해변",
     "official_url": "https://www.psf.kr/sports/bview/142",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "064-733-0355",
+    "phone_label": "남원 파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "098",
@@ -2055,7 +2983,25 @@
     "nearby": "렛츠런파크 제주, 사려니숲길",
     "official_url": "https://www.kra.co.kr/letsrunPlay/detail/detail-customer-thanks.html",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 지자체·공단 공식 공지/보도자료; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "064-786-8190",
+    "phone_label": "렛츠런파크 제주 말테마 파크골프장",
+    "alt_phones": [
+      {
+        "phone": "1566-3333",
+        "label": "렛츠런파크 제주 대표"
+      },
+      {
+        "phone": "064-741-9190",
+        "label": "구글맵 말 테마파크 골프장"
+      },
+      {
+        "phone": "064-786-8111",
+        "label": "예약맵 안내 번호"
+      }
+    ],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "099",
@@ -2076,7 +3022,12 @@
     "nearby": "서귀포 칠십리공원, 서귀포 매일올레시장",
     "official_url": "https://www.psf.kr/sports/bview/140",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "064-760-3598",
+    "phone_label": "칠십리 파크골프장",
+    "alt_phones": [],
+    "phone_source_type": "복수교차",
+    "phone_verified_at": "2026-12-27"
   },
   {
     "id": "100",
@@ -2097,6 +3048,11 @@
     "nearby": "한라수목원, 제주별빛누리공원",
     "official_url": "",
     "source": "대한파크골프협회 2026년 상반기 전국 파크골프장 현황(2026-01-31 기준); Google Maps 장소검색; 피지씨(pgc.kr) 구장 안내(2026-10~12 확인)",
-    "verified_at": "2026-12-26"
+    "verified_at": "2026-12-26",
+    "phone": "064-746-1774",
+    "phone_label": "아라동 파크골프장(제주시 체육진흥과)",
+    "alt_phones": [],
+    "phone_source_type": "공식",
+    "phone_verified_at": "2026-12-27"
   }
 ]

@@ -11,10 +11,10 @@
 | `index.html` | 화면 뼈대(머리글·보기 범위 토글·검색/필터·지도·목록·상세 시트) |
 | `style.css` | 디자인(딥 그린 `#1B5E3C` + 골드/아이보리, 시니어 큰 글씨) |
 | `app.js` | 데이터 로드·필터·검색·번호 핀 지도 마커·딥링크·도장 저장·길찾기 링크 |
-| `data/parkgolf_all.json` | **전체 575곳** — `001`~`100` 명품 100선(featured:true, 기존 `parkgolf_100.json` 그대로) + `101`~`575` 대한파크골프협회 홈페이지 전국 파크골프장(2026-12-26 기준) |
-| `data/parkgolf_100.json` | 기존 명품 100선 데이터(그대로 보존, 책 QR `#001`~`#100` 호환) |
+| `data/parkgolf_all.json` | **전체 575곳** — `001`~`100` 명품 100선(featured:true, 기존 `parkgolf_100.json` 그대로) + `101`~`575` 대한파크골프협회 홈페이지 전국 파크골프장(2026-12-26 기준) + 구장 전화번호(`phone`·`phone_label`·`alt_phones`·`phone_source_type`·`phone_verified_at`, 2026-12-27 확인) |
+| `data/parkgolf_100.json` | 기존 명품 100선 데이터(그대로 보존, 책 QR `#001`~`#100` 호환) + 전화번호 필드 동기화 |
 | `vendor/leaflet/` | Leaflet 1.9.4(BSD-2-Clause) — CDN 대신 저장소에 포함 |
-| `sw.js`, `manifest.webmanifest`, `icon-*.png`, `favicon.png`, `og-cover.png` | 오프라인 캐시(`parkgolf-v3-20261227`)·홈 화면 설치·공유 미리보기 |
+| `sw.js`, `manifest.webmanifest`, `icon-*.png`, `favicon.png`, `og-cover.png` | 오프라인 캐시(`parkgolf-v4-20261227`)·홈 화면 설치·공유 미리보기 |
 
 ## 동작 메모
 
@@ -24,10 +24,11 @@
 - 지도 타일: OpenStreetMap 기본 → 타일 오류가 잇따르면 CARTO Voyager 대체 타일로 자동 전환. 외부 API 키 없음.
 - 딥링크: `#001` ~ `#575`, `#parkgolf-001` 형식 모두 지원. 명품 100선 보기 중 일반 구장 번호로 열면 협회 전체 보기로 자동 전환됩니다.
 - 필터: 권역 탭, `외지인 가능만`, `36홀 이상`, `방문 도장 완료만`, 키워드 검색, `내 주변 거리순`(Geolocation).
+- **전화 걸기**: 상세 시트의 `전화 문의` 칸에 전화번호를 크게 표시하고, 누르면 통화 화면이 열리는 `tel:` 원터치 `전화 걸기` 버튼을 둡니다(`tel:` 링크는 숫자·하이픈만 남긴 값). `alt_phones`(다른 번호)도 작은 보조 줄로 같은 `tel:` 링크를 겁니다. 전화번호가 확인되지 않은 2곳(`214` 진천 제2파크골프장·`413` 미호파크골프장)은 버튼 대신 `전화번호 미확인`으로 표시합니다.
 - 협회 홈페이지에서 추가된 구장(`101`~`)은 협회 목록의 이름·주소·홀 수·좌표만 확인된 구장이라 `외지인 이용`은 `방문전확인`으로 표시됩니다. 외지인 조건·요금·휴장일은 방문 전 운영 기관에 확인하세요.
 
 ## 데이터를 고칠 때
 
-1. `work/parkgolf/data/build_all.py`로 `work/parkgolf/data/parkgolf_all.json`을 만들고 이 폴더의 `data/parkgolf_all.json`에 복사합니다.
-2. `sw.js`의 `CACHE` 이름 끝 `v3` 숫자를 올립니다(예: `parkgolf-v4-20270101`).
+1. `work/parkgolf/data/build_all.py`로 `work/parkgolf/data/parkgolf_all.json`을 만들고, 전화번호는 `work/parkgolf/data/merge_phones_into_app.py`로 병합한 뒤 이 폴더의 `data/parkgolf_all.json`·`data/parkgolf_100.json`에 복사합니다.
+2. `sw.js`의 `CACHE` 이름 끝 `v4` 숫자를 올립니다(예: `parkgolf-v5-20270101`).
 3. 커밋·푸시하면 GitHub Pages(main 브랜치 `/`)에 자동 반영됩니다(보통 1~2분).

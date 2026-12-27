@@ -543,6 +543,65 @@
     return 'https://www.google.com/maps/dir/?api=1&destination=' + it.lat + '%2C' + it.lng + '&travelmode=driving';
   }
 
+  /* ---------------- 전화 걸기(tel:) ---------------- */
+  // tel: 링크에는 숫자·하이픈만 남긴 정규화 값을 사용합니다(예: 031-989-7697 → tel:031-989-7697)
+  function telHref(p) {
+    return 'tel:' + String(p == null ? '' : p).replace(/[^0-9-]/g, '');
+  }
+  var PHONE_SOURCE_LABEL = {
+    '공식': '공식 안내 확인',
+    '복수교차': '여러 출처 교차확인',
+    '구장안내': '구장 안내 확인',
+    '지도등록': '지도 등록정보 확인',
+    '미확인': '미확인'
+  };
+
+  function altPhoneRows(alts, title) {
+    if (!alts || !alts.length) return '';
+    var rows = alts.map(function (a) {
+      var ap = typeof a === 'string' ? a : (a && a.phone);
+      if (!ap) return '';
+      var al = typeof a === 'string' ? '' : (a && a.label ? a.label : '');
+      return '<a class="alt-tel" href="' + esc(telHref(ap)) + '" aria-label="' + esc(ap) + (al ? ' ' + esc(al) : '') + ' 전화 걸기">' +
+        '<span class="alt-num">☎ ' + esc(ap) + '</span>' +
+        (al ? '<span class="alt-label">' + esc(al) + '</span>' : '') +
+        '<span class="alt-go" aria-hidden="true">전화 걸기 ›</span>' +
+      '</a>';
+    }).join('');
+    if (!rows) return '';
+    return '<div class="phone-alts">' +
+      '<span class="alts-title">' + esc(title || '다른 번호') + '</span>' + rows + '</div>';
+  }
+
+  function phoneHTML(it) {
+    var st = it.phone_source_type || '';
+    var meta = '<p class="phone-meta">전화번호 확인일 ' + esc(it.phone_verified_at || it.verified_at || '') +
+      (st && PHONE_SOURCE_LABEL[st] ? ' · ' + esc(PHONE_SOURCE_LABEL[st]) : '') + '</p>';
+
+    if (it.phone) {
+      return '<section class="blk phone-blk" aria-labelledby="phone-h">' +
+        '<h3 id="phone-h">전화 문의</h3>' +
+        '<div class="phone-main">' +
+          '<div class="phone-info">' +
+            '<strong class="phone-num">' + esc(it.phone) + '</strong>' +
+            (it.phone_label ? '<span class="phone-label">' + esc(it.phone_label) + '</span>' : '') +
+          '</div>' +
+          '<a class="callbtn" href="' + esc(telHref(it.phone)) + '" aria-label="' + esc(it.phone) + ' 전화 걸기"><span class="call-ico" aria-hidden="true">📞</span> 전화 걸기</a>' +
+        '</div>' +
+        altPhoneRows(it.alt_phones, '다른 번호') +
+        meta +
+      '</section>';
+    }
+
+    return '<section class="blk phone-blk unknown" aria-labelledby="phone-h">' +
+      '<h3 id="phone-h">전화 문의</h3>' +
+      '<div class="phone-unknown" role="note"><strong>전화번호 미확인</strong>' +
+        '<span>이 구장은 공개된 전화번호가 확인되지 않았습니다. 방문 전 해당 지자체(시·군) 담당 부서에 운영 여부를 확인하세요.</span></div>' +
+      altPhoneRows(it.alt_phones, '참고 번호') +
+      meta +
+    '</section>';
+  }
+
   function alertHTML(it) {
     var acc = it.outsider_access;
     if (acc === '관내전용') {
@@ -597,6 +656,7 @@
       '</div>' +
       alertHTML(it) +
       noteBlk +
+      phoneHTML(it) +
       '<section class="blk"><h3>외지인 이용 안내</h3><p>' + esc(it.outsider_note) + '</p></section>' +
       featureBlk +
       '<section class="blk"><h3>주소</h3><p class="addr">' + esc(it.address) + '</p>' +

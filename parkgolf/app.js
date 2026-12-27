@@ -1114,9 +1114,10 @@
         applyHashFromLocation({ source: 'init', initial: true });
 
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-          window.addEventListener('load', function () {
-            navigator.serviceWorker.register('./sw.js').catch(function () {});
-          });
+          // 페이지 load 가 이미 끝난 뒤 데이터 응답이 오면 load 이벤트를 놓치므로 상태를 확인해 바로 등록합니다.
+          var regSW = function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); };
+          if (document.readyState === 'complete') regSW();
+          else window.addEventListener('load', regSW);
         }
       })
       .catch(function (err) {

@@ -1,5 +1,5 @@
 /* ============================================================
-   전국 파크골프 명품 100선 — 지도 웹앱
+   전국 파크골프 명품 120선 — 지도 웹앱
    세라북스 · 저자 김용조 · 데이터 기준일 2026-12-26
    시니어 친화: 밝은 테마, 딥 그린 + 골드/아이보리, 큰 글씨·큰 터치
    ============================================================ */
@@ -104,7 +104,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   color: #FBF3D9; font-size: .86rem; line-height: 1.45; font-weight: 600;
 }
 
-/* ---------- 보기 범위 토글(협회 전체 / 명품 100선) ---------- */
+/* ---------- 보기 범위 토글(전체 / 명품 120선) ---------- */
 .mode-toggle {
   display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-bottom: .55rem;
 }
@@ -219,7 +219,7 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 .map-legend .lg-norm i { background: #fff; border: 1.5px solid var(--green); }
 
 /* ---------- 구장 마커(번호 핀 직접 표시 — 클러스터 없음) ----------
-   명품 100선(feat) = 권역 색 진한 핀 + 금색 링 / 협회 전체(norm) = 흰 바탕 + 권역 색 테두리의 작은 핀 */
+   명품 120선(feat) = 권역 색 진한 핀 + 금색 링 / 일반 구장(norm) = 흰 바탕 + 권역 색 테두리의 작은 핀 */
 .pg-icon { background: transparent; border: 0; }
 .pg-pin { position: relative; width: 34px; height: 40px; cursor: pointer; }
 .pg-pin .num {
@@ -234,9 +234,9 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   border-left: 6px solid transparent; border-right: 6px solid transparent;
   border-top: 9px solid var(--c, #1B5E3C);
 }
-/* 명품 100선: 살짝 도드라지는 금색 링 */
+/* 명품 120선: 살짝 도드라지는 금색 링 */
 .pg-pin.feat .num { box-shadow: 0 0 0 2.5px #F1C84B, 0 2px 5px rgba(0, 0, 0, .35); }
-/* 협회 전체(일반): 아담하고 깔끔한 흰 핀 */
+/* 일반 구장: 아담하고 깔끔한 흰 핀 */
 .pg-pin.norm { width: 26px; height: 32px; }
 .pg-pin.norm .num {
   width: 24px; height: 24px; font-size: 9.5px; font-weight: 800;
@@ -523,3 +523,10 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* 공공데이터 교체(2026-12-30): 근사 좌표·좌표 없음 구분 */
+.map-legend .lg-approx i { background: #fff; border: 1.5px dashed #666; opacity: .65; }
+.pg-pin.approx { opacity: .72; }
+.pg-pin.approx .num { border-style: dashed; }
+.tag.coord, .badge.coord { background: #F1EFE6; color: #5A5340; border-color: #D8D2BC; }
+.tag.coord.approx, .badge.coord.approx { background: #FFF4D6; color: #7A5A00; border-color: #E6CB8B; }

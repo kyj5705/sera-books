@@ -1,10 +1,11 @@
 /* ============================================================
    전국 파크골프 지도 — 지도 웹앱 (app.js)
-   - 데이터: ./data/parkgolf_all.json
-       · 001~100 : 명품 100선(featured:true, 책 QR 딥링크 #001~#100 보호)
-       · 101~    : 대한파크골프협회 홈페이지 전국 파크골프장 전체(방문전확인)
+   - 데이터: ./data/parkgolf_all.json — 지자체·시설관리공단 공식 안내 기준 공공데이터 494곳(2026-12-29 확인)
+       · 명품 120선은 featured:true 로 표시
+       · 좌표 167곳만 지도 핀 표시, 그중 동·리 중심 근사 102곳은 '대략 위치'로 구분
+       · 좌표 없는 327곳은 목록·검색·카카오맵 검색 링크로 안내
    - 지도: Leaflet + OpenStreetMap 타일(실패 시 CARTO 대체 타일) — API 키 없음
-   - 마커: 클러스터 없이 모든 구장을 번호 핀으로 직접 표시(명품 = 진한 핀, 일반 = 작은 핀)
+   - 마커: 클러스터 없이 좌표 있는 구장을 번호 핀으로 직접 표시(명품 = 진한 핀, 일반 = 작은 핀, 근사 = 흐린 핀)
    - 저장: localStorage만 사용(방문 도장·방문일·타수·메모·글씨 크기)
    - 딥링크: #001 ~ #N, #parkgolf-001 호환
    ============================================================ */
@@ -12,7 +13,7 @@
   'use strict';
 
   var DATA_URL = './data/parkgolf_all.json';
-  var VISITS_KEY = 'parkgolf100_visits_v1';
+  var VISITS_KEY = 'parkgolf494_visits_v2'; // 2026-12-30 데이터 교체로 구장 식별자가 바뀌어 이전 도장 기록과 분리
   var SCALE_KEY = 'parkgolf100_scale_v1';
   var PAGE_SIZE = 60;
   var BASE_TITLE = '전국 파크골프 지도 — 세라북스';
@@ -31,16 +32,15 @@
   // outsider_access 값 → 화면 표기
   var ACCESS = {
     '가능': { short: '외지인 가능', long: '외지인 이용 가능', cls: 'ok' },
-    '제한적(조건부)': { short: '조건부', long: '외지인 조건부 이용', cls: 'cond' },
-    '관내전용': { short: '관내전용', long: '관내 주민 전용', cls: 'no' },
-    '방문전확인': { short: '방문전 확인', long: '방문 전 확인 필요', cls: 'check' }
+    '불가·제한': { short: '외지인 불가·제한', long: '외지인 이용 불가·제한', cls: 'no' },
+    '미확인': { short: '외지인 미확인', long: '외지인 이용 미확인', cls: 'check' }
   };
 
   var state = {
     all: [],
     byId: new Map(),
     filtered: [],
-    mode: 'all',           // 'all'(협회 전체) | 'featured'(명품 100선)
+    mode: 'all',           // 'all'(전체 494곳) | 'featured'(명품 120선)
     region: '전체',
     q: '',
     outsiderOnly: false,
@@ -131,7 +131,7 @@
   function isVisited(id) { var r = visits[id]; return !!(r && r.visited); }
   function visitedCount() {
     var n = 0;
-    for (var k in visits) if (Object.prototype.hasOwnProperty.call(visits, k) && visits[k] && visits[k].visited) n++;
+    for (var k in visits) if (Object.prototype.hasOwnProperty.call(visits, k) && visits[k] && visits[k].visited && (!state.byId.size || state.byId.has(k))) n++;
     return n;
   }
 
@@ -167,7 +167,7 @@
       if (state.holes36 && !(Number(it.holes) >= 36)) return false;
       if (state.visitedOnly && !isVisited(it.id)) return false;
       if (tokens.length) {
-        var hay = [it.name, it.region, it.sido, it.sigungu, it.address, it.nearby, it.feature, it.kpga_name].join(' ').toLowerCase();
+        var hay = [it.name, it.alias, it.region, it.sido, it.sigungu, it.address, it.operator].join(' ').toLowerCase();
         for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) === -1) return false;
       }
       return true;
@@ -240,8 +240,9 @@
 
   function renderLegend() {
     if (!mapLegend) return;
-    mapLegend.innerHTML = '<span class="lg-feat"><i aria-hidden="true"></i>명품 100선(진한 핀)</span>' +
-      '<span class="lg-norm"><i aria-hidden="true"></i>협회 전체(작은 핀)</span>' +
+    mapLegend.innerHTML = '<span class="lg-feat"><i aria-hidden="true"></i>명품 120선(진한 핀)</span>' +
+      '<span class="lg-norm"><i aria-hidden="true"></i>일반 구장(작은 핀)</span>' +
+      '<span class="lg-approx"><i aria-hidden="true"></i>대략 위치(흐린 핀)</span>' +
       REGION_ORDER.map(function (r) {
         return '<span style="--c:' + regionColor(r) + '"><i aria-hidden="true"></i>' + esc(REGION_SHORT[r] || r) + '</span>';
       }).join('');
@@ -301,15 +302,16 @@
     if (state.sort === 'distance' && state.distances && state.distances.has(it.id)) {
       dist = '<span class="tag dist">📍 ' + esc(fmtDist(state.distances.get(it.id))) + '</span>';
     }
-    var feat = it.featured ? '<span class="tag feat">★ 명품</span>' : '';
+    var feat = it.featured ? '<span class="tag feat">★ 명품 120선</span>' : '';
+    var coordTag = !hasCoord(it) ? '<span class="tag coord">지도 핀 없음</span>' : (it.coord_approx ? '<span class="tag coord approx">대략 위치</span>' : '');
     return '<li><button type="button" class="card' + sel + '" data-id="' + esc(it.id) + '" aria-label="No. ' + esc(it.id) + ' ' + esc(it.name) + ' 상세 보기">' +
       '<span class="card-num' + (it.featured ? ' feat' : ' norm') + '" style="--c:' + regionColor(it.region) + '">' + esc(it.id) + '</span>' +
       '<span class="card-main">' +
         '<span class="card-name">' + esc(it.name) + vis + '</span>' +
         '<span class="card-meta">' + esc(REGION_SHORT[it.region] || it.region) + '권 · ' + esc(it.sido) + ' ' + esc(it.sigungu) + '</span>' +
         '<span class="card-tags">' +
-          '<span class="tag holes">⛳ ' + esc(it.holes) + '홀</span>' +
-          '<span class="tag access ' + a.cls + '">' + esc(a.short) + '</span>' + feat + dist +
+          '<span class="tag holes">⛳ ' + (it.holes ? esc(it.holes) + '홀' : '홀 수 미확인') + '</span>' +
+          '<span class="tag access ' + a.cls + '">' + esc(a.short) + '</span>' + feat + coordTag + dist +
         '</span>' +
       '</span>' +
       '<span class="card-arrow" aria-hidden="true">›</span>' +
@@ -340,7 +342,7 @@
     var feat = !!it.featured;
     return L.divIcon({
       className: 'pg-icon',
-      html: '<div class="pg-pin ' + (feat ? 'feat' : 'norm') + (sel ? ' sel' : '') + '" style="--c:' + regionColor(it.region) + '">' +
+      html: '<div class="pg-pin ' + (feat ? 'feat' : 'norm') + (it.coord_approx ? ' approx' : '') + (sel ? ' sel' : '') + '" style="--c:' + regionColor(it.region) + '">' +
         '<div class="num">' + esc(it.id) + '</div>' +
         (vis ? '<span class="check" aria-hidden="true">✓</span>' : '') +
         '</div>',
@@ -359,7 +361,7 @@
       zIndexOffset: state.selectedId === it.id ? 5000 : (feat ? 200 : 0)
     });
     m.on('click', function () { openDetail(it.id, { source: 'map', scrollList: true }); });
-    m.bindTooltip(it.id + ' · ' + it.name, { direction: 'top', offset: [0, feat ? -30 : -22], opacity: 0.95 });
+    m.bindTooltip(it.id + ' · ' + it.name + (it.coord_approx ? ' (대략 위치)' : ''), { direction: 'top', offset: [0, feat ? -30 : -22], opacity: 0.95 });
     markerGroup.addLayer(m);
     markerById.set(it.id, m);
   }
@@ -522,7 +524,7 @@
     if (!id) return; // 없는 번호·형식이 맞지 않는 해시는 무시하고 현재 화면을 유지
     var it = state.byId.get(id);
     if (it && state.mode === 'featured' && !it.featured) {
-      // 명품 100선 보기 중 일반 구장 딥링크 → 협회 전체 보기로 전환
+      // 명품 120선 보기 중 일반 구장 딥링크 → 전체 보기로 전환
       state.mode = 'all';
       applyFilters({ fit: false });
     }
@@ -531,10 +533,11 @@
 
   /* ---------------- 상세 시트 ---------------- */
   function kakaoUrl(it) {
-    return 'https://map.kakao.com/link/to/' + encodeURIComponent(it.name) + ',' + it.lat + ',' + it.lng;
+    if (hasCoord(it)) return 'https://map.kakao.com/link/to/' + encodeURIComponent(it.name) + ',' + it.lat + ',' + it.lng;
+    return 'https://map.kakao.com/link/search/' + encodeURIComponent(it.sigungu + ' ' + it.name);
   }
   function naverUrl(it) {
-    return 'https://map.naver.com/v5/search/' + encodeURIComponent(it.name);
+    return 'https://map.naver.com/v5/search/' + encodeURIComponent(it.sigungu + ' ' + it.name);
   }
   function tmapUrl(it) {
     return 'tmap://route?goalname=' + encodeURIComponent(it.name) + '&goalx=' + it.lng + '&goaly=' + it.lat;
@@ -548,13 +551,7 @@
   function telHref(p) {
     return 'tel:' + String(p == null ? '' : p).replace(/[^0-9-]/g, '');
   }
-  var PHONE_SOURCE_LABEL = {
-    '공식': '공식 안내 확인',
-    '복수교차': '여러 출처 교차확인',
-    '구장안내': '구장 안내 확인',
-    '지도등록': '지도 등록정보 확인',
-    '미확인': '미확인'
-  };
+  var PHONE_SOURCE_LABEL = { '공식': '공식 안내 확인' };
 
   function altPhoneRows(alts, title) {
     if (!alts || !alts.length) return '';
@@ -604,14 +601,11 @@
 
   function alertHTML(it) {
     var acc = it.outsider_access;
-    if (acc === '관내전용') {
-      return '<div class="alert no" role="note"><strong>⚠ 관내 주민 전용 구장입니다</strong>이 구장은 관내(시·군) 주민만 이용할 수 있어 외지인은 들어갈 수 없습니다. 방문 계획을 다시 확인하세요.</div>';
+    if (acc === '불가·제한') {
+      return '<div class="alert no" role="note"><strong>⚠ 외지인 이용이 불가하거나 제한되는 구장입니다</strong>공식 안내에서 그렇게 확인된 구장입니다. 아래 ‘외지인 이용 안내’와 공식 안내를 꼭 확인하세요.</div>';
     }
-    if (acc === '제한적(조건부)') {
-      return '<div class="alert cond" role="note"><strong>이용 조건이 제한적입니다</strong>외지인 이용이 조건부로 가능한 구장입니다. 아래 ‘외지인 이용 안내’를 꼭 확인하세요.</div>';
-    }
-    if (acc === '방문전확인') {
-      return '<div class="alert chk" role="note"><strong>방문 전 확인이 필요한 구장입니다</strong>외지인 이용 조건이 공식 자료로 확인되지 않았습니다. 방문 전에 해당 지자체(운영 기관)에 확인하세요.</div>';
+    if (acc === '미확인') {
+      return '<div class="alert chk" role="note"><strong>외지인 이용 미확인 구장입니다</strong>외지인 이용 가능 여부가 공식 안내에서 확인되지 않았습니다. 가능하다고 보지 마시고, 방문 전에 운영 기관에 꼭 확인하세요.</div>';
     }
     return '';
   }
@@ -622,22 +616,20 @@
     var visited = !!rec.visited;
     var official = it.official_url
       ? '<a class="btn-official" href="' + esc(it.official_url) + '" target="_blank" rel="noopener noreferrer">공식 안내·예약 페이지 열기 ↗</a>' +
-        '<p class="tiny">지자체·공단·협회 공식 페이지입니다. 운영시간·휴장일·요금·예약 방법을 확인하세요.</p>'
-      : (it.featured
-          ? '<p class="no-official">공식 안내·예약 링크가 확인되지 않은 구장입니다. 방문 전에 해당 지자체(시·군) 담당 부서에 운영 여부·외지인 이용 조건을 확인하세요.</p>'
-          : '<p class="no-official">협회 전국 파크골프장 목록에 등재된 구장입니다. 공식 안내·예약 페이지는 확인되지 않았으니 방문 전 운영 기관(시·군 체육 부서)에 확인하세요.</p>');
+        '<p class="tiny">지자체·시설관리공단 공식 페이지입니다. 운영시간·휴장일·요금·예약 방법을 확인하세요.</p>'
+      : '<p class="no-official">공식 안내·예약 링크가 확인되지 않은 구장입니다. 방문 전에 해당 지자체(시·군) 담당 부서에 운영 여부·외지인 이용 조건을 확인하세요.</p>';
 
-    var featBadge = it.featured ? '<span class="badge feat">★ 명품 100선</span>' : '';
-    var certBadge = it.certified ? '<span class="badge cert">협회 공인 구장</span>' : '';
+    var featBadge = it.featured ? '<span class="badge feat">★ 명품 120선' + (it.featured_rank ? ' ' + esc(it.featured_rank) + '위' : '') + '</span>' : '';
+    var coordBadge = !hasCoord(it) ? '<span class="badge coord">지도 핀 없음 · 카카오맵 검색으로 안내</span>' : (it.coord_approx ? '<span class="badge coord approx">대략 위치(동·리 중심)</span>' : '');
     var noteBlk = it.note ? '<section class="blk"><h3>등재 메모</h3><p>' + esc(it.note) + '</p></section>' : '';
 
-    var featureBlk = it.feature ? '<section class="blk"><h3>핵심 매력</h3><p>' + esc(it.feature) + '</p></section>' : '';
     var mini = '';
     var mins = [];
-    if (it.terrain) mins.push('<div class="mini"><h4>지형</h4><p>' + esc(it.terrain) + '</p></div>');
-    mins.push('<div class="mini"><h4>주차</h4><p>' + esc(it.parking || '방문전확인') + '</p></div>');
-    mins.push('<div class="mini"><h4>화장실</h4><p>' + esc(it.restroom || '방문전확인') + '</p></div>');
-    if (it.nearby) mins.push('<div class="mini"><h4>주변 명소</h4><p>' + esc(it.nearby) + '</p></div>');
+    if (it.operator) mins.push('<div class="mini"><h4>운영기관</h4><p>' + esc(it.operator) + '</p></div>');
+    if (it.fee) mins.push('<div class="mini"><h4>이용요금</h4><p>' + esc(it.fee) + '</p></div>');
+    if (it.reservation) mins.push('<div class="mini"><h4>예약</h4><p>' + esc(it.reservation) + '</p></div>');
+    if (it.hours) mins.push('<div class="mini"><h4>운영시간</h4><p>' + esc(it.hours) + '</p></div>');
+    if (it.closed) mins.push('<div class="mini"><h4>휴무일</h4><p>' + esc(it.closed) + '</p></div>');
     if (mins.length) mini = '<div class="mini-grid">' + mins.join('') + '</div>';
 
     return '' +
@@ -649,29 +641,35 @@
         '</div>' +
       '</div>' +
       '<div class="badges">' +
-        '<span class="badge holes">⛳ ' + esc(it.holes) + '홀</span>' +
+        '<span class="badge holes">⛳ ' + (it.holes ? esc(it.holes) + '홀' : '홀 수 미확인') + '</span>' +
         '<span class="badge access ' + a.cls + '">' + esc(a.long) + '</span>' +
-        featBadge + certBadge +
+        featBadge + coordBadge +
         '<span class="badge visited" id="stamp-badge"' + (visited ? '' : ' hidden') + '>✓ 방문 도장 완료' + (rec.date ? ' · ' + esc(rec.date) : '') + '</span>' +
       '</div>' +
       alertHTML(it) +
       noteBlk +
       phoneHTML(it) +
-      '<section class="blk"><h3>외지인 이용 안내</h3><p>' + esc(it.outsider_note) + '</p></section>' +
-      featureBlk +
+      '<section class="blk"><h3>외지인 이용 안내</h3><p>' + esc(it.outsider_note) + '</p>' +
+        (it.outsider_fee ? '<p><strong>외지인 요금:</strong> ' + esc(it.outsider_fee) + '</p>' : '') +
+        (it.outsider_reservation ? '<p><strong>외지인 예약:</strong> ' + esc(it.outsider_reservation) + '</p>' : '') +
+      '</section>' +
       '<section class="blk"><h3>주소</h3><p class="addr">' + esc(it.address) + '</p>' +
         '<button type="button" class="btn-soft" id="copy-addr">📋 주소 복사</button></section>' +
       mini +
       '<section class="blk"><h3>공식 안내·예약</h3>' + official + '</section>' +
-      (hasCoord(it) ? '<section class="blk"><h3>원터치 길찾기</h3>' +
+      '<section class="blk"><h3>' + (hasCoord(it) ? '원터치 길찾기' : '카카오맵에서 찾기') + '</h3>' +
         '<div class="nav-grid">' +
-          '<a class="navbtn kakao" href="' + esc(kakaoUrl(it)) + '" target="_blank" rel="noopener noreferrer">카카오맵 길찾기</a>' +
-          '<a class="navbtn naver" href="' + esc(naverUrl(it)) + '" target="_blank" rel="noopener noreferrer">네이버지도 길찾기</a>' +
-          '<a class="navbtn tmap" href="' + esc(tmapUrl(it)) + '">티맵 길찾기</a>' +
-          '<a class="navbtn google" href="' + esc(googleUrl(it)) + '" target="_blank" rel="noopener noreferrer">구글지도 길찾기</a>' +
+          '<a class="navbtn kakao" href="' + esc(kakaoUrl(it)) + '" target="_blank" rel="noopener noreferrer">' + (hasCoord(it) ? '카카오맵 길찾기' : '카카오맵 검색') + '</a>' +
+          '<a class="navbtn naver" href="' + esc(naverUrl(it)) + '" target="_blank" rel="noopener noreferrer">네이버지도 검색</a>' +
+          (hasCoord(it) ? '<a class="navbtn tmap" href="' + esc(tmapUrl(it)) + '">티맵 길찾기</a>' +
+          '<a class="navbtn google" href="' + esc(googleUrl(it)) + '" target="_blank" rel="noopener noreferrer">구글지도 길찾기</a>' : '') +
         '</div>' +
-        '<p class="tiny">버튼을 누르면 목적지가 ‘' + esc(it.name) + '’으로 채워진 지도가 열립니다. 티맵 버튼은 스마트폰에 티맵 앱이 설치되어 있을 때 앱으로 열립니다.</p>' +
-      '</section>' : '') +
+        '<p class="tiny">' + (!hasCoord(it)
+          ? '이 구장은 좌표가 확인되지 않아 지도 핀이 없습니다. 카카오맵·네이버지도에서 구장명으로 검색해 위치를 확인하세요.'
+          : (it.coord_approx
+            ? '지도 핀은 동·리 중심의 대략 위치입니다. 실제 구장 입구와 다를 수 있으니 주소와 카카오맵 검색 결과를 함께 확인하세요.'
+            : '버튼을 누르면 목적지가 ‘' + esc(it.name) + '’으로 채워진 지도가 열립니다.')) + '</p>' +
+      '</section>' +
       '<section class="blk"><h3>나만의 완주 도장 &amp; 스코어 메모</h3>' +
         '<button type="button" class="stamp-btn" id="stamp-btn" aria-pressed="' + (visited ? 'true' : 'false') + '">' +
           (visited ? '✓ 방문 도장 완료 · 누르면 취소' : '○ 방문 도장 찍기') + '</button>' +
@@ -963,7 +961,7 @@
 
   /* ---------------- 이벤트 연결 ---------------- */
   function bindEvents() {
-    // 보기 범위 토글(협회 전체 / 명품 100선)
+    // 보기 범위 토글(전체 / 명품 120선)
     if (modeToggle) {
       modeToggle.addEventListener('click', function (e) {
         var b = e.target.closest('.mode-btn');
@@ -1099,9 +1097,9 @@
         state.all.forEach(function (it) { state.byId.set(it.id, it); });
 
         var total = state.all.length;
-        BASE_TITLE = '전국 파크골프 지도 (협회 전체 ' + total + '곳) — 세라북스';
+        BASE_TITLE = '전국 파크골프 지도 (공공데이터 ' + total + '곳) — 세라북스';
         document.title = BASE_TITLE;
-        if (h1Count) h1Count.textContent = '(협회 전체 ' + total + '곳)';
+        if (h1Count) h1Count.textContent = '(공공데이터 ' + total + '곳)';
         var mapEl = $('map');
         if (mapEl) mapEl.setAttribute('aria-label', '전국 파크골프장 ' + total + '곳 지도');
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F7F3E6"/>
+  <rect width="54" height="630" fill="#1B5E3C"/>
+  <rect x="54" width="10" height="630" fill="#C79A2E"/>
+  <text x="110" y="105" font-family="sans-serif" font-size="34" font-weight="700" fill="#8A6D1F">세라북스 · 전국 파크골프 지도</text>
+  <text x="110" y="205" font-family="sans-serif" font-size="86" font-weight="800" fill="#173D28">전국 파크골프</text>
+  <text x="110" y="305" font-family="sans-serif" font-size="86" font-weight="800" fill="#1B5E3C">명품 120선</text>
+  <rect x="112" y="330" width="430" height="8" fill="#C79A2E"/>
+  <text x="110" y="405" font-family="sans-serif" font-size="34" fill="#3D4A40">공공데이터 전국 494곳 · 명품 120선 · 외지인 이용 구분</text>
+  <text x="110" y="455" font-family="sans-serif" font-size="34" fill="#3D4A40">36홀 이상 · 내 주변 거리순 · 카카오맵 검색 · 완주 도장</text>
+  <rect x="110" y="495" width="300" height="56" rx="28" fill="none" stroke="#1B5E3C" stroke-width="3"/>
+  <text x="145" y="533" font-family="sans-serif" font-size="30" font-weight="700" fill="#1B5E3C">전국 494곳 수록</text>
+  <text x="110" y="600" font-family="sans-serif" font-size="26" fill="#6B7268">저자 김용조 · kyj5705.github.io/sera-books/parkgolf/ · 2026-12-29 확인</text>
+  <rect x="880" y="140" width="260" height="260" rx="52" fill="#1B5E3C"/>
+  <rect x="985" y="185" width="8" height="150" fill="#FFFFFF"/>
+  <path d="M993 190 L1075 215 L993 245 Z" fill="#F1C84B"/>
+  <circle cx="1045" cy="345" r="26" fill="#FFFFFF"/>
+  <text x="975" y="392" font-family="sans-serif" font-size="30" font-weight="700" fill="#F1C84B">120</text>
+</svg>

@@ -1,9 +1,9 @@
 /* 전국 파크골프 지도 지도 웹앱 — 오프라인 캐시
    앱 껍데기·데이터를 이 기기에 캐시합니다. 데이터를 바꾼 뒤에는 CACHE 이름의 v 번호를 올려 주세요. */
-var CACHE = 'parkgolf-v4-20261227';
+var CACHE = 'parkgolf-v5-20261230';
 var ASSETS = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest',
-  './data/parkgolf_all.json', './data/parkgolf_100.json',
+  './data/parkgolf_all.json', './data/parkgolf_120.json',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css',
   './vendor/leaflet/images/marker-icon.png', './vendor/leaflet/images/marker-icon-2x.png',
   './vendor/leaflet/images/marker-shadow.png', './vendor/leaflet/images/layers.png', './vendor/leaflet/images/layers-2x.png',

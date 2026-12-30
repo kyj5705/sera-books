@@ -1103,7 +1103,17 @@
 
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
           // 페이지 load 가 이미 끝난 뒤 데이터 응답이 오면 load 이벤트를 놓치므로 상태를 확인해 바로 등록합니다.
-          var regSW = function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); };
+          var regSW = function () {
+            // 새 버전이 있으면 즉시 확인하고, 교체되면 한 번만 새로고침해 옛 화면이 남지 않게 합니다.
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+              try {
+                if (sessionStorage.getItem('parkgolf_sw_reloaded_v12')) return;
+                sessionStorage.setItem('parkgolf_sw_reloaded_v12', '1');
+              } catch (e) {}
+              location.reload();
+            });
+            navigator.serviceWorker.register('./sw.js?v=12').then(function (reg) { return reg.update(); }).catch(function () {});
+          };
           if (document.readyState === 'complete') regSW();
           else window.addEventListener('load', regSW);
         }

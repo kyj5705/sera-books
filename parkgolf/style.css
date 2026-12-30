@@ -317,6 +317,8 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   border: 1.5px solid var(--green); background: var(--green); color: #fff; font-weight: 800;
 }
 .foot { margin: .9rem .2rem 0; font-size: .78rem; color: var(--ink3); line-height: 1.55; }
+.foot p { margin: 0 0 .45rem; }
+.foot p:last-child { margin-bottom: 0; }
 
 /* ---------- 상세 패널(PC: 오른쪽 / 모바일: 아래 시트) ---------- */
 .backdrop {

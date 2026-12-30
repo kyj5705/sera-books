@@ -303,7 +303,6 @@
       dist = '<span class="tag dist">📍 ' + esc(fmtDist(state.distances.get(it.id))) + '</span>';
     }
     var feat = it.featured ? '<span class="tag feat">★ 명품 120선</span>' : '';
-    var coordTag = !hasCoord(it) ? '<span class="tag coord">지도 핀 없음</span>' : (it.coord_approx ? '<span class="tag coord approx">대략 위치</span>' : '');
     return '<li><button type="button" class="card' + sel + '" data-id="' + esc(it.id) + '" aria-label="No. ' + esc(it.id) + ' ' + esc(it.name) + ' 상세 보기">' +
       '<span class="card-num' + (it.featured ? ' feat' : ' norm') + '" style="--c:' + regionColor(it.region) + '">' + esc(it.id) + '</span>' +
       '<span class="card-main">' +
@@ -311,7 +310,7 @@
         '<span class="card-meta">' + esc(REGION_SHORT[it.region] || it.region) + '권 · ' + esc(it.sido) + ' ' + esc(it.sigungu) + '</span>' +
         '<span class="card-tags">' +
           '<span class="tag holes">⛳ ' + (it.holes ? esc(it.holes) + '홀' : '홀 수 미확인') + '</span>' +
-          (it.outsider_access === '미확인' ? '' : '<span class="tag access ' + a.cls + '">' + esc(a.short) + '</span>') + feat + coordTag + dist +
+          (it.outsider_access === '미확인' ? '' : '<span class="tag access ' + a.cls + '">' + esc(a.short) + '</span>') + feat + dist +
         '</span>' +
       '</span>' +
       '<span class="card-arrow" aria-hidden="true">›</span>' +
@@ -609,7 +608,6 @@
       : '<p class="no-official">공식 안내·예약 링크가 확인되지 않은 구장입니다. 방문 전에 해당 지자체(시·군) 담당 부서에 운영 여부·외지인 이용 조건을 확인하세요.</p>';
 
     var featBadge = it.featured ? '<span class="badge feat">★ 명품 120선' + (it.featured_rank ? ' ' + esc(it.featured_rank) + '위' : '') + '</span>' : '';
-    var coordBadge = !hasCoord(it) ? '<span class="badge coord">지도 핀 없음 · 카카오맵 검색으로 안내</span>' : (it.coord_approx ? '<span class="badge coord approx">대략 위치(동·리 중심)</span>' : '');
     var noteBlk = it.note ? '<section class="blk"><h3>등재 메모</h3><p>' + esc(it.note) + '</p></section>' : '';
     var outsiderNote = String(it.outsider_note || '').trim();
     if (!outsiderNote || outsiderNote === '미확인') {
@@ -636,7 +634,7 @@
       '<div class="badges">' +
         '<span class="badge holes">⛳ ' + (it.holes ? esc(it.holes) + '홀' : '홀 수 미확인') + '</span>' +
         (it.outsider_access === '미확인' ? '' : '<span class="badge access ' + a.cls + '">' + esc(a.long) + '</span>') +
-        featBadge + coordBadge +
+        featBadge +
         '<span class="badge visited" id="stamp-badge"' + (visited ? '' : ' hidden') + '>✓ 방문 도장 완료' + (rec.date ? ' · ' + esc(rec.date) : '') + '</span>' +
       '</div>' +
       noteBlk +
@@ -657,9 +655,9 @@
           '<a class="navbtn google" href="' + esc(googleUrl(it)) + '" target="_blank" rel="noopener noreferrer">구글지도 길찾기</a>' : '') +
         '</div>' +
         '<p class="tiny">' + (!hasCoord(it)
-          ? '이 구장은 좌표가 확인되지 않아 지도 핀이 없습니다. 카카오맵·네이버지도에서 구장명으로 검색해 위치를 확인하세요.'
+          ? '카카오맵·네이버지도에서 구장명으로 검색해 위치를 확인하세요.'
           : (it.coord_approx
-            ? '지도 핀은 동·리 중심의 대략 위치입니다. 실제 구장 입구와 다를 수 있으니 주소와 카카오맵 검색 결과를 함께 확인하세요.'
+            ? '지도 핀은 대략 위치일 수 있으니 주소와 카카오맵 검색 결과를 함께 확인하세요.'
             : '버튼을 누르면 목적지가 ‘' + esc(it.name) + '’으로 채워진 지도가 열립니다.')) + '</p>' +
       '</section>' +
       '<section class="blk"><h3>나만의 완주 도장 &amp; 스코어 메모</h3>' +

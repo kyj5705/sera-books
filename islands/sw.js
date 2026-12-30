@@ -1,6 +1,7 @@
 /* 대한민국 섬노래 120 웹앱 — 오프라인 캐시 (홈 화면에 추가 후에도 열림)
-   2026-12-30: 섬 여행 지도(Leaflet) 통합 — 핀 탭 시 중간 팝업 없이 상세 시트 직행(v5). 지도 타일은 외부 요청이라 건드리지 않습니다. */
-var CACHE = 'islands-v5-20261230direct';
+   2026-12-30: 상세 시트에 120섬 대표 사진(img/NNN.jpg)과 섬 자체 미니 지도(Leaflet) 추가(v6).
+   사진 120장은 첫 화면을 무겁게 하지 않도록 미리 캐시(precache)하지 않고, 볼 때 런타임 캐시로만 담습니다. 지도 타일은 외부 요청이라 건드리지 않습니다. */
+var CACHE = 'islands-v6-20261230photos-map';
 var ASSETS = [
   './', './index.html', './data.js', './manifest.webmanifest',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css',

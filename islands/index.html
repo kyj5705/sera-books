@@ -243,6 +243,17 @@
   .detail-foot { display: flex; gap: .45rem; flex-wrap: wrap; }
   .detail-foot .btn { flex: 1 1 auto; }
 
+  /* ===== 상세 시트: 대표 사진 · 섬 자체 미니 지도 ===== */
+  .hero-photo { margin: 0; display: flex; flex-direction: column; gap: .3rem; }
+  .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .95rem; border: 1px solid var(--line); background: var(--bg-2); }
+  .hero-photo figcaption { font-size: .78rem; color: var(--ink-3); line-height: 1.5; padding: 0 .15rem; }
+  .mini-map { width: 100%; aspect-ratio: 16 / 9; min-height: 190px; max-height: 220px; border-radius: .95rem; overflow: hidden; border: 1px solid var(--line); background: #e6ece2; position: relative; z-index: 0; isolation: isolate; }
+  .mini-map.leaflet-container { font-family: inherit; }
+  .mm-hint { font-size: .7rem; font-weight: 700; letter-spacing: 0; color: var(--ink-3); margin-left: .35rem; }
+  .mm-actions { display: flex; gap: .35rem; flex-wrap: wrap; }
+  .mm-actions .btn { flex: 1 1 9rem; white-space: nowrap; font-size: .84rem; }
+  .mm-note { font-size: .76rem; color: var(--ink-3); line-height: 1.55; }
+
   /* ===== 권역별 감상 ===== */
   .region-card { padding: .85rem .9rem; display: flex; flex-direction: column; gap: .55rem; margin-bottom: .65rem; }
   .region-card .rc-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
@@ -682,6 +693,7 @@
 
   /* ---------- 상세 시트 ---------- */
   function openModal(title, html) {
+    destroyMiniMap();
     $('#sheetTitle').textContent = title;
     $('#sheetBody').innerHTML = html;
     var m = $('#modal');
@@ -693,6 +705,7 @@
     if (close) setTimeout(function () { close.focus(); }, 60);
   }
   function closeModal() {
+    destroyMiniMap();
     $('#modal').classList.remove('open');
     document.body.style.overflow = '';
     state.cur = null;
@@ -725,6 +738,42 @@
     '</div>';
   }
 
+  // 대표 사진: 로컬 img/NNN.jpg → 실패 시 유튜브 hqdefault → 그래도 안 뜨면 깔끔히 숨김
+  function photoErr(img) {
+    if (!img) return;
+    if (img.getAttribute('data-fb') !== '1') {
+      img.setAttribute('data-fb', '1');
+      img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(img.getAttribute('data-vid') || '') + '/hqdefault.jpg';
+    } else {
+      var fig = img.closest ? img.closest('figure') : null;
+      if (fig) fig.style.display = 'none';
+    }
+  }
+  window.__islandPhotoErr = photoErr;
+
+  function photoHtml(x) {
+    var src = 'img/' + ep3(x.e) + '.jpg';
+    var alt = x.name + ' 풍경';
+    return '<figure class="hero-photo">' +
+      '<img src="' + src + '" alt="' + esc(alt) + '" width="800" height="450" loading="lazy" decoding="async" data-vid="' + esc(x.vid || '') + '" onerror="__islandPhotoErr(this)" />' +
+      '<figcaption>' + esc(alt) + ' · 『대한민국 아름다운 섬 120』 제' + x.e + '편</figcaption>' +
+    '</figure>';
+  }
+
+  function miniMapHtml(x) {
+    if (!hasCoord(x)) return '';
+    return '<div class="block mini-map-block">' +
+      '<h4>섬 지도 <span class="mm-hint">끌어서 옮기고, + 버튼으로 확대</span></h4>' +
+      '<div class="mini-map" id="islandMiniMap" role="application" aria-label="' + esc(x.name) + ' 위치 미니 지도"></div>' +
+      '<div class="mm-actions">' +
+        '<a class="btn btn-sm" href="' + kakaoUrl(x) + '" target="_blank" rel="noopener">🧭 카카오맵 길찾기</a>' +
+        '<a class="btn btn-sm" href="' + naverUrl(x) + '" target="_blank" rel="noopener">네이버지도</a>' +
+        '<button class="btn btn-sm" type="button" data-show-map="' + x.e + '">🗺️ 전체 지도에서 보기</button>' +
+      '</div>' +
+      '<p class="mm-note">지도는 OpenStreetMap을 씁니다. 지도를 한 번 누른 뒤에는 마우스 휠로도 확대·축소할 수 있습니다.</p>' +
+    '</div>';
+  }
+
   function detailHtml(x) {
     var region = REGIONS.filter(function (r) { return r.id === x.region; })[0] || { long: '', playlist: '' };
     var yt = 'https://www.youtube.com/watch?v=' + encodeURIComponent(x.vid);
@@ -752,10 +801,13 @@
       h += '<p class="auth-note">📍 내 위치에서 직선거리 약 <b>' + fmtDist(d) + '</b></p>';
     }
 
+    h += photoHtml(x);
+
     if (x.narr && x.narr.length) {
       h += '<div class="block"><h4>섬 이야기</h4><div class="narr">' +
         x.narr.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></div>';
     }
+    h += miniMapHtml(x);
     if (x.memo && x.memo.length) {
       h += '<div class="block"><h4>여행 메모</h4><div class="memo-list">' +
         x.memo.map(function (m) { return '<div class="m"><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></div>'; }).join('') +
@@ -777,6 +829,7 @@
     var mk = markerByEp[x.e];
     if (mk && mk.isTooltipOpen && mk.isTooltipOpen()) mk.closeTooltip();
     openModal('제' + x.e + '편 · ' + x.name, detailHtml(x));
+    initMiniMap(x);
   }
 
   /* ---------- 지도 (Leaflet · OpenStreetMap, API 키 없음) ---------- */
@@ -785,6 +838,67 @@
   var tileState = { cur: 'osm', osmErr: 0, osmOk: 0, cartoErr: 0, cartoDone: false };
   var osmLayer = null, cartoLayer = null;
   var mapFitKey = '';
+
+  /* ---------- 상세 시트 미니 지도 (그 섬만 확대, OpenStreetMap · API 키 없음) ---------- */
+  var miniMap = null;
+  // 기본 13. 큰 섬은 11~12로 넓게, 작은 무인도·암초는 14~15로 가깝게.
+  var MINI_ZOOM = {
+    16: 11, 18: 11, 19: 11, 27: 11, 37: 11, 102: 11,
+    15: 12, 36: 12, 45: 12, 78: 12, 81: 12, 83: 12, 88: 12, 90: 12, 96: 12, 97: 12, 99: 12, 105: 12, 106: 12, 107: 12,
+    33: 14, 44: 14, 59: 14, 62: 14, 71: 14, 35: 14, 115: 14, 120: 14,
+    13: 15, 43: 15, 48: 15, 55: 15, 61: 15, 94: 15, 95: 15, 116: 15, 117: 15, 118: 15
+  };
+  function miniIcon(x) {
+    return L.divIcon({
+      className: 'isl-icon',
+      html: '<div class="isl-pin" style="--c:' + regionColor(x.region) + '"><span class="num">' + x.e + '</span></div>',
+      iconSize: [30, 36], iconAnchor: [15, 34]
+    });
+  }
+  function destroyMiniMap() {
+    if (miniMap) {
+      try { miniMap.remove(); } catch (e) {}
+      miniMap = null;
+    }
+  }
+  function initMiniMap(x) {
+    destroyMiniMap();
+    var el = document.getElementById('islandMiniMap');
+    if (!el || !window.L || !x || !hasCoord(x)) return;
+    var z = MINI_ZOOM[x.e] || 13;
+    var lat = x.lat, lng = x.lng;
+    try {
+      miniMap = L.map(el, {
+        zoomControl: false, scrollWheelZoom: false, dragging: true, tap: true,
+        minZoom: 5, maxZoom: 18, worldCopyJump: false,
+        attributionControl: true
+      });
+      miniMap.setView([lat, lng], z, { animate: false });
+      L.control.zoom({ position: 'topright', zoomInTitle: '확대', zoomOutTitle: '축소' }).addTo(miniMap);
+      if (miniMap.attributionControl) {
+        miniMap.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a>');
+      }
+      var ok = 0, err = 0, cur = 'osm';
+      var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors' });
+      osm.on('tileload', function () { ok++; });
+      osm.on('tileerror', function () {
+        err++;
+        if (cur === 'osm' && err >= 4 && ok === 0 && miniMap) {
+          cur = 'carto';
+          miniMap.removeLayer(osm);
+          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>' }).addTo(miniMap);
+        }
+      });
+      osm.addTo(miniMap);
+      L.marker([lat, lng], { icon: miniIcon(x), interactive: false, zIndexOffset: 1000 }).addTo(miniMap);
+      // 마우스 휠 확대는 지도를 눌러 초점을 줄 때만 켜서, 시트 스크롤과 싸우지 않게 합니다.
+      miniMap.on('focus', function () { if (miniMap) miniMap.scrollWheelZoom.enable(); });
+      miniMap.on('blur', function () { if (miniMap) miniMap.scrollWheelZoom.disable(); });
+      setTimeout(function () { if (miniMap) miniMap.invalidateSize(); }, 60);
+    } catch (e) {
+      destroyMiniMap();
+    }
+  }
 
   function regionColor(id) { return REGION_COLORS[id] || '#0f4c5c'; }
   function hasCoord(x) { return !!(x && x.lat != null && x.lng != null && !isNaN(x.lat) && !isNaN(x.lng)); }

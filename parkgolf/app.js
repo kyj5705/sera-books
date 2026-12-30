@@ -599,17 +599,6 @@
     '</section>';
   }
 
-  function alertHTML(it) {
-    var acc = it.outsider_access;
-    if (acc === '불가·제한') {
-      return '<div class="alert no" role="note"><strong>⚠ 외지인 이용이 불가하거나 제한되는 구장입니다</strong>공식 안내에서 그렇게 확인된 구장입니다. 아래 ‘외지인 이용 안내’와 공식 안내를 꼭 확인하세요.</div>';
-    }
-    if (acc === '미확인') {
-      return '<div class="alert chk" role="note"><strong>외지인 이용 미확인 구장입니다</strong>외지인 이용 가능 여부가 공식 안내에서 확인되지 않았습니다. 가능하다고 보지 마시고, 방문 전에 운영 기관에 꼭 확인하세요.</div>';
-    }
-    return '';
-  }
-
   function sheetHTML(it) {
     var a = accessOf(it);
     var rec = getRecord(it.id) || { visited: false, date: '', score: '', memo: '' };
@@ -622,6 +611,10 @@
     var featBadge = it.featured ? '<span class="badge feat">★ 명품 120선' + (it.featured_rank ? ' ' + esc(it.featured_rank) + '위' : '') + '</span>' : '';
     var coordBadge = !hasCoord(it) ? '<span class="badge coord">지도 핀 없음 · 카카오맵 검색으로 안내</span>' : (it.coord_approx ? '<span class="badge coord approx">대략 위치(동·리 중심)</span>' : '');
     var noteBlk = it.note ? '<section class="blk"><h3>등재 메모</h3><p>' + esc(it.note) + '</p></section>' : '';
+    var outsiderNote = String(it.outsider_note || '').trim();
+    if (!outsiderNote || outsiderNote === '미확인') {
+      outsiderNote = '외지인 이용 가능 여부가 공식 안내에서 확인되지 않았습니다. 가능하다고 보지 마시고, 방문 전에 운영 기관에 꼭 확인하세요.';
+    }
 
     var mini = '';
     var mins = [];
@@ -646,10 +639,9 @@
         featBadge + coordBadge +
         '<span class="badge visited" id="stamp-badge"' + (visited ? '' : ' hidden') + '>✓ 방문 도장 완료' + (rec.date ? ' · ' + esc(rec.date) : '') + '</span>' +
       '</div>' +
-      alertHTML(it) +
       noteBlk +
       phoneHTML(it) +
-      '<section class="blk"><h3>외지인 이용 안내</h3><p>' + esc(it.outsider_note) + '</p>' +
+      '<section class="blk"><h3>외지인 이용 안내</h3><p>' + esc(outsiderNote) + '</p>' +
         (it.outsider_fee ? '<p><strong>외지인 요금:</strong> ' + esc(it.outsider_fee) + '</p>' : '') +
         (it.outsider_reservation ? '<p><strong>외지인 예약:</strong> ' + esc(it.outsider_reservation) + '</p>' : '') +
       '</section>' +

@@ -309,7 +309,7 @@ function viewHome() {
   <div class="h2" style="margin-top:1rem">부록</div>
   ${appendixUnits().map(unitRow).join('')}
   <button class="linkrow" type="button" data-go="#/road"><span>8주·12주 완주 계획</span><span class="d">${isOpen() ? '' : '›'}</span></button>
-  <p class="foot">인터넷/서버 장애 시 서비스가 제한될 수 있습니다 · <a href="mailto:kyj5705@gmail.com">문의</a></p>`;
+  <p class="foot">네트워크와 서버 사정으로 일시적으로 사용이 제한될 수 있습니다 · <a href="mailto:kyj5705@gmail.com">문의</a></p>`;
 }
 
 /* ── 화면: 단원 ─────────────────────────────────────────── */
@@ -733,6 +733,9 @@ function viewAuth() {
     <p class="tiny">${esc(bk.author || '김용조')} 지음${bk.edition ? ' · ' + esc(bk.edition) : ''}${bk.pages && !String(bk.edition || '').includes('쪽') ? ' · ' + bk.pages + '쪽' : ''}</p>
     <p style="font-size:.88rem;margin-top:.4rem;line-height:1.65">같은 내용을 종이책·전자책으로도 볼 수 있습니다. 판매처와 출간 소식은 세라북스 책 안내 페이지에 모아 두었습니다.</p>
     <a class="btn block" style="margin-top:.6rem" href="https://kyj5705.github.io/sera-books/" target="_blank" rel="noopener">세라북스 책 안내 페이지</a>
+    <div style="height:1px;background:var(--line-2);margin:.7rem 0"></div>
+    <div class="h2">이용 안내</div>
+    <p class="tiny">네트워크와 서버 사정으로 일시적으로 사용이 제한될 수 있습니다. 이미 결제·인증을 마친 기기에서는 저장된 확인 기록으로 계속 이용할 수 있으며, 새 기기에서는 다시 확인이 필요할 수 있습니다.</p>
     <p class="tiny" style="margin-top:.5rem">문의 <a href="mailto:kyj5705@gmail.com">kyj5705@gmail.com</a></p>
   </div>
 

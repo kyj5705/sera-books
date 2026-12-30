@@ -1,6 +1,6 @@
 /* 대한민국 섬노래 120 웹앱 — 오프라인 캐시 (홈 화면에 추가 후에도 열림)
-   2026-12-30: 섬 여행 지도(Leaflet) 통합 — 지도 타일은 외부 요청이라 건드리지 않습니다. */
-var CACHE = 'islands-v4-20261230map';
+   2026-12-30: 섬 여행 지도(Leaflet) 통합 — 핀 탭 시 중간 팝업 없이 상세 시트 직행(v5). 지도 타일은 외부 요청이라 건드리지 않습니다. */
+var CACHE = 'islands-v5-20261230direct';
 var ASSETS = [
   './', './index.html', './data.js', './manifest.webmanifest',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css',

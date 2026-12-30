@@ -325,20 +325,7 @@
   #map.z-far .isl-pin .num { font-size: 9px; }
   .me-dot { width: 18px; height: 18px; border-radius: 50%; background: #1e88e5; border: 3px solid #fff; box-shadow: 0 0 0 3px rgba(30,136,229,.35); }
 
-  /* 핀 카드(팝업) */
-  .isl-popup .leaflet-popup-content-wrapper { border-radius: .9rem; padding: 0; background: var(--paper); color: var(--ink); box-shadow: 0 .5rem 1.4rem rgba(20,40,45,.28); }
-  .isl-popup .leaflet-popup-tip { background: var(--paper); }
-  .isl-popup .leaflet-popup-content { margin: .7rem .8rem; }
-  .isl-popup a.leaflet-popup-close-button { color: var(--ink-3); }
-  .pin-card { display: flex; flex-direction: column; gap: .28rem; min-width: 13.5rem; }
-  .pin-card .pc-k { font-size: .74rem; font-weight: 900; letter-spacing: .02em; }
-  .pin-card h3 { font-size: 1.18rem; font-weight: 900; line-height: 1.25; }
-  .pin-card .pc-area { font-size: .78rem; color: var(--ink-3); line-height: 1.4; }
-  .pin-card .pc-song { font-size: .86rem; font-weight: 800; color: var(--accent); line-height: 1.45; }
-  .pin-card .pc-dist { font-size: .8rem; font-weight: 800; color: var(--ok); }
-  .pin-card .btn { margin-top: .3rem; }
-  .pin-card .pc-nav { display: flex; gap: .35rem; margin-top: .25rem; }
-  .pin-card .pc-nav a { flex: 1 1 0; text-align: center; font-size: .76rem; font-weight: 800; text-decoration: none; color: var(--ink); border: 1px solid var(--line-strong); border-radius: .55rem; padding: .32rem .3rem; background: var(--bg); }
+  /* 핀을 누르면 중간 팝업 없이 바로 상세 시트(openModal)가 열립니다. */
   .nav-row { display: flex; gap: .4rem; flex-wrap: wrap; }
   .nav-row .btn { flex: 1 1 8rem; }
   .leaflet-tooltip.isl-tip { background: var(--paper); color: var(--ink); border-color: var(--line-strong); font-weight: 800; }
@@ -413,7 +400,7 @@
       <div class="map-banner" id="mapBanner" role="status" hidden></div>
       <div class="map-legend" id="mapLegend" aria-hidden="true"></div>
     </div>
-    <p class="map-tip">권역별 색 번호 핀을 누르면 섬 카드가 열리고 <b>자세히 · 노래 보기</b>로 섬 이야기·여행 메모·노랫말·유튜브 영상을 바로 봅니다. 번호는 책·유튜브 편 번호(1~120)와 같습니다. 손가락으로 벌려 확대하면 가까운 섬 핀이 하나씩 펼쳐집니다.</p>
+    <p class="map-tip">권역별 색 번호 핀을 누르면 <b>바로 섬 이야기·여행 메모·노랫말·유튜브 영상</b>이 열립니다. 번호는 책·유튜브 편 번호(1~120)와 같습니다. 손가락으로 벌려 확대하면 가까운 섬 핀이 하나씩 펼쳐집니다.</p>
 
     <div class="map-list-head"><span id="mapListCount">이 목록의 섬</span><span class="hint">누르면 상세 카드 열림</span></div>
     <div class="map-list" id="mapList"></div>
@@ -709,6 +696,10 @@
     $('#modal').classList.remove('open');
     document.body.style.overflow = '';
     state.cur = null;
+    // 상세 시트를 닫으면 보던 지도 위치·확대 배율·필터를 그대로 둔 채 크기만 다시 맞춥니다.
+    if (map && $('#view-map') && !$('#view-map').hidden) {
+      setTimeout(function () { if (map) map.invalidateSize({ animate: false, pan: false }); }, 30);
+    }
   }
 
   function lyricsHtml(x) {
@@ -782,7 +773,9 @@
 
   function renderDetail(x, keepOpen) {
     if (!keepOpen) state.cur = x.e;
-    if (map) map.closePopup();
+    // 손전화에서 툴팁이 남아 있으면 지도 위에 겹치지 않게 닫습니다.
+    var mk = markerByEp[x.e];
+    if (mk && mk.isTooltipOpen && mk.isTooltipOpen()) mk.closeTooltip();
     openModal('제' + x.e + '편 · ' + x.name, detailHtml(x));
   }
 
@@ -885,25 +878,8 @@
         '<span class="num">' + x.e + '</span>' +
         (visited[x.e] ? '<span class="check" aria-hidden="true">✓</span>' : '') +
         '</div>',
-      iconSize: [30, 36], iconAnchor: [15, 34], popupAnchor: [0, -28], tooltipAnchor: [0, -26]
+      iconSize: [30, 36], iconAnchor: [15, 34], tooltipAnchor: [0, -26]
     });
-  }
-
-  function pinCardHtml(x) {
-    var d = distOf(x);
-    var reg = REGIONS.filter(function (r) { return r.id === x.region; })[0];
-    return '<div class="pin-card">' +
-      '<span class="pc-k" style="color:' + regionColor(x.region) + '">제' + x.e + '편 · ' + esc(reg ? reg.long : x.regionName) + '</span>' +
-      '<h3>' + esc(x.name) + '</h3>' +
-      '<p class="pc-area">' + esc(x.area) + '</p>' +
-      '<p class="pc-song">🎵 ' + esc(x.song) + '</p>' +
-      (d != null ? '<p class="pc-dist">📍 내 위치에서 <b>' + fmtDist(d) + '</b></p>' : '') +
-      '<button class="btn btn-primary btn-sm btn-block" type="button" data-pin-ep="' + x.e + '">자세히 · 노래 보기</button>' +
-      '<div class="pc-nav">' +
-        '<a href="' + kakaoUrl(x) + '" target="_blank" rel="noopener noreferrer">🧭 카카오맵</a>' +
-        '<a href="' + naverUrl(x) + '" target="_blank" rel="noopener noreferrer">네이버지도</a>' +
-      '</div>' +
-    '</div>';
   }
 
   function setSel(ep) {
@@ -917,21 +893,11 @@
     });
   }
 
-  function openPinCard(x) {
-    var m = markerByEp[x.e];
-    if (!m) return;
+  // 핀 탭 → 중간 팝업 없이 바로 상세 시트(섬 이야기·여행 메모·노랫말·유튜브·길찾기)
+  function openPinDetail(x) {
+    if (!x) return;
     setSel(x.e);
-    m.bindPopup(pinCardHtml(x), { className: 'isl-popup', maxWidth: 290, minWidth: 230, autoPan: true, autoPanPaddingTopLeft: [10, 42], autoPanPaddingBottomRight: [10, 14], offset: [0, -26] });
-    m.openPopup();
-    var el = m.getPopup().getElement();
-    if (el) {
-      var b = el.querySelector('[data-pin-ep]');
-      if (b) b.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        if (map) map.closePopup();
-        if (BY_EP[x.e]) renderDetail(BY_EP[x.e]);
-      });
-    }
+    renderDetail(x);
   }
 
   function renderMapLegend() {
@@ -977,7 +943,7 @@
     list.filter(hasCoord).forEach(function (x) {
       var m = L.marker([x.lat, x.lng], { icon: createIslandIcon(x), title: '제' + x.e + '편 ' + x.name, riseOnHover: true });
       m.bindTooltip('제' + x.e + '편 · ' + x.name, { direction: 'top', offset: [0, -26], opacity: 0.95, className: 'isl-tip' });
-      m.on('click', function () { openPinCard(x); });
+      m.on('click', function () { openPinDetail(x); });
       markerGroup.addLayer(m);
       markerByEp[x.e] = m;
     });
@@ -1021,7 +987,7 @@
       mk = markerByEp[x.e];
     }
     map.setView([x.lat, x.lng], 12, { animate: true });
-    if (mk) setTimeout(function () { if (markerByEp[x.e]) openPinCard(x); }, 320);
+    if (mk) setSel(x.e);
   }
 
   function toggleGeo() {

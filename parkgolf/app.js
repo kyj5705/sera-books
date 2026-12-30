@@ -32,7 +32,7 @@
   // outsider_access 값 → 화면 표기
   var ACCESS = {
     '가능': { short: '외지인 가능', long: '외지인 이용 가능', cls: 'ok' },
-    '불가·제한': { short: '외지인 불가·제한', long: '외지인 이용 불가·제한', cls: 'no' },
+    '불가·제한': { short: '외지인 제한', long: '외지인 이용 제한', cls: 'no' },
     '미확인': { short: '외지인 미확인', long: '외지인 이용 미확인', cls: 'check' }
   };
 
@@ -1107,12 +1107,12 @@
             // 새 버전이 있으면 즉시 확인하고, 교체되면 한 번만 새로고침해 옛 화면이 남지 않게 합니다.
             navigator.serviceWorker.addEventListener('controllerchange', function () {
               try {
-                if (sessionStorage.getItem('parkgolf_sw_reloaded_v12')) return;
-                sessionStorage.setItem('parkgolf_sw_reloaded_v12', '1');
+                if (sessionStorage.getItem('parkgolf_sw_reloaded_v13')) return;
+                sessionStorage.setItem('parkgolf_sw_reloaded_v13', '1');
               } catch (e) {}
               location.reload();
             });
-            navigator.serviceWorker.register('./sw.js?v=12').then(function (reg) { return reg.update(); }).catch(function () {});
+            navigator.serviceWorker.register('./sw.js?v=13').then(function (reg) { return reg.update(); }).catch(function () {});
           };
           if (document.readyState === 'complete') regSW();
           else window.addEventListener('load', regSW);

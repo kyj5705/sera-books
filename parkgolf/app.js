@@ -1,6 +1,6 @@
 /* ============================================================
    전국 파크골프 지도 — 지도 웹앱 (app.js)
-   - 데이터: ./data/parkgolf_all.json — 지자체·시설관리공단 공식 안내 기준 공공데이터 494곳(2026-12-29 확인)
+   - 데이터: ./data/parkgolf_all.json — 지자체·시설관리공단 공식 안내 기준 공공데이터 494곳
        · 명품 120선은 featured:true 로 표시
        · 좌표 167곳만 지도 핀 표시, 그중 동·리 중심 근사 102곳은 '대략 위치'로 구분
        · 좌표 없는 327곳은 목록·검색·카카오맵 검색 링크로 안내
@@ -311,7 +311,7 @@
         '<span class="card-meta">' + esc(REGION_SHORT[it.region] || it.region) + '권 · ' + esc(it.sido) + ' ' + esc(it.sigungu) + '</span>' +
         '<span class="card-tags">' +
           '<span class="tag holes">⛳ ' + (it.holes ? esc(it.holes) + '홀' : '홀 수 미확인') + '</span>' +
-          '<span class="tag access ' + a.cls + '">' + esc(a.short) + '</span>' + feat + coordTag + dist +
+          (it.outsider_access === '미확인' ? '' : '<span class="tag access ' + a.cls + '">' + esc(a.short) + '</span>') + feat + coordTag + dist +
         '</span>' +
       '</span>' +
       '<span class="card-arrow" aria-hidden="true">›</span>' +
@@ -572,8 +572,8 @@
 
   function phoneHTML(it) {
     var st = it.phone_source_type || '';
-    var meta = '<p class="phone-meta">전화번호 확인일 ' + esc(it.phone_verified_at || it.verified_at || '') +
-      (st && PHONE_SOURCE_LABEL[st] ? ' · ' + esc(PHONE_SOURCE_LABEL[st]) : '') + '</p>';
+    var meta = (st && PHONE_SOURCE_LABEL[st])
+      ? '<p class="phone-meta">' + esc(PHONE_SOURCE_LABEL[st]) + '</p>' : '';
 
     if (it.phone) {
       return '<section class="blk phone-blk" aria-labelledby="phone-h">' +
@@ -642,7 +642,7 @@
       '</div>' +
       '<div class="badges">' +
         '<span class="badge holes">⛳ ' + (it.holes ? esc(it.holes) + '홀' : '홀 수 미확인') + '</span>' +
-        '<span class="badge access ' + a.cls + '">' + esc(a.long) + '</span>' +
+        (it.outsider_access === '미확인' ? '' : '<span class="badge access ' + a.cls + '">' + esc(a.long) + '</span>') +
         featBadge + coordBadge +
         '<span class="badge visited" id="stamp-badge"' + (visited ? '' : ' hidden') + '>✓ 방문 도장 완료' + (rec.date ? ' · ' + esc(rec.date) : '') + '</span>' +
       '</div>' +
@@ -678,9 +678,9 @@
         '<div class="form-row"><label for="v-memo">한 줄 메모<input type="text" id="v-memo" maxlength="120" placeholder="예: 아침 안개 낀 강변 코스, 다시 오고 싶다" value="' + esc(rec.memo) + '"></label></div>' +
         '<p class="save-state" id="save-state">기록은 이 기기(브라우저)에만 저장됩니다.</p>' +
       '</section>' +
-      '<section class="blk"><h3>확인일 · 출처</h3>' +
-        '<p>확인일 ' + esc(it.verified_at) + ' · 현장 사정(휴장·요금·외지인 규정)은 달라질 수 있으니 방문 전 공식 안내를 확인하세요.</p>' +
-        '<p class="tiny">' + esc(it.source) + '</p>' +
+      '<section class="blk"><h3>출처</h3>' +
+        '<p>현장 사정(휴장·요금·외지인 규정)은 달라질 수 있으니 방문 전 공식 안내를 확인하세요.</p>' +
+        '<p class="tiny">' + esc(String(it.source || '').replace(/\s*\(\d{4}-\d{2}-\d{2} 확인\)/g, '')) + '</p>' +
       '</section>';
   }
 

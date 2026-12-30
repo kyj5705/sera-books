@@ -153,26 +153,6 @@
   .tab[aria-selected="true"] { color: var(--accent); background: var(--accent-soft); }
   html[data-mode="contrast"] .tab[aria-selected="true"] { color: var(--accent); background: #1a1a1a; }
 
-  /* ===== 잠금 ===== */
-  .lock-bar {
-    display: flex; align-items: center; gap: .55rem; flex-wrap: wrap;
-    background: var(--gold-soft); border: 1px solid var(--gold); border-radius: .85rem;
-    padding: .6rem .8rem; margin-bottom: .75rem; font-size: .86rem;
-  }
-  .lock-bar[hidden] { display: none !important; }
-  .lock-bar .txt { flex: 1 1 11rem; font-weight: 700; line-height: 1.5; }
-  .lock-bar .k { color: var(--gold); font-weight: 900; }
-  html[data-mode="contrast"] .lock-bar .k { color: var(--accent); }
-  .lock-note { padding: .95rem 1rem; display: flex; flex-direction: column; gap: .55rem; }
-  .lock-note .t { font-weight: 900; font-size: 1rem; }
-  .code-input {
-    width: 100%; min-height: 3.2rem; padding: .7rem .9rem; text-align: center;
-    border: 1.5px solid var(--line-strong); border-radius: .85rem; background: var(--paper);
-    font-size: 1.2rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-  }
-  .code-msg { font-size: .88rem; font-weight: 800; min-height: 1.3rem; }
-  .code-msg.bad { color: var(--no); }
-  .code-msg.good { color: var(--ok); }
   .badge-ok { display: inline-flex; align-items: center; gap: .3rem; font-weight: 900; color: var(--ok); }
 
   /* ===== 검색 ===== */
@@ -303,24 +283,7 @@
   .buy-card .go { font-size: .85rem; font-weight: 800; color: var(--accent); margin-top: .15rem; }
   footer.app-foot { text-align: center; color: var(--ink-3); font-size: .78rem; padding: 1.3rem .8rem 0; line-height: 1.7; }
 
-  /* ===== 정품 인증 ===== */
-  select.theme-select {
-    min-height: 2.7rem; border: 1px solid var(--line-strong); background: var(--paper);
-    border-radius: .7rem; padding: .35rem .6rem; font-size: .9rem; font-weight: 700; max-width: 100%;
-  }
-  .lock-mark { flex: 0 0 auto; font-size: .7rem; font-weight: 800; color: var(--ink-2); border: 1px solid var(--line-strong); border-radius: 999px; padding: .1rem .45rem; }
-  .vol-state { border: 1px solid var(--line); border-radius: .8rem; padding: .15rem .8rem; background: var(--bg-2); display: flex; flex-direction: column; }
-  .vol-state .set-row { padding: .42rem 0; }
-  .vol-state .set-row + .set-row { border-top: 1px dashed var(--line); }
-  .auth-card { border: 1px solid var(--line); border-radius: .9rem; padding: .8rem .85rem; background: var(--bg-2); display: flex; flex-direction: column; gap: .4rem; }
-  .auth-card .auth-card-t { font-size: .96rem; font-weight: 900; }
-  .auth-card .fld, .fld { font-size: .8rem; font-weight: 800; color: var(--ink-2); margin-top: .1rem; }
-  .req-row { display: flex; gap: .5rem; align-items: center; justify-content: space-between; border-top: 1px dashed var(--line); padding: .5rem 0; font-size: .85rem; flex-wrap: wrap; }
-  .adm-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; letter-spacing: .04em; }
   .pill { font-size: .7rem; font-weight: 800; border-radius: 999px; padding: .1rem .45rem; border: 1px solid var(--line-strong); }
-  .pill.pending { color: var(--gold); border-color: var(--gold); }
-  .pill.approved { color: var(--ok); border-color: var(--ok); }
-  .pill.rejected { color: var(--no); border-color: var(--no); }
   .buy-list { display: flex; flex-direction: column; gap: .55rem; }
   .buy-card .code { font-size: .8rem; font-weight: 800; color: var(--ink-3); }
   .buy-card .code.on { color: var(--ok); }

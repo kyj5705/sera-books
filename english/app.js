@@ -6,8 +6,9 @@
    ───────────────────────────────────────────────────────────────────────── */
 import {
   state as AUTH, onChange as onAuth, isOpen, login, logout, refresh, clearCloud,
-  submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue
-} from './sera-auth.js?v=20261213open';
+  submitRequest, loadMyRequests, redeemCode, adminLoad, adminDecide, adminIssue,
+  buyFullUnlock, restorePurchases
+} from './sera-auth.js?v=20270101iap1';
 
 const D = window[CFG.data];
 const UNITS = D.units;
@@ -304,7 +305,7 @@ function viewUnit(id) {
     return head + `
     <div class="card" style="margin-top:.7rem">
       <p class="muted" style="font-size:.9rem">책을 구입한 독자에게 열립니다. ${esc(U[freeId()].label)}은 무료입니다.</p>
-      <button class="btn block" style="margin-top:.6rem" type="button" data-go="#/auth">정품 인증</button>
+      <button class="btn block" style="margin-top:.6rem" type="button" data-go="#/auth">${AUTH.channel === 'play' ? '전체 잠금 해제' : '정품 인증'}</button>
       <button class="btn ghost block sm" style="margin-top:.4rem" type="button" data-go="#/unit/${freeId()}">${esc(U[freeId()].label)} 무료로 보기</button>
     </div>`;
   }
@@ -341,7 +342,7 @@ function viewSec(sid) {
   if (!u.free && !isOpen()) {
     return `<div class="card"><div class="h2"><span class="n">🔒</span>${esc(u.label)}은 인증 후 열립니다</div>
       <p class="muted" style="font-size:.9rem">책을 구입하신 독자에게 열리는 절입니다. ${esc(U[freeId()].label)}은 무료로 보실 수 있습니다.</p>
-      <div class="row" style="margin-top:.7rem"><button class="btn" data-go="#/auth">정품 인증 안내</button>
+      <div class="row" style="margin-top:.7rem"><button class="btn" data-go="#/auth">${AUTH.channel === 'play' ? '전체 잠금 해제' : '정품 인증 안내'}</button>
       <button class="btn ghost" data-go="#/unit/${freeId()}">${esc(U[freeId()].label)} 무료 체험</button></div></div>`;
   }
   const prev = u.sections[i - 1], next = u.sections[i + 1];
@@ -421,7 +422,7 @@ function lockedCard(unitId, n) {
   const u = U[unitId] || {};
   return `<div class="card"><div class="h2"><span class="n">🔒</span>인증 후 풀 수 있습니다</div>
     <p class="muted" style="font-size:.9rem">${esc(u.label || '')} ${esc(u.title || '')}의 문항 ${n}개는 책을 구입하고 인증한 독자에게 열립니다.</p>
-    <div class="row" style="margin-top:.7rem"><button class="btn" data-go="#/auth">정품 인증 안내</button>
+    <div class="row" style="margin-top:.7rem"><button class="btn" data-go="#/auth">${AUTH.channel === 'play' ? '전체 잠금 해제' : '정품 인증 안내'}</button>
     <button class="btn ghost" data-go="#/run/${freeId()}">${esc((U[freeId()] || {}).label || '')} 무료 체험</button></div></div>`;
 }
 function questionCard(q, i, n) {
@@ -483,8 +484,8 @@ function resultCard() {
     <p class="muted">${pct >= 80 ? '아주 좋습니다. 다음 장으로 넘어가세요.' : pct >= 60 ? '절반은 넘었습니다. 틀린 문항의 해설을 한 번 더 읽어 보세요.' : '틀린 문항의 ‘되돌아갈 곳’을 따라 개념으로 돌아가 보세요.'}</p>
     <div class="meter" style="margin:.8rem 0"><i style="width:${pct}%"></i></div>
     ${run.locked ? `<div class="card" style="background:var(--gold-soft);border-color:transparent;text-align:left;margin:.2rem 0 .7rem">
-      <p class="tiny"><b>이 단원에는 인증 후 열리는 문항이 ${run.locked}개 더 있습니다.</b> 정품 인증을 하면 전체 문항을 풀 수 있습니다.</p>
-      <button class="btn sm gold" style="margin-top:.45rem" type="button" data-go="#/auth">정품 인증 안내</button>
+      <p class="tiny"><b>이 단원에는 인증 후 열리는 문항이 ${run.locked}개 더 있습니다.</b> ${AUTH.channel === 'play' ? '전체 잠금 해제를 구매하면' : '정품 인증을 하면'} 전체 문항을 풀 수 있습니다.</p>
+      <button class="btn sm gold" style="margin-top:.45rem" type="button" data-go="#/auth">${AUTH.channel === 'play' ? '전체 잠금 해제' : '정품 인증 안내'}</button>
     </div>` : ''}
     <div class="row" style="justify-content:center">
       <button class="btn sm" type="button" data-go="#/run/${run.unit}">다시 풀기</button>
@@ -610,6 +611,31 @@ const errText = c => ERR[c] || '문제가 생겼습니다. 잠시 후 다시 시
 let myReqs = null, adminData = null;
 
 /* ── 화면: 책 소개 — 로그인·인증 없이 모든 단원이 열려 있다 ────────── */
+
+/* ── Play 채널 결제 카드 (웹 채널에는 표시하지 않음, 코드 입력 UI 없음) ── */
+function payCard() {
+  const s = AUTH;
+  const price = s.iapPrice || '₩9,900';
+  if (s.iapOwned) return `
+  <div class="card" style="margin-top:.7rem">
+    <div class="h2">전체 잠금 해제 완료</div>
+    <p class="tiny" style="line-height:1.7">구매가 확인되어 모든 장과 특강을 이용할 수 있습니다. 구매는 Google 계정에 연결되어, 기기를 바꾸거나 다시 설치해도 같은 계정이면 자동으로 복원됩니다.</p>
+    <p class="tiny" style="margin-top:.4rem;line-height:1.7">네트워크와 서버 사정으로 일시적으로 사용이 제한될 수 있습니다. 이미 결제·인증을 마친 기기에서는 저장된 확인 기록으로 계속 이용할 수 있으며, 새 기기에서는 다시 확인이 필요할 수 있습니다.</p>
+  </div>`;
+  return `
+  <div class="card" style="margin-top:.7rem">
+    <div class="h2">전체 잠금 해제</div>
+    <p class="tiny" style="line-height:1.7">첫 장은 무료로 볼 수 있어요. 나머지 장과 특강은 전체 잠금 해제(${price}, 1회 결제)를 구매하면 모두 열립니다.</p>
+    ${s.buyError ? `<p class="tiny" style="color:var(--no);margin-top:.4rem" role="alert">${esc(s.buyError)}</p>` : ''}
+    <button class="btn block" style="margin-top:.6rem" type="button" id="btnIapBuy" ${s.buyBusy ? 'disabled' : ''}>${s.buyBusy ? '결제 진행 중…' : '전체 잠금 해제 ' + price}</button>
+    <button class="btn block ghost" style="margin-top:.5rem" type="button" id="btnIapRestore" ${s.buyBusy ? 'disabled' : ''}>이미 구매했어요 — 구매 복원</button>
+    ${s.user ? `<p class="tiny" style="margin-top:.5rem">${esc(s.user.email || '')} 계정으로 로그인됨 — 구매 기록이 이 계정에 남습니다.</p>`
+             : `<button class="btn block ghost sm" style="margin-top:.5rem" type="button" id="btnIapLogin">Google 로그인하고 구매 기록 남기기 (선택)</button>`}
+    <p class="tiny" style="margin-top:.5rem;line-height:1.7">결제는 Google Play를 통해 처리됩니다. 구매는 Google 계정에 연결되어, 기기를 바꾸거나 다시 설치해도 같은 계정이면 자동으로 복원됩니다.</p>
+    <p class="tiny" style="margin-top:.4rem;line-height:1.7">네트워크와 서버 사정으로 일시적으로 사용이 제한될 수 있습니다. 이미 결제·인증을 마친 기기에서는 저장된 확인 기록으로 계속 이용할 수 있으며, 새 기기에서는 다시 확인이 필요할 수 있습니다.</p>
+  </div>`;
+}
+
 function viewAuth() {
   const bk = D.book || {};
   const st = D.stats || {};
@@ -619,14 +645,14 @@ function viewAuth() {
     questions ? `문항 ${questions}` : '',
     st.figures ? `도해 ${st.figures}` : ''
   ].filter(Boolean).map(t => `<span class="badge">${esc(t)}</span>`).join(' ');
-  return `
-  <div class="card">
+  return `${AUTH.channel === 'play' ? payCard() : ''}
+  <div class="card" style="margin-top:.7rem">
     <div class="row"><b style="font-size:1rem">${esc(bk.title || '')}</b><span class="sp"></span>
-      <span class="badge ok">전체 공개</span></div>
+      ${AUTH.channel === 'play' ? (AUTH.iapOwned ? '<span class="badge ok">전체 잠금 해제됨</span>' : '<span class="badge lock">첫 장 무료</span>') : '<span class="badge ok">전체 공개</span>'}</div>
     ${bk.sub ? `<p class="tiny" style="margin-top:.2rem">${esc(bk.sub)}</p>` : ''}
     ${chips ? `<div class="row" style="margin-top:.45rem">${chips}</div>` : ''}
     <div style="height:1px;background:var(--line-2);margin:.7rem 0"></div>
-    <p style="font-size:.9rem;line-height:1.65">QR만 찍으면 <b>로그인도 인증도 없이</b> 모든 단원의 본문·문항·해설·오답 노트를 그대로 씁니다. 학습 기록(읽은 절·푼 문항·즐겨찾기)은 이 기기에만 저장됩니다.</p>
+    ${AUTH.channel === 'play' ? '<p style="font-size:.9rem;line-height:1.65">첫 장은 무료로 볼 수 있고, 나머지 장과 특강은 <b>전체 잠금 해제</b>를 구매하면 열립니다. 학습 기록(읽은 절·푼 문항·즐겨찾기)은 이 기기에 저장됩니다.</p>' : '<p style="font-size:.9rem;line-height:1.65">QR만 찍으면 <b>로그인도 인증도 없이</b> 모든 단원의 본문·문항·해설·오답 노트를 그대로 씁니다. 학습 기록(읽은 절·푼 문항·즐겨찾기)은 이 기기에만 저장됩니다.</p>'}
   </div>
 
   <div class="card" style="margin-top:.7rem">
@@ -771,6 +797,9 @@ function resetLocal() {
 function afterAuth() {
   const s = AUTH;
   const on = (id, ev, fn) => { const el = $('#' + id); if (el) el.addEventListener(ev, fn); };
+  on('btnIapBuy', 'click', async () => { const r = await buyFullUnlock(); if (r && r.ok) { toast('전체 잠금 해제 완료'); render(); } });
+  on('btnIapRestore', 'click', async () => { const r = await restorePurchases(true); if (r && r.ok) { toast('구매가 복원되었습니다'); render(); } });
+  on('btnIapLogin', 'click', async e => { const b = e.currentTarget; b.disabled = true; b.textContent = '로그인 창을 여는 중…'; const r = await login(); if (!r.ok) { b.disabled = false; b.textContent = 'Google 로그인하고 구매 기록 남기기 (선택)'; } });
   on('btnLogin', 'click', async e => {
     const b = e.currentTarget; b.disabled = true; b.textContent = '로그인 창을 여는 중…';
     const r = await login();
@@ -888,7 +917,7 @@ app.addEventListener('touchend', e => {
 /* ── 인증 상태가 바뀌면 화면 갱신 ───────────────────────── */
 let authSig = '';
 onAuth(() => {
-  const sig = [AUTH.ready, AUTH.auth, AUTH.admin, AUTH.error, (AUTH.user && AUTH.user.email) || ''].join('|');
+  const sig = [AUTH.ready, AUTH.auth, AUTH.admin, AUTH.error, AUTH.channel, AUTH.iapOwned, AUTH.iapPrice, AUTH.buyBusy, AUTH.buyError, AUTH.billingAvailable, (AUTH.user && AUTH.user.email) || ''].join('|');
   const changed = sig !== authSig;
   authSig = sig;
   if (!changed) return;
